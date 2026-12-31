@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="preconnect" href="https://www.highrevenueformat.com">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tree Trimming Cost Calculator: Price by Tree Height &amp; Stump</title>
+<meta name="description" content="Estimate tree trimming cost by height, tree count and stump grinding — with per-tree pricing and a realistic total before you call an arborist.">
+<link rel="canonical" href="https://finance.fixoraa.tech/treetrim/">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Tree Trimming Cost Calculator: Price by Tree Height &amp; Stump Removal">
+<meta property="og:description" content="Estimate tree trimming cost by height, tree count and stump grinding — with per-tree pricing and a realistic total before you call an arborist.">
+<meta property="og:url" content="https://finance.fixoraa.tech/treetrim/">
+<meta property="og:type" content="website">
+<script defer src="https://t.fixoraa.tech/track.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "TreeTrim",
+      "url": "https://finance.fixoraa.tech/treetrim/",
+      "applicationCategory": "Home",
+      "operatingSystem": "Web",
+      "description": "Estimate tree trimming cost by height, tree count and stump grinding \u2014 with per-tree pricing and a realistic total before you call an arborist.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much does it cost to trim a 30 foot tree?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A healthy 30 foot tree in an accessible spot typically falls in the mid price band, roughly double a small tree under 20 feet. Power lines, poor access or storm damage can raise the quote above that band."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is it cheaper to trim several trees at once?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, bundling trees into one visit usually lowers the per-tree price because the crew, truck and chipper are already on site. Ask for a combined quote for all trees that need work."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does trimming cost include removing the branches?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It should, but always confirm in writing. Some low quotes leave debris behind, so check whether chipping, hauling and cleanup are included before you compare prices."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much extra is stump grinding?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Stump grinding is usually a modest addition per stump compared with removal itself. Very large stumps or stumps near walls and pipes cost more, and deeper grinds for replanting cost more again."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is tree removal more expensive than trimming?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, removal of the same tree usually costs substantially more than trimming it, because the whole tree must be felled or dismantled and the stump dealt with separately."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When is the best time to trim trees?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Late winter to early spring suits many species because the tree is dormant and its structure is visible. Avoid heavy pruning during heatwaves or drought when the tree is stressed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need permission to remove a tree?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In many areas protected, heritage or significant trees need council permission before removal. Check local rules first, and get a second opinion before removing a large healthy tree."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why do quotes for the same tree vary so much?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Height, access, power lines, tree health, debris removal and crew insurance all move the price. Compare written quotes with identical scope, not just headline numbers."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+
+:root{
+  --bg:#F2F7EF; --surface:#FFFFFF; --accent:#2E6B30; --accent-ink:#FFFFFF;
+  --ink:#1D2E1C; --muted:#46584A; --line:#D2E0CC;
+  --display:'Fraunces',serif; --body:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+.fx-container{max-width:72rem;margin:0 auto;padding-left:1rem;padding-right:1rem}
+@media(min-width:640px){.fx-container{padding-left:1.5rem;padding-right:1.5rem}}
+/* ad utilities (for the verbatim ad snippets) */
+.no-print{}
+.mx-auto{margin-left:auto;margin-right:auto}.max-w-6xl{max-width:72rem}
+.px-4{padding-left:1rem;padding-right:1rem}.pt-4{padding-top:1rem}.pb-4{padding-bottom:1rem}
+@media(min-width:640px){.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:scale-100{transform:scale(1)}}
+.text-center{text-align:center}.block{display:block}
+.text-\[10px\]{font-size:10px}.tracking-\[0\.18em\]{letter-spacing:.18em}.uppercase{text-transform:uppercase}
+.text-slate-400{color:#94a3b8}.mb-1\.5{margin-bottom:.375rem}
+.flex{display:flex}.justify-center{justify-content:center}.overflow-hidden{overflow:hidden}
+.origin-top{transform-origin:top}.scale-\[0\.44\]{transform:scale(.44)}.shrink-0{flex-shrink:0}
+/* header */
+.fx-header{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.fx-header-in{display:flex;align-items:center;gap:.9rem;padding:.8rem 0;flex-wrap:wrap}
+.fx-logo{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--ink)}
+.fx-logo-tile{width:44px;height:44px;border-radius:14px;background:var(--accent);color:var(--accent-ink);
+  display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;flex-shrink:0;
+  box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.fx-brand{font-family:var(--display);font-size:1.45rem;font-weight:700;letter-spacing:-.01em;line-height:1.1}
+.fx-nav{margin-left:auto;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.fx-btn{display:inline-block;padding:.55rem 1.1rem;border-radius:999px;text-decoration:none;font-weight:600;font-size:.92rem;
+  border:2px solid var(--accent);color:var(--accent);background:transparent;transition:all .18s ease;min-height:44px;line-height:1.5}
+.fx-btn:hover{background:var(--accent);color:var(--accent-ink)}
+.fx-btn.solid{background:var(--accent);color:var(--accent-ink)}
+.fx-btn.solid:hover{filter:brightness(.94)}
+.fx-badge{display:inline-flex;align-items:center;gap:.35rem;font-size:.78rem;font-weight:700;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--accent);border:1.5px dashed var(--accent);border-radius:999px;padding:.3rem .8rem;white-space:nowrap}
+/* tool section */
+.tool-sec{padding:2.2rem 0 1rem}
+/* article */
+.article-sec{padding:2.5rem 0;max-width:46rem;margin:0 auto}
+.article-sec h2{font-family:var(--display);font-size:1.55rem;margin:2rem 0 .8rem;line-height:1.25;letter-spacing:-.01em}
+.article-sec h3{font-size:1.15rem;margin:1.5rem 0 .6rem}
+.article-sec p,.article-sec li{margin-bottom:.85rem;color:var(--ink)}
+.article-sec ul,.article-sec ol{padding-left:1.4rem;margin-bottom:1rem}
+.article-sec table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.95rem}
+.article-sec th,.article-sec td{border:1px solid var(--line);padding:.55rem .7rem;text-align:left}
+.article-sec th{background:var(--surface);font-weight:700}
+/* faq */
+.faq-sec{padding:1rem 0 3rem;max-width:46rem;margin:0 auto}
+.faq-sec h2{font-family:var(--display);font-size:1.55rem;margin-bottom:1.2rem}
+.faq-sec details{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:.7rem;overflow:hidden}
+.faq-sec summary{padding:1rem 1.2rem;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:44px}
+.faq-sec summary::-webkit-details-marker{display:none}
+.faq-sec summary::after{content:'+';font-size:1.4rem;color:var(--accent);flex-shrink:0}
+.faq-sec details[open] summary::after{content:'\2013'}
+.faq-sec details p{padding:0 1.2rem 1.1rem;color:var(--muted)}
+/* footer */
+.fx-footer{background:var(--surface);border-top:1px solid var(--line);padding:2.2rem 0;margin-top:1rem}
+.fx-footer .fx-brand{font-size:1.2rem}
+.fx-footer p{color:var(--muted);font-size:.95rem;max-width:44rem;margin:.5rem 0}
+.fx-footer nav{display:flex;gap:1.2rem;margin:1rem 0;flex-wrap:wrap}
+.fx-footer nav a{color:var(--accent);font-weight:600;text-decoration:none}
+.fx-footer nav a:hover{text-decoration:underline}
+.fx-credit{font-size:.9rem;color:var(--muted)}
+.fx-credit a{color:var(--accent);font-weight:700;text-decoration:none}
+@media(max-width:640px){.fx-brand{font-size:1.2rem}.tool-sec{padding:1.4rem 0 .6rem}}
+@media print{.no-print{display:none!important}}
+
+
+.tool-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:1.4rem;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.tool-card h1{font-family:var(--display);font-size:1.7rem;line-height:1.2;margin-bottom:.4rem}
+.tool-card .sub{color:var(--muted);margin-bottom:1.1rem}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:.8rem}
+.fld label{display:block;font-weight:600;margin-bottom:.3rem}
+.fld input,.fld select{width:100%;padding:.65rem .8rem;border:1.5px solid var(--line);border-radius:10px;font-size:1rem;background:var(--surface);color:var(--ink);min-height:44px}
+.presets{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.presets button{padding:.5rem 1rem;border-radius:999px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);font-weight:600;cursor:pointer;min-height:40px}
+.btn{background:var(--accent);color:var(--accent-ink);border:none;border-radius:999px;padding:.8rem 1.6rem;font-size:1rem;font-weight:700;cursor:pointer;min-height:48px}
+.btn2{background:transparent;color:var(--accent);border:1.5px solid var(--accent);border-radius:999px;padding:.6rem 1.2rem;font-weight:600;cursor:pointer;min-height:44px}
+.result{margin-top:1.1rem;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:1rem;font-size:1.05rem}
+.result b{font-size:1.25rem}
+.hist{margin-top:.8rem;color:var(--muted);font-size:.9rem}
+.note{margin-top:.9rem;color:var(--muted);font-size:.92rem}
+@media (max-width:640px){.row{grid-template-columns:1fr}.tool-card{padding:1rem}.tool-card h1{font-size:1.4rem}}
+
+</style>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tree Trimming Cost Calculator: Price by Tree Height &amp; Stump">
+<meta name="twitter:description" content="Estimate tree trimming cost by height, tree count and stump grinding — with per-tree pricing and a realistic total before you call an arborist.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fixoraa", "item": "https://fixoraa.tech/"}, {"@type": "ListItem", "position": 2, "name": "Finance tools", "item": "https://finance.fixoraa.tech/"}, {"@type": "ListItem", "position": 3, "name": "Tree Trimming Cost Calculator: Price by Tree Height & Stump", "item": "https://finance.fixoraa.tech/treetrim/"}]}</script>
+<meta property="og:image" content="https://finance.fixoraa.tech/og.png"><meta name="twitter:image" content="https://finance.fixoraa.tech/og.png">
+</head>
+<body>
+<header class="fx-header">
+  <div class="fx-container fx-header-in">
+    <a class="fx-logo" href="https://fixoraa.tech" aria-label="TreeTrim home">
+      <span class="fx-logo-tile" aria-hidden="true">🌳</span>
+      <span class="fx-brand">TreeTrim</span>
+    </a>
+    <nav class="fx-nav" aria-label="Site">
+      <a class="fx-btn" href="https://fixoraa.tech">Home</a>
+      <a class="fx-btn solid" href="https://fixoraa.tech">More Tools</a>
+      <span class="fx-badge" aria-label="Free forever">&#8734; Unlimited Free Usage</span>
+    </nav>
+  </div>
+</header>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 pt-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:728px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.44] sm:scale-100 shrink-0">
+        <script>
+          atOptions = { 'key' : '4e68ac77881c17fe128a46565d9a4e8c', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+        </script>
+        <script src="https://www.highrevenueformat.com/4e68ac77881c17fe128a46565d9a4e8c/invoke.js"></script>
+      </div>
+    </div>
+  </div>
+</div>
+<main class="fx-container">
+  <section class="tool-sec tpl-trim-branch" aria-label="TreeTrim tool">
+<div class="tool-card"><h1>Tree Trimming Cost Calculator</h1><p class="sub">Get a realistic trimming estimate before you call an arborist — by height, count and stump removal.</p>
+<div class="presets"><button type="button" data-preset="height:15,count:2,stump:no">Small yard: 15 ft, 2 trees</button><button type="button" data-preset="height:35,count:1,stump:yes">One large tree + stump</button><button type="button" data-preset="height:55,count:3,stump:no">Three tall trees</button></div>
+<div class="row"><div class="fld"><label for="height">Average tree height (feet)</label><input id="height" type="number" value="30" min="0" max="120" step="1"></div>
+<div class="fld"><label for="count">Number of trees</label><input id="count" type="number" value="2" min="0" max="50" step="1"></div></div>
+<div class="row"><div class="fld"><label for="stump">Include stump grinding?</label><select id="stump"><option value="no">No, trimming only</option><option value="yes">Yes, grind stumps too</option></select></div>
+<div class="fld"><label>&nbsp;</label><button class="btn" id="calcBtn" type="button">Calculate trimming cost</button></div></div>
+<div class="result" id="res" aria-live="polite">Enter tree height and count to see your estimated trimming cost.</div>
+<p><button class="btn2" id="copyBtn" type="button">Copy result</button></p><p class="hist" id="hist"></p>
+<p class="note">Estimates use typical per-tree pricing by height band. Hazardous trees, power lines, poor access and emergency work can raise the real quote.</p></div>
+  </section>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 py-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:468px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.72] sm:scale-100 shrink-0">
+<script>
+  atOptions = {
+    'key' : 'a16c0fcd26ca339248720236d7830743',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/a16c0fcd26ca339248720236d7830743"></script>
+      </div>
+    </div>
+  </div>
+</div>
+  <article class="article-sec" aria-label="Guide">
+<h2>How much does tree trimming cost?</h2>
+<p>Tree trimming cost is driven first and foremost by height, because height decides the equipment, the crew size and the risk involved. A small ornamental tree under 20 feet can usually be pruned from the ground or a short ladder by one or two workers in under an hour, so it sits in the lowest price band. A medium tree between 20 and 40 feet typically needs climbing gear or a bucket truck and a larger crew, which roughly doubles the price. Once a tree passes 40 feet, the job needs serious rigging, sectional lowering of branches and often traffic management, and above 60 feet you are paying for specialist climbers and heavy equipment. That is why two quotes for seemingly similar jobs can differ so much: the tape measure, not the tree species, explains most of the gap.</p>
+<p>Tree count matters too, but not in a simple linear way. Most companies charge less per tree when several trees are done in one visit, because the crew, truck and chipper are already on site. Mobilisation is a fixed cost, so trimming five trees in one day is almost always cheaper per tree than booking five separate visits. If you have neighbours with trees that also need work, asking the crew to quote the whole street in one trip can cut everyone's bill. Always ask whether the quote includes debris removal and chipping, because a low headline price that leaves you with a mountain of branches is no bargain at all.</p>
+<h2>Tree trimming cost by height</h2>
+<p>The height bands used by this calculator reflect what arborists commonly charge for routine pruning of a healthy, accessible tree. Trees under 20 feet generally cost the least, since the work is quick and low risk. Trees from 20 to 40 feet form the middle band that covers most suburban shade trees, including many maples, oaks and elms in their first few decades. Trees from 40 to 60 feet are mature specimens that need climbing or a lift, and trees above 60 feet are the giants of the neighbourhood, where every cut must be rigged down in sections to avoid damaging roofs, fences and power lines. Location multiplies these base prices: a tree overhanging a house, a driveway or a public road costs more than the same tree standing alone in an open field.</p>
+<table><tr><th>Tree height</th><th>Typical trimming cost per tree</th><th>What the job usually needs</th></tr>
+<tr><td>Under 20 ft</td><td>Lowest band</td><td>Ground crew, hand tools, short ladder</td></tr>
+<tr><td>20 to 40 ft</td><td>Mid band</td><td>Climbing gear or bucket truck</td></tr>
+<tr><td>40 to 60 ft</td><td>High band</td><td>Rigging, sectional lowering, larger crew</td></tr>
+<tr><td>Over 60 ft</td><td>Top band</td><td>Specialist climbers, crane or lift, traffic control</td></tr></table>
+<h2>Trimming versus removal: very different jobs</h2>
+<p>People often confuse trimming with removal, but they are different jobs with different prices and different purposes. Trimming keeps a healthy tree safe and shapely by removing dead, crossing or overextended branches, thinning the crown for light and airflow, and raising the canopy above roofs and paths. Removal takes the whole tree down, including felling or dismantling it piece by piece, and usually costs substantially more than trimming the same tree. Removal also leaves a stump, which is a separate job unless you pay for grinding. If a tree is healthy and well placed, trimming every few years is far cheaper over its lifetime than letting it grow wild and then paying for emergency removal after a storm.</p>
+<p>There are times when removal is the honest recommendation. A tree with a hollow trunk, major root damage, a severe lean that is getting worse, or extensive fungal decay may be beyond safe pruning. A reputable arborist will explain the structural reasons and show you the evidence, rather than simply pushing the more expensive job. Get a second opinion before removing a large mature tree, both because of the cost and because a healthy large tree adds real value to a property through shade, privacy and kerb appeal. In many areas you may also need council permission to remove a protected or significant tree, so check local rules before anyone starts a chainsaw.</p>
+<h2>What pushes the price up</h2>
+<p>Several factors can push a quote well above the height-band estimate. Proximity to power lines is the biggest one, since only specially qualified crews may work near live lines and the work is slower and more tightly regulated. Poor access is another: if the chipper truck cannot reach the tree, every branch must be carried out by hand, which adds hours. Diseased or storm-damaged trees are riskier to climb and rig, and emergency callouts after a storm command premium rates because crews are in demand and working in dangerous conditions. Overhanging structures, swimming pools, glass roofs and neighbouring properties all slow the work, because branches must be lowered gently rather than dropped.</p>
+<p>Season affects price too. Late winter and early spring are popular pruning times for many species, since the tree is dormant and its structure is visible without leaves, so good crews book out early. Summer trimming of a tree in full leaf is slower and heavier work, because leafy branches weigh more and hide the branch structure. Autumn can be a good value window in some regions, but avoid heavy pruning in the middle of a heatwave or drought, when the tree is already stressed. Asking for a quote in the off season and being flexible about dates can sometimes earn a meaningful discount.</p>
+<h2>Stump grinding: worth it or not?</h2>
+<p>Stump grinding is the separate job of chewing a leftover stump down below ground level with a grinding machine, and it is worth considering whenever a tree has been removed from a lawn, garden bed or driveway area. Without grinding, the stump remains a tripping hazard, a mower obstacle and a home for fungi and insects, and it can sprout suckers for years. Grinding typically adds a modest amount per stump compared with removal itself, and it frees the spot for replanting, turf or paving. The calculator adds a flat grinding amount per tree when you select that option, which is a reasonable planning figure for an average suburban stump.</p>
+<p>Very large stumps, stumps with extensive surface roots, or stumps in tight spots near walls and pipes cost more to grind, because the machine must work slowly and carefully. Some companies charge by stump diameter rather than a flat rate, so a huge old oak stump will cost more than a small ornamental one. Always confirm whether the quote includes filling the hole with the grindings or topsoil, and whether surface roots are included. If you plan to replant in exactly the same spot, tell the crew in advance, since the grind usually needs to go deeper and wider to give the new tree room to establish.</p>
+<h2>How to get a fair quote</h2>
+<p>The best protection against overpaying is to get at least three written quotes from insured arborists and compare them like for like. Check that each quote covers the same scope: which trees, what kind of pruning, whether debris and wood are removed, whether stumps are ground, and who cleans up. Ask for proof of insurance, because tree work is genuinely dangerous and an uninsured worker injured on your property can become your problem. A proper arborist will inspect the tree in person, explain what they plan to cut and why, and put the price in writing. Be wary of door-knockers after a storm offering cash deals with no paperwork.</p>
+<p>Also ask about pruning standards. Good pruning removes no more than about a quarter of the live canopy in one session, preserves the tree's natural shape, and never tops a tree by lopping the main leader flat, which causes weak regrowth and decay. Topping is a red flag that the operator is not a trained arborist. A thoughtful crew will also protect your lawn and garden with boards and mats under heavy equipment, and leave the site tidy. The cheapest quote is rarely the best value if it damages the tree, your property or your relationship with the neighbours.</p>
+<h2>How often should trees be trimmed?</h2>
+<p>Most established trees benefit from professional attention every three to five years, with young trees needing formative pruning more often to build a strong structure. Fruit trees are an exception and usually need annual pruning to keep them productive and pickable. Fast-growing species such as willows and poplars may need attention every two to three years, while slow-growing oaks can often go five years or more between visits. Regular light pruning is cheaper and healthier than letting a tree go for a decade and then paying for a major corrective job, because small cuts heal fast and the crew spends less time wrestling with huge limbs.</p>
+<ul><li>Measure height roughly before calling: count storeys or compare with a known object.</li><li>Bundle several trees into one visit to cut the per-tree price.</li><li>Confirm debris removal, cleanup and stump grinding are included in writing.</li><li>Check insurance and never accept topping as a pruning method.</li><li>Trim lightly and regularly rather than heavily and rarely.</li></ul>
+<p>Use the calculator above to turn your tree height, tree count and stump decision into a planning budget, then use that budget to judge the quotes you receive. If every quote lands far above the estimate, ask why: access, power lines or tree condition may explain it. If one quote lands far below, ask what has been left out. An informed homeowner gets better tree care at a fairer price, and the tree gets to stay healthy for decades.</p>
+  </article>
+  <section class="faq-sec" aria-label="Frequently asked questions">
+    <h2>Frequently asked questions</h2>
+<details><summary>How much does it cost to trim a 30 foot tree?</summary><p>A healthy 30 foot tree in an accessible spot typically falls in the mid price band, roughly double a small tree under 20 feet. Power lines, poor access or storm damage can raise the quote above that band.</p></details>
+<details><summary>Is it cheaper to trim several trees at once?</summary><p>Yes, bundling trees into one visit usually lowers the per-tree price because the crew, truck and chipper are already on site. Ask for a combined quote for all trees that need work.</p></details>
+<details><summary>Does trimming cost include removing the branches?</summary><p>It should, but always confirm in writing. Some low quotes leave debris behind, so check whether chipping, hauling and cleanup are included before you compare prices.</p></details>
+<details><summary>How much extra is stump grinding?</summary><p>Stump grinding is usually a modest addition per stump compared with removal itself. Very large stumps or stumps near walls and pipes cost more, and deeper grinds for replanting cost more again.</p></details>
+<details><summary>Is tree removal more expensive than trimming?</summary><p>Yes, removal of the same tree usually costs substantially more than trimming it, because the whole tree must be felled or dismantled and the stump dealt with separately.</p></details>
+<details><summary>When is the best time to trim trees?</summary><p>Late winter to early spring suits many species because the tree is dormant and its structure is visible. Avoid heavy pruning during heatwaves or drought when the tree is stressed.</p></details>
+<details><summary>Do I need permission to remove a tree?</summary><p>In many areas protected, heritage or significant trees need council permission before removal. Check local rules first, and get a second opinion before removing a large healthy tree.</p></details>
+<details><summary>Why do quotes for the same tree vary so much?</summary><p>Height, access, power lines, tree health, debris removal and crew insurance all move the price. Compare written quotes with identical scope, not just headline numbers.</p></details>
+  </section>
+</main>
+<section data-seo-related="1" aria-label="Related free tools" style="max-width:72rem;margin:2.5rem auto;padding:0 1.5rem"><h2 style="font-size:1.35rem;margin:0 0 1rem">Related free tools</h2><ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.65rem 1.5rem;list-style:none;padding:0;margin:0"><li style="margin:0"><a href="https://finance.fixoraa.tech/stumpgrind/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Stump Grinding Cost Calculator: Price by Stump Diameter</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/marginmark/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">MarginMark</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/cruisecost/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Cruise Cost Calculator: Total Cruise Price Estimator</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/cryptoavg/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Crypto Average Price Calculator: Average Cost After DCA Buys</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/discountwish/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Discount Calculator</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/leaselimit/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">LeaseLimit</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/shelfcheck/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">ShelfCheck</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/cartrue/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">CarTrue</a></li></ul></section>
+<footer class="fx-footer">
+  <div class="fx-container">
+    <div class="fx-brand">TreeTrim</div>
+    <p>TreeTrim estimates trimming cost from tree height, tree count and stump grinding.</p>
+    <nav aria-label="Footer">
+      <a href="https://fixoraa.tech">Home</a>
+      <a href="https://fixoraa.tech">More Tools</a>
+    </nav>
+    <p class="fx-credit">Made by <a href="https://fixoraa.tech">Fixoraa</a> &middot; Free forever, no signup.</p>
+  </div>
+</footer>
+<script>
+function calcTrim(height, count, stump) {
+  var per = height < 20 ? 150 : height <= 40 ? 300 : height <= 60 ? 500 : 800;
+  if (stump) { per += 75; }
+  return { perTree: per, total: per * count, trees: count };
+}
+if (typeof document !== 'undefined') {
+
+  function showHist() {
+    try {
+      var h = JSON.parse(localStorage.getItem('fxhist') || '[]');
+      var el = document.getElementById('hist');
+      if (el && h.length) { el.textContent = 'Recent: ' + h.slice(-3).join('  |  '); }
+    } catch (e) {}
+  }
+  function saveHist(s) {
+    try {
+      var h = JSON.parse(localStorage.getItem('fxhist') || '[]');
+      h.push(s); if (h.length > 5) { h.shift(); }
+      localStorage.setItem('fxhist', JSON.stringify(h));
+    } catch (e) {}
+  }
+  function copyRes() {
+    var el = document.getElementById('res');
+    if (!el) { return; }
+    var t = el.textContent || '';
+    try {
+      if (typeof navigator !== 'undefined' && navigator.clipboard) { navigator.clipboard.writeText(t); }
+    } catch (e) {}
+  }
+
+  function doCalc() {
+        var h = parseFloat(document.getElementById('height').value) || 0;
+        var c = parseFloat(document.getElementById('count').value) || 0;
+        var s = document.getElementById('stump').value === 'yes';
+        var r = calcTrim(h, c, s);
+        document.getElementById('res').innerHTML = '<b>$' + r.total + '</b> estimated total &mdash; $' + r.perTree + ' per tree for ' + r.trees + ' tree(s).';
+        saveHist('$' + r.total + ' for ' + r.trees + ' tree(s)');
+  }
+  var btn = document.getElementById('calcBtn');
+  if (btn) { btn.onclick = doCalc; }
+  var cp = document.getElementById('copyBtn');
+  if (cp) { cp.onclick = copyRes; }
+  var ps = document.querySelectorAll('[data-preset]');
+  for (var i = 0; i < ps.length; i++) {
+    (function (b) {
+      b.onclick = function () {
+        var v = b.getAttribute('data-preset');
+        var parts = v.split(',');
+        for (var j = 0; j < parts.length; j++) {
+          var kv = parts[j].split(':');
+          var inp = document.getElementById(kv[0]);
+          if (inp) { inp.value = kv[1]; }
+        }
+        if (btn) { btn.click(); }
+      };
+    })(ps[i]);
+  }
+  showHist();
+}
+
+</script>
+</body>
+</html>

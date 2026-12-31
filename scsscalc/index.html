@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Senior Citizens Savings Scheme Quarterly | SCSS Calculator</title>
+<meta name="description" content="Free SCSS calculator for India's Senior Citizens Savings Scheme. See your exact quarterly payout, monthly-equivalent income, 5-year total interest and 5+3 year extension earnings at 8.2% — no signup.">
+<link rel="canonical" href="https://finance.fixoraa.tech/scsscalc/">
+<meta property="og:title" content="SCSS Calculator — Senior Citizens Savings Scheme Quarterly Interest & Payouts | SilverNest">
+<meta property="og:description" content="Work out your exact SCSS quarterly payout, monthly-equivalent income and total earnings over 5 years — plus what a 3-year extension adds. Free, no signup.">
+<meta property="og:url" content="https://finance.fixoraa.tech/scsscalc/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://www.highrevenueformat.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script defer src="https://t.fixoraa.tech/track.js"></script>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,900&family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F1E3;--sage:#E7EEE0;--sage2:#DDE8D3;--card:#FFFDF6;--ink:#1C2E28;--muted:#3E5A52;--teal:#0E5E54;--teald:#0A463F;--line:#CBD8C2}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Public Sans',system-ui,sans-serif;font-size:18px;line-height:1.65}
+.font-display{font-family:'Fraunces',Georgia,serif}
+header.site{position:sticky;top:0;z-index:30;background:var(--card);border-bottom:3px solid var(--teal);box-shadow:0 2px 14px rgba(28,46,40,.08)}
+.logo-tile{width:48px;height:48px;border-radius:14px;background:var(--teal);color:#FFFDF6;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-weight:900;font-size:24px;border:2px dashed #F6F1E3;outline:2px solid var(--teal);flex:none}
+.navbtn{display:inline-block;padding:10px 20px;border-radius:999px;text-decoration:none;font-weight:700;font-size:16px}
+.navbtn-solid{background:var(--teal);color:#FFFFFF}
+.navbtn-ghost{background:var(--sage);color:var(--teald);border:1.5px solid var(--teal)}
+.badge-free{display:inline-block;background:var(--teald);color:#FFFFFF;font-weight:700;font-size:14px;letter-spacing:.04em;padding:6px 14px;border-radius:999px}
+.passbook{position:relative;background:var(--card);border:1.5px solid var(--line);border-radius:20px;box-shadow:0 10px 30px rgba(28,46,40,.08)}
+.passbook::before{content:"";position:absolute;left:0;top:0;bottom:0;width:14px;border-radius:20px 0 0 20px;background:repeating-linear-gradient(180deg,var(--teal) 0 26px,var(--teald) 26px 52px)}
+.ruled{background-image:repeating-linear-gradient(180deg,transparent 0 43px,rgba(14,94,84,.10) 43px 44px)}
+.perf{border-left:3px dashed var(--line)}
+.field label{display:block;font-weight:700;font-size:16px;margin-bottom:6px;color:var(--teald)}
+.field input[type=number],.field input[type=date]{width:100%;font-size:20px;font-weight:700;color:var(--ink);background:#FFFFFF;border:2px solid var(--teal);border-radius:12px;padding:12px 14px}
+.field input:focus{outline:3px solid var(--sage2);outline-offset:1px}
+input[type=range]{width:100%;accent-color:var(--teal);height:32px}
+.big-num{font-family:'Fraunces',serif;font-weight:900;color:var(--teald)}
+table.ledger{width:100%;border-collapse:collapse;font-size:17px}
+table.ledger th{background:var(--teal);color:#FFFFFF;text-align:left;padding:12px 14px;font-size:16px}
+table.ledger td{padding:10px 14px;border-bottom:1px solid var(--line)}
+table.ledger tr:nth-child(even) td{background:var(--sage)}
+details.faq{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px 20px}
+details.faq summary{font-weight:700;font-size:18px;cursor:pointer;color:var(--teald)}
+.btn-main{background:var(--teal);color:#FFFFFF;font-weight:800;font-size:18px;padding:13px 26px;border-radius:999px;border:0;cursor:pointer}
+.btn-soft{background:var(--sage);color:var(--teald);font-weight:700;font-size:16px;padding:11px 20px;border-radius:999px;border:1.5px solid var(--teal);cursor:pointer}
+.err{display:none;background:#FDECEC;color:#7A1616;border:1.5px solid #7A1616;border-radius:12px;padding:12px 16px;font-weight:700;font-size:17px}
+@media(max-width:640px){body{font-size:17px}.perf{border-left:0;border-top:3px dashed var(--line)}}
+@media print{.no-print{display:none!important}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"SCSS Calculator — SilverNest","url":"https://finance.fixoraa.tech/scsscalc/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"description":"Free SCSS calculator for India's Senior Citizens Savings Scheme. See your exact quarterly payout, monthly-equivalent income, 5-year total interest and 5+3 year extension earnings."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is the current SCSS interest rate and how often is it paid?","acceptedAnswer":{"@type":"Answer","text":"The Senior Citizens Savings Scheme currently pays 8.2% per year. Interest is not compounded — it is paid out to you every quarter, on the 1st of April, July, October and January, into your savings account. The rate is set by the Government of India and reviewed every quarter; the rate you start with stays fixed for your full 5-year term."}},
+{"@type":"Question","name":"How much will I receive every quarter on a ₹10 lakh or ₹30 lakh SCSS deposit?","acceptedAnswer":{"@type":"Answer","text":"At 8.2% per year, the quarterly payout is simply your deposit multiplied by 8.2% and divided by 4. On ₹10,00,000 that is ₹20,500 every quarter (₹82,000 a year, ₹4,10,000 over 5 years). On the maximum ₹30,00,000 it is ₹61,500 every quarter (₹2,46,000 a year, ₹12,30,000 over 5 years), and your full deposit is returned at maturity."}},
+{"@type":"Question","name":"Can I deposit more than ₹30 lakh in SCSS?","acceptedAnswer":{"@type":"Answer","text":"No. ₹30 lakh is the maximum across all your SCSS accounts combined, and the minimum deposit is ₹1,000 (in multiples of ₹1,000). A retired couple can, however, hold ₹30 lakh each in their own names — ₹60 lakh per household — and a joint account counts only towards the first holder's limit."}},
+{"@type":"Question","name":"What happens after 5 years? Can I extend my SCSS account?","acceptedAnswer":{"@type":"Answer","text":"At 5 years your deposit is returned to you. Before maturity you can apply to extend the account once, for 3 more years, at the interest rate prevailing when the extension begins. Extending a ₹10 lakh deposit at 8.2% would add a further ₹2,46,000 of quarterly payouts, taking total earnings over 8 years to ₹6,56,000. An extended account can be closed after 1 year without penalty."}},
+{"@type":"Question","name":"Is SCSS interest taxable? Is TDS deducted?","acceptedAnswer":{"@type":"Answer","text":"Yes. SCSS interest is taxed as income from other sources at your slab rate. TDS is deducted if total interest in a financial year exceeds ₹50,000. Senior citizens can claim a deduction of up to ₹50,000 on interest income under Section 80TTB. If your total income is below the taxable limit, submit Form 15H so TDS is not deducted."}},
+{"@type":"Question","name":"Who can open an SCSS account and where?","acceptedAnswer":{"@type":"Answer","text":"Any individual aged 60 or above can open an account at a post office or authorised bank. Those retiring on superannuation or VRS can open from age 55, and retired defence personnel from age 50, if the account is opened within one month of receiving retirement benefits. NRIs and HUFs cannot open SCSS accounts."}}
+]}
+</script>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Senior Citizens Savings Scheme Quarterly | SCSS Calculator">
+<meta name="twitter:description" content="Free SCSS calculator for India">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fixoraa", "item": "https://fixoraa.tech/"}, {"@type": "ListItem", "position": 2, "name": "Finance tools", "item": "https://finance.fixoraa.tech/"}, {"@type": "ListItem", "position": 3, "name": "SCSS Calculator", "item": "https://finance.fixoraa.tech/scsscalc/"}]}</script>
+<meta property="og:image" content="https://finance.fixoraa.tech/og.png"><meta name="twitter:image" content="https://finance.fixoraa.tech/og.png">
+</head>
+<body>
+
+<header class="site">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 py-3 flex items-center gap-3 flex-wrap">
+    <a href="https://finance.fixoraa.tech/scsscalc/" class="flex items-center gap-3 no-underline" style="text-decoration:none">
+      <span class="logo-tile" aria-hidden="true">S</span>
+      <span>
+        <span class="font-display block leading-none" style="font-size:26px;font-weight:900;color:var(--teald)">SilverNest</span>
+        <span class="block" style="font-size:14px;color:var(--muted);font-weight:600">Calm calculators for retirement money</span>
+      </span>
+    </a>
+    <span class="badge-free ml-2">Unlimited Free Usage</span>
+    <nav class="ml-auto flex gap-2 flex-wrap" aria-label="Main">
+      <a class="navbtn navbtn-solid" href="https://fixoraa.tech">Home</a>
+      <a class="navbtn navbtn-ghost" href="https://fixoraa.tech">More Tools</a>
+    </nav>
+  </div>
+</header>
+
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 pt-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:728px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.44] sm:scale-100 shrink-0">
+        <script>
+          atOptions = { 'key' : '4e68ac77881c17fe128a46565d9a4e8c', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+        </script>
+        <script src="https://www.highrevenueformat.com/4e68ac77881c17fe128a46565d9a4e8c/invoke.js"></script>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="mx-auto max-w-6xl px-4 sm:px-6 pb-10">
+
+  <section class="pt-8 pb-6 text-center">
+    <p class="font-display" style="color:var(--teal);font-weight:700;letter-spacing:.06em;font-size:16px">SENIOR CITIZENS SAVINGS SCHEME · GOVERNMENT OF INDIA</p>
+    <h1 class="font-display" style="font-size:clamp(34px,5.5vw,54px);font-weight:900;line-height:1.12;color:var(--teald);margin:10px 0 12px">SCSS Calculator — Know Your Exact Quarterly Payout Before You Deposit</h1>
+    <p class="mx-auto" style="max-width:760px;font-size:19px;color:var(--muted)">Enter your deposit and see — in one glance — the pension-style cheque you will receive every quarter, what it means as monthly income, your total earnings over 5 years, and what a 3-year extension adds. Large, clear numbers. No signup, nothing to download.</p>
+  </section>
+
+  <!-- TOOL: Passbook Ledger Split -->
+  <section aria-label="SCSS calculator" class="passbook ruled grid md:grid-cols-2 overflow-hidden">
+    <div class="p-6 sm:p-9" style="padding-left:34px">
+      <h2 class="font-display" style="font-size:26px;font-weight:900;color:var(--teald);margin:0 0 4px">Your passbook entry</h2>
+      <p style="color:var(--muted);font-size:16px;margin:0 0 22px">Fill in the three lines below — your results update as you type.</p>
+
+      <div class="field mb-6">
+        <label for="deposit">Deposit amount (₹) — min ₹1,000 · max ₹30,00,000</label>
+        <input type="number" id="deposit" value="1000000" min="0" step="1000" inputmode="numeric" aria-describedby="depositNote">
+        <input type="range" id="depositRange" min="1000" max="3000000" step="1000" value="1000000" aria-label="Deposit amount slider">
+        <p id="depositNote" style="font-size:15px;color:var(--muted);margin:2px 0 0">Deposits must be in multiples of ₹1,000. One person can hold ₹30 lakh across all SCSS accounts combined.</p>
+      </div>
+
+      <div class="field mb-6">
+        <label for="rate">Interest rate (% per year)</label>
+        <input type="number" id="rate" value="8.2" min="0" max="20" step="0.1" inputmode="decimal">
+        <p style="font-size:15px;color:var(--muted);margin:6px 0 0">Current SCSS rate: <strong>8.2% p.a.</strong> — change it to test future rate revisions or an extension scenario.</p>
+      </div>
+
+      <div class="field mb-6">
+        <label for="startDate">Deposit date (for your payout calendar)</label>
+        <input type="date" id="startDate" value="2026-04-01">
+        <p style="font-size:15px;color:var(--muted);margin:6px 0 0">Interest is paid on 1 April, 1 July, 1 October and 1 January. Your schedule below follows those dates.</p>
+      </div>
+
+      <div id="errBox" class="err" role="alert"></div>
+
+      <div class="flex gap-3 flex-wrap mt-2">
+        <button class="btn-main" id="calcBtn" type="button">Calculate my payout</button>
+        <button class="btn-soft" id="copyBtn" type="button">Copy summary</button>
+        <button class="btn-soft" id="printBtn" type="button">Print schedule</button>
+      </div>
+      <p id="copyMsg" style="font-size:15px;color:var(--teal);font-weight:700;min-height:24px;margin:8px 0 0"></p>
+    </div>
+
+    <div class="perf p-6 sm:p-9" style="background:var(--sage)">
+      <h2 class="font-display" style="font-size:26px;font-weight:900;color:var(--teald);margin:0 0 16px">What lands in your account</h2>
+      <p style="margin:0;font-size:16px;font-weight:700;color:var(--muted)">EVERY QUARTER, FOR 5 YEARS</p>
+      <p class="big-num" id="outQuarterly" style="font-size:clamp(40px,6vw,56px);line-height:1.05;margin:2px 0 4px">₹20,500</p>
+      <p style="margin:0 0 20px;font-size:17px">paid on 1 Apr · 1 Jul · 1 Oct · 1 Jan — straight into your savings account.</p>
+      <div class="grid grid-cols-2 gap-4">
+        <div style="background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px">
+          <p style="margin:0;font-size:14px;font-weight:700;color:var(--muted)">MONTHLY EQUIVALENT</p>
+          <p class="big-num" id="outMonthly" style="font-size:28px;margin:2px 0 0">₹6,833</p>
+          <p style="margin:0;font-size:14px;color:var(--muted)">the figure to budget with</p>
+        </div>
+        <div style="background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px">
+          <p style="margin:0;font-size:14px;font-weight:700;color:var(--muted)">INTEREST PER YEAR</p>
+          <p class="big-num" id="outAnnual" style="font-size:28px;margin:2px 0 0">₹82,000</p>
+          <p style="margin:0;font-size:14px;color:var(--muted)">4 quarterly payouts</p>
+        </div>
+        <div style="background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px">
+          <p style="margin:0;font-size:14px;font-weight:700;color:var(--muted)">TOTAL INTEREST · 5 YEARS</p>
+          <p class="big-num" id="outTotal5" style="font-size:28px;margin:2px 0 0">₹4,10,000</p>
+          <p style="margin:0;font-size:14px;color:var(--muted)">20 payouts in all</p>
+        </div>
+        <div style="background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px">
+          <p style="margin:0;font-size:14px;font-weight:700;color:var(--muted)">YOU RECEIVE IN TOTAL</p>
+          <p class="big-num" id="outGrand" style="font-size:28px;margin:2px 0 0">₹14,10,000</p>
+          <p style="margin:0;font-size:14px;color:var(--muted)">interest + deposit back</p>
+        </div>
+      </div>
+      <p style="margin:18px 0 0;font-size:16px">At maturity your <strong>full deposit of <span id="outPrincipalBack">₹10,00,000</span> is returned</strong> — SCSS interest never compounds, it is paid out to you. That is exactly what makes it feel like a pension.</p>
+    </div>
+  </section>
+
+  <!-- Extension comparison -->
+  <section aria-label="Extension comparison" class="mt-10">
+    <h2 class="font-display text-center" style="font-size:32px;font-weight:900;color:var(--teald);margin:0 0 6px">Stay 5 years — or extend for 3 more?</h2>
+    <p class="text-center mx-auto" style="max-width:720px;color:var(--muted);margin:0 0 22px">You may extend an SCSS account once, for 3 years, at the rate prevailing when the extension begins. Here is the honest side-by-side at the rate you entered above.</p>
+    <div class="grid md:grid-cols-2 gap-5">
+      <div class="passbook p-6 sm:p-8" style="padding-left:32px">
+        <p style="margin:0;font-weight:800;letter-spacing:.05em;color:var(--teal);font-size:15px">PLAN A · STANDARD TERM</p>
+        <p class="font-display" style="font-size:30px;font-weight:900;color:var(--teald);margin:4px 0 12px">5 years, then deposit back</p>
+        <p style="margin:6px 0">Quarterly payout: <strong id="extQ1">₹20,500</strong> × 20</p>
+        <p style="margin:6px 0">Total interest earned: <strong id="extT1">₹4,10,000</strong></p>
+        <p style="margin:6px 0">Deposit returned at year 5: <strong id="extP1">₹10,00,000</strong></p>
+      </div>
+      <div class="passbook p-6 sm:p-8" style="padding-left:32px;background:var(--sage)">
+        <p style="margin:0;font-weight:800;letter-spacing:.05em;color:var(--teal);font-size:15px">PLAN B · WITH 3-YEAR EXTENSION</p>
+        <p class="font-display" style="font-size:30px;font-weight:900;color:var(--teald);margin:4px 0 12px">8 years of quarterly income</p>
+        <p style="margin:6px 0">Quarterly payout: <strong id="extQ2">₹20,500</strong> × 32</p>
+        <p style="margin:6px 0">Total interest earned: <strong id="extT2">₹6,56,000</strong></p>
+        <p style="margin:6px 0">Extra earned by extending: <strong id="extExtra" style="color:var(--teal)">+ ₹2,46,000</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Schedule -->
+  <section aria-label="Quarterly payout schedule" class="mt-10 passbook p-6 sm:p-9" style="padding-left:34px">
+    <h2 class="font-display" style="font-size:30px;font-weight:900;color:var(--teald);margin:0 0 6px">Your 5-year payout calendar — all 20 quarters</h2>
+    <p style="color:var(--muted);margin:0 0 18px;max-width:780px">Every payment date, every amount, and the running total of interest received — the full ledger, just like the back pages of a passbook. If a payout date falls on a holiday, payment is made on the next working day.</p>
+    <div style="overflow-x:auto">
+      <table class="ledger" id="scheduleTable">
+        <thead><tr><th>#</th><th>Payout date</th><th>Quarterly interest</th><th>Running total received</th></tr></thead>
+        <tbody id="scheduleBody"></tbody>
+        <tfoot><tr><td colspan="2" style="font-weight:800;background:var(--sage2)">Total over 5 years</td><td id="schedTotalQ" style="font-weight:800;background:var(--sage2)">—</td><td id="schedTotalRun" style="font-weight:800;background:var(--sage2)">—</td></tr></tfoot>
+      </table>
+    </div>
+    <p style="font-size:16px;color:var(--muted);margin:14px 0 0">Tip for household budgeting: divide any quarterly payout by 3 to get your monthly-equivalent income — for the deposit above that is <strong id="schedMonthlyTip">₹6,833 a month</strong>. Many retirees move each quarterly credit into a separate “monthly spending” account and release one-third each month, which smooths the income perfectly.</p>
+  </section>
+
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 py-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:468px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.72] sm:scale-100 shrink-0">
+<script>
+  atOptions = {
+    'key' : 'a16c0fcd26ca339248720236d7830743',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/a16c0fcd26ca339248720236d7830743"></script>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <!-- ARTICLE -->
+  <article id="article" class="mt-6" style="background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:34px clamp(20px,5vw,52px)">
+    <h2 class="font-display" style="font-size:32px;font-weight:900;color:var(--teald)">The Senior Citizens Savings Scheme, explained properly</h2>
+    <p>The Senior Citizens Savings Scheme — almost everyone calls it SCSS — is a government-backed deposit scheme built for one specific job: turning a lump sum of retirement money into a regular, predictable income. You deposit money once, at a post office or an authorised bank, and the Government of India pays you interest every three months for five years. At the end of five years, your original deposit comes back to you in full. There is no market risk, no share price to watch, and no complicated paperwork each year. For a retired person who wants a pension-like rhythm from their savings, SCSS is usually the first scheme worth understanding — and this SCSS calculator exists so you can see the exact rupees involved before you walk into a branch.</p>
+    <p>SCSS currently pays <strong>8.2% interest per year</strong>. That rate is set by the Ministry of Finance and is reviewed every quarter, along with the rates of other small savings schemes. One detail matters enormously and is often missed: the rate running on the day you open your account is the rate you keep for the whole five-year term. If the government lowers the rate next quarter, your payouts do not change. If it raises the rate, yours do not rise either — unless you close and reopen, which usually makes little sense after premature-closure charges. When you extend an account after five years, the extension earns whatever rate is prevailing at that time. The calculator above uses 8.2% by default, but the rate field is editable precisely so you can test extension scenarios and future revisions honestly.</p>
+
+    <h2 class="font-display" style="font-size:27px;font-weight:900;color:var(--teald)">How the quarterly interest is actually calculated</h2>
+    <p>The maths is refreshingly simple, because SCSS interest does <strong>not</strong> compound. Your quarterly payout is your deposit multiplied by the annual rate, divided by four. On a deposit of ₹10,00,000 at 8.2%, that is ₹10,00,000 × 8.2% ÷ 4 = <strong>₹20,500 every quarter</strong>. Over a year you receive ₹82,000, and over the full five-year term you receive ₹4,10,000 in interest — plus your ₹10,00,000 back at the end. Because the interest is paid out rather than added to the deposit, the payout never grows or shrinks during the term. Every quarter is identical, which is exactly what makes household budgeting easy.</p>
+    <p>Payments are made on the <strong>1st of April, 1st of July, 1st of October and 1st of January</strong>, credited directly to the savings account linked at the time of opening. The first payment is proportionate: interest is calculated from your deposit date to the end of that quarter, so if you deposit in mid-May, your first payout on 1 July covers roughly six weeks, and every payment after that is the full quarterly amount. The schedule table above the article shows your twenty full payout dates and a running total, so you can see precisely when money arrives. If a payout date is a holiday, the credit arrives on the next working day.</p>
+    <p>Most retirees do not budget quarterly — rent, groceries, medicines and help are monthly expenses. That is why this calculator shows a <strong>monthly-equivalent income</strong> figure alongside the quarterly payout: simply the quarterly amount divided by three. ₹20,500 a quarter is ₹6,833 a month; the maximum deposit's ₹61,500 a quarter is ₹20,500 a month. A practical habit many families use is to let the quarterly credit land in one account and move one-third of it to the spending account each month. The income then feels exactly like the salary or pension it is replacing.</p>
+
+    <h2 class="font-display" style="font-size:27px;font-weight:900;color:var(--teald)">Deposit limits: ₹1,000 minimum, ₹30 lakh maximum</h2>
+    <p>You can open an SCSS account with as little as <strong>₹1,000</strong>, and deposits must be in multiples of ₹1,000. The maximum is <strong>₹30,00,000</strong> — and this is a combined ceiling across every SCSS account in your name, including joint accounts where you are the first holder. The calculator enforces both limits and tells you plainly when an amount is out of bounds, because a deposit above the ceiling simply cannot be accepted by the post office or bank.</p>
+    <p>At the maximum, the numbers are substantial. ₹30,00,000 at 8.2% pays <strong>₹61,500 every quarter</strong> — ₹2,46,000 a year and ₹12,30,000 of interest over five years, with the ₹30 lakh returned at maturity. A retired couple can legitimately double this: each spouse holds up to ₹30 lakh in their own name, so a household can place ₹60 lakh in SCSS and receive ₹1,23,000 every quarter between them. You may also open more than one account — singly or jointly — as long as your personal total stays within ₹30 lakh, which is useful if you want deposits maturing in different years.</p>
+
+    <h2 class="font-display" style="font-size:27px;font-weight:900;color:var(--teald)">Who can open an SCSS account?</h2>
+    <p>Any individual aged <strong>60 or above</strong> can open an account. If you retired on superannuation or under VRS, you can open from age <strong>55</strong>, provided the account is opened within one month of receiving your retirement benefits and the deposit comes from those benefits. Retired defence personnel (other than civilian defence employees) can open from age <strong>50</strong> on the same one-month condition. Accounts can be single or joint with a spouse; in a joint account only the first holder's limit is consumed, and only the first holder must meet the age condition. NRIs and Hindu Undivided Families cannot open SCSS accounts. You will need age proof, KYC documents, photographs and a filled Form A at any post office or authorised bank branch, and you can now also open and operate accounts through internet banking with several banks.</p>
+
+    <h2 class="font-display" style="font-size:27px;font-weight:900;color:var(--teald)">The 5-year term — and the 3-year extension, compared honestly</h2>
+    <p>Every SCSS account matures in five years. At maturity you have three real choices: withdraw everything, re-deposit into a fresh account at the then-current rate, or — often the most convenient — <strong>extend the same account once for three more years</strong>. To extend, apply in Form H before the account matures (there is a short grace window if you miss the date, but apply in time). The extension earns the rate prevailing on the date the extension begins, not your original rate, which is why this calculator lets you change the rate before comparing: the side-by-side panel above shows Plan A (five years) against Plan B (five plus three) using the rate you enter.</p>
+    <p>At an unchanged 8.2%, extending a ₹10,00,000 deposit adds twelve more quarterly payouts of ₹20,500 — an extra <strong>₹2,46,000</strong> — taking total lifetime interest to ₹6,56,000 over eight years. An extended account also becomes flexible: it can be closed at any time after one year of extension without any penalty. If you do nothing at maturity, note that a matured, unextended account earns only the lower post-office savings rate on the balance until you act, so the decision should not drift. Decide before the fifth anniversary which of the three paths you are taking.</p>
+
+    <h2 class="font-display" style="font-size:27px;font-weight:900;color:var(--teald)">Tax, TDS and Form 15H — the part nobody should skip</h2>
+    <p>SCSS interest is fully taxable. It is added to your income as “income from other sources” and taxed at your slab rate in the year it is credited. The deposit itself gets no Section 80C deduction — SCSS is one of the few small savings schemes where the investment does not reduce taxable income — so plan on the interest being the tax-relevant figure. Two reliefs soften this for seniors. First, <strong>Section 80TTB</strong> allows a deduction of up to ₹50,000 a year on interest income from deposits, which covers a meaningful slice of SCSS payouts. Second, if your total income is below the taxable limit, you can submit <strong>Form 15H</strong> at the start of the financial year so that no TDS is deducted at all.</p>
+    <p>TDS is deducted when your total SCSS interest in a financial year crosses <strong>₹50,000</strong>. At 8.2%, a deposit above roughly ₹6.1 lakh crosses that line, so most sizeable accounts will see TDS unless Form 15H is filed. TDS is not an extra tax — it is adjusted against your final liability when you file your return, and any excess is refunded — but filing Form 15H when you are eligible keeps the full quarterly amount in your hands through the year instead of with the tax department. Keep the interest certificate from your post office or bank; you will need it at filing time.</p>
+
+    <h2 class="font-display" style="font-size:27px;font-weight:900;color:var(--teald)">Closing early, and other rules worth knowing</h2>
+    <p>Life changes, so SCSS does allow premature closure — at a price. Closing before one year means you receive no interest at all, and any interest already paid is recovered from the principal. Closing between one and two years costs a deduction of 1.5% of the deposit; between two and five years, 1% of the deposit. On a death of the account holder, the account can be closed without these charges, and a joint account continues with the spouse. Nomination is available, strongly recommended, and can be changed at any time. If the account holder dies before maturity and the spouse is a joint holder, the spouse may continue the account if eligible. These charges are exactly why money you may need within a year or two does not belong in SCSS — keep an emergency buffer in a savings account or liquid fund first, then deposit what you can genuinely leave for five years.</p>
+
+    <h2 class="font-display" style="font-size:27px;font-weight:900;color:var(--teald)">SCSS compared with FDs, POMIS and PMVVY</h2>
+    <p>Retirees most often compare SCSS with three neighbours. A five-year bank <strong>fixed deposit</strong> for senior citizens typically pays less than 8.2%, and its interest usually compounds and arrives at maturity unless you choose a payout FD — whose effective income is then lower than the headline rate. The Post Office Monthly Income Scheme (<strong>POMIS</strong>) pays monthly rather than quarterly, which some households prefer, but its rate (7.4%) and its ₹15 lakh joint ceiling are both lower. <strong>PMVVY</strong>, the LIC pension scheme, pays a pension of 7.4% for ten years and suits those who want annuity-style payments, but the money is locked for a decade. SCSS generally wins on the combination of rate, five-year horizon and quarterly cash flow — and because it is a sovereign-backed small savings scheme, the safety question that hangs over small finance banks and corporate deposits simply does not arise. Many families sensibly combine schemes: SCSS for the highest quarterly income, POMIS to top up monthly cash flow, and FDs for flexible amounts in between.</p>
+
+    <h2 class="font-display" style="font-size:27px;font-weight:900;color:var(--teald)">How to use this SCSS calculator well</h2>
+    <p>Start with the amount you are genuinely considering — perhaps your retirement corpus after setting aside an emergency fund — and the current 8.2% rate. Read the quarterly figure first, then the monthly equivalent, because that is the number your household budget will actually feel. Open the payout calendar and check the dates against your big annual expenses; insurance premiums and advance-tax dates have a way of colliding with lean months. Then test the extension panel: change the rate to a cautious 7.5% to see what Plan B looks like if rates soften by the time you extend, so your plan never depends on today's rate lasting forever. Finally, try the household view: run the calculator once for your deposit and once for your spouse's, and add the two quarterly figures. That combined number — up to ₹1,23,000 a quarter on ₹60 lakh — is the true planning figure for a retired couple, and it is the one worth writing down.</p>
+    <p>A last word of care: this calculator computes interest exactly as the scheme rules define it, but rates, limits and tax provisions are set by the government and can change. Confirm the prevailing rate and rules at your post office or bank on the day you deposit, and treat the figures here as a faithful planning estimate rather than a guarantee. Used that way, SCSS remains what it has been for two decades — the calmest corner of a retired family's finances: money deposited once, income arriving four times a year, and the full deposit back at the end.</p>
+  </article>
+
+  <!-- FAQ -->
+  <section aria-label="Frequently asked questions" class="mt-10">
+    <h2 class="font-display text-center" style="font-size:32px;font-weight:900;color:var(--teald);margin:0 0 20px">Questions every retiree asks about SCSS</h2>
+    <div class="grid gap-4" style="max-width:860px;margin:0 auto">
+      <details class="faq"><summary>What is the current SCSS interest rate and how often is it paid?</summary><p>The Senior Citizens Savings Scheme currently pays 8.2% per year. Interest is not compounded — it is paid out to you every quarter, on the 1st of April, July, October and January, into your savings account. The rate is set by the Government of India and reviewed every quarter; the rate you start with stays fixed for your full 5-year term.</p></details>
+      <details class="faq"><summary>How much will I receive every quarter on a ₹10 lakh or ₹30 lakh SCSS deposit?</summary><p>At 8.2% per year, the quarterly payout is simply your deposit multiplied by 8.2% and divided by 4. On ₹10,00,000 that is ₹20,500 every quarter (₹82,000 a year, ₹4,10,000 over 5 years). On the maximum ₹30,00,000 it is ₹61,500 every quarter (₹2,46,000 a year, ₹12,30,000 over 5 years), and your full deposit is returned at maturity.</p></details>
+      <details class="faq"><summary>Can I deposit more than ₹30 lakh in SCSS?</summary><p>No. ₹30 lakh is the maximum across all your SCSS accounts combined, and the minimum deposit is ₹1,000 (in multiples of ₹1,000). A retired couple can, however, hold ₹30 lakh each in their own names — ₹60 lakh per household — and a joint account counts only towards the first holder's limit.</p></details>
+      <details class="faq"><summary>What happens after 5 years? Can I extend my SCSS account?</summary><p>At 5 years your deposit is returned to you. Before maturity you can apply to extend the account once, for 3 more years, at the interest rate prevailing when the extension begins. Extending a ₹10 lakh deposit at 8.2% would add a further ₹2,46,000 of quarterly payouts, taking total earnings over 8 years to ₹6,56,000. An extended account can be closed after 1 year without penalty.</p></details>
+      <details class="faq"><summary>Is SCSS interest taxable? Is TDS deducted?</summary><p>Yes. SCSS interest is taxed as income from other sources at your slab rate. TDS is deducted if total interest in a financial year exceeds ₹50,000. Senior citizens can claim a deduction of up to ₹50,000 on interest income under Section 80TTB. If your total income is below the taxable limit, submit Form 15H so TDS is not deducted.</p></details>
+      <details class="faq"><summary>Who can open an SCSS account and where?</summary><p>Any individual aged 60 or above can open an account at a post office or authorised bank. Those retiring on superannuation or VRS can open from age 55, and retired defence personnel from age 50, if the account is opened within one month of receiving retirement benefits. NRIs and HUFs cannot open SCSS accounts.</p></details>
+    </div>
+  </section>
+</main>
+
+<section data-seo-related="1" aria-label="Related free tools" style="max-width:72rem;margin:2.5rem auto;padding:0 1.5rem"><h2 style="font-size:1.35rem;margin:0 0 1rem">Related free tools</h2><ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.65rem 1.5rem;list-style:none;padding:0;margin:0"><li style="margin:0"><a href="https://finance.fixoraa.tech/goalgrove/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">GoalGrove</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/retirewise/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">NPS Calculator</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/subscout/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">SubScout</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/budgetbloom/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">BudgetBloom</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/nsccalc/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">NSCCalc</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/commutecost/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">CommuteCost</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/collegesave/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">College Savings Calculator</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/loanoverpay/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">LoanOverpay</a></li></ul></section>
+<footer style="background:var(--teald);color:#FFFFFF;margin-top:48px">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 py-10 grid md:grid-cols-3 gap-8">
+    <div>
+      <p class="font-display" style="font-size:24px;font-weight:900;margin:0 0 6px">SilverNest</p>
+      <p style="margin:0;font-size:16px;line-height:1.6">Calm, clear calculators for retirement money — built for senior citizens and the families who plan with them. Free forever, no signup, no watermark.</p>
+    </div>
+    <div>
+      <p style="font-weight:800;margin:0 0 10px;letter-spacing:.04em">EXPLORE</p>
+      <p style="margin:6px 0"><a href="https://fixoraa.tech" style="color:#FFFFFF;text-decoration:underline">Home</a></p>
+      <p style="margin:6px 0"><a href="https://fixoraa.tech" style="color:#FFFFFF;text-decoration:underline">More Tools</a></p>
+      <p style="margin:6px 0"><a href="https://finance.fixoraa.tech/scsscalc/" style="color:#FFFFFF;text-decoration:underline">SCSS Calculator</a></p>
+    </div>
+    <div>
+      <p style="font-weight:800;margin:0 0 10px;letter-spacing:.04em">GOOD TO KNOW</p>
+      <p style="margin:0;font-size:16px;line-height:1.6">SCSS rates and rules are set by the Government of India and can change. Figures here are planning estimates — please confirm the prevailing rate at your post office or bank before depositing.</p>
+    </div>
+  </div>
+  <div style="border-top:1px solid rgba(255,255,255,.35)">
+    <p class="mx-auto max-w-6xl px-4 sm:px-6 py-5 text-center" style="margin:0 auto;font-size:16px">Made by <a href="https://fixoraa.tech" style="color:#FFFFFF;font-weight:800;text-decoration:underline">Fixoraa</a> · SilverNest — SCSS Calculator · Unlimited Free Usage</p>
+  </div>
+</footer>
+
+<script>
+var MIN_D=1000, MAX_D=3000000;
+function inr(n){var r=Math.round(n*100)/100;if(r%1===0)return '₹'+r.toLocaleString('en-IN');return '₹'+r.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function calcSCSS(p,r){var q=p*(r/100)/4;return{quarterly:q,monthly:q/3,annual:q*4,total5:q*20,total8:q*32,extra3:q*12};}
+function payoutDates(startStr){
+  var start=startStr?new Date(startStr+'T00:00:00'):new Date(2026,3,1);
+  if(isNaN(start.getTime()))start=new Date(2026,3,1);
+  var months=[0,3,6,9]; // Jan, Apr, Jul, Oct -> payment on 1st
+  var dates=[],y=start.getFullYear();
+  while(dates.length<20){
+    for(var i=0;i<months.length&&dates.length<20;i++){
+      var d=new Date(y,months[i],1);
+      if(d>start)dates.push(d);
+    }
+    y++;
+  }
+  return dates;
+}
+function fmtDate(d){return d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});}
+function update(){
+  var p=parseFloat(document.getElementById('deposit').value);
+  var r=parseFloat(document.getElementById('rate').value);
+  var err=document.getElementById('errBox');
+  var msg='';
+  if(isNaN(p)||p<MIN_D){msg='Deposit is below the SCSS minimum of ₹1,000. The smallest account opens with ₹1,000 (in multiples of ₹1,000) — please enter at least ₹1,000.';}
+  else if(p>MAX_D){msg='That exceeds the SCSS maximum of ₹30,00,000 per person across all accounts. Please enter ₹30,00,000 or less — a spouse can hold a separate ₹30 lakh account.';}
+  else if(isNaN(r)||r<=0){msg='Please enter a valid interest rate — the current SCSS rate is 8.2% per year.';}
+  if(msg){err.textContent=msg;err.style.display='block';}
+  else{err.style.display='none';err.textContent='';}
+  var useP=(isNaN(p)||p<=0)?0:Math.min(Math.max(p,0),MAX_D*2);
+  var useR=(isNaN(r)||r<=0)?8.2:r;
+  if(p>=MIN_D&&p<=MAX_D&&!isNaN(r)&&r>0){useP=p;}
+  var res=calcSCSS(useP,useR);
+  document.getElementById('outQuarterly').textContent=inr(res.quarterly);
+  document.getElementById('outMonthly').textContent=inr(res.monthly);
+  document.getElementById('outAnnual').textContent=inr(res.annual);
+  document.getElementById('outTotal5').textContent=inr(res.total5);
+  document.getElementById('outGrand').textContent=inr(res.total5+useP);
+  document.getElementById('outPrincipalBack').textContent=inr(useP);
+  document.getElementById('extQ1').textContent=inr(res.quarterly);
+  document.getElementById('extT1').textContent=inr(res.total5);
+  document.getElementById('extP1').textContent=inr(useP);
+  document.getElementById('extQ2').textContent=inr(res.quarterly);
+  document.getElementById('extT2').textContent=inr(res.total8);
+  document.getElementById('extExtra').textContent='+ '+inr(res.extra3);
+  document.getElementById('schedMonthlyTip').textContent=inr(res.monthly)+' a month';
+  var dates=payoutDates(document.getElementById('startDate').value);
+  var body=document.getElementById('scheduleBody'),html='',run=0;
+  for(var i=0;i<dates.length;i++){run+=res.quarterly;html+='<tr><td>'+(i+1)+'</td><td>'+fmtDate(dates[i])+'</td><td>'+inr(res.quarterly)+'</td><td>'+inr(run)+'</td></tr>';}
+  body.innerHTML=html;
+  document.getElementById('schedTotalQ').textContent=inr(res.total5);
+  document.getElementById('schedTotalRun').textContent=inr(res.total5)+' interest + '+inr(useP)+' deposit back';
+  var rng=document.getElementById('depositRange');
+  if(!isNaN(p)&&p>=MIN_D&&p<=MAX_D)rng.value=p;
+}
+document.getElementById('deposit').addEventListener('input',update);
+document.getElementById('rate').addEventListener('input',update);
+document.getElementById('startDate').addEventListener('change',update);
+document.getElementById('depositRange').addEventListener('input',function(){document.getElementById('deposit').value=this.value;update();});
+document.getElementById('calcBtn').addEventListener('click',function(){update();document.getElementById('outQuarterly').scrollIntoView({behavior:'smooth',block:'center'});});
+document.getElementById('printBtn').addEventListener('click',function(){window.print();});
+document.getElementById('copyBtn').addEventListener('click',function(){
+  var t='SCSS Summary (SilverNest)\nDeposit: '+document.getElementById('outPrincipalBack').textContent+' at '+document.getElementById('rate').value+'% p.a.\nQuarterly payout: '+document.getElementById('outQuarterly').textContent+'\nMonthly equivalent: '+document.getElementById('outMonthly').textContent+'\nTotal interest (5 yrs): '+document.getElementById('outTotal5').textContent+'\nTotal interest (5+3 yrs): '+document.getElementById('extT2').textContent;
+  var done=function(){document.getElementById('copyMsg').textContent='Summary copied — paste it anywhere.';};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){document.getElementById('copyMsg').textContent=t;});}
+  else{document.getElementById('copyMsg').textContent=t;}
+});
+update();
+</script>
+</body>
+</html>

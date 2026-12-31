@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="preconnect" href="https://www.highrevenueformat.com">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Debt Payoff Planner: Months to Debt-Free and Interest Cost</title>
+<meta name="description" content="Plan paying off a debt: how many months a fixed payment takes, what the interest costs, and whether the payment even covers interest.">
+<link rel="canonical" href="https://finance.fixoraa.tech/debtpayoff/">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Debt Payoff Planner: Months to Debt-Free and Interest Cost">
+<meta property="og:description" content="Plan paying off a debt: how many months a fixed payment takes, what the interest costs, and whether the payment even covers interest.">
+<meta property="og:url" content="https://finance.fixoraa.tech/debtpayoff/">
+<meta property="og:type" content="website">
+<script defer src="https://t.fixoraa.tech/track.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "DebtPayoff",
+      "url": "https://finance.fixoraa.tech/debtpayoff/",
+      "applicationCategory": "Finance",
+      "operatingSystem": "Web",
+      "description": "Plan paying off a debt: how many months a fixed payment takes, what the interest costs, and whether the payment even covers interest.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How long will it take to pay off my debt?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on balance, APR, and payment. A $5,000 debt at 18% APR with $200 monthly payments takes 32 months and about $1,400 in interest."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if my payment does not cover the interest?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The debt grows instead of shrinking. You must raise the payment above the monthly interest charge, lower the rate, or seek advice."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Snowball or avalanche: which is better?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Avalanche saves the most interest; snowball clears small debts first for motivation. The best method is the one you will stick with."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does paying extra really help that much?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Every extra dollar goes to principal and reduces all future interest, so even modest increases shorten the plan noticeably."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I transfer a balance to a 0% card?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It can help if you clear the balance before the promotion ends and account for transfer fees. Otherwise the rate jump can erase the benefit."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if I cannot afford minimum payments?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Contact a nonprofit credit counsellor, who can negotiate a structured repayment plan with your creditors."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+
+:root{
+  --bg:#FDF4F4; --surface:#FFFFFF; --accent:#991B1B; --accent-ink:#FFFFFF;
+  --ink:#2B0F0F; --muted:#5F3333; --line:#EFD3D3;
+  --display:'Libre Baskerville',serif; --body:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+.fx-container{max-width:72rem;margin:0 auto;padding-left:1rem;padding-right:1rem}
+@media(min-width:640px){.fx-container{padding-left:1.5rem;padding-right:1.5rem}}
+/* ad utilities (for the verbatim ad snippets) */
+.no-print{}
+.mx-auto{margin-left:auto;margin-right:auto}.max-w-6xl{max-width:72rem}
+.px-4{padding-left:1rem;padding-right:1rem}.pt-4{padding-top:1rem}.pb-4{padding-bottom:1rem}
+@media(min-width:640px){.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:scale-100{transform:scale(1)}}
+.text-center{text-align:center}.block{display:block}
+.text-\[10px\]{font-size:10px}.tracking-\[0\.18em\]{letter-spacing:.18em}.uppercase{text-transform:uppercase}
+.text-slate-400{color:#94a3b8}.mb-1\.5{margin-bottom:.375rem}
+.flex{display:flex}.justify-center{justify-content:center}.overflow-hidden{overflow:hidden}
+.origin-top{transform-origin:top}.scale-\[0\.44\]{transform:scale(.44)}.shrink-0{flex-shrink:0}
+/* header */
+.fx-header{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.fx-header-in{display:flex;align-items:center;gap:.9rem;padding:.8rem 0;flex-wrap:wrap}
+.fx-logo{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--ink)}
+.fx-logo-tile{width:44px;height:44px;border-radius:14px;background:var(--accent);color:var(--accent-ink);
+  display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;flex-shrink:0;
+  box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.fx-brand{font-family:var(--display);font-size:1.45rem;font-weight:700;letter-spacing:-.01em;line-height:1.1}
+.fx-nav{margin-left:auto;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.fx-btn{display:inline-block;padding:.55rem 1.1rem;border-radius:999px;text-decoration:none;font-weight:600;font-size:.92rem;
+  border:2px solid var(--accent);color:var(--accent);background:transparent;transition:all .18s ease;min-height:44px;line-height:1.5}
+.fx-btn:hover{background:var(--accent);color:var(--accent-ink)}
+.fx-btn.solid{background:var(--accent);color:var(--accent-ink)}
+.fx-btn.solid:hover{filter:brightness(.94)}
+.fx-badge{display:inline-flex;align-items:center;gap:.35rem;font-size:.78rem;font-weight:700;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--accent);border:1.5px dashed var(--accent);border-radius:999px;padding:.3rem .8rem;white-space:nowrap}
+/* tool section */
+.tool-sec{padding:2.2rem 0 1rem}
+/* article */
+.article-sec{padding:2.5rem 0;max-width:46rem;margin:0 auto}
+.article-sec h2{font-family:var(--display);font-size:1.55rem;margin:2rem 0 .8rem;line-height:1.25;letter-spacing:-.01em}
+.article-sec h3{font-size:1.15rem;margin:1.5rem 0 .6rem}
+.article-sec p,.article-sec li{margin-bottom:.85rem;color:var(--ink)}
+.article-sec ul,.article-sec ol{padding-left:1.4rem;margin-bottom:1rem}
+.article-sec table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.95rem}
+.article-sec th,.article-sec td{border:1px solid var(--line);padding:.55rem .7rem;text-align:left}
+.article-sec th{background:var(--surface);font-weight:700}
+/* faq */
+.faq-sec{padding:1rem 0 3rem;max-width:46rem;margin:0 auto}
+.faq-sec h2{font-family:var(--display);font-size:1.55rem;margin-bottom:1.2rem}
+.faq-sec details{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:.7rem;overflow:hidden}
+.faq-sec summary{padding:1rem 1.2rem;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:44px}
+.faq-sec summary::-webkit-details-marker{display:none}
+.faq-sec summary::after{content:'+';font-size:1.4rem;color:var(--accent);flex-shrink:0}
+.faq-sec details[open] summary::after{content:'\2013'}
+.faq-sec details p{padding:0 1.2rem 1.1rem;color:var(--muted)}
+/* footer */
+.fx-footer{background:var(--surface);border-top:1px solid var(--line);padding:2.2rem 0;margin-top:1rem}
+.fx-footer .fx-brand{font-size:1.2rem}
+.fx-footer p{color:var(--muted);font-size:.95rem;max-width:44rem;margin:.5rem 0}
+.fx-footer nav{display:flex;gap:1.2rem;margin:1rem 0;flex-wrap:wrap}
+.fx-footer nav a{color:var(--accent);font-weight:600;text-decoration:none}
+.fx-footer nav a:hover{text-decoration:underline}
+.fx-credit{font-size:.9rem;color:var(--muted)}
+.fx-credit a{color:var(--accent);font-weight:700;text-decoration:none}
+@media(max-width:640px){.fx-brand{font-size:1.2rem}.tool-sec{padding:1.4rem 0 .6rem}}
+@media print{.no-print{display:none!important}}
+
+
+.tool-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:1.5rem;box-shadow:0 10px 28px rgba(0,0,0,.07)}
+.tool-card h1{font-family:var(--display);font-size:1.75rem;line-height:1.2;margin-bottom:.45rem}
+.tool-card .sub{color:var(--muted);margin-bottom:1.1rem}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:.85rem;margin-bottom:.85rem}
+.fld label{display:block;font-weight:600;margin-bottom:.3rem}
+.fld input,.fld select{width:100%;padding:.65rem .8rem;border:1.5px solid var(--line);border-radius:12px;font-size:1rem;background:var(--surface);color:var(--ink);min-height:44px}
+.presets{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.presets button{padding:.5rem 1rem;border-radius:999px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);font-weight:600;cursor:pointer;min-height:40px}
+.btn{background:var(--accent);color:var(--accent-ink);border:none;border-radius:999px;padding:.85rem 1.7rem;font-size:1rem;font-weight:700;cursor:pointer;min-height:48px}
+.btn2{background:transparent;color:var(--accent);border:1.5px solid var(--accent);border-radius:999px;padding:.6rem 1.2rem;font-weight:600;cursor:pointer;min-height:44px}
+.result{margin-top:1.1rem;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:1rem;font-size:1.05rem}
+.result b{font-size:1.25rem}
+.hist{margin-top:.8rem;color:var(--muted);font-size:.9rem}
+@media (max-width:640px){.row{grid-template-columns:1fr}.tool-card{padding:1rem}.tool-card h1{font-size:1.4rem}}
+
+.tool-card{border-radius:20px}
+
+</style>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Debt Payoff Planner: Months to Debt-Free and Interest Cost">
+<meta name="twitter:description" content="Plan paying off a debt: how many months a fixed payment takes, what the interest costs, and whether the payment even covers interest.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fixoraa", "item": "https://fixoraa.tech/"}, {"@type": "ListItem", "position": 2, "name": "Finance tools", "item": "https://finance.fixoraa.tech/"}, {"@type": "ListItem", "position": 3, "name": "Debt Payoff Planner: Months to Debt", "item": "https://finance.fixoraa.tech/debtpayoff/"}]}</script>
+<meta property="og:image" content="https://finance.fixoraa.tech/og.png"><meta name="twitter:image" content="https://finance.fixoraa.tech/og.png">
+</head>
+<body>
+<header class="fx-header">
+  <div class="fx-container fx-header-in">
+    <a class="fx-logo" href="https://fixoraa.tech" aria-label="DebtPayoff home">
+      <span class="fx-logo-tile" aria-hidden="true">📉</span>
+      <span class="fx-brand">DebtPayoff</span>
+    </a>
+    <nav class="fx-nav" aria-label="Site">
+      <a class="fx-btn" href="https://fixoraa.tech">Home</a>
+      <a class="fx-btn solid" href="https://fixoraa.tech">More Tools</a>
+      <span class="fx-badge" aria-label="Free forever">&#8734; Unlimited Free Usage</span>
+    </nav>
+  </div>
+</header>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 pt-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:728px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.44] sm:scale-100 shrink-0">
+        <script>
+          atOptions = { 'key' : '4e68ac77881c17fe128a46565d9a4e8c', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+        </script>
+        <script src="https://www.highrevenueformat.com/4e68ac77881c17fe128a46565d9a4e8c/invoke.js"></script>
+      </div>
+    </div>
+  </div>
+</div>
+<main class="fx-container">
+  <section class="tool-sec tpl-debt-ladder" aria-label="DebtPayoff tool">
+<div class="tool-card"><h1>Debt Payoff Planner</h1><p class="sub">Enter a debt balance, APR, and monthly payment to see how many months until you are debt-free and what the interest costs.</p>
+<div class="presets"><button type="button" data-preset="balance:5000,apr:18,payment:200">$5,000 at 18%, $200/mo</button><button type="button" data-preset="balance:1000,apr:12,payment:100">$1,000 at 12%, $100/mo</button><button type="button" data-preset="balance:12000,apr:0,payment:300">$12,000 at 0%, $300/mo</button></div>
+<div class="row"><div class="fld"><label for="balance">Debt balance ($)</label><input id="balance" type="number" value="5000" min="100" max="500000" step="50"></div>
+<div class="fld"><label for="apr">APR (%)</label><input id="apr" type="number" value="18" min="0" max="40" step="0.1"></div></div>
+<div class="row"><div class="fld"><label for="payment">Monthly payment ($)</label><input id="payment" type="number" value="200" min="10" max="10000" step="10"></div></div>
+
+<div class="row"><div class="fld"><label>&nbsp;</label><button class="btn" id="calcBtn" type="button">Calculate</button></div></div>
+<div class="result" id="res" aria-live="polite">Enter your details to see the result.</div>
+<p><button class="btn2" id="copyBtn" type="button">Copy result</button></p><p class="hist" id="hist"></p></div>
+  </section>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 py-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:468px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.72] sm:scale-100 shrink-0">
+<script>
+  atOptions = {
+    'key' : 'a16c0fcd26ca339248720236d7830743',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/a16c0fcd26ca339248720236d7830743"></script>
+      </div>
+    </div>
+  </div>
+</div>
+  <article class="article-sec" aria-label="Guide">
+<h2>A payoff plan starts with a finish date</h2>
+<p>Most debt advice is vague: pay more, spend less, stay motivated. A payoff plan needs something more concrete, and that something is a finish date. Given a balance, an annual percentage rate, and a fixed monthly payment, the mathematics of compound interest determines exactly how many months the debt takes and how much interest you pay along the way. A five thousand dollar debt at eighteen percent APR with two hundred dollar monthly payments takes thirty-two months and costs about fourteen hundred dollars in interest. The planner on this page computes that for any debt, so you can stop guessing and start planning.</p>
+<p>The calculation also reveals an uncomfortable truth: when the monthly payment barely covers the interest, the payoff stretches dramatically, and when it does not cover the interest at all, the debt grows forever. A five thousand dollar debt at twenty-four percent APR accrues one hundred dollars of interest in the first month, so a fifty dollar payment does not even stand still. The planner flags this case plainly, because recognising an impossible payment is the first step to fixing it, whether by increasing the payment, negotiating the rate, or seeking advice.</p>
+<h2>Why interest makes small payments so expensive</h2>
+<p>Interest on revolving debt is charged on the remaining balance each month, so early payments are mostly interest and only slowly reduce the principal. This is why a debt can feel immovable even when you are paying regularly: the balance falls slowly at first and faster later, as the interest portion shrinks. Increasing the payment, even modestly, has an outsized effect, because every extra dollar goes straight to principal and reduces every future month's interest. On the five thousand dollar example, raising the payment from two hundred to two hundred and fifty dollars would cut months off the plan and save hundreds in interest.</p>
+<p>The zero percent case is instructive by contrast. A twelve thousand dollar debt at zero percent with three hundred dollar payments takes exactly forty months and costs nothing in interest, because every dollar reduces the balance. Promotional zero percent periods are therefore valuable, but only if the balance is cleared before the promotion ends: when the rate jumps to a standard APR, the remaining balance starts accruing interest at full speed, and the plan changes completely.</p>
+<h2>Snowball versus avalanche: which order works?</h2>
+<p>When you have several debts, the order you attack them in matters, and two strategies dominate the advice. The avalanche method targets the highest interest rate first, which minimises total interest mathematically. The snowball method targets the smallest balance first, which delivers quick wins and motivation as debts disappear one by one. Research on behaviour suggests that the quick wins of the snowball keep more people going, while the avalanche saves more money for people who stick with it. The right choice is the one you will actually follow for months, not the one that looks best on a spreadsheet.</p>
+<p>Whichever order you choose, the mechanics are the same: pay minimums on everything, throw every spare dollar at the target debt, and when it is cleared, roll its payment into the next target. That rolling payment is why the method accelerates: the amount attacking each successive debt grows as debts disappear. The planner handles one debt at a time, so run it for each debt in your chosen order, and the sequence of finish dates becomes your full plan.</p>
+<h2>Finding extra payment money</h2>
+<p>The fastest way to shorten a payoff plan is to find extra monthly money, and the usual suspects are subscriptions, food delivery, and impulse spending. A careful month of tracking often reveals one or two hundred dollars that can be redirected without real hardship. Windfalls help too: tax refunds, bonuses, and sold items applied as lump sums cut the principal immediately and shorten every plan. Even a single extra payment a year, applied to principal, can shave months off a long payoff.</p>
+<p>Negotiating the rate is the other lever. Calling a creditor to request a lower APR, transferring a balance to a lower-rate card during a promotion, or consolidating debts into a lower-rate loan can all reduce the interest portion and shorten the plan. Be careful with balance transfer fees and promotion end dates, and never consolidate unsecured debt into a loan secured on your home without independent advice: the risk profile changes completely.</p>
+<h2>What not to do while paying off debt</h2>
+<p>Avoid adding new debt while paying off old debt, because it resets the clock and the motivation. Avoid payday loans and other high-cost credit, which charge rates that make standard debt look cheap and can trap borrowers in a cycle. And avoid raiding retirement savings to clear debt, because the tax penalties and lost growth usually exceed the interest saved, and retirement money is protected from most creditors. If minimum payments are genuinely unaffordable, a nonprofit credit counsellor can negotiate a structured plan with creditors, which is a far better option than ignoring the debts.</p>
+<h2>Staying the course</h2>
+<p>Payoff plans fail more often from discouragement than from arithmetic. Track the balance monthly, celebrate each debt cleared, and keep the plan visible: a chart on the fridge showing months remaining is surprisingly motivating. If income drops temporarily, keep paying at least the minimums and resume the plan as soon as possible, rather than abandoning it. And when the last debt clears, redirect the payment immediately into savings before lifestyle spending absorbs it: the habit of a monthly payment is an asset, and savings is the best place to invest it.</p>
+<ul><li>Compute a finish date and interest cost for each debt.</li><li>Check that your payment covers the monthly interest.</li><li>Choose snowball for motivation or avalanche for lowest cost.</li><li>Roll each cleared payment into the next debt.</li><li>Redirect the payment to savings the month you finish.</li></ul>
+<p>Debt freedom is a date, not a dream. Calculate it, choose your order, find the extra payment, and work the plan month by month until the balance hits zero.</p>
+<h2>When a payoff plan needs professional help</h2><p>Some debt situations go beyond what a payoff calculator can solve, and recognising that early is a strength, not a failure. If minimum payments exceed your income after essentials, if you are borrowing to pay other debts, or if creditors are threatening legal action, professional advice should come before another month of struggling. Nonprofit credit counselling agencies can review your full budget, negotiate reduced rates and structured payments with creditors, and set up a debt management plan that typically clears unsecured debts in three to five years. They charge modest fees, and legitimate agencies never promise to erase debts or ask for large upfront payments, which are warning signs of scams.</p><p>Formal insolvency options, such as bankruptcy, exist for situations where repayment is genuinely impossible, and they carry serious long-term consequences for credit and, in some cases, assets. They should only be considered with independent legal and financial advice, after other options have been explored. Whatever route you take, keep records of every agreement in writing, keep paying what you can, and remember that a structured plan, even a difficult one, is progress: every month on a plan is a month closer to the finish date the calculator shows.</p>
+
+  </article>
+  <section class="faq-sec" aria-label="Frequently asked questions">
+    <h2>Frequently asked questions</h2>
+<details><summary>How long will it take to pay off my debt?</summary><p>It depends on balance, APR, and payment. A $5,000 debt at 18% APR with $200 monthly payments takes 32 months and about $1,400 in interest.</p></details>
+<details><summary>What if my payment does not cover the interest?</summary><p>The debt grows instead of shrinking. You must raise the payment above the monthly interest charge, lower the rate, or seek advice.</p></details>
+<details><summary>Snowball or avalanche: which is better?</summary><p>Avalanche saves the most interest; snowball clears small debts first for motivation. The best method is the one you will stick with.</p></details>
+<details><summary>Does paying extra really help that much?</summary><p>Yes. Every extra dollar goes to principal and reduces all future interest, so even modest increases shorten the plan noticeably.</p></details>
+<details><summary>Should I transfer a balance to a 0% card?</summary><p>It can help if you clear the balance before the promotion ends and account for transfer fees. Otherwise the rate jump can erase the benefit.</p></details>
+<details><summary>What if I cannot afford minimum payments?</summary><p>Contact a nonprofit credit counsellor, who can negotiate a structured repayment plan with your creditors.</p></details>
+  </section>
+</main>
+<section data-seo-related="1" aria-label="Related free tools" style="max-width:72rem;margin:2.5rem auto;padding:0 1.5rem"><h2 style="font-size:1.35rem;margin:0 0 1rem">Related free tools</h2><ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.65rem 1.5rem;list-style:none;padding:0;margin:0"><li style="margin:0"><a href="https://finance.fixoraa.tech/goldloan/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">GoldLoan</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/cardpayoff/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Credit Card Payoff Calculator: Time and Total Cost to Clear Your Card</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/schoolkit/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">School Supplies Cost Planner: Items, Price Each, and Packs Needed</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/textbookcost/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Textbook Cost Planner: Semester and Degree Book Costs</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/cardzero/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">CardZero</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/loanlens-2/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">LoanLens</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/sipscope/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">SipScope</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/shiftzero/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">ShiftZero</a></li></ul></section>
+<footer class="fx-footer">
+  <div class="fx-container">
+    <div class="fx-brand">DebtPayoff</div>
+    <p>DebtPayoff turns a balance, an APR, and a payment into a finish date and an interest bill, so the payoff plan is real, not hopeful.</p>
+    <nav aria-label="Footer">
+      <a href="https://fixoraa.tech">Home</a>
+      <a href="https://fixoraa.tech">More Tools</a>
+    </nav>
+    <p class="fx-credit">Made by <a href="https://fixoraa.tech">Fixoraa</a> &middot; Free forever, no signup.</p>
+  </div>
+</footer>
+<script>
+function calcDebt(balance, apr, payment) {
+  if (apr === 0) {
+    var m = Math.ceil(balance / payment);
+    return { months: m, interest: 0 };
+  }
+  var r = apr / 1200;
+  if (r * balance >= payment) { return { months: -1, interest: -1 }; }
+  var n = Math.ceil(-Math.log(1 - r * balance / payment) / Math.log(1 + r));
+  var interest = Math.round((n * payment - balance) * 100) / 100;
+  return { months: n, interest: interest };
+}
+
+function fmt(r, v) {
+  if (r.months < 0) { return 'This payment does not cover the monthly interest, so the debt would never be paid off. Increase the payment above $' + (Math.round(v[0] * v[1] / 1200 * 100) / 100) + ' per month.'; }
+  return 'Debt-free in <b>' + r.months + ' months</b>, paying about <b>$' + r.interest + ' in interest</b> on a $' + v[0] + ' balance.';
+}
+
+if (typeof document !== 'undefined') {
+  function showHist() { try { var h = JSON.parse(localStorage.getItem('fxhist') || '[]'); var el = document.getElementById('hist'); if (el && h.length) { el.textContent = 'Recent: ' + h.slice(-3).join('  |  '); } } catch (e) {} }
+  function saveHist(s) { try { var h = JSON.parse(localStorage.getItem('fxhist') || '[]'); h.push(s); if (h.length > 5) { h.shift(); } localStorage.setItem('fxhist', JSON.stringify(h)); } catch (e) {} }
+  var btn = document.getElementById('calcBtn');
+  if (btn) { btn.onclick = function () {
+        var v=[parseFloat(document.getElementById('balance').value) || 0, parseFloat(document.getElementById('apr').value) || 0, parseFloat(document.getElementById('payment').value) || 0]; var bad=false; if(!(v[0] > 0)){bad=true;}; if(!(v[1] > 0)){bad=true;}; if(!(v[2] > 0)){bad=true;} if(bad){document.getElementById('res').textContent='Please enter a positive number in every field, then try again.'; return;}
+        var r = calcDebt.apply(null, v);
+        var out = fmt(r, v);
+        document.getElementById('res').innerHTML = out;
+        saveHist(out.replace(/<[^>]*>/g, '').slice(0, 80));
+        showHist();
+  }; }
+  var cp = document.getElementById('copyBtn');
+  if (cp) { cp.onclick = function () { try { if (navigator.clipboard) { navigator.clipboard.writeText(document.getElementById('res').textContent || ''); } } catch (e) {} }; }
+  var ps = document.querySelectorAll('[data-preset]');
+  for (var i = 0; i < ps.length; i++) { (function (b) { b.onclick = function () { var v2 = b.getAttribute('data-preset'); var parts = v2.split(','); for (var j = 0; j < parts.length; j++) { var kv = parts[j].split(':'); var inp = document.getElementById(kv[0]); if (inp) { inp.value = kv[1]; } } if (btn) { btn.click(); } }; })(ps[i]); }
+  showHist();
+}
+
+</script>
+</body>
+</html>

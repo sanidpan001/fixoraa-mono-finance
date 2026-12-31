@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="preconnect" href="https://www.highrevenueformat.com">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kids Allowance Calculator: How Much Allowance by Age</title>
+<meta name="description" content="Calculate a fair kids allowance by age plus a chore bonus, with the three-jar spend, save, and share system explained.">
+<link rel="canonical" href="https://finance.fixoraa.tech/allowancecalc/">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Kids Allowance Calculator: How Much Allowance by Age">
+<meta property="og:description" content="Calculate a fair kids allowance by age plus a chore bonus, with the three-jar spend, save, and share system explained.">
+<meta property="og:url" content="https://finance.fixoraa.tech/allowancecalc/">
+<meta property="og:type" content="website">
+<script defer src="https://t.fixoraa.tech/track.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "AllowanceCalc",
+      "url": "https://finance.fixoraa.tech/allowancecalc/",
+      "applicationCategory": "Finance",
+      "operatingSystem": "Web",
+      "description": "Calculate a fair kids allowance by age plus a chore bonus, with the three-jar spend, save, and share system explained.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much allowance should a 10-year-old get?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A common rule is $1 per year of age per week, so $10 a week for a 10-year-old, plus a bonus for extra chores. The calculator adds $2 per weekly chore to that base."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should allowance be tied to chores?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Partly. Most experts suggest a base allowance that is not tied to chores, plus a bonus for extra chores beyond everyday family tasks like tidying one's own room."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the three-jar allowance system?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Split every payment into spend, save, and share: for example 50 percent to spend now, 40 percent saved for a goal, and 10 percent given to charity or gifts."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How often should allowance be paid?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Weekly for younger children, fortnightly from about age 11, and monthly for teenagers, so the payment rhythm grows with the child's ability to plan ahead."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I increase allowance when my child runs out?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Running out is the lesson. Offer sympathy and help them plan better next week, rather than topping up, so budgeting skills actually develop."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What should allowance cover?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Start with treats and entertainment, with parents covering essentials. As children grow, expand it to clothes, outings, and phone costs, increasing the amount to match."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should allowance be used as punishment?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Docking allowance for bad behaviour confuses money with discipline. Keep behaviour consequences separate from money."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When should I review my child's allowance?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Once or twice a year, together with your child. Treat the review as a conversation about money and responsibilities, not a negotiation to be won."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+
+:root{
+  --bg:#F0F9F0; --surface:#FFFFFF; --accent:#166534; --accent-ink:#FFFFFF;
+  --ink:#152A1A; --muted:#3E5C43; --line:#C8E4CB;
+  --display:'Baloo 2',serif; --body:'Karla',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+.fx-container{max-width:72rem;margin:0 auto;padding-left:1rem;padding-right:1rem}
+@media(min-width:640px){.fx-container{padding-left:1.5rem;padding-right:1.5rem}}
+/* ad utilities (for the verbatim ad snippets) */
+.no-print{}
+.mx-auto{margin-left:auto;margin-right:auto}.max-w-6xl{max-width:72rem}
+.px-4{padding-left:1rem;padding-right:1rem}.pt-4{padding-top:1rem}.pb-4{padding-bottom:1rem}
+@media(min-width:640px){.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:scale-100{transform:scale(1)}}
+.text-center{text-align:center}.block{display:block}
+.text-\[10px\]{font-size:10px}.tracking-\[0\.18em\]{letter-spacing:.18em}.uppercase{text-transform:uppercase}
+.text-slate-400{color:#94a3b8}.mb-1\.5{margin-bottom:.375rem}
+.flex{display:flex}.justify-center{justify-content:center}.overflow-hidden{overflow:hidden}
+.origin-top{transform-origin:top}.scale-\[0\.44\]{transform:scale(.44)}.shrink-0{flex-shrink:0}
+/* header */
+.fx-header{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.fx-header-in{display:flex;align-items:center;gap:.9rem;padding:.8rem 0;flex-wrap:wrap}
+.fx-logo{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--ink)}
+.fx-logo-tile{width:44px;height:44px;border-radius:14px;background:var(--accent);color:var(--accent-ink);
+  display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;flex-shrink:0;
+  box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.fx-brand{font-family:var(--display);font-size:1.45rem;font-weight:700;letter-spacing:-.01em;line-height:1.1}
+.fx-nav{margin-left:auto;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.fx-btn{display:inline-block;padding:.55rem 1.1rem;border-radius:999px;text-decoration:none;font-weight:600;font-size:.92rem;
+  border:2px solid var(--accent);color:var(--accent);background:transparent;transition:all .18s ease;min-height:44px;line-height:1.5}
+.fx-btn:hover{background:var(--accent);color:var(--accent-ink)}
+.fx-btn.solid{background:var(--accent);color:var(--accent-ink)}
+.fx-btn.solid:hover{filter:brightness(.94)}
+.fx-badge{display:inline-flex;align-items:center;gap:.35rem;font-size:.78rem;font-weight:700;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--accent);border:1.5px dashed var(--accent);border-radius:999px;padding:.3rem .8rem;white-space:nowrap}
+/* tool section */
+.tool-sec{padding:2.2rem 0 1rem}
+/* article */
+.article-sec{padding:2.5rem 0;max-width:46rem;margin:0 auto}
+.article-sec h2{font-family:var(--display);font-size:1.55rem;margin:2rem 0 .8rem;line-height:1.25;letter-spacing:-.01em}
+.article-sec h3{font-size:1.15rem;margin:1.5rem 0 .6rem}
+.article-sec p,.article-sec li{margin-bottom:.85rem;color:var(--ink)}
+.article-sec ul,.article-sec ol{padding-left:1.4rem;margin-bottom:1rem}
+.article-sec table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.95rem}
+.article-sec th,.article-sec td{border:1px solid var(--line);padding:.55rem .7rem;text-align:left}
+.article-sec th{background:var(--surface);font-weight:700}
+/* faq */
+.faq-sec{padding:1rem 0 3rem;max-width:46rem;margin:0 auto}
+.faq-sec h2{font-family:var(--display);font-size:1.55rem;margin-bottom:1.2rem}
+.faq-sec details{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:.7rem;overflow:hidden}
+.faq-sec summary{padding:1rem 1.2rem;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:44px}
+.faq-sec summary::-webkit-details-marker{display:none}
+.faq-sec summary::after{content:'+';font-size:1.4rem;color:var(--accent);flex-shrink:0}
+.faq-sec details[open] summary::after{content:'\2013'}
+.faq-sec details p{padding:0 1.2rem 1.1rem;color:var(--muted)}
+/* footer */
+.fx-footer{background:var(--surface);border-top:1px solid var(--line);padding:2.2rem 0;margin-top:1rem}
+.fx-footer .fx-brand{font-size:1.2rem}
+.fx-footer p{color:var(--muted);font-size:.95rem;max-width:44rem;margin:.5rem 0}
+.fx-footer nav{display:flex;gap:1.2rem;margin:1rem 0;flex-wrap:wrap}
+.fx-footer nav a{color:var(--accent);font-weight:600;text-decoration:none}
+.fx-footer nav a:hover{text-decoration:underline}
+.fx-credit{font-size:.9rem;color:var(--muted)}
+.fx-credit a{color:var(--accent);font-weight:700;text-decoration:none}
+@media(max-width:640px){.fx-brand{font-size:1.2rem}.tool-sec{padding:1.4rem 0 .6rem}}
+@media print{.no-print{display:none!important}}
+
+
+.tool-card{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:1.5rem;box-shadow:0 10px 28px rgba(0,0,0,.06)}
+.tool-card h1{font-family:var(--display);font-size:1.75rem;line-height:1.2;margin-bottom:.4rem}
+.tool-card .sub{color:var(--muted);margin-bottom:1.1rem}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:.8rem}
+.fld label{display:block;font-weight:600;margin-bottom:.3rem}
+.fld input,.fld select{width:100%;padding:.65rem .8rem;border:1.5px solid var(--line);border-radius:10px;font-size:1rem;background:var(--surface);color:var(--ink);min-height:44px}
+.presets{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.presets button{padding:.5rem 1rem;border-radius:999px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);font-weight:600;cursor:pointer;min-height:40px}
+.btn{background:var(--accent);color:var(--accent-ink);border:none;border-radius:999px;padding:.8rem 1.6rem;font-size:1rem;font-weight:700;cursor:pointer;min-height:48px}
+.btn2{background:transparent;color:var(--accent);border:1.5px solid var(--accent);border-radius:999px;padding:.6rem 1.2rem;font-weight:600;cursor:pointer;min-height:44px}
+.result{margin-top:1.1rem;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:1rem;font-size:1.05rem}
+.result b{font-size:1.25rem}
+.hist{margin-top:.8rem;color:var(--muted);font-size:.9rem}
+@media (max-width:640px){.row{grid-template-columns:1fr}.tool-card{padding:1rem}.tool-card h1{font-size:1.4rem}}
+
+</style>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kids Allowance Calculator: How Much Allowance by Age">
+<meta name="twitter:description" content="Calculate a fair kids allowance by age plus a chore bonus, with the three-jar spend, save, and share system explained.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fixoraa", "item": "https://fixoraa.tech/"}, {"@type": "ListItem", "position": 2, "name": "Finance tools", "item": "https://finance.fixoraa.tech/"}, {"@type": "ListItem", "position": 3, "name": "Kids Allowance Calculator: How Much Allowance by Age", "item": "https://finance.fixoraa.tech/allowancecalc/"}]}</script>
+<meta property="og:image" content="https://finance.fixoraa.tech/og.png"><meta name="twitter:image" content="https://finance.fixoraa.tech/og.png">
+</head>
+<body>
+<header class="fx-header">
+  <div class="fx-container fx-header-in">
+    <a class="fx-logo" href="https://fixoraa.tech" aria-label="AllowanceCalc home">
+      <span class="fx-logo-tile" aria-hidden="true">🐷</span>
+      <span class="fx-brand">AllowanceCalc</span>
+    </a>
+    <nav class="fx-nav" aria-label="Site">
+      <a class="fx-btn" href="https://fixoraa.tech">Home</a>
+      <a class="fx-btn solid" href="https://fixoraa.tech">More Tools</a>
+      <span class="fx-badge" aria-label="Free forever">&#8734; Unlimited Free Usage</span>
+    </nav>
+  </div>
+</header>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 pt-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:728px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.44] sm:scale-100 shrink-0">
+        <script>
+          atOptions = { 'key' : '4e68ac77881c17fe128a46565d9a4e8c', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+        </script>
+        <script src="https://www.highrevenueformat.com/4e68ac77881c17fe128a46565d9a4e8c/invoke.js"></script>
+      </div>
+    </div>
+  </div>
+</div>
+<main class="fx-container">
+  <section class="tool-sec tpl-allowance-piggy" aria-label="AllowanceCalc tool">
+<div class="tool-card"><h1>Kids Allowance Calculator</h1><p class="sub">Work out a fair weekly allowance by age, plus a bonus for chores completed.</p>
+<div class="presets"><button type="button" data-preset="age:7,chores:0">Age 7, no chores</button><button type="button" data-preset="age:10,chores:3">Age 10, 3 chores</button><button type="button" data-preset="age:14,chores:5">Age 14, 5 chores</button></div>
+<div class="row"><div class="fld"><label for="age">Child's age</label><input id="age" type="number" value="10" min="3" max="18" step="1"></div>
+<div class="fld"><label for="chores">Chores done per week</label><input id="chores" type="number" value="3" min="0" max="20" step="1"></div>
+</div>
+<div><button class="btn" id="calcBtn7" type="button">Calculate allowance</button></div>
+<div class="result" id="res" aria-live="polite">Enter age and weekly chores to see a suggested allowance.</div>
+<p><button class="btn2" id="copyBtn" type="button">Copy result</button></p><p class="hist" id="hist"></p></div>
+  </section>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 py-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:468px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.72] sm:scale-100 shrink-0">
+<script>
+  atOptions = {
+    'key' : 'a16c0fcd26ca339248720236d7830743',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/a16c0fcd26ca339248720236d7830743"></script>
+      </div>
+    </div>
+  </div>
+</div>
+  <article class="article-sec" aria-label="Guide">
+<h2>How much allowance should a child get?</h2>
+<p>Allowance is a child's first experience of managing money, and the amount matters less than the system around it. A popular rule is one dollar per year of age per week: a seven-year-old gets seven dollars, a ten-year-old gets ten. The calculator above starts from that rule and adds two dollars per weekly chore, so children who contribute more to the household earn more, while every child still receives a predictable base amount. The monthly figure is the weekly amount multiplied across the year, giving parents a number they can budget for.</p>
+<p>There is no universally correct amount, because family incomes, local prices, and expectations differ enormously. What matters is that the allowance is enough for the child to make real choices, including mistakes, but not so much that money loses meaning. If the allowance covers nothing the child cares about, it teaches nothing; if it covers everything without effort, it also teaches nothing. The sweet spot is an amount that requires small trade-offs: save for two weeks for a toy, or spend now on sweets and wait for the next payment.</p>
+<h2>Should allowance be tied to chores?</h2>
+<p>This is the most debated question in allowance advice, and both sides have a point. Tying all allowance to chores teaches that money comes from work, which is true in adult life, but it also implies that basic household contribution is paid labour, which can undermine the idea that everyone helps because they live in the house. The middle path, which this calculator follows, works well for most families: a base allowance that is not tied to chores, plus a bonus for extra chores beyond the everyday basics.</p>
+<p>Everyday basics, like tidying one's own room, clearing one's own plate, and helping with shared tasks, are part of family life and should not be paid. Extra work, like washing the car, mowing the lawn, or helping with a bigger project, can reasonably earn a bonus. That distinction teaches two lessons at once: that some work is a shared responsibility, and that extra effort earns extra reward. Whatever system you choose, write it down and apply it consistently, because children notice unfairness instantly and remember it for a long time.</p>
+<h2>Allowance by age: a practical guide</h2>
+<p>Children aged five to seven are learning that money can be exchanged for things, and small, frequent payments work best: a few dollars a week, with a piggy bank or clear jar so they can watch savings grow. Ages eight to ten can handle a weekly amount with a simple split: spend, save, and share, using three jars or envelopes. Ages eleven to thirteen can manage a fortnightly amount and begin budgeting for larger goals, like a game or sports equipment. Teenagers can handle a monthly amount that covers more of their own spending, such as clothes, outings, and phone credit.</p>
+<p>As children grow, the allowance should grow with their responsibilities, not just their age. A teenager who pays for their own lunches, bus fares, and entertainment needs more than a teenager whose parents cover all of those. Review the amount once or twice a year, ideally together, and treat the review as a conversation about money rather than a negotiation to be won. Children who help set their own allowance understand it better and manage it more carefully, because the rules are theirs as well as yours.</p>
+<h2>The three-jar system: spend, save, share</h2>
+<p>The most effective allowance system for younger children is also the simplest: split every payment into three parts. Spend is for immediate wants, save is for a goal the child chooses, and share is for giving, whether to charity, a gift for someone else, or a family treat. A common split is 50 percent spend, 40 percent save, and 10 percent share, adjusted to suit the child. The jars make abstract ideas visible: the save jar filling up is the first lesson in delayed gratification most children ever experience.</p>
+<p>For older children, a bank account or a prepaid card replaces the jars, but the same three-way split still works, and it introduces statements, balances, and the habit of checking before spending. Resist the temptation to top up a child's money when they run out: running out is the lesson. A child who spends everything on Monday and has nothing until next week learns budgeting faster than any lecture can teach it. Offer sympathy, not a bailout, and help them plan better for the following week.</p>
+<h2>What should allowance cover?</h2>
+<p>Be clear about what the allowance is for, because confusion here causes most allowance arguments. In many families, allowance covers treats, toys, and entertainment, while parents still pay for essentials like clothes, school supplies, and food. As children get older, the allowance can expand to cover more: first entertainment, then clothes, then phone costs, so that budgeting practice grows with the money. Each expansion should be agreed in advance, with the amount increased to match, so the child is not set up to fail.</p>
+<p>Avoid using allowance as a punishment tool. Docking allowance for bad behaviour confuses two separate issues, behaviour and money, and teaches children that money is a weapon rather than a tool. Behaviour consequences should be separate from money consequences, just as chore bonuses should be separate from basic family contribution. Consistency matters more than generosity: a modest allowance paid reliably every week teaches more than a large allowance paid irregularly.</p>
+<h2>Teaching money skills through allowance</h2>
+<p>Allowance is a low-stakes way to teach high-stakes skills. Saving for a goal teaches patience and planning. Choosing between two wants teaches prioritisation. Giving a share teaches generosity and the habit of thinking about others' needs. Making a mistake, like spending everything on something disappointing, teaches judgement in a way that costs a few dollars now instead of thousands later. Parents can support all of this by talking about their own money decisions in age-appropriate terms, without burdening children with adult financial worries.</p>
+<p>As children reach their teens, allowance can evolve into a broader money education: a part-time job, a savings account with interest, a simple budget for a holiday, or a comparison of phone plans. The goal is not to produce a miniature accountant, but a young adult who is comfortable with money, unafraid of checking a balance, and used to making trade-offs. An allowance system that grows with the child, reviewed regularly and run consistently, is one of the most effective tools parents have for building that comfort.</p>
+<h2>Sample allowance table</h2><table><tr><th>Age</th><th>Base/week</th><th>With 3 chores/week</th></tr><tr><td>7</td><td>$7</td><td>$13</td></tr><tr><td>10</td><td>$10</td><td>$16</td></tr><tr><td>14</td><td>$14</td><td>$20</td></tr></table>
+<h2>Start simple, stay consistent</h2>
+<p>Pick a base amount by age, add a small bonus for extra chores, split the money into spend, save, and share, and pay it on the same day every week. Review it together twice a year, expand what it covers as your child grows, and let small mistakes happen without a bailout. Use the calculator above to find a starting figure for your child's age and chores, then adapt it to your family. The perfect allowance is not the one in a book; it is the one your family actually sticks to, week after week.</p>
+<p>One final habit makes any allowance system work better: talk about money regularly, in small doses, rather than saving every conversation for a crisis. A quick chat while shopping, comparing two prices, or deciding together whether a purchase is worth the wait, teaches more than a formal lesson ever will. Children who hear their parents think aloud about trade-offs, saving for a holiday, or choosing between two options, absorb the habit of thinking before spending. Allowance is the practice ground for those conversations, and the amounts involved are small enough that mistakes are cheap and lessons stick.</p>
+  </article>
+  <section class="faq-sec" aria-label="Frequently asked questions">
+    <h2>Frequently asked questions</h2>
+<details><summary>How much allowance should a 10-year-old get?</summary><p>A common rule is $1 per year of age per week, so $10 a week for a 10-year-old, plus a bonus for extra chores. The calculator adds $2 per weekly chore to that base.</p></details>
+<details><summary>Should allowance be tied to chores?</summary><p>Partly. Most experts suggest a base allowance that is not tied to chores, plus a bonus for extra chores beyond everyday family tasks like tidying one's own room.</p></details>
+<details><summary>What is the three-jar allowance system?</summary><p>Split every payment into spend, save, and share: for example 50 percent to spend now, 40 percent saved for a goal, and 10 percent given to charity or gifts.</p></details>
+<details><summary>How often should allowance be paid?</summary><p>Weekly for younger children, fortnightly from about age 11, and monthly for teenagers, so the payment rhythm grows with the child's ability to plan ahead.</p></details>
+<details><summary>Should I increase allowance when my child runs out?</summary><p>No. Running out is the lesson. Offer sympathy and help them plan better next week, rather than topping up, so budgeting skills actually develop.</p></details>
+<details><summary>What should allowance cover?</summary><p>Start with treats and entertainment, with parents covering essentials. As children grow, expand it to clothes, outings, and phone costs, increasing the amount to match.</p></details>
+<details><summary>Should allowance be used as punishment?</summary><p>No. Docking allowance for bad behaviour confuses money with discipline. Keep behaviour consequences separate from money.</p></details>
+<details><summary>When should I review my child&#x27;s allowance?</summary><p>Once or twice a year, together with your child. Treat the review as a conversation about money and responsibilities, not a negotiation to be won.</p></details>
+  </section>
+</main>
+<section data-seo-related="1" aria-label="Related free tools" style="max-width:72rem;margin:2.5rem auto;padding:0 1.5rem"><h2 style="font-size:1.35rem;margin:0 0 1rem">Related free tools</h2><ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.65rem 1.5rem;list-style:none;padding:0;margin:0"><li style="margin:0"><a href="https://finance.fixoraa.tech/retirepath/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">RetirePath</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/termcover/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">TermCover</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/taxstash/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">TaxStash</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/stockroom/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">StockRoom</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/bonuscalc/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Bonus Tax Calculator</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/giftaidcalc/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Gift Aid Calculator: How Much Gift Aid on a Donation</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/fundshield/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">FundShield</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/swpcalc/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">SWPCalc</a></li></ul></section>
+<footer class="fx-footer">
+  <div class="fx-container">
+    <div class="fx-brand">AllowanceCalc</div>
+    <p>AllowanceCalc suggests a weekly kids allowance by age, plus a bonus for chores.</p>
+    <nav aria-label="Footer">
+      <a href="https://fixoraa.tech">Home</a>
+      <a href="https://fixoraa.tech">More Tools</a>
+    </nav>
+    <p class="fx-credit">Made by <a href="https://fixoraa.tech">Fixoraa</a> &middot; Free forever, no signup.</p>
+  </div>
+</footer>
+<script>
+function allowanceCalc(age, chores) {
+  var weekly = age + chores * 2;
+  var monthly = Math.round(weekly * 52 / 12);
+  return { weekly: weekly, monthly: monthly, age: age, chores: chores };
+}
+
+if (typeof document !== 'undefined') {
+  var histKey = 'fxhist_calcBtn7';
+  function showHist() {
+    try {
+      var h = JSON.parse(localStorage.getItem(histKey) || '[]');
+      var el = document.getElementById('hist');
+      if (el && h.length) { el.textContent = 'Recent: ' + h.slice(-3).join('  |  '); }
+    } catch (e) {}
+  }
+  function saveHist(s) {
+    try {
+      var h = JSON.parse(localStorage.getItem(histKey) || '[]');
+      h.push(s); if (h.length > 5) { h.shift(); }
+      localStorage.setItem(histKey, JSON.stringify(h));
+    } catch (e) {}
+  }
+  var btn = document.getElementById('calcBtn7');
+  if (btn) { btn.onclick = function () {
+        var r = allowanceCalc(parseFloat(document.getElementById('age').value) || 0, parseFloat(document.getElementById('chores').value) || 0);
+        var out = '<b>Suggested allowance: $' + r.weekly + ' per week</b> (about $' + r.monthly + ' per month) for age ' + r.age + ' with ' + r.chores + ' chore(s) per week.';
+        var resEl = document.getElementById('res');
+        if (resEl) { resEl.innerHTML = out; }
+        saveHist('$' + r.weekly + '/week allowance, age ' + r.age);
+        showHist();
+  }; }
+  var cp = document.getElementById('copyBtn');
+  if (cp) { cp.onclick = function () {
+    var el = document.getElementById('res');
+    if (!el) { return; }
+    try { if (typeof navigator !== 'undefined' && navigator.clipboard) { navigator.clipboard.writeText(el.textContent || ''); } } catch (e) {}
+  }; }
+  var ps = document.querySelectorAll('[data-preset]');
+  for (var i = 0; i < ps.length; i++) {
+    (function (b) {
+      b.onclick = function () {
+        var v = b.getAttribute('data-preset');
+        var parts = v.split(',');
+        for (var j = 0; j < parts.length; j++) {
+          var kv = parts[j].split(':');
+          var inp = document.getElementById(kv[0]);
+          if (inp) { inp.value = kv[1]; }
+        }
+        if (btn) { btn.click(); }
+      };
+    })(ps[i]);
+  }
+  showHist();
+}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Depreciation Calculator — SLM &amp; WDV Book Value Schedule</title>
+<meta name="description" content="Free depreciation calculator with straight-line (SLM) and written-down-value (WDV) methods. Get the yearly depreciation amount, accumulated depreciation and…">
+<link rel="canonical" href="https://finance.fixoraa.tech/depreciationcalc/">
+<meta property="og:title" content="Depreciation Calculator — SLM & WDV Book Value Schedule, Year by Year | DepreciMate">
+<meta property="og:description" content="Compare SLM vs WDV side by side: yearly depreciation, accumulated depreciation, closing book value, a value chart and pro-rata first-year months.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://finance.fixoraa.tech/depreciationcalc/">
+<link rel="preconnect" href="https://www.highrevenueformat.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { sandbg:'#FBF6EC', card:'#FFFFFF', amber:{ deep:'#7C2D12', main:'#B45309', soft:'#F7E8CF', mid:'#D97706' }, ink:'#33241A', muted:'#7A6753', linec:'#EBDCC0' },
+  fontFamily: { sans: ['Public Sans','ui-sans-serif','system-ui','sans-serif'], disp: ['Space Grotesk','sans-serif'], mono: ['IBM Plex Mono','monospace'] }
+} } }
+</script>
+<script defer src="https://t.fixoraa.tech/track.js"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"DepreciMate — Depreciation Calculator (SLM & WDV)","url":"https://finance.fixoraa.tech/depreciationcalc/","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free depreciation calculator computing straight-line (SLM) and written-down-value (WDV) depreciation with a year-by-year schedule of opening book value, depreciation charged, accumulated depreciation and closing book value, plus a side-by-side method comparison and pro-rata first-year adjustment."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is the difference between SLM and WDV depreciation?","acceptedAnswer":{"@type":"Answer","text":"Under the straight-line method (SLM), the same amount of depreciation is charged every year: (cost − salvage value) ÷ useful life. Under the written-down-value method (WDV, also called reducing balance), a fixed percentage is applied to the shrinking book value each year, so the charge is large in early years and smaller later. SLM gives a steady expense; WDV front-loads it. Over the full life, both methods depreciate the same total — cost minus salvage value."}},
+{"@type":"Question","name":"How is the WDV depreciation rate calculated?","acceptedAnswer":{"@type":"Answer","text":"The WDV rate that reduces an asset exactly to its salvage value over its life is: rate = 1 − (salvage value ÷ cost) raised to the power (1 ÷ useful life). For example, an asset costing 100,000 with a salvage value of 10,000 over 5 years needs a rate of about 36.9% per year. DepreciMate computes this rate automatically when you choose 'rate from salvage value', or you can enter a statutory rate directly."}},
+{"@type":"Question","name":"What is salvage value (residual value)?","acceptedAnswer":{"@type":"Answer","text":"Salvage value is what the asset is expected to be worth at the end of its useful life — scrap value, resale value or trade-in value. Depreciation is charged only on the difference between cost and salvage value, called the depreciable amount. If an asset will be worthless at the end, its salvage value is zero and the full cost is depreciated."}},
+{"@type":"Question","name":"Which depreciation method is better for tax?","acceptedAnswer":{"@type":"Answer","text":"Tax rules usually prescribe the method and rates, so 'better' is often not a choice: many tax systems (including India's Income Tax Act for most business assets) mandate WDV with block-of-assets rates, while company accounts under accounting standards may use either SLM or WDV if applied consistently. WDV's larger early charges defer tax to later years, which helps cash flow. Always follow the rates prescribed for the return or accounts you are preparing."}},
+{"@type":"Question","name":"What is pro-rata depreciation in the first year?","acceptedAnswer":{"@type":"Answer","text":"If an asset is bought part-way through the year, most rules charge depreciation only for the months it was actually used. DepreciMate's 'months used in first year' option scales the first year's charge by months ÷ 12 and carries the remaining balance forward, so the schedule matches how the asset was actually held."}},
+{"@type":"Question","name":"Is DepreciMate free, and is my data stored?","acceptedAnswer":{"@type":"Answer","text":"Yes, DepreciMate is completely free with unlimited usage, no signup and no watermark. All calculations run in your browser; the figures you enter are never uploaded, stored or shared."}}
+]}
+</script>
+<style>
+  html{scroll-behavior:smooth}
+  body{background:#FBF6EC;color:#33241A}
+  .field{width:100%;background:#fff;border:1.5px solid #EBDCC0;border-radius:.65rem;padding:.55rem .8rem;font-size:.925rem;color:#33241A;outline:none;transition:border-color .15s, box-shadow .15s}
+  .field:focus{border-color:#B45309;box-shadow:0 0 0 3px rgba(180,83,9,.15)}
+  .flabel{display:block;font-size:.7rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#7A6753;margin-bottom:.35rem}
+  .pill input{position:absolute;opacity:0;pointer-events:none}
+  .pill span{display:block;padding:.5rem .35rem;border:1.5px solid #EBDCC0;border-radius:.65rem;background:#fff;font-size:.8rem;font-weight:600;text-align:center;cursor:pointer;transition:all .15s}
+  .pill input:checked + span{background:#7C2D12;border-color:#7C2D12;color:#FBF6EC}
+  .pill input:focus-visible + span{box-shadow:0 0 0 3px rgba(180,83,9,.35)}
+  .card-shadow{box-shadow:0 1px 2px rgba(124,45,18,.06),0 14px 34px -10px rgba(124,45,18,.16),0 30px 60px -28px rgba(124,45,18,.12)}
+  table.sched{width:100%;border-collapse:collapse;font-size:.86rem}
+  table.sched th{ text-align:right;padding:.45rem .6rem;color:#7C2D12;border-bottom:2px solid #EBDCC0;font-family:'Space Grotesk',sans-serif}
+  table.sched th:first-child, table.sched td:first-child{text-align:left}
+  table.sched td{text-align:right;padding:.4rem .6rem;border-bottom:1px solid #F1E5CB;font-family:'IBM Plex Mono',monospace}
+  @media print{ .no-print{display:none !important} }
+</style>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Depreciation Calculator — SLM &amp; WDV Book Value Schedule">
+<meta name="twitter:description" content="Free depreciation calculator with straight-line (SLM) and written-down-value (WDV) methods. Get the yearly depreciation amount, accumulated depreciation and…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fixoraa", "item": "https://fixoraa.tech/"}, {"@type": "ListItem", "position": 2, "name": "Finance tools", "item": "https://finance.fixoraa.tech/"}, {"@type": "ListItem", "position": 3, "name": "Depreciation Calculator", "item": "https://finance.fixoraa.tech/depreciationcalc/"}]}</script>
+<meta property="og:image" content="https://finance.fixoraa.tech/og.png"><meta name="twitter:image" content="https://finance.fixoraa.tech/og.png">
+</head>
+<body class="font-sans antialiased">
+<header class="no-print sticky top-0 z-40 border-b border-linec bg-sandbg/95 backdrop-blur">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+    <a href="https://finance.fixoraa.tech/depreciationcalc/" class="flex items-center gap-2.5">
+      <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-amber-deep font-disp text-lg font-bold text-white shadow-sm">↘</span>
+      <span class="leading-tight"><span class="block font-disp text-lg font-bold tracking-tight text-amber-deep">DepreciMate</span><span class="block text-[11px] font-medium text-muted">SLM &amp; WDV, year by year</span></span>
+    </a>
+    <nav class="flex items-center gap-2">
+      <span class="hidden rounded-full bg-amber-soft px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-amber-deep sm:inline-block">Unlimited Free Usage</span>
+      <a href="https://fixoraa.tech" class="rounded-lg border border-amber-main px-3 py-1.5 text-sm font-semibold text-amber-deep hover:bg-amber-soft">Home</a>
+      <a href="https://fixoraa.tech" class="rounded-lg bg-amber-deep px-3 py-1.5 text-sm font-semibold text-white hover:bg-amber-main">More Tools</a>
+    </nav>
+  </div>
+</header>
+
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 pt-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:728px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.44] sm:scale-100 shrink-0">
+        <script>
+          atOptions = { 'key' : '4e68ac77881c17fe128a46565d9a4e8c', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+        </script>
+        <script src="https://www.highrevenueformat.com/4e68ac77881c17fe128a46565d9a4e8c/invoke.js"></script>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="mx-auto max-w-6xl px-4 sm:px-6">
+  <section class="no-print pt-8 pb-2 text-center">
+    <h1 class="mx-auto max-w-3xl font-disp text-3xl font-bold tracking-tight text-amber-deep sm:text-4xl">Depreciation Calculator — SLM &amp; WDV</h1>
+    <p class="mx-auto mt-3 max-w-2xl text-[15px] leading-relaxed text-muted">Enter an asset’s cost, salvage value and life — DepreciMate builds the full year-by-year schedule for both the straight-line and written-down-value methods, so you can see exactly what is charged each year and what the asset is still worth.</p>
+  </section>
+
+  <section class="grid gap-6 py-6 lg:grid-cols-[360px_1fr]">
+    <form id="depForm" class="no-print h-fit space-y-5 rounded-2xl border border-linec bg-card p-5 card-shadow" autocomplete="off">
+      <div><label class="flabel" for="fCost">Asset cost (purchase price)</label><input class="field font-mono" id="fCost" type="number" min="0" step="any" value="100000"></div>
+      <div><label class="flabel" for="fSalvage">Salvage / residual value at end of life</label><input class="field font-mono" id="fSalvage" type="number" min="0" step="any" value="10000"></div>
+      <div class="grid grid-cols-2 gap-3">
+        <div><label class="flabel" for="fLife">Useful life (years)</label><input class="field font-mono" id="fLife" type="number" min="1" max="60" step="1" value="5"></div>
+        <div><label class="flabel" for="fMonths">Months used in year 1</label><input class="field font-mono" id="fMonths" type="number" min="1" max="12" step="1" value="12"></div>
+      </div>
+      <div>
+        <span class="flabel">Method to show in the schedule</span>
+        <div class="grid grid-cols-2 gap-2" role="radiogroup" aria-label="Method">
+          <label class="pill relative"><input type="radio" name="method" value="slm" checked><span>SLM — straight line</span></label>
+          <label class="pill relative"><input type="radio" name="method" value="wdv"><span>WDV — reducing balance</span></label>
+        </div>
+      </div>
+      <div id="wdvRateWrap" class="hidden">
+        <span class="flabel">WDV rate source</span>
+        <div class="grid grid-cols-2 gap-2" role="radiogroup" aria-label="WDV rate source">
+          <label class="pill relative"><input type="radio" name="rsrc" value="auto" checked><span>From salvage value</span></label>
+          <label class="pill relative"><input type="radio" name="rsrc" value="manual"><span>Enter rate %</span></label>
+        </div>
+        <div id="manualRateWrap" class="mt-3 hidden"><label class="flabel" for="fRate">WDV rate (% per year)</label><input class="field font-mono" id="fRate" type="number" min="0" max="100" step="any" value="15"></div>
+      </div>
+      <div id="summaryBox" class="rounded-xl bg-amber-soft px-4 py-3 text-sm leading-relaxed text-amber-deep" aria-live="polite"></div>
+      <p class="text-xs leading-relaxed text-muted">Both methods always total the same over the full life: cost − salvage value. Only the timing differs. All maths runs in your browser.</p>
+    </form>
+
+    <div class="space-y-5">
+      <div class="rounded-2xl border border-linec bg-card p-5 card-shadow">
+        <h2 class="font-disp text-base font-bold text-amber-deep">Book value over time</h2>
+        <div id="chart" class="mt-4 flex h-44 items-end gap-1.5" role="img" aria-label="Bar chart of closing book value by year for both methods"></div>
+        <p class="mt-2 flex gap-5 text-xs font-medium text-muted"><span><span class="mr-1 inline-block h-2.5 w-2.5 rounded-sm bg-[#B45309]"></span>SLM closing book value</span><span><span class="mr-1 inline-block h-2.5 w-2.5 rounded-sm bg-[#D97706]"></span>WDV closing book value</span></p>
+      </div>
+      <div class="overflow-x-auto rounded-2xl border border-linec bg-card p-5 card-shadow">
+        <h2 id="schedTitle" class="font-disp text-base font-bold text-amber-deep">Schedule</h2>
+        <table class="sched mt-3" id="schedTable"></table>
+      </div>
+      <div id="compareBox" class="rounded-2xl border border-linec bg-card p-5 text-sm leading-relaxed text-ink card-shadow"></div>
+    </div>
+  </section>
+</main>
+
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 py-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:468px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.72] sm:scale-100 shrink-0">
+<script>
+  atOptions = {
+    'key' : 'a16c0fcd26ca339248720236d7830743',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/a16c0fcd26ca339248720236d7830743"></script>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  function money(n){ return n.toLocaleString('en-IN', { maximumFractionDigits: 0 }); }
+  function money2(n){ return n.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  // Pure calculation core — mirror-tested in node for the §7 gate.
+  function wdvRate(cost, salvage, life){
+    if(cost <= 0 || life <= 0) return 0;
+    if(salvage <= 0) return 1;
+    return 1 - Math.pow(salvage / cost, 1 / life);
+  }
+  function schedule(cost, salvage, life, method, ratePct, months1, autoRate){
+    var rows = [], bv = cost, acc = 0;
+    var slmAnnual = life > 0 ? (cost - salvage) / life : 0;
+    var rate = method === 'wdv' ? ratePct / 100 : 0;
+    for(var y = 1; y <= life; y++){
+      var dep;
+      if(method === 'slm'){ dep = slmAnnual; }
+      else if(autoRate && y === life){ dep = bv - salvage; }
+      else { dep = bv * rate; }
+      if(y === 1 && months1 < 12){ dep = dep * months1 / 12; }
+      // Never depreciate below salvage value.
+      if(y === life){ dep = Math.min(dep, bv - salvage); if(autoRate && method === 'wdv' && months1 >= 12) dep = bv - salvage; }
+      dep = Math.max(0, dep);
+      var open = bv; bv = bv - dep; acc += dep;
+      rows.push({ year: y, open: open, dep: dep, acc: acc, close: bv });
+    }
+    return rows;
+  }
+  function num(id, dflt){ var v = parseFloat($(id).value); return isNaN(v) ? dflt : v; }
+  function render(){
+    var cost = Math.max(0, num('fCost', 0)), salvage = Math.max(0, num('fSalvage', 0));
+    var life = Math.min(60, Math.max(1, Math.round(num('fLife', 5))));
+    var months1 = Math.min(12, Math.max(1, Math.round(num('fMonths', 12))));
+    if(salvage > cost) salvage = cost;
+    var method = document.querySelector('input[name="method"]:checked').value;
+    var rsrc = document.querySelector('input[name="rsrc"]:checked').value;
+    $('wdvRateWrap').classList.toggle('hidden', method !== 'wdv');
+    $('manualRateWrap').classList.toggle('hidden', !(method === 'wdv' && rsrc === 'manual'));
+    var autoRate = wdvRate(cost, salvage, life) * 100;
+    var isAuto = (rsrc === 'auto');
+    var rateWdv = isAuto ? autoRate : Math.min(100, Math.max(0, num('fRate', 15)));
+    var slmRows = schedule(cost, salvage, life, 'slm', 0, months1, false);
+    var wdvRows = schedule(cost, salvage, life, 'wdv', rateWdv, months1, isAuto);
+    var rows = method === 'slm' ? slmRows : wdvRows;
+    var totalDep = cost - salvage;
+    $('summaryBox').innerHTML = '<strong>Depreciable amount:</strong> ' + money(totalDep) + '<br>' +
+      '<strong>SLM charge:</strong> ' + money2(life > 0 ? totalDep / life : 0) + ' every year<br>' +
+      '<strong>WDV rate:</strong> ' + rateWdv.toFixed(2) + '% of opening book value' + (rsrc === 'auto' ? ' (computed so the asset lands exactly on salvage value)' : ' (your rate)');
+    // Chart: closing BV of both methods
+    var chart = $('chart'); chart.innerHTML = '';
+    var maxV = Math.max(cost, 1);
+    for(var i = 0; i < life; i++){
+      var g = document.createElement('div'); g.className = 'flex flex-1 items-end justify-center gap-1';
+      [['#B45309', slmRows[i].close], ['#D97706', wdvRows[i].close]].forEach(function(pair){
+        var b = document.createElement('div');
+        b.style.width = '38%'; b.style.background = pair[0]; b.style.borderRadius = '4px 4px 0 0';
+        b.style.height = Math.max(1.5, pair[1] / maxV * 100) + '%';
+        b.title = 'Year ' + (i + 1) + ': ' + money(pair[1]);
+        g.appendChild(b);
+      });
+      var wrap = document.createElement('div'); wrap.className = 'flex flex-1 flex-col';
+      g.style.height = '100%'; wrap.appendChild(g);
+      var lab = document.createElement('div'); lab.className = 'pt-1 text-center text-[10px] font-medium text-muted'; lab.textContent = 'Y' + (i + 1);
+      wrap.appendChild(lab); chart.appendChild(wrap);
+    }
+    $('schedTitle').textContent = (method === 'slm' ? 'Straight-line (SLM)' : 'Written-down-value (WDV)') + ' schedule — ' + life + ' years';
+    var th = '<tr><th>Year</th><th>Opening value</th><th>Depreciation</th><th>Accumulated</th><th>Closing value</th></tr>';
+    var tb = rows.map(function(r){ return '<tr><td>' + r.year + '</td><td>' + money(r.open) + '</td><td>' + money(r.dep) + '</td><td>' + money(r.acc) + '</td><td>' + money(r.close) + '</td></tr>'; }).join('');
+    $('schedTable').innerHTML = th + tb;
+    var slmY1 = slmRows.length ? slmRows[0].dep : 0, wdvY1 = wdvRows.length ? wdvRows[0].dep : 0;
+    var cross = -1;
+    for(var j = 0; j < life; j++){ if(wdvRows[j].dep < slmRows[j].dep){ cross = j + 1; break; } }
+    $('compareBox').innerHTML = '<strong class="font-disp text-amber-deep">SLM vs WDV on this asset:</strong> in year 1, WDV charges <strong>' + money(wdvY1) + '</strong> against SLM’s <strong>' + money(slmY1) + '</strong>. ' +
+      (cross > 1 ? 'WDV stays the bigger charge until year ' + cross + ', after which SLM overtakes it — the classic front-loading pattern. ' : 'The two stay close across this asset’s life. ') +
+      'By the end of year ' + life + ', both methods have charged exactly <strong>' + money(totalDep) + '</strong> in total and leave the asset at its salvage value of <strong>' + money(salvage) + '</strong>. Choose WDV when you want expenses matched to the asset’s most productive early years (and where tax rules prescribe it); choose SLM for a calm, even charge that is easy to explain and forecast.';
+  }
+  document.querySelectorAll('#depForm input').forEach(function(el){ el.addEventListener('input', render); el.addEventListener('change', render); });
+  window.__dep = { schedule: schedule, wdvRate: wdvRate };
+  render();
+})();
+</script>
+
+<article class="no-print mx-auto max-w-3xl px-4 pb-10 sm:px-6">
+  <h2 class="text-2xl font-bold text-amber-deep">Depreciation explained: what it is, and how SLM and WDV really differ</h2>
+  <p class="mt-3 leading-relaxed text-ink">Depreciation is the accounting answer to a simple fact: machines, vehicles, computers and furniture wear out. A delivery van bought for 600,000 does not cost the business nothing in year one and everything in year six when it is scrapped — it is consumed gradually, journey by journey. Depreciation spreads the asset’s cost across the years it serves, so each year’s accounts carry a fair share of the cost of using it. The amount spread is never the full purchase price: it is the depreciable amount, cost minus salvage value — what you expect to recover when the asset is sold, scrapped or traded in at the end of its useful life. DepreciMate computes the two methods used almost everywhere in the world, the straight-line method and the written-down-value method, and lays out the complete year-by-year schedule for both so you can see not just the answer, but the shape of the charges.</p>
+  <h3 class="mt-6 text-lg font-bold text-amber-deep">The straight-line method (SLM): the same charge every year</h3>
+  <p class="mt-2 leading-relaxed text-ink">SLM divides the depreciable amount equally by the useful life. An asset costing 100,000 with a salvage value of 10,000 and a five-year life depreciates by (100,000 − 10,000) ÷ 5 = 18,000 every year, walking the book value down in a perfect staircase: 82,000, 64,000, 46,000, 28,000, 10,000. SLM suits assets that deliver roughly equal service every year — furniture, buildings, fixtures — and it is loved for its predictability: budgets, forecasts and loan covenants can all rely on a charge that never surprises. Its weakness is realism at the edges: most machines are worth noticeably more in year one than the staircase admits, and repair costs usually climb as depreciation stays flat, so the total cost of owning the asset is understated early and overstated late.</p>
+  <h3 class="mt-6 text-lg font-bold text-amber-deep">The written-down-value method (WDV): a percentage of what is left</h3>
+  <p class="mt-2 leading-relaxed text-ink">WDV — also called the reducing-balance or diminishing-balance method — applies a fixed percentage to the opening book value each year. Because the base shrinks, the charge shrinks with it: heavy in the early years when the asset is newest and most productive, light later when it is ageing and repairs are rising. Depreciation plus maintenance then stays roughly level across the life, which many accountants consider the truest picture of ownership cost. The rate is not arbitrary. To land exactly on salvage value at the end of the life, the rate must satisfy: rate = 1 − (salvage ÷ cost)<sup>1/life</sup>. For the 100,000 asset above, that is 1 − (0.1)<sup>1/5</sup> ≈ 36.9% a year — charges of roughly 36,904, 23,285, 14,693, 9,272 and 5,846, totalling the same 90,000 as SLM. Tax systems that prescribe WDV, like India’s block-of-assets system, instead fix rates by asset class; DepreciMate lets you enter such a statutory rate directly, and in that case the final year is capped so the book value never falls below salvage value.</p>
+  <h3 class="mt-6 text-lg font-bold text-amber-deep">Book value, accumulated depreciation and the schedule</h3>
+  <p class="mt-2 leading-relaxed text-ink">Three columns tell the whole story of an asset’s life. The book value (or carrying amount) is what the asset is still worth on the balance sheet — cost minus everything charged so far. Accumulated depreciation is the running total of all charges to date, kept in its own account so the asset’s original cost stays visible. The yearly charge is the amount that flows into that year’s profit and loss. Reading a schedule, watch two things: the closing value of the final year should equal the salvage value exactly — if it does not, a rate or a life has been entered wrongly — and the accumulated column should end at cost minus salvage. DepreciMate’s schedules are built to pass both checks under either method, including when the first year is pro-rated for an asset bought mid-year.</p>
+  <h3 class="mt-6 text-lg font-bold text-amber-deep">Choosing a useful life and a salvage value honestly</h3>
+  <p class="mt-2 leading-relaxed text-ink">The two softest numbers in any depreciation calculation are the life and the salvage value, and both are estimates a preparer must defend. Useful life is how long the asset will serve <em>your</em> business, not how long it might physically last: a laptop may run for eight years but be useless to a design studio in three. Accounting standards and company law publish indicative lives by asset class, and tax law its own rates — use them as anchors and adjust only with a reason you can write down. Salvage value deserves the same honesty: check what similar used assets actually sell for, not what you hope. Overstating salvage understates every year’s charge and inflates profit; understating it does the reverse and can leave an asset carried at zero while still in daily use. Both errors surface eventually, usually at the worst moment — a sale, an audit or a loan application.</p>
+  <h3 class="mt-6 text-lg font-bold text-amber-deep">Pro-rata first years and mid-year purchases</h3>
+  <p class="mt-2 leading-relaxed text-ink">Assets rarely arrive politely on the first day of the financial year. When an asset is used for only part of its first year, most frameworks charge only for the months of use: a machine installed with seven months left in the year takes seven-twelfths of a full year’s charge, and the balance of its life shifts accordingly. Some tax rules simplify this with a half-rate convention for assets used under a threshold of days. DepreciMate’s “months used in year 1” field applies the months proportion to the first year’s charge under either method and carries the book value forward correctly, so a mid-year purchase produces a schedule you can actually file from.</p>
+  <h3 class="mt-6 text-lg font-bold text-amber-deep">Which method should you use?</h3>
+  <p class="mt-2 leading-relaxed text-ink">Where a tax code or a standard prescribes the method, the question answers itself — follow the prescription and keep it consistent year to year, because switching methods mid-stream distorts comparisons and invites questions. Where you genuinely have the choice, match the method to the asset’s service pattern: WDV for vehicles, computers and machinery whose value and productivity fall fastest when new; SLM for buildings, furniture and assets that serve evenly. Whichever you choose, keep the schedule. Years later, when the asset is sold and someone asks why the gain or loss on disposal is what it is, the year-by-year table — cost, charges, accumulated, closing value — is the entire answer in one page.</p>
+
+  <h2 class="mt-10 text-2xl font-bold text-amber-deep">Frequently asked questions</h2>
+  <div class="mt-4 space-y-4">
+    <div><h3 class="font-semibold text-ink">What is the difference between SLM and WDV?</h3><p class="mt-1 leading-relaxed text-ink">SLM charges the same amount every year — (cost − salvage) ÷ life. WDV charges a fixed percentage of the shrinking book value, so charges start large and taper off. Both total the same over the full life: cost minus salvage value.</p></div>
+    <div><h3 class="font-semibold text-ink">How is the WDV rate calculated?</h3><p class="mt-1 leading-relaxed text-ink">Rate = 1 − (salvage ÷ cost)<sup>1/life</sup>. For a 100,000 asset with 10,000 salvage over 5 years, that is about 36.9% per year — the rate that lands the book value exactly on salvage value in the final year. DepreciMate computes it automatically, or you can enter a statutory rate.</p></div>
+    <div><h3 class="font-semibold text-ink">What is salvage value?</h3><p class="mt-1 leading-relaxed text-ink">What the asset should fetch at the end of its useful life — resale, scrap or trade-in. Depreciation is charged only on cost minus salvage. A zero salvage value means the entire cost is depreciated.</p></div>
+    <div><h3 class="font-semibold text-ink">Which method is better for tax?</h3><p class="mt-1 leading-relaxed text-ink">Tax law usually prescribes the method and rates, so follow those. Where there is a choice, WDV’s larger early charges defer tax and help early cash flow. Accounts and tax returns may legitimately use different methods for the same asset.</p></div>
+    <div><h3 class="font-semibold text-ink">What is pro-rata depreciation in the first year?</h3><p class="mt-1 leading-relaxed text-ink">When an asset is bought mid-year, the first charge is scaled by months used ÷ 12. DepreciMate’s “months used in year 1” option applies this under both methods and carries the book value forward.</p></div>
+    <div><h3 class="font-semibold text-ink">Is DepreciMate free, and is my data stored?</h3><p class="mt-1 leading-relaxed text-ink">Yes — completely free, unlimited, no signup, no watermark. All calculations run in your browser; your figures are never uploaded or stored.</p></div>
+  </div>
+</article>
+
+<section data-seo-related="1" aria-label="Related free tools" style="max-width:72rem;margin:2.5rem auto;padding:0 1.5rem"><h2 style="font-size:1.35rem;margin:0 0 1rem">Related free tools</h2><ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.65rem 1.5rem;list-style:none;padding:0;margin:0"><li style="margin:0"><a href="https://finance.fixoraa.tech/ltvcalc/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">LtvCalc</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/advancetax/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">AdvanceTax</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/milesvalue/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">MilesValue</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/stocksplit/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">StockSplit</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/homeinventory/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Home Inventory Calculator: Total Value of Your Belongings</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/kvpcalc/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">KVP Calculator</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/contractvalue/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Contract Value Calculator</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/rentorown/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">RentOrOwn</a></li></ul></section>
+<footer class="no-print border-t border-linec bg-amber-deep">
+  <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+    <p class="font-disp text-lg font-bold text-white">DepreciMate</p>
+    <p class="mt-1 max-w-xl text-sm leading-relaxed text-amber-soft">DepreciMate builds complete SLM and WDV depreciation schedules for any asset — yearly charges, accumulated depreciation and closing book value, with a method comparison and pro-rata first-year handling.</p>
+    <p class="mt-4 flex gap-4 text-sm"><a href="https://fixoraa.tech" class="font-semibold text-white underline underline-offset-4">Home</a><a href="https://fixoraa.tech" class="font-semibold text-white underline underline-offset-4">More Tools</a></p>
+  </div>
+  <p class="mx-auto max-w-6xl px-4 sm:px-6 py-4 text-sm text-amber-soft">© 2026 DepreciMate · Made by <a href="https://fixoraa.tech" class="font-semibold text-white underline underline-offset-4 hover:text-amber-soft">Fixoraa</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="preconnect" href="https://www.highrevenueformat.com">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Property Tax Estimator: Annual Tax by Assessed Value and Rate</title>
+<meta name="description" content="Estimate your annual property tax from assessed value and local tax rate, plus the monthly amount to budget for escrow.">
+<link rel="canonical" href="https://finance.fixoraa.tech/propertytax/">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Property Tax Estimator: Annual Tax by Assessed Value and Rate">
+<meta property="og:description" content="Estimate your annual property tax from assessed value and local tax rate, plus the monthly amount to budget for escrow.">
+<meta property="og:url" content="https://finance.fixoraa.tech/propertytax/">
+<meta property="og:type" content="website">
+<script defer src="https://t.fixoraa.tech/track.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "PropertyTax",
+      "url": "https://finance.fixoraa.tech/propertytax/",
+      "applicationCategory": "Finance",
+      "operatingSystem": "Web",
+      "description": "Estimate your annual property tax from assessed value and local tax rate, plus the monthly amount to budget for escrow.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How is property tax calculated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Assessed value multiplied by the tax rate. A $300,000 assessed value at 1.2% gives $3,600 per year, or about $300 per month."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is assessed value the same as market value?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not always. Many jurisdictions assess at a fraction of market value, apply exemptions, or cap annual increases."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a homestead exemption?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "An exemption that reduces the taxable value of a primary residence. It usually requires an application and is easy to miss."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why did my property tax bill go up?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Either the assessed value rose, the tax rate rose through new levies, or both. The levy breakdown on your bill shows which."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I appeal my property assessment?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Check the assessor's record for errors, gather comparable sales, and file within the appeal window with factual evidence."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I pay property tax through my mortgage?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually yes, through escrow: the lender collects one twelfth monthly and pays the bill when due. Rate rises will adjust your payment."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+
+:root{
+  --bg:#FAF7F0; --surface:#FFFFFF; --accent:#713F12; --accent-ink:#FFFFFF;
+  --ink:#241A0C; --muted:#5C4A2E; --line:#E6DCC6;
+  --display:'Merriweather',serif; --body:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+.fx-container{max-width:72rem;margin:0 auto;padding-left:1rem;padding-right:1rem}
+@media(min-width:640px){.fx-container{padding-left:1.5rem;padding-right:1.5rem}}
+/* ad utilities (for the verbatim ad snippets) */
+.no-print{}
+.mx-auto{margin-left:auto;margin-right:auto}.max-w-6xl{max-width:72rem}
+.px-4{padding-left:1rem;padding-right:1rem}.pt-4{padding-top:1rem}.pb-4{padding-bottom:1rem}
+@media(min-width:640px){.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:scale-100{transform:scale(1)}}
+.text-center{text-align:center}.block{display:block}
+.text-\[10px\]{font-size:10px}.tracking-\[0\.18em\]{letter-spacing:.18em}.uppercase{text-transform:uppercase}
+.text-slate-400{color:#94a3b8}.mb-1\.5{margin-bottom:.375rem}
+.flex{display:flex}.justify-center{justify-content:center}.overflow-hidden{overflow:hidden}
+.origin-top{transform-origin:top}.scale-\[0\.44\]{transform:scale(.44)}.shrink-0{flex-shrink:0}
+/* header */
+.fx-header{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.fx-header-in{display:flex;align-items:center;gap:.9rem;padding:.8rem 0;flex-wrap:wrap}
+.fx-logo{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--ink)}
+.fx-logo-tile{width:44px;height:44px;border-radius:14px;background:var(--accent);color:var(--accent-ink);
+  display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;flex-shrink:0;
+  box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.fx-brand{font-family:var(--display);font-size:1.45rem;font-weight:700;letter-spacing:-.01em;line-height:1.1}
+.fx-nav{margin-left:auto;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.fx-btn{display:inline-block;padding:.55rem 1.1rem;border-radius:999px;text-decoration:none;font-weight:600;font-size:.92rem;
+  border:2px solid var(--accent);color:var(--accent);background:transparent;transition:all .18s ease;min-height:44px;line-height:1.5}
+.fx-btn:hover{background:var(--accent);color:var(--accent-ink)}
+.fx-btn.solid{background:var(--accent);color:var(--accent-ink)}
+.fx-btn.solid:hover{filter:brightness(.94)}
+.fx-badge{display:inline-flex;align-items:center;gap:.35rem;font-size:.78rem;font-weight:700;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--accent);border:1.5px dashed var(--accent);border-radius:999px;padding:.3rem .8rem;white-space:nowrap}
+/* tool section */
+.tool-sec{padding:2.2rem 0 1rem}
+/* article */
+.article-sec{padding:2.5rem 0;max-width:46rem;margin:0 auto}
+.article-sec h2{font-family:var(--display);font-size:1.55rem;margin:2rem 0 .8rem;line-height:1.25;letter-spacing:-.01em}
+.article-sec h3{font-size:1.15rem;margin:1.5rem 0 .6rem}
+.article-sec p,.article-sec li{margin-bottom:.85rem;color:var(--ink)}
+.article-sec ul,.article-sec ol{padding-left:1.4rem;margin-bottom:1rem}
+.article-sec table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.95rem}
+.article-sec th,.article-sec td{border:1px solid var(--line);padding:.55rem .7rem;text-align:left}
+.article-sec th{background:var(--surface);font-weight:700}
+/* faq */
+.faq-sec{padding:1rem 0 3rem;max-width:46rem;margin:0 auto}
+.faq-sec h2{font-family:var(--display);font-size:1.55rem;margin-bottom:1.2rem}
+.faq-sec details{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:.7rem;overflow:hidden}
+.faq-sec summary{padding:1rem 1.2rem;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:44px}
+.faq-sec summary::-webkit-details-marker{display:none}
+.faq-sec summary::after{content:'+';font-size:1.4rem;color:var(--accent);flex-shrink:0}
+.faq-sec details[open] summary::after{content:'\2013'}
+.faq-sec details p{padding:0 1.2rem 1.1rem;color:var(--muted)}
+/* footer */
+.fx-footer{background:var(--surface);border-top:1px solid var(--line);padding:2.2rem 0;margin-top:1rem}
+.fx-footer .fx-brand{font-size:1.2rem}
+.fx-footer p{color:var(--muted);font-size:.95rem;max-width:44rem;margin:.5rem 0}
+.fx-footer nav{display:flex;gap:1.2rem;margin:1rem 0;flex-wrap:wrap}
+.fx-footer nav a{color:var(--accent);font-weight:600;text-decoration:none}
+.fx-footer nav a:hover{text-decoration:underline}
+.fx-credit{font-size:.9rem;color:var(--muted)}
+.fx-credit a{color:var(--accent);font-weight:700;text-decoration:none}
+@media(max-width:640px){.fx-brand{font-size:1.2rem}.tool-sec{padding:1.4rem 0 .6rem}}
+@media print{.no-print{display:none!important}}
+
+
+.tool-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:1.5rem;box-shadow:0 10px 28px rgba(0,0,0,.07)}
+.tool-card h1{font-family:var(--display);font-size:1.75rem;line-height:1.2;margin-bottom:.45rem}
+.tool-card .sub{color:var(--muted);margin-bottom:1.1rem}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:.85rem;margin-bottom:.85rem}
+.fld label{display:block;font-weight:600;margin-bottom:.3rem}
+.fld input,.fld select{width:100%;padding:.65rem .8rem;border:1.5px solid var(--line);border-radius:12px;font-size:1rem;background:var(--surface);color:var(--ink);min-height:44px}
+.presets{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.presets button{padding:.5rem 1rem;border-radius:999px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);font-weight:600;cursor:pointer;min-height:40px}
+.btn{background:var(--accent);color:var(--accent-ink);border:none;border-radius:999px;padding:.85rem 1.7rem;font-size:1rem;font-weight:700;cursor:pointer;min-height:48px}
+.btn2{background:transparent;color:var(--accent);border:1.5px solid var(--accent);border-radius:999px;padding:.6rem 1.2rem;font-weight:600;cursor:pointer;min-height:44px}
+.result{margin-top:1.1rem;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:1rem;font-size:1.05rem}
+.result b{font-size:1.25rem}
+.hist{margin-top:.8rem;color:var(--muted);font-size:.9rem}
+@media (max-width:640px){.row{grid-template-columns:1fr}.tool-card{padding:1rem}.tool-card h1{font-size:1.4rem}}
+
+.tool-card{border-radius:16px}
+
+</style>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Property Tax Estimator: Annual Tax by Assessed Value and Rate">
+<meta name="twitter:description" content="Estimate your annual property tax from assessed value and local tax rate, plus the monthly amount to budget for escrow.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fixoraa", "item": "https://fixoraa.tech/"}, {"@type": "ListItem", "position": 2, "name": "Finance tools", "item": "https://finance.fixoraa.tech/"}, {"@type": "ListItem", "position": 3, "name": "Property Tax Estimator: Annual Tax by Assessed Value and Rate", "item": "https://finance.fixoraa.tech/propertytax/"}]}</script>
+<meta property="og:image" content="https://finance.fixoraa.tech/og.png"><meta name="twitter:image" content="https://finance.fixoraa.tech/og.png">
+</head>
+<body>
+<header class="fx-header">
+  <div class="fx-container fx-header-in">
+    <a class="fx-logo" href="https://fixoraa.tech" aria-label="PropertyTax home">
+      <span class="fx-logo-tile" aria-hidden="true">🏠</span>
+      <span class="fx-brand">PropertyTax</span>
+    </a>
+    <nav class="fx-nav" aria-label="Site">
+      <a class="fx-btn" href="https://fixoraa.tech">Home</a>
+      <a class="fx-btn solid" href="https://fixoraa.tech">More Tools</a>
+      <span class="fx-badge" aria-label="Free forever">&#8734; Unlimited Free Usage</span>
+    </nav>
+  </div>
+</header>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 pt-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:728px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.44] sm:scale-100 shrink-0">
+        <script>
+          atOptions = { 'key' : '4e68ac77881c17fe128a46565d9a4e8c', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+        </script>
+        <script src="https://www.highrevenueformat.com/4e68ac77881c17fe128a46565d9a4e8c/invoke.js"></script>
+      </div>
+    </div>
+  </div>
+</div>
+<main class="fx-container">
+  <section class="tool-sec tpl-tax-roof" aria-label="PropertyTax tool">
+<div class="tool-card"><h1>Property Tax Estimator</h1><p class="sub">Enter your home's assessed value and your local tax rate to estimate annual property tax and the monthly equivalent.</p>
+<div class="presets"><button type="button" data-preset="assessed:300000,rate:1.2">$300,000 at 1.2%</button><button type="button" data-preset="assessed:250000,rate:0.85">$250,000 at 0.85%</button><button type="button" data-preset="assessed:500000,rate:2">$500,000 at 2%</button></div>
+<div class="row"><div class="fld"><label for="assessed">Assessed value ($)</label><input id="assessed" type="number" value="300000" min="10000" max="10000000" step="1000"></div>
+<div class="fld"><label for="rate">Tax rate (%)</label><input id="rate" type="number" value="1.2" min="0.1" max="5" step="0.05"></div></div>
+
+<div class="row"><div class="fld"><label>&nbsp;</label><button class="btn" id="calcBtn" type="button">Calculate</button></div></div>
+<div class="result" id="res" aria-live="polite">Enter your details to see the result.</div>
+<p><button class="btn2" id="copyBtn" type="button">Copy result</button></p><p class="hist" id="hist"></p></div>
+  </section>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 py-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:468px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.72] sm:scale-100 shrink-0">
+<script>
+  atOptions = {
+    'key' : 'a16c0fcd26ca339248720236d7830743',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/a16c0fcd26ca339248720236d7830743"></script>
+      </div>
+    </div>
+  </div>
+</div>
+  <article class="article-sec" aria-label="Guide">
+<h2>How property tax is actually calculated</h2>
+<p>Property tax looks complicated on a tax bill, but the core calculation is simple multiplication. Your local assessor assigns your home an assessed value, your taxing authorities set a rate, often expressed as a percentage or as mills per thousand dollars of value, and the tax is the assessed value multiplied by the rate. A three hundred thousand dollar assessed value at a rate of one point two percent produces an annual tax of three thousand six hundred dollars, or about three hundred dollars a month. The estimator on this page performs exactly that calculation, so you can budget the monthly equivalent or check a bill in seconds.</p>
+<p>The complications live in the inputs, not the arithmetic. Assessed value is not the same as market value: many jurisdictions assess at a fraction of market value, apply exemptions such as a homestead exemption, or cap annual increases. The rate is rarely a single number either: it is usually the sum of levies from the county, city, school district, and special districts, each set through its own budget process. Your bill should show the breakdown, and understanding it is the key to checking whether the total is right.</p>
+<h2>Assessed value versus market value</h2>
+<p>Assessors typically value properties on a cycle, using recent sales of comparable homes, property characteristics, and sometimes inspections. If your home was assessed three years ago and prices have since risen sharply, your assessed value may lag the market, which feels like a bargain until the next reassessment catches up. Conversely, if prices have fallen or your property has damage the assessor has not recorded, your assessment may be too high, and you may be overpaying every year until it is corrected.</p>
+<p>Exemptions reduce the taxable value before the rate is applied, and they are easy to miss. Homestead exemptions for a primary residence, senior exemptions, veteran exemptions, and disability exemptions can each remove thousands of dollars from the taxable value, and they usually require an application. If you bought your home recently, moved, or became eligible for a new exemption, check that it is actually applied: assessors do not always apply exemptions automatically, and unclaimed exemptions are simply money left on the table.</p>
+<h2>Rates, levies, and why bills change</h2>
+<p>Tax rates change when local budgets change, and school funding is usually the largest single component. A school bond, a new fire station, or a parks levy can each add a visible increment to your rate, and because rates are set annually, your bill can rise even if your assessed value stays flat. Conversely, a rising tax base can let rates fall while revenues still grow, which is why a higher bill does not always mean a higher rate. Reading the levy breakdown on your bill tells you which story applies to you.</p>
+<p>Reassessments are the other common cause of bill shock. When a jurisdiction revalues all properties, homes that appreciated faster than average see larger increases, even if the overall rate falls. Some jurisdictions cap annual assessment increases for existing owners, which softens the blow but also creates growing gaps between neighbours' assessments over time. Knowing your reassessment cycle, and when the next one is due, lets you plan rather than react.</p>
+<h2>Escrow, monthly budgeting, and the mortgage connection</h2>
+<p>Most homeowners with a mortgage pay property tax through escrow: the lender collects one twelfth of the estimated annual tax with each mortgage payment, holds it, and pays the bill when due. The monthly figure from the estimator, three hundred dollars on the example above, is therefore the number to expect inside your mortgage payment, alongside principal, interest, and insurance. If the tax rises, the lender will adjust the escrow collection, sometimes with a catch-up payment, which is why mortgage payments can increase even when the interest rate is fixed.</p>
+<p>Budgeting the monthly equivalent yourself, even if you pay through escrow, keeps the tax visible and prevents the annual bill from feeling like a surprise. If you pay directly rather than through escrow, set the monthly amount aside in a separate account and pay from it when the bill arrives. Some jurisdictions offer instalment plans or discounts for early payment, both of which are worth checking: an early-payment discount is a guaranteed return, and instalments smooth the cash flow.</p>
+<h2>Appealing an assessment</h2>
+<p>If you believe your assessment is too high, you can usually appeal, and the process is more accessible than most people expect. Start by checking the assessor's record for errors: wrong square footage, wrong number of bedrooms or bathrooms, or features you do not have. Then gather comparable sales of similar homes that sold for less, ideally near your valuation date. File within the appeal window, which is often short, and be factual and organised: appeals succeed on evidence, not on general complaints about taxes being too high.</p>
+<p>Many appeals are resolved informally with the assessor's office, and formal hearings are typically straightforward for residential properties. If your appeal succeeds, the reduction usually applies to future bills and sometimes to the current one, and it compounds: a lower assessment this year is the base for next year's calculation too. Even a modest reduction is worth pursuing, because it recurs annually.</p>
+<h2>Property tax in the buying decision</h2>
+<p>Property tax is a permanent cost of ownership, and it varies enormously by location: the same priced home can carry double or triple the tax bill in a high-rate jurisdiction compared with a low-rate one. When comparing homes across county or city lines, run the estimator for each and add the monthly tax to the mortgage comparison, because a cheaper home with high taxes can cost more per month than a pricier home with low taxes. Also check for upcoming levies, reassessments, and expiring exemptions, all of which can change the bill soon after you buy.</p>
+<ul><li>Tax equals assessed value times the rate; check both inputs.</li><li>Claim every exemption you are eligible for.</li><li>Read the levy breakdown to see why a bill changed.</li><li>Budget one twelfth monthly, even if you pay through escrow.</li><li>Appeal with comparable sales and corrected records, within the window.</li></ul>
+<p>Property tax is not a mystery bill; it is a multiplication you can check. Estimate it, budget it monthly, claim your exemptions, and appeal when the assessment is wrong.</p>
+<h2>Tax sales, liens, and why you should never ignore a bill</h2><p>Ignoring a property tax bill is one of the most expensive mistakes a homeowner can make, because unpaid taxes do not simply sit there. Most jurisdictions add penalties and interest quickly, and after a period of delinquency, they can place a tax lien on the property or sell the tax debt, and in some places eventually sell the property itself at a tax sale. The timelines and consequences vary by jurisdiction, but the direction is always the same: a manageable bill becomes an unmanageable one, and the homeowner's options shrink with each missed deadline. If a bill is unaffordable, contact the tax office immediately: payment plans, hardship deferrals for seniors and low-income owners, and partial-payment options often exist, but they require you to ask before the debt escalates.</p><p>Buyers should also check for tax liens before purchase, because a lien can survive a sale and become the new owner's problem. A title search and title insurance are standard protections, and they are worth every penny for exactly this reason. Similarly, if you inherit a property, check its tax status early, before penalties accumulate. Property tax is a routine obligation, but it is backed by serious enforcement powers, and treating it with the same seriousness as a mortgage payment is simply prudent ownership.</p>
+
+  </article>
+  <section class="faq-sec" aria-label="Frequently asked questions">
+    <h2>Frequently asked questions</h2>
+<details><summary>How is property tax calculated?</summary><p>Assessed value multiplied by the tax rate. A $300,000 assessed value at 1.2% gives $3,600 per year, or about $300 per month.</p></details>
+<details><summary>Is assessed value the same as market value?</summary><p>Not always. Many jurisdictions assess at a fraction of market value, apply exemptions, or cap annual increases.</p></details>
+<details><summary>What is a homestead exemption?</summary><p>An exemption that reduces the taxable value of a primary residence. It usually requires an application and is easy to miss.</p></details>
+<details><summary>Why did my property tax bill go up?</summary><p>Either the assessed value rose, the tax rate rose through new levies, or both. The levy breakdown on your bill shows which.</p></details>
+<details><summary>How do I appeal my property assessment?</summary><p>Check the assessor's record for errors, gather comparable sales, and file within the appeal window with factual evidence.</p></details>
+<details><summary>Do I pay property tax through my mortgage?</summary><p>Usually yes, through escrow: the lender collects one twelfth monthly and pays the bill when due. Rate rises will adjust your payment.</p></details>
+  </section>
+</main>
+<section data-seo-related="1" aria-label="Related free tools" style="max-width:72rem;margin:2.5rem auto;padding:0 1.5rem"><h2 style="font-size:1.35rem;margin:0 0 1rem">Related free tools</h2><ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.65rem 1.5rem;list-style:none;padding:0;margin:0"><li style="margin:0"><a href="https://finance.fixoraa.tech/gaintax/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">GainTax</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/growthx/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">CAGR Calculator</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/hourlysalary/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">HourlySalary</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/caprate/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Cap Rate Calculator</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/hustlerate/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Side Hustle Rate Calculator</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/dockfee/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Docking Fee Calculator: Nights and Nightly Rate</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/taxifare/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Taxi Fare Estimate Calculator: Kilometres and Rate</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/feescale/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">FeeScale</a></li></ul></section>
+<footer class="fx-footer">
+  <div class="fx-container">
+    <div class="fx-brand">PropertyTax</div>
+    <p>PropertyTax turns an assessed value and a tax rate into an annual bill and a monthly budget figure, so the tax never surprises you.</p>
+    <nav aria-label="Footer">
+      <a href="https://fixoraa.tech">Home</a>
+      <a href="https://fixoraa.tech">More Tools</a>
+    </nav>
+    <p class="fx-credit">Made by <a href="https://fixoraa.tech">Fixoraa</a> &middot; Free forever, no signup.</p>
+  </div>
+</footer>
+<script>
+function calcTax(assessed, rate) {
+  var annual = Math.round(assessed * rate / 100 * 100) / 100;
+  var monthly = Math.round((annual / 12) * 100) / 100;
+  return { annual: annual, monthly: monthly };
+}
+
+function fmt(r, v) {
+  return 'Annual property tax: <b>$' + r.annual + '</b> — about <b>$' + r.monthly + ' per month</b> on an assessed value of $' + v[0] + ' at ' + v[1] + '%.';
+}
+
+if (typeof document !== 'undefined') {
+  function showHist() { try { var h = JSON.parse(localStorage.getItem('fxhist') || '[]'); var el = document.getElementById('hist'); if (el && h.length) { el.textContent = 'Recent: ' + h.slice(-3).join('  |  '); } } catch (e) {} }
+  function saveHist(s) { try { var h = JSON.parse(localStorage.getItem('fxhist') || '[]'); h.push(s); if (h.length > 5) { h.shift(); } localStorage.setItem('fxhist', JSON.stringify(h)); } catch (e) {} }
+  var btn = document.getElementById('calcBtn');
+  if (btn) { btn.onclick = function () {
+        var v=[parseFloat(document.getElementById('assessed').value) || 0, parseFloat(document.getElementById('rate').value) || 0]; var bad=false; if(!(v[0] > 0)){bad=true;}; if(!(v[1] > 0)){bad=true;} if(bad){document.getElementById('res').textContent='Please enter a positive number in every field, then try again.'; return;}
+        var r = calcTax.apply(null, v);
+        var out = fmt(r, v);
+        document.getElementById('res').innerHTML = out;
+        saveHist(out.replace(/<[^>]*>/g, '').slice(0, 80));
+        showHist();
+  }; }
+  var cp = document.getElementById('copyBtn');
+  if (cp) { cp.onclick = function () { try { if (navigator.clipboard) { navigator.clipboard.writeText(document.getElementById('res').textContent || ''); } } catch (e) {} }; }
+  var ps = document.querySelectorAll('[data-preset]');
+  for (var i = 0; i < ps.length; i++) { (function (b) { b.onclick = function () { var v2 = b.getAttribute('data-preset'); var parts = v2.split(','); for (var j = 0; j < parts.length; j++) { var kv = parts[j].split(':'); var inp = document.getElementById(kv[0]); if (inp) { inp.value = kv[1]; } } if (btn) { btn.click(); } }; })(ps[i]); }
+  showHist();
+}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="preconnect" href="https://www.highrevenueformat.com">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Textbook Cost Planner: Semester and Degree Book Costs</title>
+<meta name="description" content="Estimate what textbooks cost per semester and across your degree, and how much buying used or renting can save.">
+<link rel="canonical" href="https://finance.fixoraa.tech/textbookcost/">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Textbook Cost Planner: Semester and Degree Book Costs">
+<meta property="og:description" content="Estimate what textbooks cost per semester and across your degree, and how much buying used or renting can save.">
+<meta property="og:url" content="https://finance.fixoraa.tech/textbookcost/">
+<meta property="og:type" content="website">
+<script defer src="https://t.fixoraa.tech/track.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700;800&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "TextbookCost",
+      "url": "https://finance.fixoraa.tech/textbookcost/",
+      "applicationCategory": "Education",
+      "operatingSystem": "Web",
+      "description": "Estimate what textbooks cost per semester and across your degree, and how much buying used or renting can save.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much do textbooks cost per semester?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Typically a few hundred dollars. Five books at $80 each cost $400 per semester, but science and professional courses can cost much more."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is buying used textbooks worth it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually yes. Used books typically save 30 to 50 percent compared with new, as long as the edition is correct and no access code is required."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I rent or buy textbooks?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Rent books you need for one term only; buy used books you will keep for later courses or reference. Compare both prices first."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is an access code and why does it matter?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A single-use code for a homework or lab platform, often bundled with a book. It cannot be resold, so check whether it is required before buying used."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are open educational resources?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Freely licensed textbooks and materials, often peer-reviewed, that replace commercial books at no cost. Ask if your course offers an OER option."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use an older edition of a textbook?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Often yes, but ask your professor first. Content changes are usually small, but page numbers and problems may differ."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+
+:root{
+  --bg:#FEFCE8; --surface:#FFFFFF; --accent:#854D0E; --accent-ink:#FFFFFF;
+  --ink:#2B2210; --muted:#5A4630; --line:#E7DDC0;
+  --display:'Barlow',serif; --body:'Karla',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+.fx-container{max-width:72rem;margin:0 auto;padding-left:1rem;padding-right:1rem}
+@media(min-width:640px){.fx-container{padding-left:1.5rem;padding-right:1.5rem}}
+/* ad utilities (for the verbatim ad snippets) */
+.no-print{}
+.mx-auto{margin-left:auto;margin-right:auto}.max-w-6xl{max-width:72rem}
+.px-4{padding-left:1rem;padding-right:1rem}.pt-4{padding-top:1rem}.pb-4{padding-bottom:1rem}
+@media(min-width:640px){.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:scale-100{transform:scale(1)}}
+.text-center{text-align:center}.block{display:block}
+.text-\[10px\]{font-size:10px}.tracking-\[0\.18em\]{letter-spacing:.18em}.uppercase{text-transform:uppercase}
+.text-slate-400{color:#94a3b8}.mb-1\.5{margin-bottom:.375rem}
+.flex{display:flex}.justify-center{justify-content:center}.overflow-hidden{overflow:hidden}
+.origin-top{transform-origin:top}.scale-\[0\.44\]{transform:scale(.44)}.shrink-0{flex-shrink:0}
+/* header */
+.fx-header{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.fx-header-in{display:flex;align-items:center;gap:.9rem;padding:.8rem 0;flex-wrap:wrap}
+.fx-logo{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--ink)}
+.fx-logo-tile{width:44px;height:44px;border-radius:14px;background:var(--accent);color:var(--accent-ink);
+  display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;flex-shrink:0;
+  box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.fx-brand{font-family:var(--display);font-size:1.45rem;font-weight:700;letter-spacing:-.01em;line-height:1.1}
+.fx-nav{margin-left:auto;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.fx-btn{display:inline-block;padding:.55rem 1.1rem;border-radius:999px;text-decoration:none;font-weight:600;font-size:.92rem;
+  border:2px solid var(--accent);color:var(--accent);background:transparent;transition:all .18s ease;min-height:44px;line-height:1.5}
+.fx-btn:hover{background:var(--accent);color:var(--accent-ink)}
+.fx-btn.solid{background:var(--accent);color:var(--accent-ink)}
+.fx-btn.solid:hover{filter:brightness(.94)}
+.fx-badge{display:inline-flex;align-items:center;gap:.35rem;font-size:.78rem;font-weight:700;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--accent);border:1.5px dashed var(--accent);border-radius:999px;padding:.3rem .8rem;white-space:nowrap}
+/* tool section */
+.tool-sec{padding:2.2rem 0 1rem}
+/* article */
+.article-sec{padding:2.5rem 0;max-width:46rem;margin:0 auto}
+.article-sec h2{font-family:var(--display);font-size:1.55rem;margin:2rem 0 .8rem;line-height:1.25;letter-spacing:-.01em}
+.article-sec h3{font-size:1.15rem;margin:1.5rem 0 .6rem}
+.article-sec p,.article-sec li{margin-bottom:.85rem;color:var(--ink)}
+.article-sec ul,.article-sec ol{padding-left:1.4rem;margin-bottom:1rem}
+.article-sec table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.95rem}
+.article-sec th,.article-sec td{border:1px solid var(--line);padding:.55rem .7rem;text-align:left}
+.article-sec th{background:var(--surface);font-weight:700}
+/* faq */
+.faq-sec{padding:1rem 0 3rem;max-width:46rem;margin:0 auto}
+.faq-sec h2{font-family:var(--display);font-size:1.55rem;margin-bottom:1.2rem}
+.faq-sec details{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:.7rem;overflow:hidden}
+.faq-sec summary{padding:1rem 1.2rem;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:44px}
+.faq-sec summary::-webkit-details-marker{display:none}
+.faq-sec summary::after{content:'+';font-size:1.4rem;color:var(--accent);flex-shrink:0}
+.faq-sec details[open] summary::after{content:'\2013'}
+.faq-sec details p{padding:0 1.2rem 1.1rem;color:var(--muted)}
+/* footer */
+.fx-footer{background:var(--surface);border-top:1px solid var(--line);padding:2.2rem 0;margin-top:1rem}
+.fx-footer .fx-brand{font-size:1.2rem}
+.fx-footer p{color:var(--muted);font-size:.95rem;max-width:44rem;margin:.5rem 0}
+.fx-footer nav{display:flex;gap:1.2rem;margin:1rem 0;flex-wrap:wrap}
+.fx-footer nav a{color:var(--accent);font-weight:600;text-decoration:none}
+.fx-footer nav a:hover{text-decoration:underline}
+.fx-credit{font-size:.9rem;color:var(--muted)}
+.fx-credit a{color:var(--accent);font-weight:700;text-decoration:none}
+@media(max-width:640px){.fx-brand{font-size:1.2rem}.tool-sec{padding:1.4rem 0 .6rem}}
+@media print{.no-print{display:none!important}}
+
+
+.tool-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:1.5rem;box-shadow:0 10px 28px rgba(0,0,0,.07)}
+.tool-card h1{font-family:var(--display);font-size:1.75rem;line-height:1.2;margin-bottom:.45rem}
+.tool-card .sub{color:var(--muted);margin-bottom:1.1rem}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:.85rem;margin-bottom:.85rem}
+.fld label{display:block;font-weight:600;margin-bottom:.3rem}
+.fld input,.fld select{width:100%;padding:.65rem .8rem;border:1.5px solid var(--line);border-radius:12px;font-size:1rem;background:var(--surface);color:var(--ink);min-height:44px}
+.presets{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.presets button{padding:.5rem 1rem;border-radius:999px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);font-weight:600;cursor:pointer;min-height:40px}
+.btn{background:var(--accent);color:var(--accent-ink);border:none;border-radius:999px;padding:.85rem 1.7rem;font-size:1rem;font-weight:700;cursor:pointer;min-height:48px}
+.btn2{background:transparent;color:var(--accent);border:1.5px solid var(--accent);border-radius:999px;padding:.6rem 1.2rem;font-weight:600;cursor:pointer;min-height:44px}
+.result{margin-top:1.1rem;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:1rem;font-size:1.05rem}
+.result b{font-size:1.25rem}
+.hist{margin-top:.8rem;color:var(--muted);font-size:.9rem}
+@media (max-width:640px){.row{grid-template-columns:1fr}.tool-card{padding:1rem}.tool-card h1{font-size:1.4rem}}
+
+</style>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Textbook Cost Planner: Semester and Degree Book Costs">
+<meta name="twitter:description" content="Estimate what textbooks cost per semester and across your degree, and how much buying used or renting can save.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fixoraa", "item": "https://fixoraa.tech/"}, {"@type": "ListItem", "position": 2, "name": "Finance tools", "item": "https://finance.fixoraa.tech/"}, {"@type": "ListItem", "position": 3, "name": "Textbook Cost Planner: Semester and Degree Book Costs", "item": "https://finance.fixoraa.tech/textbookcost/"}]}</script>
+<meta property="og:image" content="https://finance.fixoraa.tech/og.png"><meta name="twitter:image" content="https://finance.fixoraa.tech/og.png">
+</head>
+<body>
+<header class="fx-header">
+  <div class="fx-container fx-header-in">
+    <a class="fx-logo" href="https://fixoraa.tech" aria-label="TextbookCost home">
+      <span class="fx-logo-tile" aria-hidden="true">📖</span>
+      <span class="fx-brand">TextbookCost</span>
+    </a>
+    <nav class="fx-nav" aria-label="Site">
+      <a class="fx-btn" href="https://fixoraa.tech">Home</a>
+      <a class="fx-btn solid" href="https://fixoraa.tech">More Tools</a>
+      <span class="fx-badge" aria-label="Free forever">&#8734; Unlimited Free Usage</span>
+    </nav>
+  </div>
+</header>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 pt-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:728px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.44] sm:scale-100 shrink-0">
+        <script>
+          atOptions = { 'key' : '4e68ac77881c17fe128a46565d9a4e8c', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+        </script>
+        <script src="https://www.highrevenueformat.com/4e68ac77881c17fe128a46565d9a4e8c/invoke.js"></script>
+      </div>
+    </div>
+  </div>
+</div>
+<main class="fx-container">
+  <section class="tool-sec tpl-textbookcost-card" aria-label="TextbookCost tool">
+<div class="tool-card"><h1>Textbook Cost Planner</h1><p class="sub">Enter the number of books, the average price, and the number of semesters to see your textbook costs.</p>
+<div class="presets"><button type="button" data-preset="books:5,price:80,semesters:2">5 books at $80, 2 semesters</button><button type="button" data-preset="books:4,price:120,semesters:1">4 books at $120, 1 semester</button><button type="button" data-preset="books:6,price:50,semesters:4">6 books at $50, 4 semesters</button></div>
+<div class="row"><div class="fld"><label for="books">Books per semester</label><input id="books" type="number" value="5" min="1" max="20" step="1"></div>
+<div class="fld"><label for="price">Average price per book ($)</label><input id="price" type="number" value="80" min="1" max="500" step="1"></div></div>
+<div class="row"><div class="fld"><label for="semesters">Number of semesters</label><input id="semesters" type="number" value="2" min="1" max="12" step="1"></div>
+<div class="fld"><label>&nbsp;</label><button class="btn" id="calcBtn" type="button">Estimate my costs</button></div></div>
+<div class="result" id="res" aria-live="polite">Enter books, price, and semesters to see your textbook costs.</div>
+<p><button class="btn2" id="copyBtn" type="button">Copy result</button></p><p class="hist" id="hist"></p></div>
+  </section>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 py-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:468px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.72] sm:scale-100 shrink-0">
+<script>
+  atOptions = {
+    'key' : 'a16c0fcd26ca339248720236d7830743',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/a16c0fcd26ca339248720236d7830743"></script>
+      </div>
+    </div>
+  </div>
+</div>
+  <article class="article-sec" aria-label="Guide">
+<h2>The hidden cost of course materials</h2>
+<p>Tuition dominates the conversation about college costs, but textbooks and course materials are a significant second bill, often hundreds of dollars per semester and thousands across a degree. Five books at $80 each cost $400 in one semester and $800 across two semesters, and science, law, and medical courses can cost far more, with single books exceeding $200. The calculator on this page estimates that total from books per semester, average price, and number of semesters, and it also estimates the saving from buying used, about forty percent in the model, which is a realistic planning figure. Seeing the multi-semester total, rather than a single semester's bill, is what makes students plan for books instead of being surprised by them each term.</p>
+<p>Textbook costs also affect academic choices in ways that deserve attention. Students who cannot afford required books sometimes delay buying them, share copies, rely on library reserves, or go without, and each workaround carries a cost in learning and stress. Surveys consistently find that textbook costs cause some students to avoid certain courses, take fewer credits, or earn lower grades, which is a serious equity issue. Understanding the total cost early allows students to budget, seek aid, and choose cheaper formats before the term starts, rather than improvising after classes have begun. A textbook plan is therefore not just budgeting; it is academic planning.</p>
+<h2>Why textbooks cost so much</h2>
+<p>Textbook prices reflect a market with unusual features. Publishers revise editions frequently, which limits the used market and forces new purchases. Bundles with access codes for homework platforms tie the book to a single student, making resale impossible. Professors choose the books, but students pay for them, so price sensitivity is weak at the point of choice. Production costs, royalties, and the small, specialised nature of many academic markets also contribute, but the edition cycle and access codes are the factors students feel most directly. New editions often change little from the previous one, yet they reset the used market and raise the price for the next cohort.</p>
+<p>Open educational resources, or OER, are a growing alternative. These are freely licensed textbooks and materials, often peer-reviewed and available digitally, that can replace commercial books at no cost to students. Many institutions now mark OER courses in the catalogue, and some departments have adopted OER for large introductory courses, saving students millions collectively. If your course offers an OER option, use it; the quality is often comparable, and the saving is immediate. Asking a professor whether an older edition, a library copy, or an OER alternative is acceptable is a reasonable question, and many professors welcome it, because they are often unaware of the price students face.</p>
+<h2>Buying used, renting, and sharing</h2>
+<p>Buying used is the classic saving strategy, and it typically saves thirty to fifty percent compared with new, depending on condition and edition. Used books are available from campus bookshops, online marketplaces, student groups, and previous students in the same course. The risks are modest: check the edition, check for missing pages or access codes, and buy early, because the best used copies sell first. Selling books back at the end of term recovers part of the cost, though buyback prices are often low, so treat resale as a bonus rather than a plan. Keeping books for future courses in the same subject can also be worthwhile, especially for core texts you will reference again.</p>
+<p>Renting suits books you need for one term and will not keep. Rental prices are often forty to sixty percent of the new price, and the book is returned at term end, which avoids resale hassle. Digital rentals and ebooks are cheaper still, sometimes half the print price, and they offer search, highlighting, and portability, though some students prefer print for deep reading and annotation. Library reserves, short-term loans, and interlibrary loans provide free access for chapters or for a few weeks, which can bridge the gap while a purchased copy arrives. Combining strategies, renting one book, buying used another, and using the library for a third, usually beats a single strategy for all books.</p>
+<h2>Access codes and digital bundles</h2>
+<p>Access codes deserve special attention because they change the economics completely. A book bundled with a homework or lab platform code cannot be resold, because the code is single-use, and the bundle price is often close to the new book price even when the book itself is cheap. Before buying used, check whether the course requires an access code, and whether the code can be bought separately, which is sometimes cheaper than the bundle. Some courses require the platform but not the printed book, in which case a code-only purchase is the cheapest compliant option. Ask the professor or the department what is actually required, because the bookshop bundle is not always the only way to meet the requirement.</p>
+<p>Digital subscriptions and inclusive access programmes are newer models. Inclusive access charges a fee, often lower than the new book price, and provides digital materials on the first day of class, with an opt-out for students who prefer another format. These programmes help students who would otherwise delay buying books, but they are not always the cheapest option, and students should compare the fee with used, rental, and OER alternatives before accepting it by default. The opt-out deadline matters: missing it can lock you into a fee you did not need. As with bundles, the question to ask is what is required, what it costs in each format, and whether a cheaper format meets the same requirement.</p>
+<h2>Budgeting across a degree</h2>
+<p>Textbook costs vary by semester, because course loads and subjects change. A semester with four heavy science courses may cost twice as much as a semester with humanities courses that use cheaper paperbacks or OER. Budgeting should therefore use a per-semester average with a contingency, rather than assuming every semester costs the same. The calculator's multi-semester total helps: enter your typical books and price, multiply across semesters, and set aside a textbook fund at the start of each term. Some students add a small amount each month to a book fund, so the start-of-term bill is less of a shock. Financial aid sometimes includes a book allowance, so check whether your aid package covers materials or only tuition.</p>
+<p>Timing purchases also saves money. Buying early gives the best used and rental selection, while waiting for the first class to confirm which books are truly required avoids buying books that are listed but never used. A practical compromise is to buy or rent the clearly required core text before term, and wait until after the first class for supplementary texts. Attending the first class, checking the syllabus, and asking the professor which books are essential versus recommended can save a hundred dollars in a single conversation. Recommended books are often available in the library and need not be purchased at all.</p>
+<h2>Keeping books, selling books, and sustainability</h2>
+<p>Deciding which books to keep is part of the cost calculation. Core texts in your major, reference books you will use in later courses or in work, and books you annotated heavily are worth keeping, because replacing them later costs more than the resale value. Books for one-off electives, outdated editions, and books you never opened are better sold, donated, or recycled. Selling promptly at term end, when demand from the next cohort is highest, usually gives the best price, while holding a book for a year often means a new edition has reduced its value. Student marketplaces, campus buyback, and online sellers all work; compare a few before accepting the first offer.</p>
+<p>Sustainability is a bonus of the used and rental market. Reusing a book avoids printing another copy, and digital formats avoid paper entirely, though they carry their own energy costs. Donating unwanted books to libraries, student societies, or charity shops extends their life and helps other students. The cheapest book is often the one already in circulation, and the most sustainable choice is often the same book. Students who buy used, rent, and resell are not only saving money; they are participating in a circular economy that makes education more affordable for everyone.</p>
+<table><tr><th>Books per semester</th><th>Average price</th><th>Per semester</th><th>Across 2 semesters</th><th>Used saving (40%)</th></tr>
+<tr><td>5</td><td>$80</td><td>$400</td><td>$800</td><td>$320</td></tr>
+<tr><td>4</td><td>$120</td><td>$480</td><td>$480 (1 semester)</td><td>$192</td></tr>
+<tr><td>6</td><td>$50</td><td>$300</td><td>$1,200 (4 semesters)</td><td>$480</td></tr></table>
+<ul><li>Check whether an access code is really required before buying used.</li><li>Buy core texts early; wait until after the first class for supplementary texts.</li><li>Compare new, used, rental, digital, and OER prices for every book.</li><li>Ask professors about older editions and library copies.</li><li>Set aside a textbook fund each term instead of facing the bill unprepared.</li></ul>
+<p>Enter your books, price, and semesters above, and turn a surprise bill into a planned cost. Textbooks are part of the price of learning, but with a plan, they need not be the part that hurts most.</p>
+  </article>
+  <section class="faq-sec" aria-label="Frequently asked questions">
+    <h2>Frequently asked questions</h2>
+<details><summary>How much do textbooks cost per semester?</summary><p>Typically a few hundred dollars. Five books at $80 each cost $400 per semester, but science and professional courses can cost much more.</p></details>
+<details><summary>Is buying used textbooks worth it?</summary><p>Usually yes. Used books typically save 30 to 50 percent compared with new, as long as the edition is correct and no access code is required.</p></details>
+<details><summary>Should I rent or buy textbooks?</summary><p>Rent books you need for one term only; buy used books you will keep for later courses or reference. Compare both prices first.</p></details>
+<details><summary>What is an access code and why does it matter?</summary><p>A single-use code for a homework or lab platform, often bundled with a book. It cannot be resold, so check whether it is required before buying used.</p></details>
+<details><summary>What are open educational resources?</summary><p>Freely licensed textbooks and materials, often peer-reviewed, that replace commercial books at no cost. Ask if your course offers an OER option.</p></details>
+<details><summary>Can I use an older edition of a textbook?</summary><p>Often yes, but ask your professor first. Content changes are usually small, but page numbers and problems may differ.</p></details>
+  </section>
+</main>
+<section data-seo-related="1" aria-label="Related free tools" style="max-width:72rem;margin:2.5rem auto;padding:0 1.5rem"><h2 style="font-size:1.35rem;margin:0 0 1rem">Related free tools</h2><ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.65rem 1.5rem;list-style:none;padding:0;margin:0"><li style="margin:0"><a href="https://finance.fixoraa.tech/debtpayoff/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Debt Payoff Planner: Months to Debt</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/schoolkit/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">School Supplies Cost Planner: Items, Price Each, and Packs Needed</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/delaycost/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">DelayCost</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/edufund/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">EduFund</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/marginmark/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">MarginMark</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/goldloan/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">GoldLoan</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/meetingcost/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Meeting Cost Calculator</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/cardpayoff/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Credit Card Payoff Calculator: Time and Total Cost to Clear Your Card</a></li></ul></section>
+<footer class="fx-footer">
+  <div class="fx-container">
+    <div class="fx-brand">TextbookCost</div>
+    <p>TextbookCost estimates textbook spending per semester and across a degree, plus used-book savings.</p>
+    <nav aria-label="Footer">
+      <a href="https://fixoraa.tech">Home</a>
+      <a href="https://fixoraa.tech">More Tools</a>
+    </nav>
+    <p class="fx-credit">Made by <a href="https://fixoraa.tech">Fixoraa</a> &middot; Free forever, no signup.</p>
+  </div>
+</footer>
+<script>
+function calcText(books, price, semesters) {
+  var perSemester = books * price;
+  var total = perSemester * semesters;
+  var saved = Math.round(total * 0.4);
+  return { perSemester: perSemester, total: total, saved: saved };
+}
+
+if (typeof document !== 'undefined') {
+  function showHist() { try { var h = JSON.parse(localStorage.getItem('fxhist') || '[]'); var el = document.getElementById('hist'); if (el && h.length) { el.textContent = 'Recent: ' + h.slice(-3).join('  |  '); } } catch (e) {} }
+  function saveHist(s) { try { var h = JSON.parse(localStorage.getItem('fxhist') || '[]'); h.push(s); if (h.length > 5) { h.shift(); } localStorage.setItem('fxhist', JSON.stringify(h)); } catch (e) {} }
+  var btn = document.getElementById('calcBtn');
+  if (btn) { btn.onclick = function () {
+var books = parseFloat(document.getElementById('books').value) || 0;
+var price = parseFloat(document.getElementById('price').value) || 0;
+var semesters = parseFloat(document.getElementById('semesters').value) || 0;
+var bad = false; var vals = [books, price, semesters]; for (var k = 0; k < vals.length; k++) { if (!(vals[k] > 0)) { bad = true; } }
+        if (bad) { document.getElementById('res').textContent = 'Please enter a positive number in every field, then try again.'; return; }
+        var r = calcText(books, price, semesters);
+        var out = '<b>$' + r.perSemester + ' per semester</b>, $' + r.total + ' across ' + semesters + ' semesters. Buying used could save about $' + r.saved + '.';
+        document.getElementById('res').innerHTML = out;
+        saveHist(out.replace(/<[^>]*>/g, '').slice(0, 80));
+        showHist();
+  }; }
+  var cp = document.getElementById('copyBtn');
+  if (cp) { cp.onclick = function () { try { if (navigator.clipboard) { navigator.clipboard.writeText(document.getElementById('res').textContent || ''); } } catch (e) {} }; }
+  var ps = document.querySelectorAll('[data-preset]');
+  for (var i = 0; i < ps.length; i++) { (function (b) { b.onclick = function () { var v = b.getAttribute('data-preset'); var parts = v.split(','); for (var j = 0; j < parts.length; j++) { var kv = parts[j].split(':'); var inp = document.getElementById(kv[0]); if (inp) { inp.value = kv[1]; } } if (btn) { btn.click(); } }; })(ps[i]); }
+  showHist();
+}
+
+</script>
+</body>
+</html>

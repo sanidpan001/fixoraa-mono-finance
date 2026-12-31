@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NPS Calculator India — Corpus &amp; Monthly Pension Free</title>
+<meta name="description" content="Estimate your NPS corpus, 60% lumpsum and monthly pension in India. Enter age, monthly contribution and return to see year-by-year growth free.">
+<link rel="canonical" href="https://finance.fixoraa.tech/npscalculator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="NPS Calculator India — Corpus &amp; Monthly Pension Free">
+<meta property="og:description" content="Estimate your NPS corpus, 60% lumpsum and monthly pension in India. Enter age, monthly contribution and return to see year-by-year growth free.">
+<meta property="og:url" content="https://finance.fixoraa.tech/npscalculator/">
+<meta property="og:image" content="https://www.fixoraa.tech/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NPS Calculator India — Corpus &amp; Monthly Pension Free">
+<meta name="twitter:description" content="Estimate your NPS corpus, 60% lumpsum and monthly pension in India. Enter age, monthly contribution and return to see year-by-year growth free.">
+<meta name="twitter:image" content="https://www.fixoraa.tech/og-image.png">
+<script defer src="https://t.fixoraa.tech/track.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "NpsPath", "url": "https://finance.fixoraa.tech/npscalculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "description": "Free NPS calculator for India estimating corpus, lumpsum, annuity and monthly pension."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fixoraa", "item": "https://fixoraa.tech"}, {"@type": "ListItem", "position": 2, "name": "Finance", "item": "https://finance.fixoraa.tech/"}, {"@type": "ListItem", "position": 3, "name": "NpsPath", "item": "https://finance.fixoraa.tech/npscalculator/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is NPS and how does this calculator estimate my corpus?", "acceptedAnswer": {"@type": "Answer", "text": "The National Pension System (NPS) is a market-linked retirement scheme regulated in India. This calculator takes your current age, retirement age, monthly contribution and an assumed annual return, then compounds monthly contributions to estimate the corpus at retirement. It is an estimate based on your assumptions, not a promise of returns."}}, {"@type": "Question", "name": "How much of my NPS corpus can I withdraw as lumpsum at 60?", "acceptedAnswer": {"@type": "Answer", "text": "Under the commonly cited exit rules at age 60, up to 60% of the corpus can be withdrawn as a lumpsum and at least 40% must be used to buy an annuity that pays a monthly pension. Rules can change and small-corpus exceptions exist, so confirm the current rules on the official NPS / PFRDA sources before you exit."}}, {"@type": "Question", "name": "What monthly pension will I get from the annuity part?", "acceptedAnswer": {"@type": "Answer", "text": "Your pension depends on how much corpus you put into the annuity and the annuity rate the insurer offers at purchase, which varies by annuity type, age and provider. This page lets you enter an assumed annuity rate, for example 7% a year, and divides the yearly payout by 12 to show an estimated monthly pension."}}, {"@type": "Question", "name": "What return should I assume for NPS?", "acceptedAnswer": {"@type": "Answer", "text": "NPS returns are market-linked and depend on your asset allocation across equity, corporate bonds and government securities, so no return is guaranteed. Many people test scenarios between 8% and 12% a year for a balanced-to-equity-heavy allocation, then also check a lower number to see a cautious outcome. Try both on this page with the slider."}}, {"@type": "Question", "name": "Is ₹5,000 a month enough for retirement in NPS?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on your age and target. Starting at 30 and investing ₹5,000 a month until 60 at an assumed 10% return gives an estimated corpus of about ₹1.13 crore, of which ₹18 lakh is your own contribution. Starting later or wanting a larger pension means contributing more; use the presets and year-by-year table to compare."}}, {"@type": "Question", "name": "Does this calculator include tax benefits or charges?", "acceptedAnswer": {"@type": "Answer", "text": "No. It estimates corpus, lumpsum, annuity and pension from contributions and assumed returns only. It does not add tax deductions, account charges, fund management fees or inflation. Treat the result as a planning estimate and check current tax and charge rules separately."}}]}</script>
+<style>
+*{box-sizing:border-box;min-width:0}html,body{margin:0;padding:0;overflow-x:hidden}
+body{background:#EDF1F7;color:#16233B;font-family:Arial,Helvetica,sans-serif;line-height:1.6}
+h1,h2,h3,p,span,a,summary,li{overflow-wrap:anywhere}img,svg{max-width:100%}input,select,button{max-width:100%}
+.no-print{margin:0 auto;max-width:72rem;padding:1rem}.no-print .mx-auto{margin:0 auto;text-align:center}
+.no-print span{display:block;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#5B6B84;margin-bottom:6px}
+.no-print .flex{display:flex;justify-content:center;overflow:hidden}
+@media(max-width:640px){.no-print .origin-top{transform:scale(.44);transform-origin:top center;height:44px}}
+.layout{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+@media(max-width:760px){.layout{grid-template-columns:1fr}}
+.sidebar{background:#0F2040;color:#EAF0FB;padding:22px 18px}
+.brand{display:flex;align-items:center;gap:10px;font-size:24px;font-weight:bold;color:#fff}
+.logo{width:40px;height:40px;border-radius:10px;background:#2563EB;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;flex:none}
+.sidebar nav{margin-top:22px;display:flex;flex-direction:column;gap:8px}
+.sidebar nav a{color:#EAF0FB;text-decoration:none;border:1px solid #33507F;border-radius:9px;padding:9px 12px}
+.badge{display:inline-block;background:#F59E0B;color:#1A1200;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:bold;margin-top:16px}
+.side-note{font-size:13px;color:#C7D5EE;margin-top:16px}
+.content{padding:6px 22px 10px;max-width:1060px;width:100%;margin:0 auto}
+h1{font-size:clamp(26px,4.5vw,38px);line-height:1.2;margin:16px 0 6px;color:#0F2040}
+.lede{font-size:17px;color:#33465F;max-width:760px}
+.panel{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+@media(max-width:820px){.panel{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid #D7E0EE;border-radius:14px;padding:20px;box-shadow:0 2px 10px rgba(15,32,64,.06)}
+.card h2{margin-top:0;font-size:19px;color:#0F2040}
+.field{margin-bottom:14px}label{font-size:14px;font-weight:bold;color:#24344E;display:block;margin-bottom:5px}
+input[type=number]{width:100%;padding:10px;border:1px solid #A9BCD6;border-radius:8px;font-size:15px;color:#16233B}
+input[type=range]{width:100%}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
+.presets button{border:1px solid #2563EB;color:#1D4ED8;background:#EFF5FF;border-radius:999px;padding:7px 14px;cursor:pointer;font-weight:bold}
+.result-card{background:#0F2040;color:#EAF0FB;border-radius:14px;padding:20px}
+.result-card h2{color:#fff;margin-top:0;font-size:19px}
+.big{font-size:clamp(28px,4vw,38px);font-weight:bold;color:#fff;line-height:1.15}
+.big-sub{color:#C7D5EE;font-size:14px;margin-bottom:14px}
+.rows{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:480px){.rows{grid-template-columns:1fr}}
+.stat{background:#1A3260;border-radius:10px;padding:12px}
+.stat .k{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#C7D5EE}
+.stat .v{font-size:20px;font-weight:bold;color:#fff}
+.btn-primary{background:#1D4ED8;color:#fff;border:0;border-radius:10px;padding:12px 20px;font-size:15px;font-weight:bold;cursor:pointer;margin-top:16px}
+.note{font-size:13px;color:#44597A}
+.result-card .note{color:#C7D5EE}
+.chart-card{margin-top:18px}
+.table-wrap{overflow:auto;max-height:340px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border:1px solid #D7E0EE;padding:7px 9px;text-align:right}th{background:#EFF5FF;color:#0F2040}
+th:first-child,td:first-child{text-align:left}
+article{max-width:1060px;margin:0 auto;padding:10px 22px 26px;font-size:16.5px}
+article h2{font-size:26px;color:#0F2040;margin-top:34px}
+article h3{font-size:19px;color:#0F2040;margin-top:22px}
+.toc{background:#fff;border:1px solid #D7E0EE;border-radius:12px;padding:6px 22px;font-size:15px}
+.toc a{color:#1D4ED8}
+article .table-wrap{max-height:none;overflow-x:auto}
+.faq,.related{max-width:1060px;margin:0 auto;padding:0 22px 20px}
+.faq details{background:#fff;border:1px solid #D7E0EE;border-radius:10px;padding:12px 16px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:bold;color:#0F2040}
+.related a{color:#1D4ED8}
+.site-footer{background:#0F2040;color:#EAF0FB;text-align:center;padding:26px 16px 36px;margin-top:10px}
+.site-footer a{color:#FBBF24}.foot-brand{font-size:22px;font-weight:bold;color:#fff}
+.updated{font-size:13px;color:#5B6B84}
+.disclaimer{background:#FFF7E0;border:1px solid #E5C15C;color:#5C4700;border-radius:10px;padding:12px 16px;font-size:14px;margin-top:16px}
+</style>
+</head><body>
+<div class="layout">
+<aside class="sidebar">
+<div class="brand"><span class="logo" aria-hidden="true">₹</span><span>NpsPath</span></div>
+<nav><a href="https://fixoraa.tech">Home</a><a href="https://fixoraa.tech">More Tools</a></nav>
+<span class="badge">Unlimited Free Usage</span>
+<p class="side-note">Free NPS retirement estimator for India. No signup, no paywall — enter your numbers and see the corpus, lumpsum and pension instantly.</p>
+</aside>
+<div>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 pt-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:728px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.44] sm:scale-100 shrink-0">
+        <script>
+          atOptions = { 'key' : '4e68ac77881c17fe128a46565d9a4e8c', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+        </script>
+        <script src="https://www.highrevenueformat.com/4e68ac77881c17fe128a46565d9a4e8c/invoke.js"></script>
+      </div>
+    </div>
+  </div>
+</div>
+<main class="content">
+<h1>NPS Calculator India — Corpus, Lumpsum &amp; Pension</h1>
+<p class="lede">Estimate what your National Pension System account could grow to by retirement, how much you may take as a lumpsum, and what monthly pension the annuity part could pay. Change any number and the result updates instantly.</p>
+<section class="panel" aria-label="NPS calculator">
+<div class="card">
+<h2>Your details</h2>
+<div class="field"><label for="age">Current age</label><input type="number" id="age" min="18" max="70" value="30"></div>
+<div class="field"><label for="retire">Retirement age</label><input type="number" id="retire" min="40" max="75" value="60"></div>
+<div class="field"><label for="monthly">Monthly contribution (₹)</label><input type="number" id="monthly" min="0" step="100" value="5000"></div>
+<div class="presets" aria-label="Contribution presets">
+<button type="button" data-preset="1000">₹1,000 / month</button>
+<button type="button" data-preset="5000">₹5,000 / month</button>
+<button type="button" data-preset="10000">₹10,000 / month</button>
+</div>
+<div class="field"><label for="ret">Expected return per year: <span id="retOut">10.0%</span></label>
+<input type="range" id="ret" min="4" max="14" step="0.5" value="10">
+<p class="note">Assumption only — NPS is market-linked and returns are not guaranteed.</p></div>
+<div class="field"><label for="annuityPct">Annuity purchase at exit (%)</label><input type="number" id="annuityPct" min="40" max="100" value="40">
+<p class="note">Minimum 40% annuity at normal exit is the commonly cited rule; the rest, up to 60%, is the lumpsum. Confirm current rules before exit.</p></div>
+<div class="field"><label for="annuityRate">Assumed annuity rate per year (%)</label><input type="number" id="annuityRate" min="0" max="15" step="0.1" value="7">
+<p class="note">Illustrative assumption — actual annuity rates are set by insurers at purchase and are not claimed here as current rates.</p></div>
+</div>
+<div class="result-card" aria-live="polite">
+<h2>Estimated result</h2>
+<div class="big" id="corpus">₹0</div>
+<p class="big-sub" id="corpusSub"></p>
+<div class="rows">
+<div class="stat"><div class="k">Total invested</div><div class="v" id="invested">₹0</div></div>
+<div class="stat"><div class="k">Estimated growth</div><div class="v" id="growth">₹0</div></div>
+<div class="stat"><div class="k" id="lumpsumK">Lumpsum (60% at exit)</div><div class="v" id="lumpsum">₹0</div></div>
+<div class="stat"><div class="k" id="annuityK">Annuity purchase (40%)</div><div class="v" id="annuityCorpus">₹0</div></div>
+<div class="stat"><div class="k">Estimated monthly pension</div><div class="v" id="pension">₹0 / month</div></div>
+</div>
+<button class="btn-primary" id="copyBtn" type="button">Copy summary</button>
+<p><textarea id="copyOut" rows="4" style="width:100%" hidden readonly aria-label="Summary text"></textarea></p>
+<p class="note">Assumption stated plainly: contributions are made at the end of each month (ordinary annuity) and compounded monthly at your chosen yearly return divided by 12.</p>
+</div>
+</section>
+<section class="card chart-card">
+<h2>Year-by-year growth</h2>
+<div id="chart"></div>
+<div class="table-wrap"><table>
+<thead><tr><th>Age</th><th>Total invested</th><th>Estimated value</th><th>Growth</th></tr></thead>
+<tbody id="yearBody"></tbody>
+</table></div>
+</section>
+<div class="disclaimer"><strong>Estimate only:</strong> NPS is market-linked, so the corpus and pension shown here are estimates based on the return and annuity rate you enter — they are not guaranteed and are not financial advice. Exit, tax and annuity rules can change; verify current rules with official NPS / PFRDA sources.</div>
+</main>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 py-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:468px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.72] sm:scale-100 shrink-0">
+<script>
+  atOptions = {
+    'key' : 'a16c0fcd26ca339248720236d7830743',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/a16c0fcd26ca339248720236d7830743"></script>
+      </div>
+    </div>
+  </div>
+</div>
+
+<article>
+<p class="updated">Last updated: 31 December 2026 · By the NpsPath team</p>
+<nav class="toc" aria-label="Table of contents"><h2>Contents</h2><ol><li><a href="#what-the-national-pension-system-is-in-plain-words">What the National Pension System is, in plain words</a></li><li><a href="#how-to-use-this-nps-calculator">How to use this NPS calculator</a></li><li><a href="#the-formula-and-the-assumption-stated-plainly">The formula, and the assumption stated plainly</a></li><li><a href="#worked-example-1-age-30-5-000-a-month-10-percent">Worked example 1: age 30, ₹5,000 a month, 10 percent</a></li><li><a href="#worked-example-2-starting-at-25-with-just-1-000">Worked example 2: starting at 25 with just ₹1,000</a></li><li><a href="#worked-example-3-starting-at-40-with-10-000">Worked example 3: starting at 40 with ₹10,000</a></li><li><a href="#how-much-should-you-contribute-a-practical-method">How much should you contribute? A practical method</a></li><li><a href="#nps-vs-ppf-vs-sip-vs-fd-where-each-fits">NPS vs PPF vs SIP vs FD: where each fits</a></li><li><a href="#annuity-choices-at-exit-explained-before-you-need-them">Annuity choices at exit, explained before you need them</a></li><li><a href="#inflation-the-quiet-tax-on-a-level-pension">Inflation: the quiet tax on a level pension</a></li><li><a href="#tax-and-charges-what-this-page-does-not-model">Tax and charges: what this page does not model</a></li><li><a href="#common-mistakes-nps-planners-make">Common mistakes NPS planners make</a></li><li><a href="#who-should-use-nps-and-who-should-think-twice">Who should use NPS, and who should think twice</a></li><li><a href="#a-calm-checklist-for-your-nps-plan">A calm checklist for your NPS plan</a></li><li><a href="#reading-the-year-by-year-table-like-a-planner">Reading the year-by-year table like a planner</a></li><li><a href="#contribution-discipline-automation-beats-motivation">Contribution discipline: automation beats motivation</a></li><li><a href="#what-if-markets-crash-near-retirement">What if markets crash near retirement?</a></li><li><a href="#nps-for-the-self-employed-and-irregular-incomes">NPS for the self-employed and irregular incomes</a></li><li><a href="#questions-to-ask-before-increasing-your-contribution">Questions to ask before increasing your contribution</a></li><li><a href="#a-note-on-numbers-in-this-guide">A note on numbers in this guide</a></li><li><a href="#starting-this-month-concretely">Starting this month, concretely</a></li></ol></nav>
+<h2 id="what-the-national-pension-system-is-in-plain-words">What the National Pension System is, in plain words</h2>
+<p>The National Pension System, universally shortened to NPS, is India's market-linked retirement scheme, open to citizens who want to build a pension corpus over their working years. You contribute regularly into your NPS account, the money is invested across asset classes such as equity, corporate bonds and government securities according to the allocation you choose or a lifecycle default, and at retirement the accumulated corpus is split: part can be withdrawn as a lumpsum and part must buy an annuity, which is an insurance product that pays you a monthly pension for life. It is, in essence, a disciplined machine for converting small monthly amounts during your earning years into income during the years when you no longer earn.</p>
+<p>Three features define NPS and separate it from a simple investment account. First, it is market-linked: there is no guaranteed interest rate printed on a passbook, and the corpus rises and falls with the markets your allocation touches, which is why every number on this page is labelled an estimate based on an assumed return. Second, it is long-horizon by design: the account is built to run until around age 60, and early exit is restricted, which protects the retirement goal from impulse but also means money put in should be money you can genuinely leave alone. Third, the exit is structured: under the commonly cited rules at normal exit, up to 60 percent of the corpus may be taken as a lumpsum and at least 40 percent must purchase an annuity, so the scheme forces at least part of the corpus to become lifetime monthly income rather than a single spendable pile. Rules, tax treatment and small-corpus exceptions can change over a thirty-year horizon, so treat this page as a planning estimator and verify current rules with official NPS and PFRDA sources before acting.</p>
+<p>Why do people search for an NPS calculator before opening or funding an account? Because retirement is abstract until it has a number attached. A 30-year-old cannot feel the difference between contributing ₹2,000 and ₹5,000 a month, but she can feel the difference between an estimated corpus of ₹45 lakh and ₹1.13 crore, and between a pension of roughly ₹10,500 and ₹26,400 a month. The calculator's job is to make the future concrete enough to act on today, while being honest that the concrete number rests on assumptions — return, annuity rate, contribution discipline — that the future will revise. Used that way, with scenarios rather than single-point faith, it is one of the most useful five minutes in personal finance.</p>
+<h2 id="how-to-use-this-nps-calculator">How to use this NPS calculator</h2>
+<p><strong>Step 1 — enter your current age and retirement age.</strong> The default retirement age is 60, the normal NPS exit point most people plan around. The gap between the two ages is your compounding runway, and it is the most powerful input on the page: thirty years of contributions behave utterly differently from twenty, even at the same monthly amount, as the worked examples below show.</p>
+<p><strong>Step 2 — enter your monthly contribution.</strong> Use the amount you can sustain every month, not the amount you can manage in a good month. The preset buttons — ₹1,000, ₹5,000 and ₹10,000 a month — exist so you can feel the scale quickly before typing your real number. If your income rises yearly, a fixed contribution understates what you will actually do; run the calculator at today's amount and again at the amount you expect in five years, and treat the truth as lying between.</p>
+<p><strong>Step 3 — set the expected return with the slider.</strong> This is an assumption, not a forecast. A cautious scenario might use 8 percent a year, a middle scenario 10 percent, and an optimistic equity-heavy scenario 12 percent. The honest way to use the slider is to look at all three and ask whether the plan still works at the cautious number. If it only works at 12 percent, the plan is fragile and the contribution, not the assumption, should change.</p>
+<p><strong>Step 4 — set the annuity percentage and assumed annuity rate.</strong> The annuity share defaults to 40 percent, the commonly cited minimum at normal exit, leaving 60 percent as lumpsum; you may raise it up to 100 percent if you prefer more pension and less lumpsum. The annuity rate defaults to an illustrative 7 percent a year. Actual annuity rates are set by insurers when you buy, decades from now, and vary by annuity type and age — this page deliberately does not claim any rate as currently available. It simply shows what pension a given rate would produce, so you can test 6, 7 and 8 percent and see the sensitivity.</p>
+<p><strong>Step 5 — read the result, the chart and the table together.</strong> The dark panel shows estimated corpus, total invested, growth, lumpsum, annuity corpus and monthly pension. The chart shows invested amount versus estimated value year by year, which makes the back-loaded nature of compounding visible: most growth arrives in the final decade. The table gives the same story in numbers for every age. Finally, copy the summary to save or share your scenario, assumptions included, so future-you knows exactly what past-you assumed.</p>
+<h2 id="the-formula-and-the-assumption-stated-plainly">The formula, and the assumption stated plainly</h2>
+<p>This calculator compounds monthly. If P is the monthly contribution, r is the assumed yearly return divided by 12, and n is the number of monthly contributions, the estimated corpus is P multiplied by ((1 + r) raised to n, minus 1), divided by r. That is the future value of a series of equal monthly payments. The stated assumption is that each contribution is made at the <strong>end</strong> of the month — what finance calls an ordinary annuity. If contributions were made at the start of each month instead, the corpus would be larger by roughly one month's return, about 0.83 percent at a 10 percent assumption; the difference is small, but a trustworthy calculator says which convention it uses rather than letting you guess.</p>
+<p>From the corpus, the exit split is simple arithmetic. The annuity corpus is the corpus multiplied by your chosen annuity percentage; the lumpsum is the remainder. The estimated monthly pension is the annuity corpus multiplied by the assumed annuity rate, divided by 12. No charges, taxes, inflation adjustment or annuity-provider margins are included, and the pension shown is a level nominal amount: it does not rise with inflation, which is precisely why the lumpsum portion and other retirement assets matter alongside it. Every figure is therefore best read as "if these assumptions held exactly, this is the arithmetic" — a planning scaffold, not a promise.</p>
+<h2 id="worked-example-1-age-30-5-000-a-month-10-percent">Worked example 1: age 30, ₹5,000 a month, 10 percent</h2>
+<p>Take the default scenario. A 30-year-old contributes ₹5,000 a month until 60: 360 contributions totalling ₹18,00,000 of her own money. At an assumed 10 percent yearly return compounded monthly, the estimated corpus is ₹1,13,02,440 — about ₹1.13 crore. Growth therefore contributes roughly ₹95,02,440, more than five times the amount she put in. This is the arithmetic heart of NPS and of all long-horizon investing: over thirty years, time and compounding do the heavy lifting, and the investor's main job is starting early and not stopping.</p>
+<p>At exit with the standard split, 60 percent lumpsum is about ₹67,81,464 and the 40 percent annuity corpus is about ₹45,20,976. At an illustrative 7 percent annuity rate, that annuity pays roughly ₹26,372 a month. Pause on what those numbers mean together: a tax-free-ish lumpsum large enough to clear remaining home-loan balance or fund a child's wedding, plus a lifelong monthly pension in the mid-twenty-thousands, built from a contribution smaller than many household grocery budgets. None of it is guaranteed — the return assumption does real work in that paragraph — but the shape of the outcome is what the scheme is designed to produce, and it is why the contribution decision at 30 matters more than almost any investment decision at 55.</p>
+<p>Now stress the same plan. At 8 percent instead of 10, the corpus falls to about ₹74,51,797, the lumpsum to roughly ₹44,71,078 and the pension at 7 percent annuity to about ₹17,388 a month. At 12 percent, the corpus rises to about ₹1,74,74,821 and the pension to roughly ₹40,775 a month. The spread between cautious and optimistic is enormous, which is the single most important lesson on this page: long-horizon outcomes are dominated by the return actually earned and the years actually given, so plan on the cautious column and let the optimistic column be a pleasant surprise.</p>
+<h2 id="worked-example-2-starting-at-25-with-just-1-000">Worked example 2: starting at 25 with just ₹1,000</h2>
+<p>A 25-year-old who can only spare ₹1,000 a month sometimes assumes the amount is too small to matter. Run it: 35 years of contributions total ₹4,20,000 of her own money. Even at the default 10 percent assumption, ₹1,000 for 30 years grows to about ₹22,60,488; stretched over 35 years at a 12 percent assumption it reaches roughly ₹64,30,959, with a 40 percent annuity of about ₹25,72,384 paying near ₹15,006 a month at a 7 percent annuity rate. The point is not the precise figure — the return assumption is doing heavy lifting again — but the direction: a small amount started early beats a larger amount started late with embarrassing consistency.</p>
+<p>Compare delay directly. ₹5,000 a month from age 30 to 60 at 10 percent reaches about ₹1.13 crore. The same ₹5,000 started at 35, giving 25 years, reaches about ₹66,34,167. Five years of delay costs roughly ₹46.7 lakh of estimated corpus, although the delayed investor contributes only ₹3,00,000 less. Started at 40, twenty years of ₹5,000 reaches about ₹37,96,844 — a third of the age-30 outcome from two-thirds of the contributions. This is why every retirement guide repeats the same unfashionable advice: the best day to start was years ago, the second-best day is the next salary credit, and the calculator exists to prove that sentence in your own numbers rather than asking you to take it on faith.</p>
+<h2 id="worked-example-3-starting-at-40-with-10-000">Worked example 3: starting at 40 with ₹10,000</h2>
+<p>Late starters are not doomed; they simply need larger contributions to buy back the compounding they missed. A 40-year-old contributing ₹10,000 a month for twenty years puts in ₹24,00,000. At an 8 percent assumption the estimated corpus is about ₹58,90,204; the 60 percent lumpsum is roughly ₹35,34,122 and the 40 percent annuity of about ₹23,56,082 pays near ₹13,744 a month at a 7 percent annuity rate. At 10 percent the same plan reaches about ₹75,93,688. Respectable, and far better than not starting — but compare it with ₹10,000 a month from age 30 at 10 percent, which reaches about ₹2,26,04,879. The late starter contributes ₹12,00,000 less and ends with roughly a third of the corpus. If you are the 40-year-old reading this, the correct response is not regret; it is to start this month, consider stepping the contribution up with each increment, and check whether extending the retirement age in the calculator to 65 or beyond — where rules permit continued contribution — repairs the plan more cheaply than a much larger monthly amount.</p>
+<h2 id="how-much-should-you-contribute-a-practical-method">How much should you contribute? A practical method</h2>
+<p>Work backwards from the pension you want, not forwards from the amount that feels painless. Decide a target monthly pension in today's terms — say ₹30,000 a month — then remember that inflation will shrink its real value, so the nominal pension needed at 60 is higher; even a rough doubling for thirty years of moderate inflation suggests aiming near ₹60,000 nominal. At a 7 percent annuity rate, a ₹60,000 monthly pension needs an annuity corpus of about ₹1.03 crore, which at a 40 percent annuity share implies a total corpus near ₹2.57 crore. Then use this calculator in reverse: adjust the monthly contribution until the estimated corpus approaches your target at a cautious return. For a 30-year-old at 10 percent, that means roughly ₹11,400 a month; at 8 percent, nearer ₹17,300. The exact figures matter less than the method, because the method converts a vague hope into a monthly number you can automate.</p>
+<p>Three refinements make the plan sturdier. First, step up the contribution with income: increasing by even 5 to 10 percent a year transforms outcomes, and while this calculator holds the contribution fixed, you can approximate a step-up plan by running it at a mid-career contribution and noting the result is conservative. Second, treat NPS as one leg of retirement, alongside provident fund, other investments and possibly rental or business income, rather than the whole stool; the annuity pension is level while expenses inflate, so growth assets beside it are a feature, not a distraction. Third, revisit the plan every few years with real account values: replace assumptions with evidence, and adjust the contribution while adjustment is still cheap.</p>
+<h2 id="nps-vs-ppf-vs-sip-vs-fd-where-each-fits">NPS vs PPF vs SIP vs FD: where each fits</h2>
+<div class="table-wrap"><table><tr><th>Question</th><th>NPS</th><th>PPF</th><th>Equity mutual fund SIP</th><th>Bank FD</th></tr><tr><td>Purpose</td><td>Retirement corpus plus forced pension</td><td>Long-term safe savings</td><td>Wealth creation, any goal</td><td>Capital safety, short goals</td></tr><tr><td>Returns</td><td>Market-linked, not guaranteed</td><td>Government-set rate, revised periodically</td><td>Market-linked, not guaranteed</td><td>Fixed at booking</td></tr><tr><td>Lock-in</td><td>Broadly until 60, restricted exit</td><td>15 years, extendable, partial access</td><td>None for open-ended funds</td><td>Tenure chosen; penalty for early exit</td></tr><tr><td>Exit shape</td><td>Up to 60% lumpsum, at least 40% annuity</td><td>Full balance withdrawable at maturity</td><td>Redeem any amount, any time</td><td>Principal plus interest at maturity</td></tr><tr><td>Pension built in</td><td>Yes, through mandatory annuity</td><td>No</td><td>No</td><td>No</td></tr><tr><td>Risk character</td><td>Moderate to high, by allocation</td><td>Low</td><td>High over short periods</td><td>Low</td></tr><tr><td>Best role</td><td>The pension leg of retirement</td><td>The safe, tax-advantaged leg</td><td>The growth leg</td><td>Emergency and near-term money</td></tr></table></div>
+<p>The comparison clarifies that NPS is not competing with these products so much as completing them. PPF offers sovereign-backed calm; an equity SIP offers unrestricted growth; an FD offers certainty for money needed soon. NPS alone converts part of the corpus into lifetime monthly income by rule, which is exactly the piece most Indian retirements lack once salary stops. A household that holds only FDs risks inflation quietly halving purchasing power; a household that holds only equity risks a market fall in the year of retirement; a household that combines a pension leg, a safe leg and a growth leg has diversified not just assets but failure modes. Use the related calculators linked below to size each leg with the same scenario discipline.</p>
+<h2 id="annuity-choices-at-exit-explained-before-you-need-them">Annuity choices at exit, explained before you need them</h2>
+<p>The annuity decision at 60 deserves understanding long before it arrives, because it is effectively irreversible and it determines income for the rest of your life. Insurers typically offer variants: a lifetime pension for yourself only; a joint-life pension that continues to a spouse; options with return of purchase price to nominees at death; and increasing pensions that step up by a fixed percentage yearly. Each feature costs starting pension: return-of-purchase-price variants pay noticeably less each month than a plain lifetime pension, because the insurer expects to hand the capital back. Joint-life pays less than single-life because it expects to pay longer. There is no universally correct choice — a retiree with a dependent spouse and no other income should value joint-life highly, while a retiree whose children are settled and whose lumpsum covers contingencies may prefer the higher plain pension.</p>
+<p>This calculator models a simple level pension from an assumed rate, which is the right simplification for planning decades ahead: it tells you the order of magnitude your annuity corpus can support. When exit approaches, replace the assumption with live quotations from annuity providers, compare variants on the same corpus, and read the terms on spouse continuation, nominee return and any guaranteed period. Also remember the annuity share itself is a choice above the minimum: raising it from 40 to, say, 60 or 100 percent converts lumpsum into higher lifelong income. Test that on this page by changing the annuity percentage and watching pension rise as lumpsum falls; the trade-off you prefer at 35 may not be the one you prefer at 60, but knowing the exchange rate in advance prevents a rushed decision.</p>
+<h2 id="inflation-the-quiet-tax-on-a-level-pension">Inflation: the quiet tax on a level pension</h2>
+<p>A pension of ₹26,372 a month sounds adequate today because today's prices frame the judgement. If prices rise at an average of, say, 5 percent a year, money halves in purchasing power roughly every fourteen years; a pension that starts at 60 will buy at 74 what about half its amount buys at 60, and at 88 about a quarter. This is not a defect unique to NPS — every level income stream suffers it — but it must shape the plan. Three defences exist. Build a larger corpus than the bare target, so the starting pension has headroom. Keep growth assets invested beside the annuity, so part of retirement wealth continues compounding against inflation; the 60 percent lumpsum, if invested rather than spent, is one such asset. And consider increasing-annuity variants at purchase, accepting a lower starting pension in exchange for yearly step-ups. The calculator shows nominal numbers because nominal is what accounts print; your planning should mentally deflate them, and the copy-summary feature records your assumptions so the deflation judgement stays attached to the scenario.</p>
+<h2 id="tax-and-charges-what-this-page-does-not-model">Tax and charges: what this page does not model</h2>
+<p>NPS has historically carried tax incentives on contributions within specified limits, tax-advantaged treatment of the lumpsum portion at exit, and taxable pension income, but tax law is revised by budgets and your personal slab matters. This calculator therefore models none of it: no deduction benefit, no exit tax, no pension tax. The same applies to charges — account maintenance, fund management and transaction costs are real but small relative to the return assumption's uncertainty, and including a guessed charge figure would lend false precision. The correct workflow is to size the corpus here, then apply current tax and charge rules from official sources to your specific situation, ideally with a qualified adviser for large decisions. Any calculator that silently bakes in tax law from a particular year is a trap for readers in later years; stating the exclusion plainly is the honest alternative.</p>
+<h2 id="common-mistakes-nps-planners-make">Common mistakes NPS planners make</h2>
+<p><strong>Starting late and assuming returns will rescue the plan.</strong> The worked examples show delay is the most expensive variable, and raising the return assumption to compensate is self-deception. Increase the contribution or the horizon; do not inflate the slider.</p>
+<p><strong>Contributing an amount chosen for comfort, never revisited.</strong> ₹2,000 a month set at 28 and forgotten through three promotions is a plan fossil. Review the contribution at every increment and step it up before lifestyle absorbs the raise.</p>
+<p><strong>Treating the estimate as a guarantee.</strong> Market-linked means the corpus can be below the cautious scenario if markets disappoint near retirement. Lifecycle allocation that reduces equity exposure as 60 approaches exists precisely to soften that sequence risk; understand your allocation choice rather than ignoring it.</p>
+<p><strong>Forgetting the spouse and nominees.</strong> Nomination details, joint-life annuity thinking and sharing account information with family are unglamorous and decisive. A pension plan nobody else knows about is a plan half-built.</p>
+<p><strong>Putting emergency money into a locked account.</strong> NPS is for retirement, with restricted access. Money needed for job loss, medical shocks or near-term goals belongs in accessible savings and deposits first. Funding NPS by starving liquidity converts a market dip plus an emergency into a crisis.</p>
+<p><strong>Ignoring inflation and other legs.</strong> A level pension alone, with the lumpsum spent in the first years, leaves the eighties exposed. Keep growth assets, protect the lumpsum's purpose, and plan the household's whole retirement rather than one account.</p>
+<h2 id="who-should-use-nps-and-who-should-think-twice">Who should use NPS, and who should think twice</h2>
+<p>NPS suits salaried and self-employed people with a genuine retirement horizon of fifteen years or more, stable enough cash flow to contribute monthly, and a desire for a forced pension component they cannot accidentally spend. It particularly suits people whose employers do not provide a pension, which is most private-sector and self-employed workers, and people who know their own discipline benefits from a lock-in. It deserves a second thought from anyone without an emergency fund, anyone likely to need the money before 60 for a house, business or education goal, and anyone so close to 60 that the compounding runway is short and annuity terms dominate the outcome — though even then, a calculation beats an assumption. Age limits, contribution minimums, account types and exit conditions are set by regulation and change over time; confirm eligibility and current rules officially before opening or materially changing an account.</p>
+<h2 id="a-calm-checklist-for-your-nps-plan">A calm checklist for your NPS plan</h2>
+<ul><li>Emergency fund and near-term goals funded outside NPS first.</li><li>Monthly contribution automated, sized backwards from a pension target at a cautious return.</li><li>Return scenarios checked at 8, 10 and 12 percent; plan survives the cautious column.</li><li>Annuity share and rate tested at several values; pension sensitivity understood.</li><li>Allocation choice understood, including how risk changes as 60 approaches.</li><li>Nominees recorded and family informed; spouse's income after you considered.</li><li>Contribution stepped up at every increment; plan reviewed every two to three years with real values.</li><li>Tax, charges and exit rules verified from official sources before major decisions.</li></ul>
+<p>Retirement planning rewards the boring virtues: start early, contribute steadily, assume cautiously, review occasionally. This calculator's contribution is to attach your own numbers to those virtues — corpus, lumpsum, annuity and pension, with assumptions stated in the open. Run your scenario, copy the summary, and then do the one thing no calculator can do for you: make the first contribution, and let time begin its work.</p>
+<h2 id="reading-the-year-by-year-table-like-a-planner">Reading the year-by-year table like a planner</h2>
+<p>The table under the chart is where compounding stops being a slogan and becomes a schedule. In the early years the estimated value barely exceeds total invested, because contributions dominate and growth has had no time to work; many first-time investors find this discouraging and conclude the scheme is slow. Read further down. Somewhere in the second decade the growth column overtakes a full year of contributions, then several years of contributions, until in the final years a single year's growth can exceed everything contributed in the first five years combined. That crossover is the moment the plan starts working for you instead of you working for the plan, and it only arrives for people who stayed invested through the unimpressive early rows.</p>
+<p>Use the table for three practical checks. First, find the age at which estimated value crosses milestones that matter to you — ₹10 lakh, ₹50 lakh, ₹1 crore — and notice how close together the later milestones sit compared with the first; that compression is compounding's signature. Second, compare tables across return assumptions: the cautious table reaches each milestone years later, which is the honest price of safety in planning. Third, if you are behind, find how many extra years of contribution repair the shortfall, because extending the horizon is often cheaper than doubling the monthly amount. A table you have actually read produces better decisions than a headline corpus you merely glanced at.</p>
+<h2 id="contribution-discipline-automation-beats-motivation">Contribution discipline: automation beats motivation</h2>
+<p>Every scenario on this page assumes 360 monthly contributions actually happen. Real life interrupts: job changes, medical bills, weddings, a business opportunity, simple forgetfulness. The defence is automation aligned with salary credit, so the contribution leaves before discretionary spending begins, and a contribution amount chosen to survive a bad month rather than impress in a good one. Missing a few contributions is not fatal — the arithmetic forgives small gaps — but a pattern of pausing whenever markets fall is doubly damaging, because it stops buying precisely when units are cheapest and restarts when they are dear. If income genuinely stops, a reduced contribution that keeps the habit alive beats a heroic amount that collapses entirely; the calculator can show you that a halved contribution for two years costs far less than abandoning the plan and restarting five years later.</p>
+<p>Step-ups deserve the same automation. Decide in advance that half of every increment goes to retirement contribution before lifestyle sees it. A plan that starts at ₹5,000 and rises with income will land far above the fixed-contribution estimate on this page, which makes the calculator's output a floor for disciplined step-up investors rather than a ceiling. Conversely, a contribution frozen for thirty years while prices and salaries multiply is a plan quietly shrinking in real terms. Review the amount yearly, on a fixed date, with the same seriousness as insurance renewal.</p>
+<h2 id="what-if-markets-crash-near-retirement">What if markets crash near retirement?</h2>
+<p>Sequence risk — a market fall in the final years before exit — is the scenario that keeps thoughtful planners awake, because a corpus built over decades can shrink just as it must convert into annuity and lumpsum. Three mitigations are standard. Lifecycle or auto-choice allocation gradually shifts money from equity toward bonds and government securities as retirement approaches, trading some upside for stability when stability matters most; understand whether your account does this and at what pace. A larger-than-minimum corpus provides a buffer, so even a fall leaves the pension target intact. And flexibility at exit — deferring, continuing contributions where rules allow, or annuitising in stages if permitted — avoids being forced to convert everything on the worst possible day. None of these eliminates risk, because market-linked means market-linked; together they convert a potential catastrophe into a manageable disappointment, which is the realistic goal of risk management.</p>
+<p>The mirror-image mistake is fleeing to safety too early. Moving entirely into low-return assets at 45 because volatility feels uncomfortable can cost more, in foregone compounding over fifteen years, than the crash it was meant to avoid. Risk should decline as the horizon shortens, not as anxiety rises; the allocation glide path exists to make that decline systematic rather than emotional. If you find yourself wanting to check the account daily, the allocation is probably too aggressive for your temperament, and adjusting it once, deliberately, beats a decade of anxious tinkering.</p>
+<h2 id="nps-for-the-self-employed-and-irregular-incomes">NPS for the self-employed and irregular incomes</h2>
+<p>Salaried employees get retirement discipline partly for free through provident fund deductions; the self-employed must manufacture it themselves, which makes NPS both more valuable and harder to sustain. Irregular income argues for a modest fixed monthly contribution that even a lean month can honour, topped up with lump sums in strong months where rules permit, rather than a large fixed amount that fails every third month. It also argues for a bigger emergency fund before aggressive NPS funding, because business income and market falls often arrive together. The calculator handles irregularity by approximation: enter the average monthly amount you realistically sustain across a year, and treat the estimate as indicative. For a freelancer whose income doubles over a decade, today's average understates the future; for one winding down, it overstates. Either way, an honest average beats a hopeful peak.</p>
+<p>Couples should plan jointly even though accounts are individual. Two NPS accounts, one per spouse, can balance tax treatment, annuity decisions and survivor income better than one large account, and a spouse without income still needs retirement security in her own name. Run the calculator twice — once per spouse, with realistic ages and contributions — and look at the household pension total, not just the larger account. Retirement is a household event; the planning should be too.</p>
+<h2 id="questions-to-ask-before-increasing-your-contribution">Questions to ask before increasing your contribution</h2>
+<p>Before raising the monthly amount, run through five questions. Is the emergency fund intact, so this money will not be needed back? Are expensive debts — credit cards, personal loans — cleared, since their interest rate almost certainly exceeds any assumed NPS return? Is insurance adequate, so a health shock does not force the plan to stop? Does the higher contribution still leave room for nearer goals with fixed deadlines, such as education or a home deposit, which cannot wait for age 60? And finally, does the cautious-return scenario with the new amount actually reach the pension target, or are you increasing contributions toward a goal that needs rethinking? If the answers are sound, increase with confidence and automate the new amount the same day. If not, fix the failing item first; retirement saving built on a cracked foundation helps nobody.</p>
+<p>The deeper point is that NPS is one instrument in an orchestra. Its distinctive note — forced conversion of part of the corpus into lifelong pension — is valuable precisely because other instruments do not play it. Size it generously enough that the pension matters, fund it early enough that compounding matters, and keep the rest of the household's finances sturdy enough that you never have to stop. That combination, repeated monthly for decades, is what the estimate on this page is really modelling.</p>
+<h2 id="a-note-on-numbers-in-this-guide">A note on numbers in this guide</h2>
+<p>Every rupee figure in the worked examples comes from the same formula the calculator uses, with contributions at month-end and monthly compounding, rounded for readability. That consistency is deliberate: you can reproduce any example by entering its inputs above and comparing, which is the fastest way to build trust in a planning tool. If your own account statement differs from a scenario, the difference will be explained by contribution timing, actual market returns, charges and allocation — not by hidden arithmetic. Keep screenshots or copied summaries of your scenarios with dates, and the gap between assumption and reality becomes information rather than disappointment. Over thirty years, the plan you review and adjust will beat the plan you set and forget, whatever the starting numbers were.</p>
+<h2 id="starting-this-month-concretely">Starting this month, concretely</h2>
+<p>If this page has done its job, you now hold three numbers: a cautious corpus, a target pension and a monthly contribution that connects them. The remaining steps are administrative, not analytical. Confirm current account-opening and contribution rules from official NPS sources, complete the formalities with correct nomination details, set the automated contribution for the day after salary credit, and record your scenario summary somewhere you will find it at the first yearly review. Then leave the account alone to compound, stepping up with increments and reviewing on schedule rather than on headlines. Retirement security is rarely the result of a brilliant decision; it is the accumulated result of an adequate decision repeated 360 times. The calculator has given you the adequate decision in numbers — the repetition is yours, and it starts with the next contribution.</p>
+</article>
+<section class="faq"><h2>Frequently asked questions</h2><details><summary>What is NPS and how does this calculator estimate my corpus?</summary><p>The National Pension System (NPS) is a market-linked retirement scheme regulated in India. This calculator takes your current age, retirement age, monthly contribution and an assumed annual return, then compounds monthly contributions to estimate the corpus at retirement. It is an estimate based on your assumptions, not a promise of returns.</p></details><details><summary>How much of my NPS corpus can I withdraw as lumpsum at 60?</summary><p>Under the commonly cited exit rules at age 60, up to 60% of the corpus can be withdrawn as a lumpsum and at least 40% must be used to buy an annuity that pays a monthly pension. Rules can change and small-corpus exceptions exist, so confirm the current rules on the official NPS / PFRDA sources before you exit.</p></details><details><summary>What monthly pension will I get from the annuity part?</summary><p>Your pension depends on how much corpus you put into the annuity and the annuity rate the insurer offers at purchase, which varies by annuity type, age and provider. This page lets you enter an assumed annuity rate, for example 7% a year, and divides the yearly payout by 12 to show an estimated monthly pension.</p></details><details><summary>What return should I assume for NPS?</summary><p>NPS returns are market-linked and depend on your asset allocation across equity, corporate bonds and government securities, so no return is guaranteed. Many people test scenarios between 8% and 12% a year for a balanced-to-equity-heavy allocation, then also check a lower number to see a cautious outcome. Try both on this page with the slider.</p></details><details><summary>Is ₹5,000 a month enough for retirement in NPS?</summary><p>It depends on your age and target. Starting at 30 and investing ₹5,000 a month until 60 at an assumed 10% return gives an estimated corpus of about ₹1.13 crore, of which ₹18 lakh is your own contribution. Starting later or wanting a larger pension means contributing more; use the presets and year-by-year table to compare.</p></details><details><summary>Does this calculator include tax benefits or charges?</summary><p>No. It estimates corpus, lumpsum, annuity and pension from contributions and assumed returns only. It does not add tax deductions, account charges, fund management fees or inflation. Treat the result as a planning estimate and check current tax and charge rules separately.</p></details></section>
+<section class="related"><h2>Related free finance tools</h2><ul>
+<li><a href="https://finance.fixoraa.tech/sipscope/">SIPScope — SIP mutual fund growth calculator</a></li>
+<li><a href="https://finance.fixoraa.tech/growsafe/">GrowSafe — PPF calculator with year-by-year table</a></li>
+<li><a href="https://finance.fixoraa.tech/vaultnest/">VaultNest — FD calculator with payout modes</a></li>
+<li><a href="https://finance.fixoraa.tech/sipvsrd/">SipVsRd — SIP vs recurring deposit comparison</a></li>
+<li><a href="https://fixoraa.tech">Browse 2,200+ free tools</a></li>
+</ul></section>
+<footer class="site-footer">
+<p class="foot-brand">NpsPath</p>
+<p>NpsPath estimates NPS corpus, lumpsum and monthly pension for retirement planning in India — free, with assumptions stated plainly.</p>
+<p><a href="https://fixoraa.tech">Home</a> · <a href="https://fixoraa.tech">More Tools</a></p>
+<p>Made by <a href="https://fixoraa.tech">Fixoraa</a></p>
+</footer>
+</div>
+</div>
+<script>
+function $(id){return document.getElementById(id);}
+function inr(n){return '₹'+Math.round(n).toLocaleString('en-IN');}
+function calcNPS(age,retire,monthly,retPct,annuityPct,annuityRatePct){
+  var years=Math.max(0,retire-age),n=years*12,r=retPct/100/12;
+  var corpus=r>0?monthly*((Math.pow(1+r,n)-1)/r):monthly*n;
+  var invested=monthly*n;
+  var annuityCorpus=corpus*annuityPct/100;
+  var lumpsum=corpus-annuityCorpus;
+  var pension=annuityCorpus*(annuityRatePct/100)/12;
+  var yearly=[];
+  for(var y=1;y<=years;y++){
+    var m=y*12;
+    var val=r>0?monthly*((Math.pow(1+r,m)-1)/r):monthly*m;
+    yearly.push({age:age+y,invested:monthly*m,value:val});
+  }
+  return{years:years,invested:invested,corpus:corpus,lumpsum:lumpsum,annuityCorpus:annuityCorpus,pension:pension,yearly:yearly};
+}
+function num(id,fallback){var v=Number($(id).value);return isFinite(v)?v:fallback;}
+function render(){
+  var age=Math.min(70,Math.max(18,num('age',30)));
+  var retire=Math.min(75,Math.max(age+1,num('retire',60)));
+  var monthly=Math.max(0,num('monthly',5000));
+  var ret=num('ret',10);$('retOut').textContent=ret.toFixed(1)+'%';
+  var annPct=Math.min(100,Math.max(40,num('annuityPct',40)));
+  var annRate=Math.max(0,num('annuityRate',7));
+  var res=calcNPS(age,retire,monthly,ret,annPct,annRate);
+  $('corpus').textContent=inr(res.corpus);
+  $('corpusSub').textContent='Estimated corpus at age '+retire+' after '+res.years+' years · you invest '+inr(res.invested)+' in total';
+  $('invested').textContent=inr(res.invested);
+  $('lumpsum').textContent=inr(res.lumpsum);
+  $('lumpsumK').textContent='Lumpsum ('+(100-annPct)+'% at exit)';
+  $('annuityCorpus').textContent=inr(res.annuityCorpus);
+  $('annuityK').textContent='Annuity purchase ('+annPct+'%)';
+  $('pension').textContent=inr(res.pension)+' / month';
+  $('growth').textContent=inr(res.corpus-res.invested);
+  var maxV=res.corpus||1,W=720,H=220,pad=8;
+  var bw=res.yearly.length?(W-2*pad)/res.yearly.length:0,rects='';
+  res.yearly.forEach(function(row,i){
+    var h1=(row.value/maxV)*(H-30),h2=(row.invested/maxV)*(H-30);
+    var x=pad+i*bw;
+    rects+='<rect x="'+x.toFixed(1)+'" y="'+(H-20-h1).toFixed(1)+'" width="'+Math.max(1,bw*0.72).toFixed(1)+'" height="'+h1.toFixed(1)+'" fill="#2563EB"><title>Age '+row.age+': '+inr(row.value)+'</title></rect>';
+    rects+='<rect x="'+x.toFixed(1)+'" y="'+(H-20-h2).toFixed(1)+'" width="'+Math.max(1,bw*0.72).toFixed(1)+'" height="'+h2.toFixed(1)+'" fill="#F59E0B"><title>Invested by age '+row.age+': '+inr(row.invested)+'</title></rect>';
+  });
+  $('chart').innerHTML='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Year by year NPS growth chart">'+rects+
+    '<text x="'+pad+'" y="'+(H-4)+'" font-size="12" fill="#44597A">Age '+(age+1)+'</text>'+
+    '<text x="'+(W-70)+'" y="'+(H-4)+'" font-size="12" fill="#44597A">Age '+retire+'</text></svg>'+
+    '<p class="note"><span style="color:#B45309">■</span> Total invested &nbsp; <span style="color:#2563EB">■</span> Estimated value (invested + growth)</p>';
+  var rows=res.yearly.map(function(row){
+    return '<tr><td>'+row.age+'</td><td>'+inr(row.invested)+'</td><td>'+inr(row.value)+'</td><td>'+inr(row.value-row.invested)+'</td></tr>';
+  }).join('');
+  $('yearBody').innerHTML=rows||'<tr><td colspan="4">Increase the retirement age to see growth.</td></tr>';
+  window.__npsSummary='NPS estimate: age '+age+' to '+retire+', '+inr(monthly)+'/month at '+ret+'% assumed return. '+
+    'Total invested '+inr(res.invested)+', estimated corpus '+inr(res.corpus)+', lumpsum '+(100-annPct)+'% = '+inr(res.lumpsum)+
+    ', annuity '+annPct+'% = '+inr(res.annuityCorpus)+' giving about '+inr(res.pension)+'/month pension at '+annuityRateText(annRate)+
+    ' annuity rate. Estimate only — NPS is market-linked and returns are not guaranteed.';
+}
+function annuityRateText(v){return v+'%';}
+['age','retire','monthly','ret','annuityPct','annuityRate'].forEach(function(id){
+  $(id).addEventListener('input',render);
+});
+document.querySelectorAll('[data-preset]').forEach(function(b){
+  b.addEventListener('click',function(){$('monthly').value=b.getAttribute('data-preset');render();});
+});
+$('copyBtn').addEventListener('click',function(){
+  var txt=window.__npsSummary||'';
+  function done(){$('copyBtn').textContent='Copied ✓';setTimeout(function(){$('copyBtn').textContent='Copy summary';},2000);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){$('copyOut').value=txt;$('copyOut').hidden=false;});}
+  else{$('copyOut').value=txt;$('copyOut').hidden=false;$('copyOut').select();}
+});
+render();
+</script>
+</body>
+</html>

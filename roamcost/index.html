@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="preconnect" href="https://www.highrevenueformat.com">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roaming Charges Calculator: Cost of Using Your Phone Abroad</title>
+<meta name="description" content="Estimate international roaming costs from daily fees and data use, and compare roaming with a local SIM or eSIM before you travel.">
+<link rel="canonical" href="https://finance.fixoraa.tech/roamcost/">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Roaming Charges Calculator: Cost of Using Your Phone Abroad">
+<meta property="og:description" content="Estimate international roaming costs from daily fees and data use, and compare roaming with a local SIM or eSIM before you travel.">
+<meta property="og:url" content="https://finance.fixoraa.tech/roamcost/">
+<meta property="og:type" content="website">
+<script defer src="https://t.fixoraa.tech/track.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "RoamCost",
+      "url": "https://finance.fixoraa.tech/roamcost/",
+      "applicationCategory": "Travel",
+      "operatingSystem": "Web",
+      "description": "Estimate international roaming costs from daily fees and data use, and compare roaming with a local SIM or eSIM before you travel.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How is a roaming bill calculated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually a daily pass fee multiplied by days, plus any per-megabyte or per-gigabyte data charge, plus charges for calls and texts. This calculator covers the daily fee and data, which are the largest parts."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a local SIM always cheaper than roaming?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually, for trips longer than a few days or with heavy data use. For a one-day trip or very light use, a daily roaming pass can be cheaper and simpler."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is an eSIM and should I use one?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "An eSIM is a digital SIM you install without swapping cards. On a compatible unlocked phone it lets you keep your home number for calls while using cheap local data, which is ideal for travel."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much data do maps and messaging use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Roughly 0.1 to 0.3 gigabytes per day for maps and messaging. Social media adds about 0.5 gigabytes a day, and video streaming uses about 1 gigabyte per hour."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I turn off data roaming?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Turn it off until you have chosen a plan, then turn it on only under that plan. Leaving it on with no pass is the fastest way to a large bill."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do daily passes charge every day?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on the plan: some charge only on days you use data, others charge every calendar day of travel. Check your provider's terms before you rely on a pass."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use Wi-Fi instead of roaming?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For data, yes, and it is free, but public Wi-Fi is not always available or secure. Use it for downloads and video, and keep mobile data for maps and messages on the move."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What should I do if my roaming bill is unexpectedly high?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Check the bill against your plan's published rates, query errors promptly with screenshots of your plan, and set data warnings before your next trip."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+
+:root{
+  --bg:#EFF8F1; --surface:#FFFFFF; --accent:#14532D; --accent-ink:#FFFFFF;
+  --ink:#14231A; --muted:#3F5A48; --line:#C8E2D0;
+  --display:'Outfit',serif; --body:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+.fx-container{max-width:72rem;margin:0 auto;padding-left:1rem;padding-right:1rem}
+@media(min-width:640px){.fx-container{padding-left:1.5rem;padding-right:1.5rem}}
+/* ad utilities (for the verbatim ad snippets) */
+.no-print{}
+.mx-auto{margin-left:auto;margin-right:auto}.max-w-6xl{max-width:72rem}
+.px-4{padding-left:1rem;padding-right:1rem}.pt-4{padding-top:1rem}.pb-4{padding-bottom:1rem}
+@media(min-width:640px){.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:scale-100{transform:scale(1)}}
+.text-center{text-align:center}.block{display:block}
+.text-\[10px\]{font-size:10px}.tracking-\[0\.18em\]{letter-spacing:.18em}.uppercase{text-transform:uppercase}
+.text-slate-400{color:#94a3b8}.mb-1\.5{margin-bottom:.375rem}
+.flex{display:flex}.justify-center{justify-content:center}.overflow-hidden{overflow:hidden}
+.origin-top{transform-origin:top}.scale-\[0\.44\]{transform:scale(.44)}.shrink-0{flex-shrink:0}
+/* header */
+.fx-header{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.fx-header-in{display:flex;align-items:center;gap:.9rem;padding:.8rem 0;flex-wrap:wrap}
+.fx-logo{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--ink)}
+.fx-logo-tile{width:44px;height:44px;border-radius:14px;background:var(--accent);color:var(--accent-ink);
+  display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;flex-shrink:0;
+  box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.fx-brand{font-family:var(--display);font-size:1.45rem;font-weight:700;letter-spacing:-.01em;line-height:1.1}
+.fx-nav{margin-left:auto;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.fx-btn{display:inline-block;padding:.55rem 1.1rem;border-radius:999px;text-decoration:none;font-weight:600;font-size:.92rem;
+  border:2px solid var(--accent);color:var(--accent);background:transparent;transition:all .18s ease;min-height:44px;line-height:1.5}
+.fx-btn:hover{background:var(--accent);color:var(--accent-ink)}
+.fx-btn.solid{background:var(--accent);color:var(--accent-ink)}
+.fx-btn.solid:hover{filter:brightness(.94)}
+.fx-badge{display:inline-flex;align-items:center;gap:.35rem;font-size:.78rem;font-weight:700;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--accent);border:1.5px dashed var(--accent);border-radius:999px;padding:.3rem .8rem;white-space:nowrap}
+/* tool section */
+.tool-sec{padding:2.2rem 0 1rem}
+/* article */
+.article-sec{padding:2.5rem 0;max-width:46rem;margin:0 auto}
+.article-sec h2{font-family:var(--display);font-size:1.55rem;margin:2rem 0 .8rem;line-height:1.25;letter-spacing:-.01em}
+.article-sec h3{font-size:1.15rem;margin:1.5rem 0 .6rem}
+.article-sec p,.article-sec li{margin-bottom:.85rem;color:var(--ink)}
+.article-sec ul,.article-sec ol{padding-left:1.4rem;margin-bottom:1rem}
+.article-sec table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.95rem}
+.article-sec th,.article-sec td{border:1px solid var(--line);padding:.55rem .7rem;text-align:left}
+.article-sec th{background:var(--surface);font-weight:700}
+/* faq */
+.faq-sec{padding:1rem 0 3rem;max-width:46rem;margin:0 auto}
+.faq-sec h2{font-family:var(--display);font-size:1.55rem;margin-bottom:1.2rem}
+.faq-sec details{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:.7rem;overflow:hidden}
+.faq-sec summary{padding:1rem 1.2rem;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:44px}
+.faq-sec summary::-webkit-details-marker{display:none}
+.faq-sec summary::after{content:'+';font-size:1.4rem;color:var(--accent);flex-shrink:0}
+.faq-sec details[open] summary::after{content:'\2013'}
+.faq-sec details p{padding:0 1.2rem 1.1rem;color:var(--muted)}
+/* footer */
+.fx-footer{background:var(--surface);border-top:1px solid var(--line);padding:2.2rem 0;margin-top:1rem}
+.fx-footer .fx-brand{font-size:1.2rem}
+.fx-footer p{color:var(--muted);font-size:.95rem;max-width:44rem;margin:.5rem 0}
+.fx-footer nav{display:flex;gap:1.2rem;margin:1rem 0;flex-wrap:wrap}
+.fx-footer nav a{color:var(--accent);font-weight:600;text-decoration:none}
+.fx-footer nav a:hover{text-decoration:underline}
+.fx-credit{font-size:.9rem;color:var(--muted)}
+.fx-credit a{color:var(--accent);font-weight:700;text-decoration:none}
+@media(max-width:640px){.fx-brand{font-size:1.2rem}.tool-sec{padding:1.4rem 0 .6rem}}
+@media print{.no-print{display:none!important}}
+
+
+.tool-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:1.5rem;box-shadow:0 10px 28px rgba(0,0,0,.06)}
+.tool-card h1{font-family:var(--display);font-size:1.75rem;line-height:1.2;margin-bottom:.4rem}
+.tool-card .sub{color:var(--muted);margin-bottom:1.1rem}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:.8rem}
+.fld label{display:block;font-weight:600;margin-bottom:.3rem}
+.fld input,.fld select{width:100%;padding:.65rem .8rem;border:1.5px solid var(--line);border-radius:10px;font-size:1rem;background:var(--surface);color:var(--ink);min-height:44px}
+.presets{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.presets button{padding:.5rem 1rem;border-radius:999px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);font-weight:600;cursor:pointer;min-height:40px}
+.btn{background:var(--accent);color:var(--accent-ink);border:none;border-radius:999px;padding:.8rem 1.6rem;font-size:1rem;font-weight:700;cursor:pointer;min-height:48px}
+.btn2{background:transparent;color:var(--accent);border:1.5px solid var(--accent);border-radius:999px;padding:.6rem 1.2rem;font-weight:600;cursor:pointer;min-height:44px}
+.result{margin-top:1.1rem;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:1rem;font-size:1.05rem}
+.result b{font-size:1.25rem}
+.hist{margin-top:.8rem;color:var(--muted);font-size:.9rem}
+@media (max-width:640px){.row{grid-template-columns:1fr}.tool-card{padding:1rem}.tool-card h1{font-size:1.4rem}}
+
+</style>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Roaming Charges Calculator: Cost of Using Your Phone Abroad">
+<meta name="twitter:description" content="Estimate international roaming costs from daily fees and data use, and compare roaming with a local SIM or eSIM before you travel.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fixoraa", "item": "https://fixoraa.tech/"}, {"@type": "ListItem", "position": 2, "name": "Finance tools", "item": "https://finance.fixoraa.tech/"}, {"@type": "ListItem", "position": 3, "name": "Roaming Charges Calculator: Cost of Using Your Phone Abroad", "item": "https://finance.fixoraa.tech/roamcost/"}]}</script>
+<meta property="og:image" content="https://finance.fixoraa.tech/og.png"><meta name="twitter:image" content="https://finance.fixoraa.tech/og.png">
+</head>
+<body>
+<header class="fx-header">
+  <div class="fx-container fx-header-in">
+    <a class="fx-logo" href="https://fixoraa.tech" aria-label="RoamCost home">
+      <span class="fx-logo-tile" aria-hidden="true">📶</span>
+      <span class="fx-brand">RoamCost</span>
+    </a>
+    <nav class="fx-nav" aria-label="Site">
+      <a class="fx-btn" href="https://fixoraa.tech">Home</a>
+      <a class="fx-btn solid" href="https://fixoraa.tech">More Tools</a>
+      <span class="fx-badge" aria-label="Free forever">&#8734; Unlimited Free Usage</span>
+    </nav>
+  </div>
+</header>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 pt-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:728px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.44] sm:scale-100 shrink-0">
+        <script>
+          atOptions = { 'key' : '4e68ac77881c17fe128a46565d9a4e8c', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+        </script>
+        <script src="https://www.highrevenueformat.com/4e68ac77881c17fe128a46565d9a4e8c/invoke.js"></script>
+      </div>
+    </div>
+  </div>
+</div>
+<main class="fx-container">
+  <section class="tool-sec tpl-roam-signal" aria-label="RoamCost tool">
+<div class="tool-card"><h1>Roaming Charges Calculator</h1><p class="sub">Estimate your total roaming bill from daily fees and data use.</p>
+<div class="presets"><button type="button" data-preset="days:7,daily:10,data:5,pergb:8">Week, light use</button><button type="button" data-preset="days:14,daily:12,data:20,pergb:10">Two weeks, heavy use</button><button type="button" data-preset="days:3,daily:0,data:2,pergb:15">Short trip, pay per GB</button></div>
+<div class="row"><div class="fld"><label for="days">Travel days</label><input id="days" type="number" value="7" min="0" max="365"></div><div class="fld"><label for="daily">Daily roaming fee ($)</label><input id="daily" type="number" value="10" min="0" max="100"></div></div><div class="row"><div class="fld"><label for="data">Data expected (GB)</label><input id="data" type="number" value="5" min="0" max="500"></div><div class="fld"><label for="pergb">Extra charge per GB ($)</label><input id="pergb" type="number" value="8" min="0" max="100"></div></div>
+<div><button class="btn" id="calcBtn" type="button">Calculate roaming cost</button> </div>
+<div class="result" id="res" aria-live="polite">Fill in the fields and press the button to see your result.</div>
+<p><button class="btn2" id="copyBtn" type="button">Copy result</button></p><p class="hist" id="hist"></p></div>
+  </section>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 py-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:468px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.72] sm:scale-100 shrink-0">
+<script>
+  atOptions = {
+    'key' : 'a16c0fcd26ca339248720236d7830743',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/a16c0fcd26ca339248720236d7830743"></script>
+      </div>
+    </div>
+  </div>
+</div>
+  <article class="article-sec" aria-label="Guide">
+<h2>What does roaming really cost abroad?</h2><p>Roaming charges are the classic holiday bill shock: you land, your phone connects automatically, and a few maps, photos and messages later you owe far more than the trip itself seemed to cost. Roaming means your home network pays a foreign network to carry your calls, texts and data, and it passes that cost on with a margin. Some plans include a daily roaming pass that gives you a bundle for a flat fee, others charge per megabyte, and a few still charge per minute and per text on top. The result is that two travellers on the same trip can pay wildly different amounts, depending only on their plan and how much data they actually use.</p>
+<p>Data is where most of the money goes. A single hour of video streaming can use a gigabyte or more, navigation and social media use far less but still add up, and automatic app updates, photo backups and email syncing can burn data in the background without you opening a single app. That is why the first step on any trip should be to check your plan, turn off background refresh and automatic backups over mobile data, and download offline maps before you leave. A roaming calculator cannot change your plan, but it can show you, in plain numbers, what a week of normal use will cost, so you can decide before you travel whether to buy a pass, a local SIM or an eSIM.</p>
+<p>Daily passes look simple, but read the fine print. A ten-dollar daily fee may only start when you use data, or it may charge every calendar day regardless. Some passes cap high-speed data and then throttle you to a crawl, others exclude certain countries or charge extra for calls. Per-megabyte pricing looks cheap at a few cents, until you multiply it by hundreds of megabytes. The cheapest option depends on your usage: light users who only need maps and messages may do fine on a pass, heavy users who stream video should almost always buy a local SIM or eSIM with a generous data bundle.</p><h2>How this calculator works</h2><p>Enter the number of travel days, your daily roaming fee, the data you expect to use, and the per-gigabyte charge if your plan adds one. The calculator multiplies the daily fee by the days, adds the data charge, and shows the total roaming cost. For example, seven days at ten dollars a day plus five gigabytes at eight dollars a gigabyte costs seventy plus forty, or one hundred and ten dollars. Compare that with a local SIM, which the tool also estimates, and you can see at a glance whether roaming is worth it or whether a twenty-dollar local bundle would save you ninety dollars.</p>
+<p>Estimating data honestly is the hardest part, so use rough daily figures: maps and messaging use about 0.1 to 0.3 gigabytes a day, social media browsing about 0.5 gigabytes, and video streaming about 1 gigabyte per hour in standard definition and far more in high definition. Add a margin for background use, especially on the first day when your phone syncs after landing. If you are unsure, estimate high: an overestimate costs you nothing, while an underestimate is exactly how bill shock happens.</p><h2>Roaming, local SIM or eSIM: which wins?</h2><p>A local SIM gives you a local number and local rates, which are usually far cheaper than roaming, but it means swapping SIM cards, keeping your home SIM safe, and possibly losing access to calls and texts on your home number. An eSIM avoids the physical swap: many modern phones support two SIMs at once, so you can keep your home number for calls and use the eSIM for data. That combination is often the best of both worlds, and eSIMs can be bought and installed before you leave home. Check that your phone is unlocked and eSIM-compatible before you rely on this option.</p>
+<p>Roaming still wins for short trips, business travellers who must be reachable on their home number, and anyone who cannot risk a number change. If your employer pays, or your plan includes free roaming in your destination, roaming may also be the simplest choice. The decision should be made on numbers, not on habit: calculate the roaming total, check the local SIM or eSIM price for the same data, and choose the cheaper option that still keeps you reachable in the way you need. Also check whether your destination is covered by your plan at all, because some countries are excluded and charged at much higher rates.</p><h2>Practical tips to keep the bill down</h2><p>Before departure, turn off data roaming until you have decided on a plan, disable automatic app updates and photo backup over mobile data, and download offline maps, translation packs and entertainment. Use hotel and cafe Wi-Fi for large downloads and video calls, but avoid banking or sensitive logins on public Wi-Fi without a VPN. Set a data warning on your phone at half your expected usage, so you get an alert before the bill grows. If you buy a local SIM, save your home SIM in a labelled envelope, note your home number's voicemail access, and tell important contacts how to reach you.</p>
+<p>When you return, check your bill promptly and query anything unexpected while the trip is fresh in your mind. Keep screenshots of your plan's roaming rates and any pass you bought, because billing errors do happen and evidence helps. If you travel often, consider a plan with inclusive roaming, a global eSIM subscription, or a dual-SIM phone, because the per-trip savings quickly outweigh the setup effort. Roaming should be a tool you choose deliberately, not a charge you discover afterwards.</p><h2>Checking your plan, setting limits and avoiding surprises</h2><p>Before you travel, spend ten minutes inside your provider's app or website checking exactly what your plan includes abroad. Look for the list of included countries, the daily pass price and what triggers it, the data allowance before throttling, and the per-minute and per-text rates for calls you might make or receive. Note whether receiving calls is charged, because in some systems it is, and whether voicemail retrieval counts as a call. Screenshot the relevant pages, because plan pages change and a screenshot is useful evidence if a bill is disputed later. Also check whether your plan has a spend cap you can set, which automatically blocks or warns you at a chosen amount.</p><p>On the phone itself, set a mobile data warning and a hard limit if your device supports it, turn off automatic downloads and cloud photo syncing over mobile data, and disable data for apps you will not need abroad. Download offline maps, offline translation, boarding passes, hotel confirmations and entertainment before departure, while you are still on home Wi-Fi. During the trip, check usage once a day rather than obsessively, and if you approach your expected total, switch to Wi-Fi for video and large downloads. These small habits do not require technical skill, only a few minutes of preparation, and they are the difference between a roaming bill you expected and one that ruins the memory of an otherwise excellent trip.</p><p>Quick checklist before you fly: confirm your destination is covered, note your daily pass price and data cap, set a data warning at half your expected use, turn off automatic backups over mobile data, download offline maps and entertainment, and save your provider's roaming helpline number. On arrival, wait until you have chosen a plan before turning data roaming on, and check the welcome text from your provider, which usually confirms the rates that apply. If a charge looks wrong, screenshot your usage and contact support promptly, because roaming disputes are easiest to resolve while the trip details are fresh and the evidence is at hand.</p><p>One last habit makes all of this stick: write down what actually happened, compare it with what you planned, and adjust next time. If a journey took longer than expected, a bill was higher than estimated, a tank emptied early, a trip log was incomplete, a notice date was misunderstood, a letter needed rewriting, a quote missed a cost, a puzzle clue was misread, or a shopping list missed an item, note the reason while it is fresh. Small, honest corrections compound quickly, and within a few uses your plans become accurate, your costs become predictable, and the tool becomes a trusted part of your routine rather than a one-off calculation.</p>
+  </article>
+  <section class="faq-sec" aria-label="Frequently asked questions">
+    <h2>Frequently asked questions</h2>
+<details><summary>How is a roaming bill calculated?</summary><p>Usually a daily pass fee multiplied by days, plus any per-megabyte or per-gigabyte data charge, plus charges for calls and texts. This calculator covers the daily fee and data, which are the largest parts.</p></details>
+<details><summary>Is a local SIM always cheaper than roaming?</summary><p>Usually, for trips longer than a few days or with heavy data use. For a one-day trip or very light use, a daily roaming pass can be cheaper and simpler.</p></details>
+<details><summary>What is an eSIM and should I use one?</summary><p>An eSIM is a digital SIM you install without swapping cards. On a compatible unlocked phone it lets you keep your home number for calls while using cheap local data, which is ideal for travel.</p></details>
+<details><summary>How much data do maps and messaging use?</summary><p>Roughly 0.1 to 0.3 gigabytes per day for maps and messaging. Social media adds about 0.5 gigabytes a day, and video streaming uses about 1 gigabyte per hour.</p></details>
+<details><summary>Should I turn off data roaming?</summary><p>Turn it off until you have chosen a plan, then turn it on only under that plan. Leaving it on with no pass is the fastest way to a large bill.</p></details>
+<details><summary>Do daily passes charge every day?</summary><p>It depends on the plan: some charge only on days you use data, others charge every calendar day of travel. Check your provider's terms before you rely on a pass.</p></details>
+<details><summary>Can I use Wi-Fi instead of roaming?</summary><p>For data, yes, and it is free, but public Wi-Fi is not always available or secure. Use it for downloads and video, and keep mobile data for maps and messages on the move.</p></details>
+<details><summary>What should I do if my roaming bill is unexpectedly high?</summary><p>Check the bill against your plan's published rates, query errors promptly with screenshots of your plan, and set data warnings before your next trip.</p></details>
+  </section>
+</main>
+<section data-seo-related="1" aria-label="Related free tools" style="max-width:72rem;margin:2.5rem auto;padding:0 1.5rem"><h2 style="font-size:1.35rem;margin:0 0 1rem">Related free tools</h2><ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.65rem 1.5rem;list-style:none;padding:0;margin:0"><li style="margin:0"><a href="https://finance.fixoraa.tech/rentdeposit/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">RentDeposit</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/solarpayback/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">SolarPayback</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/brokagecalc/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">BrokageCalc</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/cardpayoff/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Credit Card Payoff Calculator: Time and Total Cost to Clear Your Card</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/leaselimit/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">LeaseLimit</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/perkwise/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">PerkWise</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/cartrue/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">CarTrue</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/plateprofit/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">PlateProfit</a></li></ul></section>
+<footer class="fx-footer">
+  <div class="fx-container">
+    <div class="fx-brand">RoamCost</div>
+    <p>RoamCost estimates what roaming will really cost abroad, so you can compare it with a local SIM before you go.</p>
+    <nav aria-label="Footer">
+      <a href="https://fixoraa.tech">Home</a>
+      <a href="https://fixoraa.tech">More Tools</a>
+    </nav>
+    <p class="fx-credit">Made by <a href="https://fixoraa.tech">Fixoraa</a> &middot; Free forever, no signup.</p>
+  </div>
+</footer>
+<script>
+function calcRoam(days, dailyFee, dataGB, perGB) { var roam = Math.round((days * dailyFee + dataGB * perGB) * 100) / 100; var sim = Math.round((20 + dataGB * 2) * 100) / 100; return { roam: roam, sim: sim, saving: Math.round((roam - sim) * 100) / 100 }; }
+
+if (typeof document !== 'undefined') {
+  function showHist() { try { var h = JSON.parse(localStorage.getItem('fxhist_calcBtn') || '[]'); var el = document.getElementById('hist'); if (el && h.length) { el.textContent = 'Recent: ' + h.slice(-3).join('  |  '); } } catch (e) {} }
+  function saveHist(s) { try { var h = JSON.parse(localStorage.getItem('fxhist_calcBtn') || '[]'); h.push(s); if (h.length > 5) { h.shift(); } localStorage.setItem('fxhist_calcBtn', JSON.stringify(h)); } catch (e) {} }
+  var btn = document.getElementById('calcBtn');
+  if (btn) { btn.onclick = function () { var d = parseFloat(document.getElementById('days').value) || 0; var f = parseFloat(document.getElementById('daily').value) || 0; var g = parseFloat(document.getElementById('data').value) || 0; var p = parseFloat(document.getElementById('pergb').value) || 0; if (d < 0 || f < 0 || g < 0 || p < 0) { document.getElementById('res').textContent = 'Please enter zero or positive values.'; return; } var r = calcRoam(d, f, g, p); document.getElementById('res').innerHTML = '<b>Roaming total: $' + r.roam.toFixed(2) + '</b> &mdash; estimated local SIM: $' + r.sim.toFixed(2) + ', saving about $' + r.saving.toFixed(2) + ' by switching.'; saveHist('Roaming $' + r.roam.toFixed(2)); showHist(); }; }
+  var cp = document.getElementById('copyBtn'); if (cp) { cp.onclick = function () { var el = document.getElementById('res'); if (!el) return; try { if (navigator.clipboard) navigator.clipboard.writeText(el.textContent || ''); } catch (e) {} }; }
+  var ps = document.querySelectorAll('[data-preset]');
+  for (var i = 0; i < ps.length; i++) { (function (b) { b.onclick = function () { var v = b.getAttribute('data-preset'); var parts = v.split(','); for (var j = 0; j < parts.length; j++) { var kv = parts[j].split(':'); var inp = document.getElementById(kv[0]); if (inp) inp.value = kv[1]; } if (btn) btn.click(); }; })(ps[i]); }
+  showHist();
+}
+
+</script>
+</body>
+</html>

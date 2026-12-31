@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="preconnect" href="https://www.highrevenueformat.com">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Credit Card Payoff Calculator - Debt-Free Date Free</title>
+<meta name="description" content="Free credit card payoff calculator: enter balance, APR and monthly payment to see debt-free date and total interest. No signup, instant in your browser.">
+<link rel="canonical" href="https://finance.fixoraa.tech/cardpayoff/">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Credit Card Payoff Calculator: Time and Total Cost to Clear Your Card">
+<meta property="og:description" content="See how long it takes to clear a credit card balance at a fixed payment, what the total cost is, and why minimum payments drag on.">
+<meta property="og:url" content="https://finance.fixoraa.tech/cardpayoff/">
+<meta property="og:type" content="website">
+<script defer src="https://t.fixoraa.tech/track.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "CardPayoff",
+      "url": "https://finance.fixoraa.tech/cardpayoff/",
+      "applicationCategory": "Finance",
+      "operatingSystem": "Web",
+      "description": "See how long it takes to clear a credit card balance at a fixed payment, what the total cost is, and why minimum payments drag on.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How long does it take to pay off a credit card?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At a fixed payment, a $3,000 balance at 24% APR with $150 monthly payments clears in 26 months for $3,900 total. Minimum payments take far longer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why do minimum payments take so long?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The minimum shrinks as the balance falls, so less reaches the principal each month and interest keeps accruing for years."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if my payment is less than the monthly interest?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The balance grows. You need a payment above the monthly interest charge, a lower rate, or professional advice."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does a 0% balance transfer help?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes if you clear the balance before the promotion ends and account for transfer fees; otherwise the rate jump can erase the benefit."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does paying down a card affect my credit score?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It lowers utilisation and builds on-time payment history, both of which generally help your score over time."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I stop using the card while paying it off?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, if possible. New purchases on a card carrying a balance usually accrue interest immediately, with no grace period."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+
+:root{
+  --bg:#F0FDF9; --surface:#FFFFFF; --accent:#065F46; --accent-ink:#FFFFFF;
+  --ink:#0E241C; --muted:#33584B; --line:#CBE7DA;
+  --display:'Bitter',serif; --body:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+.fx-container{max-width:72rem;margin:0 auto;padding-left:1rem;padding-right:1rem}
+@media(min-width:640px){.fx-container{padding-left:1.5rem;padding-right:1.5rem}}
+/* ad utilities (for the verbatim ad snippets) */
+.no-print{}
+.mx-auto{margin-left:auto;margin-right:auto}.max-w-6xl{max-width:72rem}
+.px-4{padding-left:1rem;padding-right:1rem}.pt-4{padding-top:1rem}.pb-4{padding-bottom:1rem}
+@media(min-width:640px){.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:scale-100{transform:scale(1)}}
+.text-center{text-align:center}.block{display:block}
+.text-\[10px\]{font-size:10px}.tracking-\[0\.18em\]{letter-spacing:.18em}.uppercase{text-transform:uppercase}
+.text-slate-400{color:#94a3b8}.mb-1\.5{margin-bottom:.375rem}
+.flex{display:flex}.justify-center{justify-content:center}.overflow-hidden{overflow:hidden}
+.origin-top{transform-origin:top}.scale-\[0\.44\]{transform:scale(.44)}.shrink-0{flex-shrink:0}
+/* header */
+.fx-header{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.fx-header-in{display:flex;align-items:center;gap:.9rem;padding:.8rem 0;flex-wrap:wrap}
+.fx-logo{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--ink)}
+.fx-logo-tile{width:44px;height:44px;border-radius:14px;background:var(--accent);color:var(--accent-ink);
+  display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;flex-shrink:0;
+  box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.fx-brand{font-family:var(--display);font-size:1.45rem;font-weight:700;letter-spacing:-.01em;line-height:1.1}
+.fx-nav{margin-left:auto;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.fx-btn{display:inline-block;padding:.55rem 1.1rem;border-radius:999px;text-decoration:none;font-weight:600;font-size:.92rem;
+  border:2px solid var(--accent);color:var(--accent);background:transparent;transition:all .18s ease;min-height:44px;line-height:1.5}
+.fx-btn:hover{background:var(--accent);color:var(--accent-ink)}
+.fx-btn.solid{background:var(--accent);color:var(--accent-ink)}
+.fx-btn.solid:hover{filter:brightness(.94)}
+.fx-badge{display:inline-flex;align-items:center;gap:.35rem;font-size:.78rem;font-weight:700;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--accent);border:1.5px dashed var(--accent);border-radius:999px;padding:.3rem .8rem;white-space:nowrap}
+/* tool section */
+.tool-sec{padding:2.2rem 0 1rem}
+/* article */
+.article-sec{padding:2.5rem 0;max-width:46rem;margin:0 auto}
+.article-sec h2{font-family:var(--display);font-size:1.55rem;margin:2rem 0 .8rem;line-height:1.25;letter-spacing:-.01em}
+.article-sec h3{font-size:1.15rem;margin:1.5rem 0 .6rem}
+.article-sec p,.article-sec li{margin-bottom:.85rem;color:var(--ink)}
+.article-sec ul,.article-sec ol{padding-left:1.4rem;margin-bottom:1rem}
+.article-sec table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.95rem}
+.article-sec th,.article-sec td{border:1px solid var(--line);padding:.55rem .7rem;text-align:left}
+.article-sec th{background:var(--surface);font-weight:700}
+/* faq */
+.faq-sec{padding:1rem 0 3rem;max-width:46rem;margin:0 auto}
+.faq-sec h2{font-family:var(--display);font-size:1.55rem;margin-bottom:1.2rem}
+.faq-sec details{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:.7rem;overflow:hidden}
+.faq-sec summary{padding:1rem 1.2rem;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:44px}
+.faq-sec summary::-webkit-details-marker{display:none}
+.faq-sec summary::after{content:'+';font-size:1.4rem;color:var(--accent);flex-shrink:0}
+.faq-sec details[open] summary::after{content:'\2013'}
+.faq-sec details p{padding:0 1.2rem 1.1rem;color:var(--muted)}
+/* footer */
+.fx-footer{background:var(--surface);border-top:1px solid var(--line);padding:2.2rem 0;margin-top:1rem}
+.fx-footer .fx-brand{font-size:1.2rem}
+.fx-footer p{color:var(--muted);font-size:.95rem;max-width:44rem;margin:.5rem 0}
+.fx-footer nav{display:flex;gap:1.2rem;margin:1rem 0;flex-wrap:wrap}
+.fx-footer nav a{color:var(--accent);font-weight:600;text-decoration:none}
+.fx-footer nav a:hover{text-decoration:underline}
+.fx-credit{font-size:.9rem;color:var(--muted)}
+.fx-credit a{color:var(--accent);font-weight:700;text-decoration:none}
+@media(max-width:640px){.fx-brand{font-size:1.2rem}.tool-sec{padding:1.4rem 0 .6rem}}
+@media print{.no-print{display:none!important}}
+
+
+.tool-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:1.5rem;box-shadow:0 10px 28px rgba(0,0,0,.07)}
+.tool-card h1{font-family:var(--display);font-size:1.75rem;line-height:1.2;margin-bottom:.45rem}
+.tool-card .sub{color:var(--muted);margin-bottom:1.1rem}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:.85rem;margin-bottom:.85rem}
+.fld label{display:block;font-weight:600;margin-bottom:.3rem}
+.fld input,.fld select{width:100%;padding:.65rem .8rem;border:1.5px solid var(--line);border-radius:12px;font-size:1rem;background:var(--surface);color:var(--ink);min-height:44px}
+.presets{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.presets button{padding:.5rem 1rem;border-radius:999px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);font-weight:600;cursor:pointer;min-height:40px}
+.btn{background:var(--accent);color:var(--accent-ink);border:none;border-radius:999px;padding:.85rem 1.7rem;font-size:1rem;font-weight:700;cursor:pointer;min-height:48px}
+.btn2{background:transparent;color:var(--accent);border:1.5px solid var(--accent);border-radius:999px;padding:.6rem 1.2rem;font-weight:600;cursor:pointer;min-height:44px}
+.result{margin-top:1.1rem;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:1rem;font-size:1.05rem}
+.result b{font-size:1.25rem}
+.hist{margin-top:.8rem;color:var(--muted);font-size:.9rem}
+@media (max-width:640px){.row{grid-template-columns:1fr}.tool-card{padding:1rem}.tool-card h1{font-size:1.4rem}}
+
+.tool-card{border-radius:22px}
+
+</style>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Credit Card Payoff Calculator - Free Debt-Free Planner">
+<meta name="twitter:description" content="See when your credit card will be fully paid free: months to clear, total interest and payoff date. No signup, runs privately in your browser.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fixoraa", "item": "https://fixoraa.tech/"}, {"@type": "ListItem", "position": 2, "name": "Finance tools", "item": "https://finance.fixoraa.tech/"}, {"@type": "ListItem", "position": 3, "name": "Credit Card Payoff Calculator", "item": "https://finance.fixoraa.tech/cardpayoff/"}]}</script>
+<meta property="og:image" content="https://finance.fixoraa.tech/og.png"><meta name="twitter:image" content="https://finance.fixoraa.tech/og.png">
+</head>
+<body>
+<header class="fx-header">
+  <div class="fx-container fx-header-in">
+    <a class="fx-logo" href="https://fixoraa.tech" aria-label="CardPayoff home">
+      <span class="fx-logo-tile" aria-hidden="true">💳</span>
+      <span class="fx-brand">CardPayoff</span>
+    </a>
+    <nav class="fx-nav" aria-label="Site">
+      <a class="fx-btn" href="https://fixoraa.tech">Home</a>
+      <a class="fx-btn solid" href="https://fixoraa.tech">More Tools</a>
+      <span class="fx-badge" aria-label="Free forever">&#8734; Unlimited Free Usage</span>
+    </nav>
+  </div>
+</header>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 pt-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:728px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.44] sm:scale-100 shrink-0">
+        <script>
+          atOptions = { 'key' : '4e68ac77881c17fe128a46565d9a4e8c', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+        </script>
+        <script src="https://www.highrevenueformat.com/4e68ac77881c17fe128a46565d9a4e8c/invoke.js"></script>
+      </div>
+    </div>
+  </div>
+</div>
+<main class="fx-container">
+  <section class="tool-sec tpl-card-stack" aria-label="CardPayoff tool">
+<div class="tool-card"><h1>Credit Card Payoff Calculator</h1><p class="sub">Enter your card balance, APR, and monthly payment to see how long clearing the card takes and what it really costs.</p>
+<div class="presets"><button type="button" data-preset="balance:3000,apr:24,payment:150">$3,000 at 24%, $150/mo</button><button type="button" data-preset="balance:800,apr:15,payment:100">$800 at 15%, $100/mo</button><button type="button" data-preset="balance:5000,apr:24,payment:50">$5,000 at 24%, $50/mo</button></div>
+<div class="row"><div class="fld"><label for="balance">Card balance ($)</label><input id="balance" type="number" value="3000" min="100" max="200000" step="50"></div>
+<div class="fld"><label for="apr">APR (%)</label><input id="apr" type="number" value="24" min="0" max="40" step="0.1"></div></div>
+<div class="row"><div class="fld"><label for="payment">Monthly payment ($)</label><input id="payment" type="number" value="150" min="10" max="10000" step="10"></div></div>
+
+<div class="row"><div class="fld"><label>&nbsp;</label><button class="btn" id="calcBtn" type="button">Calculate</button></div></div>
+<div class="result" id="res" aria-live="polite">Enter your details to see the result.</div>
+<p><button class="btn2" id="copyBtn" type="button">Copy result</button></p><p class="hist" id="hist"></p></div>
+  </section>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 py-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:468px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.72] sm:scale-100 shrink-0">
+<script>
+  atOptions = {
+    'key' : 'a16c0fcd26ca339248720236d7830743',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/a16c0fcd26ca339248720236d7830743"></script>
+      </div>
+    </div>
+  </div>
+</div>
+  <article class="article-sec" aria-label="Guide">
+<h2>The minimum payment trap</h2>
+<p>Credit card minimum payments are designed to feel manageable, and that is precisely the problem. A minimum payment is usually a small percentage of the balance or a fixed floor, whichever is higher, and it falls as the balance falls, which stretches repayment over years or even decades. A three thousand dollar balance at twenty-four percent APR paid at a fixed one hundred and fifty dollars a month clears in twenty-six months for a total of three thousand nine hundred dollars. Paid at the typical shrinking minimum, the same balance can take over a decade and cost nearly as much again in interest. The calculator on this page uses a fixed payment, because fixing the payment is the single most powerful decision you can make.</p>
+<p>The arithmetic behind the trap is compound interest working against you. Each month, interest is charged on the remaining balance, so early payments are mostly interest and the balance falls slowly. When the payment shrinks with the balance, the principal portion shrinks too, and the payoff decelerates instead of accelerating. Fixing the payment at the starting amount, or higher, reverses this: as the balance falls, more of each fixed payment reaches the principal, and the payoff accelerates. That acceleration is why a fixed payment clears a card years earlier than a minimum payment of similar starting size.</p>
+<h2>What the numbers look like in practice</h2>
+<p>Small balances reward higher payments disproportionately. An eight hundred dollar balance at fifteen percent APR with one hundred dollar monthly payments clears in nine months for nine hundred dollars total, just one hundred dollars of interest. The same balance at twenty-five dollars a month would take years and cost far more, even though twenty-five dollars feels easier in any given month. The lesson generalises: doubling a small payment often more than halves the payoff time, because the interest portion collapses quickly once the balance starts falling fast.</p>
+<p>Large balances at high rates are where fixed payments matter most. A five thousand dollar balance at twenty-four percent APR accrues one hundred dollars of interest in the first month, so a fifty dollar payment does not even cover the interest and the balance grows. The calculator flags this case directly, because a payment below the monthly interest charge is not a slow plan, it is no plan. The fix is to raise the payment above the interest charge, seek a lower rate, or get advice before the balance grows further.</p>
+<h2>APR, grace periods, and how interest really accrues</h2>
+<p>A card's APR is an annual rate, but interest is usually calculated daily on the average daily balance and applied monthly. New purchases may enjoy a grace period, typically around three weeks, during which no interest is charged if the previous balance was paid in full, but once you carry a balance, the grace period usually disappears and new purchases start accruing interest immediately. Cash advances are worse: they typically attract a higher rate, a fee, and no grace period at all. Understanding these mechanics explains why a card that feels like a convenience can become an expensive loan the moment a balance is carried.</p>
+<p>Promotional rates add another layer. A zero percent introductory offer on purchases or balance transfers can be a genuine opportunity, but only with a plan to clear the balance before the promotion ends, when the rate typically jumps to a standard APR that may be higher than your old card's. Balance transfer fees, usually a percentage of the transferred amount, also need to be counted in the true cost. The calculator's zero percent case shows the clean version: a balance divided evenly by the payment, with no interest, which is exactly what a promotion should feel like if used well.</p>
+<h2>Strategies for clearing a card faster</h2>
+<p>The most effective strategy is usually the simplest: pay the same fixed amount every month, ideally set as an automatic payment, and stop adding new purchases to the card while it carries a balance. Extra payments help even more when timed well: a payment made mid-cycle reduces the average daily balance and therefore the next interest charge. Windfalls, such as tax refunds or bonuses, applied as lump sums cut the principal directly and can shave months off the plan in a single stroke.</p>
+<p>If the rate is the problem, address it directly. A call to the issuer requesting a lower APR succeeds more often than people expect, especially for customers with a good payment history. A balance transfer to a lower-rate card, or a personal loan at a lower fixed rate, can also help, provided the fees and end dates are understood and the old card is not then run up again. The worst outcome of a consolidation is two debts instead of one, so closing or freezing the old card's spending, while keeping the account open for credit history if advised, is usually wise.</p>
+<h2>Protecting your credit while you pay down</h2>
+<p>Paying a card down steadily helps your credit in two ways: it lowers your utilisation ratio, which is the share of available credit you are using, and it builds a record of on-time payments. Utilisation above thirty percent tends to weigh on scores, and above fifty percent more so, so crossing below those thresholds as the balance falls can produce visible improvements. Never miss a payment to fund a larger one later: a single late payment can damage a score for years, while a minimum payment made on time keeps the record clean even in a difficult month.</p>
+<p>If payments become unaffordable, contact the issuer before missing them: hardship programmes, reduced rates, and structured payment plans exist precisely for this situation, and they are far better than default. Nonprofit credit counsellors can also negotiate on your behalf. The goal is a plan you can sustain, because a perfect plan abandoned in month three helps nobody.</p>
+<ul><li>Fix your payment instead of paying the shrinking minimum.</li><li>Check that your payment covers the monthly interest charge.</li><li>Use windfalls as lump sums against the principal.</li><li>Ask your issuer for a lower APR before transferring balances.</li><li>Never miss a payment; call for hardship help first.</li></ul>
+<p>A credit card balance is a loan with a friendly name and an unfriendly rate. Calculate the true payoff time, fix the payment, and watch the balance fall faster every month until it reaches zero.</p>
+<h2>Rebuilding after the card is cleared</h2><p>Clearing a card is a milestone, and what you do next determines whether it stays cleared. The first step is to keep the account open if you can, because closing it reduces your total available credit and can raise your utilisation ratio, which may hurt your score even though you have done the right thing. Instead, remove the card from your wallet and from saved payment methods online, so using it requires a deliberate decision rather than a single click. If the card has an annual fee you no longer want, ask the issuer about downgrading to a no-fee version rather than closing outright.</p><p>Next, redirect the payment you were making into an emergency fund, because the absence of a cash buffer is what drives most people back into card debt when an unexpected bill arrives. A starter fund of one month's essential expenses, built with the same monthly amount you were paying the card, is achievable within months and transforms the next emergency from a debt event into a savings event. From there, larger goals follow: a fuller emergency fund, retirement contributions, or saving for something you actually want. The discipline built while clearing the card is a permanent asset, and spending it on yourself rather than on interest is the reward.</p>
+
+  </article>
+  <section class="faq-sec" aria-label="Frequently asked questions">
+    <h2>Frequently asked questions</h2>
+<details><summary>How long does it take to pay off a credit card?</summary><p>At a fixed payment, a $3,000 balance at 24% APR with $150 monthly payments clears in 26 months for $3,900 total. Minimum payments take far longer.</p></details>
+<details><summary>Why do minimum payments take so long?</summary><p>The minimum shrinks as the balance falls, so less reaches the principal each month and interest keeps accruing for years.</p></details>
+<details><summary>What if my payment is less than the monthly interest?</summary><p>The balance grows. You need a payment above the monthly interest charge, a lower rate, or professional advice.</p></details>
+<details><summary>Does a 0% balance transfer help?</summary><p>Yes if you clear the balance before the promotion ends and account for transfer fees; otherwise the rate jump can erase the benefit.</p></details>
+<details><summary>How does paying down a card affect my credit score?</summary><p>It lowers utilisation and builds on-time payment history, both of which generally help your score over time.</p></details>
+<details><summary>Should I stop using the card while paying it off?</summary><p>Yes, if possible. New purchases on a card carrying a balance usually accrue interest immediately, with no grace period.</p></details>
+  </section>
+</main>
+<section data-seo-related="1" aria-label="Related free tools" style="max-width:72rem;margin:2.5rem auto;padding:0 1.5rem"><h2 style="font-size:1.35rem;margin:0 0 1rem">Related free tools</h2><ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.65rem 1.5rem;list-style:none;padding:0;margin:0"><li style="margin:0"><a href="https://finance.fixoraa.tech/debtpayoff/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Debt Payoff Planner: Months to Debt</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/cardzero/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">CardZero</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/creditutil/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">CreditUtil</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/emi-compare/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Credit Card EMI vs Full Payment Calculator</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/debtratio/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">DebtRatio</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/loanlens/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Personal Loan Eligibility Calculator 2026</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/overpay/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">OverPay</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/snowyield/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">SnowYield</a></li></ul></section>
+<footer class="fx-footer">
+  <div class="fx-container">
+    <div class="fx-brand">CardPayoff</div>
+    <p>CardPayoff shows the true time and total cost of clearing a card balance, so a minimum payment stops looking harmless.</p>
+    <nav aria-label="Footer">
+      <a href="https://fixoraa.tech">Home</a>
+      <a href="https://fixoraa.tech">More Tools</a>
+    </nav>
+    <p class="fx-credit">Made by <a href="https://fixoraa.tech">Fixoraa</a> &middot; Free forever, no signup.</p>
+  </div>
+</footer>
+<script>
+function calcCard(balance, apr, payment) {
+  if (apr === 0) {
+    var m = Math.ceil(balance / payment);
+    return { months: m, interest: 0, total: balance };
+  }
+  var r = apr / 1200;
+  if (r * balance >= payment) { return { months: -1, interest: 0, total: 0 }; }
+  var n = Math.ceil(-Math.log(1 - r * balance / payment) / Math.log(1 + r));
+  var total = n * payment;
+  return { months: n, interest: total - balance, total: total };
+}
+
+function fmt(r, v) {
+  if (r.months < 0) { return 'This payment does not cover the monthly interest, so the card balance would never clear. You need a payment above $' + (Math.round(v[0] * v[1] / 1200 * 100) / 100) + ' per month just to stand still.'; }
+  return 'Card cleared in <b>' + r.months + ' months</b>: you will pay <b>$' + r.total + ' in total</b>, including $' + r.interest + ' of interest.';
+}
+
+if (typeof document !== 'undefined') {
+  function showHist() { try { var h = JSON.parse(localStorage.getItem('fxhist') || '[]'); var el = document.getElementById('hist'); if (el && h.length) { el.textContent = 'Recent: ' + h.slice(-3).join('  |  '); } } catch (e) {} }
+  function saveHist(s) { try { var h = JSON.parse(localStorage.getItem('fxhist') || '[]'); h.push(s); if (h.length > 5) { h.shift(); } localStorage.setItem('fxhist', JSON.stringify(h)); } catch (e) {} }
+  var btn = document.getElementById('calcBtn');
+  if (btn) { btn.onclick = function () {
+        var v=[parseFloat(document.getElementById('balance').value) || 0, parseFloat(document.getElementById('apr').value) || 0, parseFloat(document.getElementById('payment').value) || 0]; var bad=false; if(!(v[0] > 0)){bad=true;}; if(!(v[1] > 0)){bad=true;}; if(!(v[2] > 0)){bad=true;} if(bad){document.getElementById('res').textContent='Please enter a positive number in every field, then try again.'; return;}
+        var r = calcCard.apply(null, v);
+        var out = fmt(r, v);
+        document.getElementById('res').innerHTML = out;
+        saveHist(out.replace(/<[^>]*>/g, '').slice(0, 80));
+        showHist();
+  }; }
+  var cp = document.getElementById('copyBtn');
+  if (cp) { cp.onclick = function () { try { if (navigator.clipboard) { navigator.clipboard.writeText(document.getElementById('res').textContent || ''); } } catch (e) {} }; }
+  var ps = document.querySelectorAll('[data-preset]');
+  for (var i = 0; i < ps.length; i++) { (function (b) { b.onclick = function () { var v2 = b.getAttribute('data-preset'); var parts = v2.split(','); for (var j = 0; j < parts.length; j++) { var kv = parts[j].split(':'); var inp = document.getElementById(kv[0]); if (inp) { inp.value = kv[1]; } } if (btn) { btn.click(); } }; })(ps[i]); }
+  showHist();
+}
+
+</script>
+</body>
+</html>

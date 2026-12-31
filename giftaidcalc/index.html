@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="preconnect" href="https://www.highrevenueformat.com">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gift Aid Calculator: How Much Gift Aid on a Donation</title>
+<meta name="description" content="Calculate UK Gift Aid on a charity donation: the 25 percent top-up and the total your charity receives.">
+<link rel="canonical" href="https://finance.fixoraa.tech/giftaidcalc/">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Gift Aid Calculator: How Much Gift Aid on a Donation">
+<meta property="og:description" content="Calculate UK Gift Aid on a charity donation: the 25 percent top-up and the total your charity receives.">
+<meta property="og:url" content="https://finance.fixoraa.tech/giftaidcalc/">
+<meta property="og:type" content="website">
+<script defer src="https://t.fixoraa.tech/track.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "GiftAidCalc",
+      "url": "https://finance.fixoraa.tech/giftaidcalc/",
+      "applicationCategory": "Finance",
+      "operatingSystem": "Web",
+      "description": "Calculate UK Gift Aid on a charity donation: the 25 percent top-up and the total your charity receives.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much is Gift Aid on a \u00a3100 donation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "\u00a325. Charities claim 25 percent of your donation, so a \u00a3100 donation becomes \u00a3125 for the charity at no extra cost to you."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who can claim Gift Aid?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "UK taxpayers who have paid enough Income Tax or Capital Gains Tax in the year to cover the amount reclaimed. If you have not paid enough tax, you may owe HMRC the shortfall."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Gift Aid cost the donor anything?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The extra 25 percent comes from tax you have already paid. The charity reclaims it from HMRC, and your donation amount does not change."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can higher-rate taxpayers claim extra relief?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Higher-rate taxpayers can claim back the difference between the basic rate and their rate through a tax return: \u00a325 on a \u00a3100 donation for a 40 percent taxpayer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need a Gift Aid declaration for every donation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. One declaration can cover all donations to a charity, including donations from the past four years if you paid enough tax in those years."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What donations do not qualify for Gift Aid?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Raffle tickets, auction purchases, and payments where you receive a substantial benefit usually do not qualify, because they are not freely given gifts."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I cancel a Gift Aid declaration?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, at any time. Tell the charity, especially if you stop paying tax, change your name or address, or no longer want them to claim."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the Gift Aid Small Donations Scheme?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It lets charities claim a top-up on small cash donations, like bucket collections, without individual declarations, up to a set limit."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+
+:root{
+  --bg:#FDF0F3; --surface:#FFFFFF; --accent:#881337; --accent-ink:#FFFFFF;
+  --ink:#2E1018; --muted:#5E3040; --line:#EFC9D2;
+  --display:'Sora',serif; --body:'Poppins',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+.fx-container{max-width:72rem;margin:0 auto;padding-left:1rem;padding-right:1rem}
+@media(min-width:640px){.fx-container{padding-left:1.5rem;padding-right:1.5rem}}
+/* ad utilities (for the verbatim ad snippets) */
+.no-print{}
+.mx-auto{margin-left:auto;margin-right:auto}.max-w-6xl{max-width:72rem}
+.px-4{padding-left:1rem;padding-right:1rem}.pt-4{padding-top:1rem}.pb-4{padding-bottom:1rem}
+@media(min-width:640px){.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:scale-100{transform:scale(1)}}
+.text-center{text-align:center}.block{display:block}
+.text-\[10px\]{font-size:10px}.tracking-\[0\.18em\]{letter-spacing:.18em}.uppercase{text-transform:uppercase}
+.text-slate-400{color:#94a3b8}.mb-1\.5{margin-bottom:.375rem}
+.flex{display:flex}.justify-center{justify-content:center}.overflow-hidden{overflow:hidden}
+.origin-top{transform-origin:top}.scale-\[0\.44\]{transform:scale(.44)}.shrink-0{flex-shrink:0}
+/* header */
+.fx-header{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.fx-header-in{display:flex;align-items:center;gap:.9rem;padding:.8rem 0;flex-wrap:wrap}
+.fx-logo{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--ink)}
+.fx-logo-tile{width:44px;height:44px;border-radius:14px;background:var(--accent);color:var(--accent-ink);
+  display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;flex-shrink:0;
+  box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.fx-brand{font-family:var(--display);font-size:1.45rem;font-weight:700;letter-spacing:-.01em;line-height:1.1}
+.fx-nav{margin-left:auto;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.fx-btn{display:inline-block;padding:.55rem 1.1rem;border-radius:999px;text-decoration:none;font-weight:600;font-size:.92rem;
+  border:2px solid var(--accent);color:var(--accent);background:transparent;transition:all .18s ease;min-height:44px;line-height:1.5}
+.fx-btn:hover{background:var(--accent);color:var(--accent-ink)}
+.fx-btn.solid{background:var(--accent);color:var(--accent-ink)}
+.fx-btn.solid:hover{filter:brightness(.94)}
+.fx-badge{display:inline-flex;align-items:center;gap:.35rem;font-size:.78rem;font-weight:700;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--accent);border:1.5px dashed var(--accent);border-radius:999px;padding:.3rem .8rem;white-space:nowrap}
+/* tool section */
+.tool-sec{padding:2.2rem 0 1rem}
+/* article */
+.article-sec{padding:2.5rem 0;max-width:46rem;margin:0 auto}
+.article-sec h2{font-family:var(--display);font-size:1.55rem;margin:2rem 0 .8rem;line-height:1.25;letter-spacing:-.01em}
+.article-sec h3{font-size:1.15rem;margin:1.5rem 0 .6rem}
+.article-sec p,.article-sec li{margin-bottom:.85rem;color:var(--ink)}
+.article-sec ul,.article-sec ol{padding-left:1.4rem;margin-bottom:1rem}
+.article-sec table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.95rem}
+.article-sec th,.article-sec td{border:1px solid var(--line);padding:.55rem .7rem;text-align:left}
+.article-sec th{background:var(--surface);font-weight:700}
+/* faq */
+.faq-sec{padding:1rem 0 3rem;max-width:46rem;margin:0 auto}
+.faq-sec h2{font-family:var(--display);font-size:1.55rem;margin-bottom:1.2rem}
+.faq-sec details{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:.7rem;overflow:hidden}
+.faq-sec summary{padding:1rem 1.2rem;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:44px}
+.faq-sec summary::-webkit-details-marker{display:none}
+.faq-sec summary::after{content:'+';font-size:1.4rem;color:var(--accent);flex-shrink:0}
+.faq-sec details[open] summary::after{content:'\2013'}
+.faq-sec details p{padding:0 1.2rem 1.1rem;color:var(--muted)}
+/* footer */
+.fx-footer{background:var(--surface);border-top:1px solid var(--line);padding:2.2rem 0;margin-top:1rem}
+.fx-footer .fx-brand{font-size:1.2rem}
+.fx-footer p{color:var(--muted);font-size:.95rem;max-width:44rem;margin:.5rem 0}
+.fx-footer nav{display:flex;gap:1.2rem;margin:1rem 0;flex-wrap:wrap}
+.fx-footer nav a{color:var(--accent);font-weight:600;text-decoration:none}
+.fx-footer nav a:hover{text-decoration:underline}
+.fx-credit{font-size:.9rem;color:var(--muted)}
+.fx-credit a{color:var(--accent);font-weight:700;text-decoration:none}
+@media(max-width:640px){.fx-brand{font-size:1.2rem}.tool-sec{padding:1.4rem 0 .6rem}}
+@media print{.no-print{display:none!important}}
+
+
+.tool-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:1.5rem;box-shadow:0 10px 28px rgba(0,0,0,.06)}
+.tool-card h1{font-family:var(--display);font-size:1.75rem;line-height:1.2;margin-bottom:.4rem}
+.tool-card .sub{color:var(--muted);margin-bottom:1.1rem}
+.row{display:grid;grid-template-columns:1fr;gap:.8rem;margin-bottom:.8rem}
+.fld label{display:block;font-weight:600;margin-bottom:.3rem}
+.fld input,.fld select{width:100%;padding:.65rem .8rem;border:1.5px solid var(--line);border-radius:10px;font-size:1rem;background:var(--surface);color:var(--ink);min-height:44px}
+.presets{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.presets button{padding:.5rem 1rem;border-radius:999px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);font-weight:600;cursor:pointer;min-height:40px}
+.btn{background:var(--accent);color:var(--accent-ink);border:none;border-radius:999px;padding:.8rem 1.6rem;font-size:1rem;font-weight:700;cursor:pointer;min-height:48px}
+.btn2{background:transparent;color:var(--accent);border:1.5px solid var(--accent);border-radius:999px;padding:.6rem 1.2rem;font-weight:600;cursor:pointer;min-height:44px}
+.result{margin-top:1.1rem;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:1rem;font-size:1.05rem}
+.result b{font-size:1.25rem}
+.hist{margin-top:.8rem;color:var(--muted);font-size:.9rem}
+@media (max-width:640px){.row{grid-template-columns:1fr}.tool-card{padding:1rem}.tool-card h1{font-size:1.4rem}}
+
+</style>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Gift Aid Calculator: How Much Gift Aid on a Donation">
+<meta name="twitter:description" content="Calculate UK Gift Aid on a charity donation: the 25 percent top-up and the total your charity receives.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fixoraa", "item": "https://fixoraa.tech/"}, {"@type": "ListItem", "position": 2, "name": "Finance tools", "item": "https://finance.fixoraa.tech/"}, {"@type": "ListItem", "position": 3, "name": "Gift Aid Calculator: How Much Gift Aid on a Donation", "item": "https://finance.fixoraa.tech/giftaidcalc/"}]}</script>
+<meta property="og:image" content="https://finance.fixoraa.tech/og.png"><meta name="twitter:image" content="https://finance.fixoraa.tech/og.png">
+</head>
+<body>
+<header class="fx-header">
+  <div class="fx-container fx-header-in">
+    <a class="fx-logo" href="https://fixoraa.tech" aria-label="GiftAidCalc home">
+      <span class="fx-logo-tile" aria-hidden="true">❤️</span>
+      <span class="fx-brand">GiftAidCalc</span>
+    </a>
+    <nav class="fx-nav" aria-label="Site">
+      <a class="fx-btn" href="https://fixoraa.tech">Home</a>
+      <a class="fx-btn solid" href="https://fixoraa.tech">More Tools</a>
+      <span class="fx-badge" aria-label="Free forever">&#8734; Unlimited Free Usage</span>
+    </nav>
+  </div>
+</header>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 pt-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:728px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.44] sm:scale-100 shrink-0">
+        <script>
+          atOptions = { 'key' : '4e68ac77881c17fe128a46565d9a4e8c', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+        </script>
+        <script src="https://www.highrevenueformat.com/4e68ac77881c17fe128a46565d9a4e8c/invoke.js"></script>
+      </div>
+    </div>
+  </div>
+</div>
+<main class="fx-container">
+  <section class="tool-sec tpl-giftaid-heart" aria-label="GiftAidCalc tool">
+<div class="tool-card"><h1>Gift Aid Calculator</h1><p class="sub">See how much extra your charity receives when you add Gift Aid to a UK donation.</p>
+<div class="presets"><button type="button" data-preset="donation:20">Donate £20</button><button type="button" data-preset="donation:100">Donate £100</button><button type="button" data-preset="donation:500">Donate £500</button></div>
+<div class="row"><div class="fld"><label for="donation">Donation amount (£)</label><input id="donation" type="number" value="100" min="0" max="1000000" step="1"></div>
+</div>
+<div><button class="btn" id="calcBtn8" type="button">Calculate Gift Aid</button></div>
+<div class="result" id="res" aria-live="polite">Enter your donation to see the Gift Aid top-up and the charity's total.</div>
+<p><button class="btn2" id="copyBtn" type="button">Copy result</button></p><p class="hist" id="hist"></p></div>
+  </section>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 py-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:468px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.72] sm:scale-100 shrink-0">
+<script>
+  atOptions = {
+    'key' : 'a16c0fcd26ca339248720236d7830743',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/a16c0fcd26ca339248720236d7830743"></script>
+      </div>
+    </div>
+  </div>
+</div>
+  <article class="article-sec" aria-label="Guide">
+<h2>What is Gift Aid, and how does it work?</h2>
+<p>Gift Aid is a UK tax relief that lets charities claim an extra 25 pence for every pound donated by a UK taxpayer, at no extra cost to the donor. When you donate £100 and tick the Gift Aid box, the charity can reclaim the basic-rate tax you paid on that £100, which is £25, so the charity receives £125 in total. The calculator above applies that 25 percent top-up to any donation, showing both the Gift Aid amount and the total the charity receives. It is one of the simplest ways to increase charitable giving, because the extra money comes from tax already paid, not from your pocket.</p>
+<p>The scheme works because donations are treated as if they were made after tax, and the charity reclaims the tax element. For a basic-rate taxpayer, who pays 20 percent tax, a £100 donation represents £125 of pre-tax income, of which £25 went to the Treasury. Gift Aid returns that £25 to the charity. Higher-rate taxpayers can also claim back the difference between the basic rate and their own rate through their tax return, which makes Gift Aid valuable for them too, though the charity's share remains the same 25 percent.</p>
+<h2>Who can use Gift Aid?</h2>
+<p>To use Gift Aid, you must be a UK taxpayer who has paid enough Income Tax or Capital Gains Tax in the current tax year to cover the amount the charity reclaims. If you donate £100, the charity reclaims £25, so you must have paid at least £25 in tax that year. If you have not paid enough tax, you are responsible for paying the shortfall to HM Revenue and Customs, so it is important to check before ticking the box. Most people who pay tax through employment or a pension easily meet the threshold, but non-taxpayers, including many students and stay-at-home parents, should not use Gift Aid.</p>
+<p>You must also make a Gift Aid declaration, which is the tick box or signed form that authorises the charity to claim. The declaration covers donations you make now and, if you choose, donations from the past four years, provided you paid enough tax in those years. You can cancel a declaration at any time, and you should tell charities if you stop paying tax or change your name or address. One declaration can cover all donations to a charity, so you do not need to sign a new form for every gift, though some charities ask you to confirm each time for their records.</p>
+<h2>Gift Aid for higher-rate taxpayers</h2>
+<p>Higher-rate taxpayers, who pay 40 percent tax, and additional-rate taxpayers, who pay 45 percent, can claim back the difference between the basic rate and their rate on their donations. For a £100 donation, a higher-rate taxpayer can claim back £25 through their self-assessment tax return, in addition to the £25 the charity reclaims, so the donation effectively costs them £75 while the charity receives £125. An additional-rate taxpayer can claim back £31.25, so the same donation effectively costs £68.75. This makes Gift Aid particularly powerful for higher earners, and it is a common reason to keep records of all charitable donations.</p>
+<p>To claim the higher-rate relief, you must declare your donations on your tax return or by contacting HMRC, and you should keep receipts or bank records as evidence. If you donate through payroll giving, the tax relief is automatic and different rules apply, so check which scheme your donations fall under. Gift Aid and payroll giving are both valuable, but they work differently, and mixing them up can lead to claiming relief twice, which HMRC will eventually notice. When in doubt, ask the charity or your accountant which scheme applies to each donation.</p>
+<h2>What donations qualify for Gift Aid?</h2>
+<p>Most straightforward donations of money qualify, whether made online, by cheque, by bank transfer, or by text. Donations must be your own money, freely given, and not made in return for goods or services beyond a small benefit limit. Membership subscriptions to charities can qualify if the benefits are within the limits, and donations of goods to charity shops can qualify under the retail Gift Aid scheme, where the charity sells the goods and you confirm the donation. Sponsored events usually qualify, provided the donation is a gift and not a payment for entry or participation.</p>
+<p>Some payments do not qualify: donations made on behalf of someone else, donations where you receive a substantial benefit in return, such as a gala dinner ticket worth more than the limit, and donations from a company, which fall under a different relief called corporate Gift Aid. Donations from a joint account qualify if the person making the declaration paid the tax, and donations made in memory of someone qualify if the donor, not the deceased's estate, makes the declaration. If you are unsure whether a particular payment qualifies, the charity's fundraising team can usually confirm quickly.</p>
+<h2>How charities claim Gift Aid, and why it matters</h2>
+<p>Charities claim Gift Aid from HMRC, usually online, and the money typically arrives within a few weeks of the claim. For a medium-sized charity, Gift Aid can add tens of thousands of pounds a year, funding services that donations alone would not cover. That is why charities ask for Gift Aid declarations so persistently: the extra 25 percent is often the difference between a project running and a project being cut. For donors, ticking the box costs nothing and takes seconds, which makes it one of the highest-impact actions in charitable giving.</p>
+<p>Small charities sometimes struggle with Gift Aid administration, because claims require accurate donor records and declarations. The Gift Aid Small Donations Scheme helps here, allowing charities to claim a top-up on small cash donations without individual declarations, up to a limit. This scheme covers bucket collections, church collections, and similar small gifts, and it has brought Gift Aid to donations that previously went unclaimed. If you run a small charity, learning both schemes is worthwhile, because together they can increase donation income by a quarter with relatively little paperwork.</p>
+<h2>Common Gift Aid mistakes to avoid</h2>
+<p>The most common mistake is ticking the Gift Aid box when you have not paid enough tax, which creates a tax bill for you later. The second is forgetting to tell charities when you stop paying tax, for example after retirement, which has the same effect. The third is assuming that Gift Aid applies to every payment to a charity, including raffle tickets, auction purchases, and event tickets, which usually do not qualify because you receive something in return. Checking the charity's own guidance before ticking the box avoids all three mistakes.</p>
+<p>Another mistake is failing to keep records, especially for higher-rate taxpayers who claim relief through a tax return. Keep a simple list of donations, with dates, amounts, and charities, and reconcile it at tax-return time. If you donate regularly by direct debit, your bank statements provide most of the record, but one-off donations are easy to forget. A yearly summary, requested from each charity you support, makes the tax return straightforward and ensures you claim every penny of relief you are entitled to.</p>
+<h2>Gift Aid at a glance</h2><table><tr><th>Your donation</th><th>Gift Aid (25%)</th><th>Charity receives</th></tr><tr><td>£20</td><td>£5</td><td>£25</td></tr><tr><td>£100</td><td>£25</td><td>£125</td></tr><tr><td>£500</td><td>£125</td><td>£625</td></tr></table>
+<h2>Tick the box, boost your giving by a quarter</h2>
+<p>Gift Aid is free money for charities, funded by tax you have already paid. If you are a UK taxpayer, tick the box on every qualifying donation, keep a record if you are a higher-rate taxpayer, and tell charities if your tax situation changes. Use the calculator above to see exactly how much extra your donation becomes, and remember that a £100 gift is really a £125 gift when Gift Aid is applied. For charities, that extra quarter makes a real difference; for donors, it costs nothing at all.</p>
+  </article>
+  <section class="faq-sec" aria-label="Frequently asked questions">
+    <h2>Frequently asked questions</h2>
+<details><summary>How much is Gift Aid on a £100 donation?</summary><p>£25. Charities claim 25 percent of your donation, so a £100 donation becomes £125 for the charity at no extra cost to you.</p></details>
+<details><summary>Who can claim Gift Aid?</summary><p>UK taxpayers who have paid enough Income Tax or Capital Gains Tax in the year to cover the amount reclaimed. If you have not paid enough tax, you may owe HMRC the shortfall.</p></details>
+<details><summary>Does Gift Aid cost the donor anything?</summary><p>No. The extra 25 percent comes from tax you have already paid. The charity reclaims it from HMRC, and your donation amount does not change.</p></details>
+<details><summary>Can higher-rate taxpayers claim extra relief?</summary><p>Yes. Higher-rate taxpayers can claim back the difference between the basic rate and their rate through a tax return: £25 on a £100 donation for a 40 percent taxpayer.</p></details>
+<details><summary>Do I need a Gift Aid declaration for every donation?</summary><p>No. One declaration can cover all donations to a charity, including donations from the past four years if you paid enough tax in those years.</p></details>
+<details><summary>What donations do not qualify for Gift Aid?</summary><p>Raffle tickets, auction purchases, and payments where you receive a substantial benefit usually do not qualify, because they are not freely given gifts.</p></details>
+<details><summary>Can I cancel a Gift Aid declaration?</summary><p>Yes, at any time. Tell the charity, especially if you stop paying tax, change your name or address, or no longer want them to claim.</p></details>
+<details><summary>What is the Gift Aid Small Donations Scheme?</summary><p>It lets charities claim a top-up on small cash donations, like bucket collections, without individual declarations, up to a set limit.</p></details>
+  </section>
+</main>
+<section data-seo-related="1" aria-label="Related free tools" style="max-width:72rem;margin:2.5rem auto;padding:0 1.5rem"><h2 style="font-size:1.35rem;margin:0 0 1rem">Related free tools</h2><ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.65rem 1.5rem;list-style:none;padding:0;margin:0"><li style="margin:0"><a href="https://finance.fixoraa.tech/retirepath/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">RetirePath</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/termcover/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">TermCover</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/taxstash/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">TaxStash</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/stockroom/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">StockRoom</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/bonuscalc/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Bonus Tax Calculator</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/allowancecalc/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Kids Allowance Calculator: How Much Allowance by Age</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/fundshield/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">FundShield</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/swpcalc/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">SWPCalc</a></li></ul></section>
+<footer class="fx-footer">
+  <div class="fx-container">
+    <div class="fx-brand">GiftAidCalc</div>
+    <p>GiftAidCalc shows the 25 percent Gift Aid top-up on any UK charity donation.</p>
+    <nav aria-label="Footer">
+      <a href="https://fixoraa.tech">Home</a>
+      <a href="https://fixoraa.tech">More Tools</a>
+    </nav>
+    <p class="fx-credit">Made by <a href="https://fixoraa.tech">Fixoraa</a> &middot; Free forever, no signup.</p>
+  </div>
+</footer>
+<script>
+function giftAid(donation) {
+  var ga = Math.round(donation * 0.25 * 100) / 100;
+  var total = Math.round((donation + ga) * 100) / 100;
+  return { donation: donation, giftAid: ga, total: total };
+}
+
+if (typeof document !== 'undefined') {
+  var histKey = 'fxhist_calcBtn8';
+  function showHist() {
+    try {
+      var h = JSON.parse(localStorage.getItem(histKey) || '[]');
+      var el = document.getElementById('hist');
+      if (el && h.length) { el.textContent = 'Recent: ' + h.slice(-3).join('  |  '); }
+    } catch (e) {}
+  }
+  function saveHist(s) {
+    try {
+      var h = JSON.parse(localStorage.getItem(histKey) || '[]');
+      h.push(s); if (h.length > 5) { h.shift(); }
+      localStorage.setItem(histKey, JSON.stringify(h));
+    } catch (e) {}
+  }
+  var btn = document.getElementById('calcBtn8');
+  if (btn) { btn.onclick = function () {
+        var r = giftAid(parseFloat(document.getElementById('donation').value) || 0);
+        var out = '<b>With Gift Aid, your £' + r.donation + ' becomes £' + r.total + '</b> for the charity &mdash; an extra £' + r.giftAid + ' from the tax you have already paid, at no cost to you.';
+        var resEl = document.getElementById('res');
+        if (resEl) { resEl.innerHTML = out; }
+        saveHist('£' + r.total + ' with Gift Aid');
+        showHist();
+  }; }
+  var cp = document.getElementById('copyBtn');
+  if (cp) { cp.onclick = function () {
+    var el = document.getElementById('res');
+    if (!el) { return; }
+    try { if (typeof navigator !== 'undefined' && navigator.clipboard) { navigator.clipboard.writeText(el.textContent || ''); } } catch (e) {}
+  }; }
+  var ps = document.querySelectorAll('[data-preset]');
+  for (var i = 0; i < ps.length; i++) {
+    (function (b) {
+      b.onclick = function () {
+        var v = b.getAttribute('data-preset');
+        var parts = v.split(',');
+        for (var j = 0; j < parts.length; j++) {
+          var kv = parts[j].split(':');
+          var inp = document.getElementById(kv[0]);
+          if (inp) { inp.value = kv[1]; }
+        }
+        if (btn) { btn.click(); }
+      };
+    })(ps[i]);
+  }
+  showHist();
+}
+
+</script>
+</body>
+</html>

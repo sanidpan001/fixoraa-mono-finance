@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="preconnect" href="https://www.highrevenueformat.com">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lottery Winnings Tax Calculator: Lump Sum vs Annuity After Tax</title>
+<meta name="description" content="Estimate lottery winnings after tax: lump-sum value, 24 percent federal withholding, and the net payout on any jackpot.">
+<link rel="canonical" href="https://finance.fixoraa.tech/lottotax/">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Lottery Winnings Tax Calculator: Lump Sum vs Annuity After Tax">
+<meta property="og:description" content="Estimate lottery winnings after tax: lump-sum value, 24 percent federal withholding, and the net payout on any jackpot.">
+<meta property="og:url" content="https://finance.fixoraa.tech/lottotax/">
+<meta property="og:type" content="website">
+<script defer src="https://t.fixoraa.tech/track.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "LottoTax",
+      "url": "https://finance.fixoraa.tech/lottotax/",
+      "applicationCategory": "Finance",
+      "operatingSystem": "Web",
+      "description": "Estimate lottery winnings after tax: lump-sum value, 24 percent federal withholding, and the net payout on any jackpot.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much tax is taken from lottery winnings?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Federal withholding is 24 percent on prizes over $5,000, but the final federal rate can reach 37 percent for large wins, and state taxes may apply on top. The calculator estimates the post-withholding amount."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the lump sum or annuity better for lottery winners?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The lump sum, about 52 percent of the jackpot, suits winners who will invest prudently with professional advice. The annuity, paid over 30 years, suits winners who want guaranteed income and protection from overspending."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is the lump sum less than the jackpot?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The advertised jackpot is the total of 30 annual annuity payments. The lump sum is the present cash value of those payments, typically around half the jackpot."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do states tax lottery winnings?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on the state where the ticket was bought. Some states charge no tax, while New York charges over 10 percent, plus city tax for New York City residents."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the 24 percent withholding the final tax?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It is a down payment on your federal tax bill. Large wins are taxed as ordinary income, so winners may owe more when they file their return."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can lottery winners stay anonymous?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In some states, yes, or winners can claim through a trust. Other states require public disclosure. Check the rules of the state where the ticket was bought before claiming."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long do winners have to choose lump sum or annuity?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually 60 days from claiming. The choice cannot be changed later, so take professional advice and use the full decision period."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I sign a winning lottery ticket?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, sign the back immediately, photograph it, and store it safely. A signed ticket proves ownership and protects you if it is lost or stolen."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+
+:root{
+  --bg:#F2F5FF; --surface:#FFFFFF; --accent:#312E81; --accent-ink:#FFFFFF;
+  --ink:#1A1A2E; --muted:#43436A; --line:#C9CDEB;
+  --display:'Archivo',serif; --body:'Work Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+.fx-container{max-width:72rem;margin:0 auto;padding-left:1rem;padding-right:1rem}
+@media(min-width:640px){.fx-container{padding-left:1.5rem;padding-right:1.5rem}}
+/* ad utilities (for the verbatim ad snippets) */
+.no-print{}
+.mx-auto{margin-left:auto;margin-right:auto}.max-w-6xl{max-width:72rem}
+.px-4{padding-left:1rem;padding-right:1rem}.pt-4{padding-top:1rem}.pb-4{padding-bottom:1rem}
+@media(min-width:640px){.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:scale-100{transform:scale(1)}}
+.text-center{text-align:center}.block{display:block}
+.text-\[10px\]{font-size:10px}.tracking-\[0\.18em\]{letter-spacing:.18em}.uppercase{text-transform:uppercase}
+.text-slate-400{color:#94a3b8}.mb-1\.5{margin-bottom:.375rem}
+.flex{display:flex}.justify-center{justify-content:center}.overflow-hidden{overflow:hidden}
+.origin-top{transform-origin:top}.scale-\[0\.44\]{transform:scale(.44)}.shrink-0{flex-shrink:0}
+/* header */
+.fx-header{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.fx-header-in{display:flex;align-items:center;gap:.9rem;padding:.8rem 0;flex-wrap:wrap}
+.fx-logo{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--ink)}
+.fx-logo-tile{width:44px;height:44px;border-radius:14px;background:var(--accent);color:var(--accent-ink);
+  display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;flex-shrink:0;
+  box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.fx-brand{font-family:var(--display);font-size:1.45rem;font-weight:700;letter-spacing:-.01em;line-height:1.1}
+.fx-nav{margin-left:auto;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.fx-btn{display:inline-block;padding:.55rem 1.1rem;border-radius:999px;text-decoration:none;font-weight:600;font-size:.92rem;
+  border:2px solid var(--accent);color:var(--accent);background:transparent;transition:all .18s ease;min-height:44px;line-height:1.5}
+.fx-btn:hover{background:var(--accent);color:var(--accent-ink)}
+.fx-btn.solid{background:var(--accent);color:var(--accent-ink)}
+.fx-btn.solid:hover{filter:brightness(.94)}
+.fx-badge{display:inline-flex;align-items:center;gap:.35rem;font-size:.78rem;font-weight:700;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--accent);border:1.5px dashed var(--accent);border-radius:999px;padding:.3rem .8rem;white-space:nowrap}
+/* tool section */
+.tool-sec{padding:2.2rem 0 1rem}
+/* article */
+.article-sec{padding:2.5rem 0;max-width:46rem;margin:0 auto}
+.article-sec h2{font-family:var(--display);font-size:1.55rem;margin:2rem 0 .8rem;line-height:1.25;letter-spacing:-.01em}
+.article-sec h3{font-size:1.15rem;margin:1.5rem 0 .6rem}
+.article-sec p,.article-sec li{margin-bottom:.85rem;color:var(--ink)}
+.article-sec ul,.article-sec ol{padding-left:1.4rem;margin-bottom:1rem}
+.article-sec table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.95rem}
+.article-sec th,.article-sec td{border:1px solid var(--line);padding:.55rem .7rem;text-align:left}
+.article-sec th{background:var(--surface);font-weight:700}
+/* faq */
+.faq-sec{padding:1rem 0 3rem;max-width:46rem;margin:0 auto}
+.faq-sec h2{font-family:var(--display);font-size:1.55rem;margin-bottom:1.2rem}
+.faq-sec details{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:.7rem;overflow:hidden}
+.faq-sec summary{padding:1rem 1.2rem;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:44px}
+.faq-sec summary::-webkit-details-marker{display:none}
+.faq-sec summary::after{content:'+';font-size:1.4rem;color:var(--accent);flex-shrink:0}
+.faq-sec details[open] summary::after{content:'\2013'}
+.faq-sec details p{padding:0 1.2rem 1.1rem;color:var(--muted)}
+/* footer */
+.fx-footer{background:var(--surface);border-top:1px solid var(--line);padding:2.2rem 0;margin-top:1rem}
+.fx-footer .fx-brand{font-size:1.2rem}
+.fx-footer p{color:var(--muted);font-size:.95rem;max-width:44rem;margin:.5rem 0}
+.fx-footer nav{display:flex;gap:1.2rem;margin:1rem 0;flex-wrap:wrap}
+.fx-footer nav a{color:var(--accent);font-weight:600;text-decoration:none}
+.fx-footer nav a:hover{text-decoration:underline}
+.fx-credit{font-size:.9rem;color:var(--muted)}
+.fx-credit a{color:var(--accent);font-weight:700;text-decoration:none}
+@media(max-width:640px){.fx-brand{font-size:1.2rem}.tool-sec{padding:1.4rem 0 .6rem}}
+@media print{.no-print{display:none!important}}
+
+
+.tool-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:1.5rem;box-shadow:0 10px 28px rgba(0,0,0,.06)}
+.tool-card h1{font-family:var(--display);font-size:1.75rem;line-height:1.2;margin-bottom:.4rem}
+.tool-card .sub{color:var(--muted);margin-bottom:1.1rem}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:.8rem}
+.fld label{display:block;font-weight:600;margin-bottom:.3rem}
+.fld input,.fld select{width:100%;padding:.65rem .8rem;border:1.5px solid var(--line);border-radius:10px;font-size:1rem;background:var(--surface);color:var(--ink);min-height:44px}
+.presets{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.presets button{padding:.5rem 1rem;border-radius:999px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);font-weight:600;cursor:pointer;min-height:40px}
+.btn{background:var(--accent);color:var(--accent-ink);border:none;border-radius:999px;padding:.8rem 1.6rem;font-size:1rem;font-weight:700;cursor:pointer;min-height:48px}
+.btn2{background:transparent;color:var(--accent);border:1.5px solid var(--accent);border-radius:999px;padding:.6rem 1.2rem;font-weight:600;cursor:pointer;min-height:44px}
+.result{margin-top:1.1rem;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:1rem;font-size:1.05rem}
+.result b{font-size:1.25rem}
+.hist{margin-top:.8rem;color:var(--muted);font-size:.9rem}
+@media (max-width:640px){.row{grid-template-columns:1fr}.tool-card{padding:1rem}.tool-card h1{font-size:1.4rem}}
+
+</style>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lottery Winnings Tax Calculator: Lump Sum vs Annuity After Tax">
+<meta name="twitter:description" content="Estimate lottery winnings after tax: lump-sum value, 24 percent federal withholding, and the net payout on any jackpot.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fixoraa", "item": "https://fixoraa.tech/"}, {"@type": "ListItem", "position": 2, "name": "Finance tools", "item": "https://finance.fixoraa.tech/"}, {"@type": "ListItem", "position": 3, "name": "Lottery Winnings Tax Calculator: Lump Sum vs Annuity After Tax", "item": "https://finance.fixoraa.tech/lottotax/"}]}</script>
+<meta property="og:image" content="https://finance.fixoraa.tech/og.png"><meta name="twitter:image" content="https://finance.fixoraa.tech/og.png">
+</head>
+<body>
+<header class="fx-header">
+  <div class="fx-container fx-header-in">
+    <a class="fx-logo" href="https://fixoraa.tech" aria-label="LottoTax home">
+      <span class="fx-logo-tile" aria-hidden="true">🎱</span>
+      <span class="fx-brand">LottoTax</span>
+    </a>
+    <nav class="fx-nav" aria-label="Site">
+      <a class="fx-btn" href="https://fixoraa.tech">Home</a>
+      <a class="fx-btn solid" href="https://fixoraa.tech">More Tools</a>
+      <span class="fx-badge" aria-label="Free forever">&#8734; Unlimited Free Usage</span>
+    </nav>
+  </div>
+</header>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 pt-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:728px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.44] sm:scale-100 shrink-0">
+        <script>
+          atOptions = { 'key' : '4e68ac77881c17fe128a46565d9a4e8c', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+        </script>
+        <script src="https://www.highrevenueformat.com/4e68ac77881c17fe128a46565d9a4e8c/invoke.js"></script>
+      </div>
+    </div>
+  </div>
+</div>
+<main class="fx-container">
+  <section class="tool-sec tpl-lotto-ball" aria-label="LottoTax tool">
+<div class="tool-card"><h1>Lottery Winnings Tax Calculator</h1><p class="sub">Estimate what a lottery win is worth after the lump-sum discount and federal withholding.</p>
+<div class="presets"><button type="button" data-preset="jackpot:1000000,lump:true">Jackpot $1M, lump sum</button><button type="button" data-preset="jackpot:100000000,lump:true">Jackpot $100M, lump sum</button><button type="button" data-preset="jackpot:1000000,lump:false">Jackpot $1M, annuity</button></div>
+<div class="row"><div class="fld"><label for="jackpot">Jackpot amount ($)</label><input id="jackpot" type="number" value="1000000" min="0" max="2000000000" step="1000"></div>
+<div class="fld"><label for="lump">Payout</label><select id="lump"><option value="true" selected>Lump sum (about 52% of jackpot)</option><option value="false">Annuity (full jackpot over 30 years)</option></select></div>
+</div>
+<div><button class="btn" id="calcBtn9" type="button">Calculate after-tax winnings</button></div>
+<div class="result" id="res" aria-live="polite">Enter the jackpot and payout choice to estimate your after-tax winnings.</div>
+<p><button class="btn2" id="copyBtn" type="button">Copy result</button></p><p class="hist" id="hist"></p></div>
+  </section>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 py-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:468px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.72] sm:scale-100 shrink-0">
+<script>
+  atOptions = {
+    'key' : 'a16c0fcd26ca339248720236d7830743',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/a16c0fcd26ca339248720236d7830743"></script>
+      </div>
+    </div>
+  </div>
+</div>
+  <article class="article-sec" aria-label="Guide">
+<h2>How lottery winnings are taxed</h2>
+<p>A lottery jackpot is not the amount the winner takes home. In the United States, lottery winnings are taxed as ordinary income, and the headline jackpot is the annuity value, the total paid out over about 30 years, not the cash value on the day of the win. Most winners choose the lump sum instead, which is typically around half the advertised jackpot, and that lump sum is then subject to federal withholding of 24 percent, plus state taxes where they apply. The calculator above estimates the result: the lump-sum gross, the federal withholding, and the amount left after that withholding.</p>
+<p>The difference between the advertised jackpot and the money in hand shocks many winners, because the jackpot figure is designed to look as large as possible. A $100 million jackpot with a lump-sum value of about $52 million, after 24 percent federal withholding, leaves about $39.5 million before state taxes. That is still life-changing money, but it is less than 40 percent of the number on the billboard. Understanding the steps, jackpot to lump sum to withholding to state tax, is essential before choosing between the lump sum and the annuity.</p>
+<h2>Lump sum versus annuity: the big choice</h2>
+<p>Winners usually have 60 days to choose between the lump sum and the annuity, and the choice cannot be changed later. The lump sum gives you the cash value immediately, which you can invest, spend, or give away as you wish, but it also exposes you to the temptation to spend too fast, and to the risk of poor investments. The annuity pays the full jackpot in 30 annual instalments, which increase by about 5 percent each year on many games, providing a steady income for life and protecting against the risk of spending everything at once.</p>
+<p>Financial advisers are divided, but the consensus leans toward the lump sum for winners who will take professional advice and invest prudently, because a well-invested lump sum can outperform the annuity's implied return. The annuity suits winners who worry about their own spending discipline, or who want a guaranteed income without managing investments. There is no universally right answer: it depends on your age, your financial knowledge, your spending habits, and the advice you receive in the first weeks after winning. Take the full decision period, and do not rush.</p>
+<h2>Federal tax on lottery winnings</h2>
+<p>Federal tax on lottery winnings starts with mandatory withholding of 24 percent on prizes over $5,000, which is taken before you receive the money. That withholding is not the final tax bill: lottery winnings are taxed as ordinary income, so the actual federal rate depends on your total income for the year, and can reach 37 percent for the largest wins. Winners of very large jackpots should therefore expect an additional tax bill when they file, beyond the 24 percent already withheld, and should set aside money for it rather than spending the full post-withholding amount.</p>
+<p>The timing of the win matters too. A win claimed in December counts as income in that tax year, while a win claimed in January counts in the next year, which can affect planning if you have other income to manage. Winners who take the annuity pay tax each year on that year's instalment, spreading the tax burden across decades, while lump-sum winners pay the bulk of the tax in a single year. Professional tax advice in the first month after a win is worth far more than it costs, because mistakes at this scale are expensive.</p>
+<h2>State taxes: the second bill</h2>
+<p>State taxes on lottery winnings vary enormously. Some states, including Florida, Texas, and California for its own state lottery, charge no state tax on lottery winnings. Others, like New York, charge over 10 percent, and New York City adds its own tax on top for city residents. The state where you bought the ticket usually taxes the win, not necessarily the state where you live, and some states tax non-resident winners too. A winner in New York City can lose more than half the lump sum to combined federal and state taxes, while a winner in Texas keeps significantly more.</p>
+<p>Because state rules differ so much, the calculator focuses on federal withholding, which applies everywhere, and notes that state taxes may still apply. Before claiming, check the tax rules of the state where the ticket was bought, and consider whether you need to file a return in that state even if you live elsewhere. Some winners explore moving before claiming, but tax residency rules are complex and moving purely to avoid tax can fail if the move is not genuine. Take advice from a tax professional licensed in the relevant state before making any decision based on state tax.</p>
+<h2>What winners actually do with the money</h2>
+<p>Studies of lottery winners tell a mixed story. Many winners report lasting happiness and improved lives, especially when they pay off debts, secure housing, and help family. Others struggle, because sudden wealth brings requests for money from relatives and strangers, investment pitches from people with no qualifications, and the psychological strain of a completely changed life. The winners who fare best tend to follow a similar pattern: stay quiet at first, hire a lawyer, an accountant, and a financial adviser, pay off debts, set aside a generous emergency fund, and make no major decisions for six months.</p>
+<p>Giving money away is a common and generous instinct, but it has tax consequences of its own. Gifts above the annual exclusion amount may require a gift tax return, and large gifts reduce the winner's own security if given too quickly. A structured approach, such as an annual giving budget or a charitable fund, lets winners be generous sustainably. The same applies to helping family: paying off a relative's mortgage is a wonderful gift, but doing it for ten relatives at once can drain even a large win faster than expected. Plan generosity as carefully as spending.</p>
+<h2>Claiming, privacy, and staying safe</h2>
+<p>Claiming procedures vary by state and by prize size. Small prizes can be claimed at retailers, while jackpot prizes require a claim at lottery headquarters, with identification and the signed ticket. Some states allow winners to remain anonymous or to claim through a trust, which protects privacy, while others require public disclosure, including a press conference. If your state allows anonymity or a trust claim, consider it seriously: public winners face a flood of attention, requests, and scams, and privacy is difficult to recover once lost.</p>
+<p>Protect the ticket itself: sign the back immediately, photograph it, and store it somewhere safe, such as a bank safe deposit box, until you claim. Do not post about the win on social media before claiming, and be wary of anyone who contacts you claiming to help for a fee. Legitimate lottery officials never ask winners to pay a fee to claim a prize. If someone asks for money to release winnings, it is a scam, however convincing the story sounds. The real process involves no upfront fees, only taxes withheld or due through the normal tax system.</p>
+<h2>Lottery tax example: $100 million jackpot</h2><table><tr><th>Step</th><th>Amount</th></tr><tr><td>Advertised jackpot</td><td>$100,000,000</td></tr><tr><td>Lump sum (about 52%)</td><td>$52,000,000</td></tr><tr><td>Federal withholding (24%)</td><td>$12,480,000</td></tr><tr><td>After withholding</td><td>$39,520,000</td></tr></table>
+<h2>The headline is not the take-home</h2>
+<p>Use the calculator to turn any jackpot into a realistic after-tax estimate, then remember that state taxes and additional federal tax may still apply on top of the 24 percent withholding. If you ever win, take your time, get professional advice, and make no rushed decisions. The jackpot figure is the beginning of the story, not the end, and the winners who end up happiest are the ones who planned carefully before spending a single dollar.</p>
+  </article>
+  <section class="faq-sec" aria-label="Frequently asked questions">
+    <h2>Frequently asked questions</h2>
+<details><summary>How much tax is taken from lottery winnings?</summary><p>Federal withholding is 24 percent on prizes over $5,000, but the final federal rate can reach 37 percent for large wins, and state taxes may apply on top. The calculator estimates the post-withholding amount.</p></details>
+<details><summary>Is the lump sum or annuity better for lottery winners?</summary><p>The lump sum, about 52 percent of the jackpot, suits winners who will invest prudently with professional advice. The annuity, paid over 30 years, suits winners who want guaranteed income and protection from overspending.</p></details>
+<details><summary>Why is the lump sum less than the jackpot?</summary><p>The advertised jackpot is the total of 30 annual annuity payments. The lump sum is the present cash value of those payments, typically around half the jackpot.</p></details>
+<details><summary>Do states tax lottery winnings?</summary><p>It depends on the state where the ticket was bought. Some states charge no tax, while New York charges over 10 percent, plus city tax for New York City residents.</p></details>
+<details><summary>Is the 24 percent withholding the final tax?</summary><p>No. It is a down payment on your federal tax bill. Large wins are taxed as ordinary income, so winners may owe more when they file their return.</p></details>
+<details><summary>Can lottery winners stay anonymous?</summary><p>In some states, yes, or winners can claim through a trust. Other states require public disclosure. Check the rules of the state where the ticket was bought before claiming.</p></details>
+<details><summary>How long do winners have to choose lump sum or annuity?</summary><p>Usually 60 days from claiming. The choice cannot be changed later, so take professional advice and use the full decision period.</p></details>
+<details><summary>Should I sign a winning lottery ticket?</summary><p>Yes, sign the back immediately, photograph it, and store it safely. A signed ticket proves ownership and protects you if it is lost or stolen.</p></details>
+  </section>
+</main>
+<section data-seo-related="1" aria-label="Related free tools" style="max-width:72rem;margin:2.5rem auto;padding:0 1.5rem"><h2 style="font-size:1.35rem;margin:0 0 1rem">Related free tools</h2><ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.65rem 1.5rem;list-style:none;padding:0;margin:0"><li style="margin:0"><a href="https://finance.fixoraa.tech/annuitycalc/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">AnnuityCalc</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/lumplab/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">LumpLab</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/pensionmath/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">PensionMath</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/hustlerate/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Side Hustle Rate Calculator</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/rentrelief/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">RentRelief</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/rently/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">HRA Exemption Calculator 2026</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/taxly/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Income Tax Calculator 2026</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/mortgagemate/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">MortgageMate</a></li></ul></section>
+<footer class="fx-footer">
+  <div class="fx-container">
+    <div class="fx-brand">LottoTax</div>
+    <p>LottoTax estimates lottery winnings after the lump-sum discount and federal withholding.</p>
+    <nav aria-label="Footer">
+      <a href="https://fixoraa.tech">Home</a>
+      <a href="https://fixoraa.tech">More Tools</a>
+    </nav>
+    <p class="fx-credit">Made by <a href="https://fixoraa.tech">Fixoraa</a> &middot; Free forever, no signup.</p>
+  </div>
+</footer>
+<script>
+function lottoTax(jackpot, lump) {
+  var gross = lump ? Math.round(jackpot * 0.52) : jackpot;
+  var federal = Math.round(gross * 0.24);
+  var net = gross - federal;
+  return { gross: gross, federal: federal, net: net };
+}
+
+if (typeof document !== 'undefined') {
+  var histKey = 'fxhist_calcBtn9';
+  function showHist() {
+    try {
+      var h = JSON.parse(localStorage.getItem(histKey) || '[]');
+      var el = document.getElementById('hist');
+      if (el && h.length) { el.textContent = 'Recent: ' + h.slice(-3).join('  |  '); }
+    } catch (e) {}
+  }
+  function saveHist(s) {
+    try {
+      var h = JSON.parse(localStorage.getItem(histKey) || '[]');
+      h.push(s); if (h.length > 5) { h.shift(); }
+      localStorage.setItem(histKey, JSON.stringify(h));
+    } catch (e) {}
+  }
+  var btn = document.getElementById('calcBtn9');
+  if (btn) { btn.onclick = function () {
+        var r = lottoTax(parseFloat(document.getElementById('jackpot').value) || 0, document.getElementById('lump').value === 'true');
+        var out = '<b>Estimated after federal withholding: $' + r.net + '</b> &mdash; from a gross payout of $' + r.gross + ', with $' + r.federal + ' withheld at 24%. State taxes and further federal tax may still apply.';
+        var resEl = document.getElementById('res');
+        if (resEl) { resEl.innerHTML = out; }
+        saveHist('$' + r.net + ' after tax');
+        showHist();
+  }; }
+  var cp = document.getElementById('copyBtn');
+  if (cp) { cp.onclick = function () {
+    var el = document.getElementById('res');
+    if (!el) { return; }
+    try { if (typeof navigator !== 'undefined' && navigator.clipboard) { navigator.clipboard.writeText(el.textContent || ''); } } catch (e) {}
+  }; }
+  var ps = document.querySelectorAll('[data-preset]');
+  for (var i = 0; i < ps.length; i++) {
+    (function (b) {
+      b.onclick = function () {
+        var v = b.getAttribute('data-preset');
+        var parts = v.split(',');
+        for (var j = 0; j < parts.length; j++) {
+          var kv = parts[j].split(':');
+          var inp = document.getElementById(kv[0]);
+          if (inp) { inp.value = kv[1]; }
+        }
+        if (btn) { btn.click(); }
+      };
+    })(ps[i]);
+  }
+  showHist();
+}
+
+</script>
+</body>
+</html>

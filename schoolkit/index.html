@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="preconnect" href="https://www.highrevenueformat.com">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>School Supplies Cost Planner: Items</title>
+<meta name="description" content="Plan school supplies: enter items needed and price each to get total cost, packs of five needed, and spare items.">
+<link rel="canonical" href="https://finance.fixoraa.tech/schoolkit/">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="School Supplies Cost Planner: Items, Price Each, and Packs Needed">
+<meta property="og:description" content="Plan school supplies: enter items needed and price each to get total cost, packs of five needed, and spare items.">
+<meta property="og:url" content="https://finance.fixoraa.tech/schoolkit/">
+<meta property="og:type" content="website">
+<script defer src="https://t.fixoraa.tech/track.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "SchoolKit",
+      "url": "https://finance.fixoraa.tech/schoolkit/",
+      "applicationCategory": "School",
+      "operatingSystem": "Web",
+      "description": "Plan school supplies: enter items needed and price each to get total cost, packs of five needed, and spare items.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How does SchoolKit work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Enter items needed and price per item (\u00a3), then press the button. SchoolKit calculates the pace and totals instantly, so you can test different combinations before committing to a plan."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a realistic starting example?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Try items needed of 23 and price per item (\u00a3) of 4, which gives totalCost 92, packs 5, spare 2. If that pace feels comfortable, keep it; if it feels tight, stretch the time or shrink the total by one step at a time."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if one of my numbers is zero?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Zero is allowed where it makes sense, for example nothing bought or packed yet, but the main count you are dividing by must be above zero, otherwise there is no pace to calculate and the tool will ask for a valid number."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I save or share my result?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Use the copy button to copy the result text, and the recent history line keeps your last few calculations so you can compare tries without retyping everything."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How often should I update the plan?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Update it after the first real week, once you know which days are genuinely free and which estimates were optimistic, then leave it alone for a while so the habit has a chance to settle."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What should I do if the pace feels too high?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Change one input only: add more time, reduce the total, or split the work into smaller batches. A slightly easier plan you actually finish beats an ambitious plan abandoned in the first week."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+
+:root{
+  --bg:#EFF6FF; --surface:#FFFFFF; --accent:#1E40AF; --accent-ink:#FFFFFF;
+  --ink:#172554; --muted:#334155; --line:#BFDBFE;
+  --display:'Baloo 2',serif; --body:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+.fx-container{max-width:72rem;margin:0 auto;padding-left:1rem;padding-right:1rem}
+@media(min-width:640px){.fx-container{padding-left:1.5rem;padding-right:1.5rem}}
+/* ad utilities (for the verbatim ad snippets) */
+.no-print{}
+.mx-auto{margin-left:auto;margin-right:auto}.max-w-6xl{max-width:72rem}
+.px-4{padding-left:1rem;padding-right:1rem}.pt-4{padding-top:1rem}.pb-4{padding-bottom:1rem}
+@media(min-width:640px){.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:scale-100{transform:scale(1)}}
+.text-center{text-align:center}.block{display:block}
+.text-\[10px\]{font-size:10px}.tracking-\[0\.18em\]{letter-spacing:.18em}.uppercase{text-transform:uppercase}
+.text-slate-400{color:#94a3b8}.mb-1\.5{margin-bottom:.375rem}
+.flex{display:flex}.justify-center{justify-content:center}.overflow-hidden{overflow:hidden}
+.origin-top{transform-origin:top}.scale-\[0\.44\]{transform:scale(.44)}.shrink-0{flex-shrink:0}
+/* header */
+.fx-header{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.fx-header-in{display:flex;align-items:center;gap:.9rem;padding:.8rem 0;flex-wrap:wrap}
+.fx-logo{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--ink)}
+.fx-logo-tile{width:44px;height:44px;border-radius:14px;background:var(--accent);color:var(--accent-ink);
+  display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;flex-shrink:0;
+  box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.fx-brand{font-family:var(--display);font-size:1.45rem;font-weight:700;letter-spacing:-.01em;line-height:1.1}
+.fx-nav{margin-left:auto;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.fx-btn{display:inline-block;padding:.55rem 1.1rem;border-radius:999px;text-decoration:none;font-weight:600;font-size:.92rem;
+  border:2px solid var(--accent);color:var(--accent);background:transparent;transition:all .18s ease;min-height:44px;line-height:1.5}
+.fx-btn:hover{background:var(--accent);color:var(--accent-ink)}
+.fx-btn.solid{background:var(--accent);color:var(--accent-ink)}
+.fx-btn.solid:hover{filter:brightness(.94)}
+.fx-badge{display:inline-flex;align-items:center;gap:.35rem;font-size:.78rem;font-weight:700;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--accent);border:1.5px dashed var(--accent);border-radius:999px;padding:.3rem .8rem;white-space:nowrap}
+/* tool section */
+.tool-sec{padding:2.2rem 0 1rem}
+/* article */
+.article-sec{padding:2.5rem 0;max-width:46rem;margin:0 auto}
+.article-sec h2{font-family:var(--display);font-size:1.55rem;margin:2rem 0 .8rem;line-height:1.25;letter-spacing:-.01em}
+.article-sec h3{font-size:1.15rem;margin:1.5rem 0 .6rem}
+.article-sec p,.article-sec li{margin-bottom:.85rem;color:var(--ink)}
+.article-sec ul,.article-sec ol{padding-left:1.4rem;margin-bottom:1rem}
+.article-sec table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.95rem}
+.article-sec th,.article-sec td{border:1px solid var(--line);padding:.55rem .7rem;text-align:left}
+.article-sec th{background:var(--surface);font-weight:700}
+/* faq */
+.faq-sec{padding:1rem 0 3rem;max-width:46rem;margin:0 auto}
+.faq-sec h2{font-family:var(--display);font-size:1.55rem;margin-bottom:1.2rem}
+.faq-sec details{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:.7rem;overflow:hidden}
+.faq-sec summary{padding:1rem 1.2rem;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:44px}
+.faq-sec summary::-webkit-details-marker{display:none}
+.faq-sec summary::after{content:'+';font-size:1.4rem;color:var(--accent);flex-shrink:0}
+.faq-sec details[open] summary::after{content:'\2013'}
+.faq-sec details p{padding:0 1.2rem 1.1rem;color:var(--muted)}
+/* footer */
+.fx-footer{background:var(--surface);border-top:1px solid var(--line);padding:2.2rem 0;margin-top:1rem}
+.fx-footer .fx-brand{font-size:1.2rem}
+.fx-footer p{color:var(--muted);font-size:.95rem;max-width:44rem;margin:.5rem 0}
+.fx-footer nav{display:flex;gap:1.2rem;margin:1rem 0;flex-wrap:wrap}
+.fx-footer nav a{color:var(--accent);font-weight:600;text-decoration:none}
+.fx-footer nav a:hover{text-decoration:underline}
+.fx-credit{font-size:.9rem;color:var(--muted)}
+.fx-credit a{color:var(--accent);font-weight:700;text-decoration:none}
+@media(max-width:640px){.fx-brand{font-size:1.2rem}.tool-sec{padding:1.4rem 0 .6rem}}
+@media print{.no-print{display:none!important}}
+
+.tool-stack{background:var(--surface);border:1px solid var(--line);border-radius:18px 18px 18px 18px;padding:1.6rem;box-shadow:0 12px 30px rgba(0,0,0,.06)}
+.tool-stack h1{font-family:var(--display);font-size:1.8rem;line-height:1.15;margin-bottom:.5rem}
+.tool-stack .sub{color:var(--muted);margin-bottom:1.1rem}
+.fld{margin-bottom:.9rem}
+.fld label{display:block;font-weight:700;margin-bottom:.3rem}
+.fld input,.fld select{width:100%;padding:.7rem .85rem;border:1.5px solid var(--line);border-radius:12px;font-size:1rem;background:var(--surface);color:var(--ink);min-height:46px}
+.presets{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.presets button{padding:.5rem 1rem;border-radius:999px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);font-weight:700;cursor:pointer;min-height:40px}
+.btn{background:var(--accent);color:var(--accent-ink);border:none;border-radius:999px;padding:.9rem 1.8rem;font-size:1rem;font-weight:800;cursor:pointer;min-height:48px}
+.btn2{background:transparent;color:var(--accent);border:1.5px solid var(--accent);border-radius:999px;padding:.6rem 1.2rem;font-weight:700;cursor:pointer;min-height:44px}
+.result{margin-top:1.1rem;background:var(--bg);border-left:5px solid var(--accent);border-radius:0 14px 14px 0;padding:1rem;font-size:1.05rem}
+.result b{font-size:1.25rem}
+.hist{margin-top:.8rem;color:var(--muted);font-size:.9rem}
+.note{margin-top:.8rem;color:var(--muted);font-size:.92rem}
+@media (max-width:640px){.tool-stack{padding:1rem}.tool-stack h1{font-size:1.45rem}}
+
+</style>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="School Supplies Cost Planner: Items">
+<meta name="twitter:description" content="Plan school supplies: enter items needed and price each to get total cost, packs of five needed, and spare items.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fixoraa", "item": "https://fixoraa.tech/"}, {"@type": "ListItem", "position": 2, "name": "Finance tools", "item": "https://finance.fixoraa.tech/"}, {"@type": "ListItem", "position": 3, "name": "School Supplies Cost Planner: Items", "item": "https://finance.fixoraa.tech/schoolkit/"}]}</script>
+<meta property="og:image" content="https://finance.fixoraa.tech/og.png"><meta name="twitter:image" content="https://finance.fixoraa.tech/og.png">
+</head>
+<body>
+<header class="fx-header">
+  <div class="fx-container fx-header-in">
+    <a class="fx-logo" href="https://fixoraa.tech" aria-label="SchoolKit home">
+      <span class="fx-logo-tile" aria-hidden="true">✏️</span>
+      <span class="fx-brand">SchoolKit</span>
+    </a>
+    <nav class="fx-nav" aria-label="Site">
+      <a class="fx-btn" href="https://fixoraa.tech">Home</a>
+      <a class="fx-btn solid" href="https://fixoraa.tech">More Tools</a>
+      <span class="fx-badge" aria-label="Free forever">&#8734; Unlimited Free Usage</span>
+    </nav>
+  </div>
+</header>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 pt-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:728px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.44] sm:scale-100 shrink-0">
+        <script>
+          atOptions = { 'key' : '4e68ac77881c17fe128a46565d9a4e8c', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+        </script>
+        <script src="https://www.highrevenueformat.com/4e68ac77881c17fe128a46565d9a4e8c/invoke.js"></script>
+      </div>
+    </div>
+  </div>
+</div>
+<main class="fx-container">
+  <section class="tool-sec tpl-schoolkit-supplybox" aria-label="SchoolKit tool">
+<div class="tool-stack"><h1>School Supplies Cost Planner</h1><p class="sub">Enter items needed and price each, and see the total cost and packs to buy.</p>
+<div class="presets"><button type="button" data-preset="items:23,priceEach:4">23 items, £4 each</button><button type="button" data-preset="items:10,priceEach:2">10 items, £2 each</button><button type="button" data-preset="items:30,priceEach:3">30 items, £3 each</button></div>
+<div class="fld"><label for="items">Items needed</label><input id="items" type="number" value="23" min="0"></div>
+<div class="fld"><label for="priceEach">Price per item (£)</label><input id="priceEach" type="number" value="4" min="0"></div>
+<div><button class="btn" id="calcBtn" type="button">Price my school kit</button></div>
+<div class="result" id="res" aria-live="polite">Enter your numbers to see the result.</div>
+<p><button class="btn2" id="copyBtn" type="button">Copy result</button></p><p class="hist" id="hist"></p><p class="note">Buy packs, not single items, where the spare items will genuinely be used during the term.</p></div>
+  </section>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 py-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:468px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.72] sm:scale-100 shrink-0">
+<script>
+  atOptions = {
+    'key' : 'a16c0fcd26ca339248720236d7830743',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/a16c0fcd26ca339248720236d7830743"></script>
+      </div>
+    </div>
+  </div>
+</div>
+  <article class="article-sec" aria-label="Guide">
+<h2>Why a small plan beats a big hope</h2>
+<p>Most school supplies plans fail not because people do not care, but because nobody turns the goal into a daily number. A goal like "buy school supplies without overspending" sounds motivating on the first day and vague by the third, and vagueness is where good intentions quietly disappear. SchoolKit changes that by doing one simple job well: it takes two numbers you already know and turns them into a pace you can actually follow, so you can see on day one whether the plan is gentle, ambitious, or unrealistic.</p>
+<p>The value is in the comparison, not just the answer. Try a smaller number and a larger number, watch how the daily pace moves, and choose the version with a little slack in it. A plan that only works when every day goes perfectly is not a plan at all, it is a wish, and wishes rarely survive a busy week, a sick day, or a forgotten errand. Build in one spare day, one spare pack, or one slightly easier week, and the plan keeps working when real life interrupts it.</p>
+<h2>Supplies, priced before the shop</h2>
+<p>School supply lists look short until they are priced, because twenty small items at a few pounds each add up to a real bill. Pricing the list at home, before the shop, turns an emotional trolley dash into a calm decision: which items are essential this week, which can wait, and where a pack genuinely saves money versus a single item bought twice.</p>
+<p>Packs are the quiet trap in school shopping. A pack of five is cheaper per item, but only if all five will be used; otherwise the spare items sit in a drawer and the saving never happens. This planner shows the spare count alongside the total, so you can decide pack by pack whether the spare is useful, shareable with a sibling, or simply waste dressed up as a bargain.</p>
+<h2>How to use this planner</h2>
+<p>Start with the presets for a quick example, then replace the numbers with your own. Enter items needed and price per item (£), press the button, and read the result as a pace rather than a verdict: if the daily number looks high, stretch the time or shrink the total, and if it looks easy, you have room to add a little more. Copy the result so everyone involved sees the same numbers, and check the recent history line to compare your last few tries without retyping them.</p>
+<table><tr><th>Items needed</th><th>Price per item (£)</th><th>Result</th></tr><tr><td>23</td><td>4</td><td>totalCost 92, packs 5, spare 2</td></tr><tr><td>10</td><td>2</td><td>totalCost 20, packs 2, spare 0</td></tr><tr><td>0</td><td>5</td><td>totalCost 0, packs 0, spare 0</td></tr></table>
+<h2>Worked example</h2>
+<p>Take the first preset-style example: items needed of 23 and price per item (£) of 4 gives totalCost 92, packs 5, spare 2. That is the kind of concrete answer this planner is built for, because it lets you judge the plan before you commit to it. If that pace feels comfortable, keep it; if it feels tight, change one input at a time and watch the result move, since changing both at once makes it hard to tell which change helped. A good plan is usually the second or third version you try, not the first number you guessed.</p>
+<h2>Common mistakes to avoid</h2>
+<p>The most common mistake is planning for perfect days only, with no allowance for illness, travel, or simply being tired. The second mistake is the opposite: setting the total so low that the plan finishes too early and the habit never forms, or so high that the first missed day feels like failure and the whole plan is abandoned. The third mistake is never writing the plan down, so different people in the family or class remember different numbers and argue about a plan that was never actually agreed.</p>
+<p>Another quiet mistake is measuring the wrong thing. Counting only the finished total hides whether the pace was sustainable, while counting only the daily effort hides whether the total was enough. Use both: check the total to see if the goal is covered, and check the daily pace to see if a normal week can carry it. When both look sensible together, the plan is worth keeping, and when they disagree, trust the daily pace, because that is the number you actually have to live with.</p>
+<h2>Keeping the plan sustainable</h2>
+<p>Review the plan after the first week, not after the first month. One week of real data tells you more than a month of guessing: you learn which days are genuinely free, which inputs were optimistic, and whether the pace leaves energy for everything else. Adjust once, early, and then leave the plan alone for a while, because constant tinkering is another way of never really starting. A plan that survives contact with a real week is a plan you can trust.</p>
+<p>Share the final numbers with everyone involved before the day or the deadline, so expectations match and surprises stay small. A plan that lives only in one person's head will be forgotten at the worst moment, while a copied, visible plan becomes one less thing to worry about. Keep the spare capacity you built in, celebrate the weeks that go to plan, and treat a missed day as a signal to adjust the pace, not as proof the whole idea was wrong.</p>
+<p>How this planner works: enter items needed and price per item (£), and the planner calculates the result instantly, so you can test different combinations before committing to a plan. Try the presets for a quick start, then adjust one number at a time to see how the answer moves, because the sensitivity of the result matters as much as the result itself. For example, items needed of 23 and price per item (£) of 4 gives totalCost 92, packs 5, spare 2. Use that comparison to choose a plan with a little slack in it, rather than a plan that only works when every number is exactly right, and save or copy the result so the agreed plan is visible to everyone involved. Revisit the numbers once real replies, confirmations, or measurements arrive, because a plan updated with real data stays useful, while a plan frozen at the first estimate slowly stops matching reality.</p>
+<h2>Planning for the tricky weeks</h2>
+<p>Every plan meets a tricky week sooner or later: a holiday, an illness, a busy school term, or simply a week when motivation runs low and the plan feels like one more demand. The answer is not to abandon the plan in that week, but to shrink it honestly for seven days and return to the full pace the week after. A smaller version kept alive is worth far more than a perfect version dropped, because restarting from zero costs more energy than continuing slowly, and the habit survives the tricky week intact.</p>
+<p>Use the tricky week as information, not as a verdict on the whole idea. If the same week keeps breaking the plan, the plan needs a permanent change, perhaps a lower daily number, a different day of the week, or help from someone else, and that change is a success of planning rather than a failure of willpower. This planner works best when it is treated as a living plan: checked weekly, adjusted gently, and kept simple enough that a tired person on a busy evening can still follow it without a manual, and that simplicity is what keeps a good plan alive through the hardest weeks of the year.</p>
+<h3>Checklist</h3>
+<ul><li>Start from the real total, not a guessed total.</li><li>Check the daily pace, not just the final number.</li><li>Leave slack for a missed day or a late delivery.</li><li>Write the agreed numbers down and share them.</li><li>Review after one real week and adjust once, early.</li></ul>
+<p>At the end of the period, review what actually happened against the plan: which weeks felt easy, which felt tight, and which numbers were wrong. Keep the pace that worked, drop the assumptions that did not, and carry the lesson into the next plan, because planning is a skill that improves every time you compare a forecast with reality, and this planner makes that comparison easy.</p>
+  </article>
+  <section class="faq-sec" aria-label="Frequently asked questions">
+    <h2>Frequently asked questions</h2>
+<details><summary>How does SchoolKit work?</summary><p>Enter items needed and price per item (£), then press the button. SchoolKit calculates the pace and totals instantly, so you can test different combinations before committing to a plan.</p></details>
+<details><summary>What is a realistic starting example?</summary><p>Try items needed of 23 and price per item (£) of 4, which gives totalCost 92, packs 5, spare 2. If that pace feels comfortable, keep it; if it feels tight, stretch the time or shrink the total by one step at a time.</p></details>
+<details><summary>What if one of my numbers is zero?</summary><p>Zero is allowed where it makes sense, for example nothing bought or packed yet, but the main count you are dividing by must be above zero, otherwise there is no pace to calculate and the tool will ask for a valid number.</p></details>
+<details><summary>Can I save or share my result?</summary><p>Yes. Use the copy button to copy the result text, and the recent history line keeps your last few calculations so you can compare tries without retyping everything.</p></details>
+<details><summary>How often should I update the plan?</summary><p>Update it after the first real week, once you know which days are genuinely free and which estimates were optimistic, then leave it alone for a while so the habit has a chance to settle.</p></details>
+<details><summary>What should I do if the pace feels too high?</summary><p>Change one input only: add more time, reduce the total, or split the work into smaller batches. A slightly easier plan you actually finish beats an ambitious plan abandoned in the first week.</p></details>
+  </section>
+</main>
+<section data-seo-related="1" aria-label="Related free tools" style="max-width:72rem;margin:2.5rem auto;padding:0 1.5rem"><h2 style="font-size:1.35rem;margin:0 0 1rem">Related free tools</h2><ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.65rem 1.5rem;list-style:none;padding:0;margin:0"><li style="margin:0"><a href="https://finance.fixoraa.tech/debtpayoff/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Debt Payoff Planner: Months to Debt</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/scholarship/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Scholarship Cost Planner: What Your Award Really Covers</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/textbookcost/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Textbook Cost Planner: Semester and Degree Book Costs</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/emi-vault/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Home Loan EMI Calculator with Prepayment 2026</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/goalgrove/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">GoalGrove</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/leaselimit/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">LeaseLimit</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/loanlens-2/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">LoanLens</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/sipscope/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">SipScope</a></li></ul></section>
+<footer class="fx-footer">
+  <div class="fx-container">
+    <div class="fx-brand">SchoolKit</div>
+    <p>SchoolKit turns a supplies list into a total cost and a pack count.</p>
+    <nav aria-label="Footer">
+      <a href="https://fixoraa.tech">Home</a>
+      <a href="https://fixoraa.tech">More Tools</a>
+    </nav>
+    <p class="fx-credit">Made by <a href="https://fixoraa.tech">Fixoraa</a> &middot; Free forever, no signup.</p>
+  </div>
+</footer>
+<script>
+
+function calcSchoolKit(items, priceEach) {
+  var totalCost = items * priceEach; var packs = Math.ceil(items / 5); var spare = packs * 5 - items; return { totalCost: totalCost, packs: packs, spare: spare };
+}
+
+if (typeof document !== 'undefined') {
+  function showHist() { try { var h = JSON.parse(localStorage.getItem('fxhist') || '[]'); var el = document.getElementById('hist'); if (el && h.length) { el.textContent = 'Recent: ' + h.slice(-3).join('  |  '); } } catch (e) {} }
+  function saveHist(s) { try { var h = JSON.parse(localStorage.getItem('fxhist') || '[]'); h.push(s); if (h.length > 5) { h.shift(); } localStorage.setItem('fxhist', JSON.stringify(h)); } catch (e) {} }
+  var btn = document.getElementById('calcBtn');
+  if (btn) { btn.onclick = function () {
+    var vals = [];
+    var bad = false;
+    var IDS = ["items", "priceEach"];
+    for (var k = 0; k < IDS.length; k++) { var v = parseFloat(document.getElementById(IDS[k]).value); if (isNaN(v) || v < 0) { bad = true; } vals.push(v || 0); }
+    if (!(vals[1] > 0)) { bad = true; }
+if (!(vals[1] > 0)) { bad = true; }    if (bad) { document.getElementById('res').textContent = 'Please enter valid numbers (zero is allowed only where it makes sense), then try again.'; return; }
+    var r = calcSchoolKit.apply(null, vals);
+    document.getElementById('res').innerHTML = '<b>£' + r.totalCost + ' in total</b> — ' + r.packs + ' packs of five, with ' + r.spare + ' spare items.';
+    saveHist(document.getElementById('res').textContent.slice(0, 80));
+    showHist();
+  }; }
+  var cp = document.getElementById('copyBtn');
+  if (cp) { cp.onclick = function () { try { if (navigator.clipboard) { navigator.clipboard.writeText(document.getElementById('res').textContent || ''); } } catch (e) {} }; }
+  var ps = document.querySelectorAll('[data-preset]');
+  for (var i = 0; i < ps.length; i++) { (function (b) { b.onclick = function () { var v = b.getAttribute('data-preset'); var parts = v.split(','); for (var j = 0; j < parts.length; j++) { var kv = parts[j].split(':'); var inp = document.getElementById(kv[0]); if (inp) { inp.value = kv[1]; } } if (btn) { btn.click(); } }; })(ps[i]); }
+  showHist();
+}
+
+</script>
+</body>
+</html>

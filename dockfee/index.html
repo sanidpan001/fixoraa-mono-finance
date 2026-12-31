@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="preconnect" href="https://www.highrevenueformat.com">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docking Fee Calculator: Nights and Nightly Rate</title>
+<meta name="description" content="Estimate a docking fee from nights berthed and the nightly rate. This is an estimate, not a live marina quote.">
+<link rel="canonical" href="https://finance.fixoraa.tech/dockfee/">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Docking Fee Calculator: Nights and Nightly Rate">
+<meta property="og:description" content="Estimate a docking fee from nights berthed and the nightly rate. This is an estimate, not a live marina quote.">
+<meta property="og:url" content="https://finance.fixoraa.tech/dockfee/">
+<meta property="og:type" content="website">
+<script defer src="https://t.fixoraa.tech/track.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "DockFee",
+      "url": "https://finance.fixoraa.tech/dockfee/",
+      "applicationCategory": "Travel",
+      "operatingSystem": "Web",
+      "description": "Estimate a docking fee from nights berthed and the nightly rate. This is an estimate, not a live marina quote.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is this a live marina quote?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It is an estimate from nights and nightly rate. Real marinas add electricity, water, taxes, and seasonal rates."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is the docking fee calculated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nights berthed multiplied by the nightly rate."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do longer stays get discounts?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Often yes. Many marinas offer weekly or monthly rates below the nightly rate."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What extras should I budget?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Electricity, water, pump-out, and peak-season surcharges are the usual extras."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does boat length affect the rate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, in most marinas. Rates are commonly charged by length, so confirm the rate band for your boat."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I book ahead in peak season?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Popular marinas fill up, and a confirmed berth is worth more than a slightly cheaper estimate."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+
+:root{
+  --bg:#FCE7F3; --surface:#FFFFFF; --accent:#831843; --accent-ink:#FFFFFF;
+  --ink:#292524; --muted:#292524; --line:#FBCFE8;
+  --display:'Outfit',serif; --body:'Nunito',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+.fx-container{max-width:72rem;margin:0 auto;padding-left:1rem;padding-right:1rem}
+@media(min-width:640px){.fx-container{padding-left:1.5rem;padding-right:1.5rem}}
+/* ad utilities (for the verbatim ad snippets) */
+.no-print{}
+.mx-auto{margin-left:auto;margin-right:auto}.max-w-6xl{max-width:72rem}
+.px-4{padding-left:1rem;padding-right:1rem}.pt-4{padding-top:1rem}.pb-4{padding-bottom:1rem}
+@media(min-width:640px){.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:scale-100{transform:scale(1)}}
+.text-center{text-align:center}.block{display:block}
+.text-\[10px\]{font-size:10px}.tracking-\[0\.18em\]{letter-spacing:.18em}.uppercase{text-transform:uppercase}
+.text-slate-400{color:#94a3b8}.mb-1\.5{margin-bottom:.375rem}
+.flex{display:flex}.justify-center{justify-content:center}.overflow-hidden{overflow:hidden}
+.origin-top{transform-origin:top}.scale-\[0\.44\]{transform:scale(.44)}.shrink-0{flex-shrink:0}
+/* header */
+.fx-header{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.fx-header-in{display:flex;align-items:center;gap:.9rem;padding:.8rem 0;flex-wrap:wrap}
+.fx-logo{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--ink)}
+.fx-logo-tile{width:44px;height:44px;border-radius:14px;background:var(--accent);color:var(--accent-ink);
+  display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;flex-shrink:0;
+  box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.fx-brand{font-family:var(--display);font-size:1.45rem;font-weight:700;letter-spacing:-.01em;line-height:1.1}
+.fx-nav{margin-left:auto;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.fx-btn{display:inline-block;padding:.55rem 1.1rem;border-radius:999px;text-decoration:none;font-weight:600;font-size:.92rem;
+  border:2px solid var(--accent);color:var(--accent);background:transparent;transition:all .18s ease;min-height:44px;line-height:1.5}
+.fx-btn:hover{background:var(--accent);color:var(--accent-ink)}
+.fx-btn.solid{background:var(--accent);color:var(--accent-ink)}
+.fx-btn.solid:hover{filter:brightness(.94)}
+.fx-badge{display:inline-flex;align-items:center;gap:.35rem;font-size:.78rem;font-weight:700;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--accent);border:1.5px dashed var(--accent);border-radius:999px;padding:.3rem .8rem;white-space:nowrap}
+/* tool section */
+.tool-sec{padding:2.2rem 0 1rem}
+/* article */
+.article-sec{padding:2.5rem 0;max-width:46rem;margin:0 auto}
+.article-sec h2{font-family:var(--display);font-size:1.55rem;margin:2rem 0 .8rem;line-height:1.25;letter-spacing:-.01em}
+.article-sec h3{font-size:1.15rem;margin:1.5rem 0 .6rem}
+.article-sec p,.article-sec li{margin-bottom:.85rem;color:var(--ink)}
+.article-sec ul,.article-sec ol{padding-left:1.4rem;margin-bottom:1rem}
+.article-sec table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.95rem}
+.article-sec th,.article-sec td{border:1px solid var(--line);padding:.55rem .7rem;text-align:left}
+.article-sec th{background:var(--surface);font-weight:700}
+/* faq */
+.faq-sec{padding:1rem 0 3rem;max-width:46rem;margin:0 auto}
+.faq-sec h2{font-family:var(--display);font-size:1.55rem;margin-bottom:1.2rem}
+.faq-sec details{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:.7rem;overflow:hidden}
+.faq-sec summary{padding:1rem 1.2rem;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:44px}
+.faq-sec summary::-webkit-details-marker{display:none}
+.faq-sec summary::after{content:'+';font-size:1.4rem;color:var(--accent);flex-shrink:0}
+.faq-sec details[open] summary::after{content:'\2013'}
+.faq-sec details p{padding:0 1.2rem 1.1rem;color:var(--muted)}
+/* footer */
+.fx-footer{background:var(--surface);border-top:1px solid var(--line);padding:2.2rem 0;margin-top:1rem}
+.fx-footer .fx-brand{font-size:1.2rem}
+.fx-footer p{color:var(--muted);font-size:.95rem;max-width:44rem;margin:.5rem 0}
+.fx-footer nav{display:flex;gap:1.2rem;margin:1rem 0;flex-wrap:wrap}
+.fx-footer nav a{color:var(--accent);font-weight:600;text-decoration:none}
+.fx-footer nav a:hover{text-decoration:underline}
+.fx-credit{font-size:.9rem;color:var(--muted)}
+.fx-credit a{color:var(--accent);font-weight:700;text-decoration:none}
+@media(max-width:640px){.fx-brand{font-size:1.2rem}.tool-sec{padding:1.4rem 0 .6rem}}
+@media print{.no-print{display:none!important}}
+
+.tool-wrap{background:var(--surface);border:1px solid var(--line);border-radius:26px 10px 26px 10px;padding:1.5rem}
+.tool-wrap h1{font-family:var(--display);font-size:1.8rem;line-height:1.15;margin-bottom:.5rem}
+.tool-wrap .sub{color:var(--muted);margin-bottom:1.1rem}
+.fld{margin-bottom:.9rem}
+.fld label{display:block;font-weight:700;margin-bottom:.3rem}
+.fld input,.fld select{width:100%;padding:.7rem .85rem;border:1.5px solid var(--line);border-radius:12px;font-size:1rem;background:var(--surface);color:var(--ink);min-height:46px}
+.presets{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.presets button{padding:.5rem 1rem;border-radius:999px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);font-weight:700;cursor:pointer;min-height:40px}
+.btn{background:var(--accent);color:var(--accent-ink);border:none;border-radius:999px;padding:.9rem 1.8rem;font-size:1rem;font-weight:800;cursor:pointer;min-height:48px}
+.btn2{background:transparent;color:var(--accent);border:1.5px solid var(--accent);border-radius:999px;padding:.6rem 1.2rem;font-weight:700;cursor:pointer;min-height:44px}
+.result{margin-top:1.1rem;background:var(--bg);border-left:5px solid var(--accent);border-radius:0 14px 14px 0;padding:1rem;font-size:1.05rem}
+.result b{font-size:1.25rem}
+.hist{margin-top:.8rem;color:var(--muted);font-size:.9rem}
+.note{margin-top:.8rem;color:var(--muted);font-size:.92rem}
+@media (max-width:640px){.tool-wrap{padding:1rem}.tool-wrap h1{font-size:1.45rem}}
+
+</style>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Docking Fee Calculator: Nights and Nightly Rate">
+<meta name="twitter:description" content="Estimate a docking fee from nights berthed and the nightly rate. This is an estimate, not a live marina quote.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fixoraa", "item": "https://fixoraa.tech/"}, {"@type": "ListItem", "position": 2, "name": "Finance tools", "item": "https://finance.fixoraa.tech/"}, {"@type": "ListItem", "position": 3, "name": "Docking Fee Calculator: Nights and Nightly Rate", "item": "https://finance.fixoraa.tech/dockfee/"}]}</script>
+<meta property="og:image" content="https://finance.fixoraa.tech/og.png"><meta name="twitter:image" content="https://finance.fixoraa.tech/og.png">
+</head>
+<body>
+<header class="fx-header">
+  <div class="fx-container fx-header-in">
+    <a class="fx-logo" href="https://fixoraa.tech" aria-label="DockFee home">
+      <span class="fx-logo-tile" aria-hidden="true">⚓</span>
+      <span class="fx-brand">DockFee</span>
+    </a>
+    <nav class="fx-nav" aria-label="Site">
+      <a class="fx-btn" href="https://fixoraa.tech">Home</a>
+      <a class="fx-btn solid" href="https://fixoraa.tech">More Tools</a>
+      <span class="fx-badge" aria-label="Free forever">&#8734; Unlimited Free Usage</span>
+    </nav>
+  </div>
+</header>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 pt-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:728px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.44] sm:scale-100 shrink-0">
+        <script>
+          atOptions = { 'key' : '4e68ac77881c17fe128a46565d9a4e8c', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+        </script>
+        <script src="https://www.highrevenueformat.com/4e68ac77881c17fe128a46565d9a4e8c/invoke.js"></script>
+      </div>
+    </div>
+  </div>
+</div>
+<main class="fx-container">
+  <section class="tool-sec tpl-dockfee-soft-panel" aria-label="DockFee tool">
+<div class="tool-wrap"><h1>Nights and Nightly Rate</h1><p class="sub">Estimate a docking fee from nights berthed and the nightly rate. This is an estimate, not a live marina quote.</p>
+<div class="presets"><button type="button" data-preset="nights:3,rate:25">3 · 25</button><button type="button" data-preset="nights:7,rate:20">7 · 20</button><button type="button" data-preset="nights:2,rate:40">2 · 40</button></div>
+<div class="fld"><label for="nights">Nights berthed</label><input id="nights" type="number" value="3" min="0" step="any"></div>
+<div class="fld"><label for="rate">Nightly rate</label><input id="rate" type="number" value="25" min="0" step="any"></div>
+<div><button class="btn" id="calcBtn" type="button">Calculate</button></div>
+<div class="result" id="res" aria-live="polite">Enter your numbers to see the result.</div>
+<p><button class="btn2" id="copyBtn" type="button">Copy result</button></p><p class="hist" id="hist"></p>
+<p class="note">Results are estimates for planning. Check real conditions before you commit time or money.</p></div>
+  </section>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 py-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:468px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.72] sm:scale-100 shrink-0">
+<script>
+  atOptions = {
+    'key' : 'a16c0fcd26ca339248720236d7830743',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/a16c0fcd26ca339248720236d7830743"></script>
+      </div>
+    </div>
+  </div>
+</div>
+  <article class="article-sec" aria-label="Guide">
+<h2>Why DockFee matters for planning</h2><p>Marina bills surprise boaters for the same reason hotel bills do: the nightly rate looks small and the nights quietly add up, until checkout turns a pleasant stay into an awkward total. DockFee multiplies nights by the nightly rate in advance, so three nights at twenty five is an estimated seventy five, a figure to set against weekly discounts, electricity extras, and length-based rate bands, and to treat as an estimate rather than a live marina quote, since every harbour prices a little differently.</p>
+<p>Planning by feel works until it does not, and the moment it fails is usually the moment that matters most: the day with a deadline, a booking, or other people depending on the plan. A calculator removes the guesswork by making the inputs visible, so anyone can see exactly which number drives the result and can challenge it, change it, and re-run the plan in seconds. That transparency is the real value of DockFee, because a plan that everyone can inspect is a plan that everyone can trust, and a plan that everyone trusts is a plan that actually gets followed instead of quietly abandoned.</p>
+<p>The inputs themselves deserve care, because a calculator is only as honest as the numbers fed into it. Use real numbers from your last session, trip, or routine rather than ideal numbers from a good day, and if you do not know a number yet, start with a conservative estimate and refine it after one real attempt. Conservative inputs produce plans with slack, and slack is what absorbs the small surprises of real life, from traffic and weather to tired muscles and a longer queue than expected, without turning the whole plan into a failure.</p>
+<h2>How the calculation works</h2><p>DockFee uses simple, transparent maths that anyone can check by hand, which is deliberate: a planning tool should never hide behind a mysterious formula. You enter the two or three numbers that describe your situation, the tool multiplies or divides them in the way described on the page, and the result appears immediately, ready to copy or compare with another combination. There is no hidden adjustment, no secret factor, and no account needed, because the point is to help you decide, not to impress you with complexity.</p>
+<p>Worked example: with inputs of 3, 25, DockFee gives fee 75, nights 3. Try changing one input at a time from that example and watch how the result moves, because that sensitivity test is often more useful than any single answer. If a small change in one input produces a large change in the result, that input deserves your attention and your most accurate measurement, while an input that barely moves the result can safely stay approximate. Good planning is less about perfect numbers and more about knowing which numbers matter.</p>
+<table><tr><th>Inputs</th><th>Result</th></tr><tr><td>3, 25</td><td>fee 75, nights 3</td></tr><tr><td>7, 20</td><td>fee 140, nights 7</td></tr><tr><td>2, 40</td><td>fee 80, nights 2</td></tr></table>
+<h2>Planning around the result</h2><p>Once you have a result, the next step is to turn it into a decision, and that step is where most plans stall, because a number on a screen is not yet a commitment. Write the result down, share it with anyone affected, and put the time, cost, or quantity it implies into your calendar, budget, or shopping list on the same day, while the plan is still fresh. A result that stays on the screen for a week is not a plan, it is a bookmark, and bookmarks do not move boats, book coaches, or finish workouts.</p>
+<p>Build slack into every plan that involves other people, travel, or physical effort, because real days contain delays that no calculator can foresee. A ten to twenty percent margin on time, and a similar margin on quantity where spoilage allows, turns a tight plan into a comfortable one, and comfort is what keeps a routine going for months instead of collapsing at the first bad day. If the plan with slack still fits your day and your budget, it is a good plan; if it only fits without slack, it is a wish, and wishes need revising before they meet reality.</p>
+<h2>Common mistakes to avoid</h2><p>The most common mistake with any planner is entering ideal numbers instead of real ones: the fastest pace, the cheapest rate, or the shortest time you once achieved, rather than the typical figure you actually sustain. Ideal numbers produce beautiful plans that fail on contact with a normal day, and repeated failure teaches people to distrust planning itself, which is the opposite of what a good tool should do. Start with typical numbers, beat them gradually, and let the plan improve with evidence rather than optimism.</p>
+<p>A second common mistake is treating the result as a verdict rather than a starting point. The calculator gives you a number, but you supply the judgement: whether the weather, your energy, the group, or the season makes that number too high or too low today. Use the result to frame the decision, then adjust it openly, noting why, so next time you have both the calculation and the reasoning that went with it. That habit, repeated over weeks, builds judgement faster than any single perfect calculation.</p>
+<h3>Checklist</h3><ul><li>Enter real, typical numbers, not best-case figures.</li><li>Change one input at a time to see what drives the result.</li><li>Add slack for travel, weather, fatigue, and queues.</li><li>Share the result with everyone affected by the plan.</li><li>Review the plan after real use and update the inputs.</li></ul>
+<h2>Making the routine stick</h2><p>Making this routine stick matters more than getting one calculation perfect, because DockFee is most useful when it becomes part of a weekly rhythm rather than a one-off check that is forgotten by next month. Put the result on the calendar, on the fridge, or in a shared note, copy it with the copy button so everyone involved sees the same numbers, and review it whenever circumstances change, whether that means more people, a new routine, a different season, or a goal that has moved. Keep the supplies or bookings the plan assumes close at hand, so the plan never fails for want of a missing item, and teach the routine to everyone who shares the task, because a plan that only one person understands will collapse the first time that person is busy, ill, or away.</p>
+<p>When the first attempt does not give the result you hoped for, resist the urge to abandon DockFee or to double every input in frustration, and instead treat the miss as useful information about which assumption was wrong. Check the inputs first, because a single mistyped number, a wrong unit, or a preset left over from a previous calculation explains most surprising results, and re-entering the numbers carefully often resolves the problem immediately. Next, change one input at a time and watch how the result moves, since that sensitivity test shows whether the plan is fragile, balanced, or comfortably within range, and it usually reveals the one change that brings the plan back on track. If the result still looks wrong, compare it with a real example from your own experience, a past week, or a known quantity, and ask whether the calculator or your memory is closer to reality, because both can be wrong and the comparison itself is what improves judgement.</p>
+<p>At the end of the day, a docking fee estimate that is planned on real numbers stays genuinely useful, and the plan itself is what stops the job from being postponed until it feels overwhelming. Use DockFee before you commit, share the numbers, leave a little slack, and revisit them after real use, and the small habit of calculating first will quietly save time, money, and frustration across the whole season.</p>
+  </article>
+  <section class="faq-sec" aria-label="Frequently asked questions">
+    <h2>Frequently asked questions</h2>
+<details><summary>Is this a live marina quote?</summary><p>No. It is an estimate from nights and nightly rate. Real marinas add electricity, water, taxes, and seasonal rates.</p></details>
+<details><summary>How is the docking fee calculated?</summary><p>Nights berthed multiplied by the nightly rate.</p></details>
+<details><summary>Do longer stays get discounts?</summary><p>Often yes. Many marinas offer weekly or monthly rates below the nightly rate.</p></details>
+<details><summary>What extras should I budget?</summary><p>Electricity, water, pump-out, and peak-season surcharges are the usual extras.</p></details>
+<details><summary>Does boat length affect the rate?</summary><p>Yes, in most marinas. Rates are commonly charged by length, so confirm the rate band for your boat.</p></details>
+<details><summary>Should I book ahead in peak season?</summary><p>Yes. Popular marinas fill up, and a confirmed berth is worth more than a slightly cheaper estimate.</p></details>
+  </section>
+</main>
+<section data-seo-related="1" aria-label="Related free tools" style="max-width:72rem;margin:2.5rem auto;padding:0 1.5rem"><h2 style="font-size:1.35rem;margin:0 0 1rem">Related free tools</h2><ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.65rem 1.5rem;list-style:none;padding:0;margin:0"><li style="margin:0"><a href="https://finance.fixoraa.tech/forexfee/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">ForexFee</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/taxifare/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Taxi Fare Estimate Calculator: Kilometres and Rate</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/feescale/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">FeeScale</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/growthx/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">CAGR Calculator</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/burnrate/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">BurnRate</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/solorate/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">SoloRate</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/gaintax/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">GainTax</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/leasebreak/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">LeaseBreak</a></li></ul></section>
+<footer class="fx-footer">
+  <div class="fx-container">
+    <div class="fx-brand">DockFee</div>
+    <p>DockFee turns docking fee estimate into a clear, shareable plan.</p>
+    <nav aria-label="Footer">
+      <a href="https://fixoraa.tech">Home</a>
+      <a href="https://fixoraa.tech">More Tools</a>
+    </nav>
+    <p class="fx-credit">Made by <a href="https://fixoraa.tech">Fixoraa</a> &middot; Free forever, no signup.</p>
+  </div>
+</footer>
+<script>
+
+function calcDock(nights, rate) { return { fee: nights * rate, nights: nights }; }
+
+if (typeof document !== 'undefined') {
+  function showHist() { try { var h = JSON.parse(localStorage.getItem('fxhist') || '[]'); var el = document.getElementById('hist'); if (el && h.length) { el.textContent = 'Recent: ' + h.slice(-3).join('  |  '); } } catch (e) {} }
+  function saveHist(s) { try { var h = JSON.parse(localStorage.getItem('fxhist') || '[]'); h.push(s); if (h.length > 5) { h.shift(); } localStorage.setItem('fxhist', JSON.stringify(h)); } catch (e) {} }
+  var btn = document.getElementById('calcBtn');
+  if (btn) { btn.onclick = function () {
+    var vals = [];
+    var bad = false;
+    var IDS = ["nights", "rate"];
+    for (var k = 0; k < IDS.length; k++) { var v = parseFloat(document.getElementById(IDS[k]).value); if (isNaN(v) || v < 0) { bad = true; } vals.push(v || 0); }
+    if (bad) { document.getElementById('res').textContent = 'Please enter valid numbers (zero is allowed only where it makes sense), then try again.'; return; }
+    var r = calcDock.apply(null, vals);
+    document.getElementById('res').innerHTML = '<b>Estimated fee: ' + r.fee + '</b> for ' + r.nights + ' nights. This is an estimate, not a live marina quote.';
+    saveHist(document.getElementById('res').textContent.slice(0, 80));
+    showHist();
+  }; }
+  var cp = document.getElementById('copyBtn');
+  if (cp) { cp.onclick = function () { try { if (navigator.clipboard) { navigator.clipboard.writeText(document.getElementById('res').textContent || ''); } } catch (e) {} }; }
+  var ps = document.querySelectorAll('[data-preset]');
+  for (var i = 0; i < ps.length; i++) { (function (b) { b.onclick = function () { var v = b.getAttribute('data-preset'); var parts = v.split(','); for (var j = 0; j < parts.length; j++) { var kv = parts[j].split(':'); var inp = document.getElementById(kv[0]); if (inp) { inp.value = kv[1]; } } if (btn) { btn.click(); } }; })(ps[i]); }
+  showHist();
+}
+
+</script>
+</body>
+</html>

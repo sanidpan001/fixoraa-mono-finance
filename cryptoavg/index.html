@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="preconnect" href="https://www.highrevenueformat.com">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crypto Average Price Calculator: Average Cost After DCA Buys</title>
+<meta name="description" content="Calculate your crypto average buy price after new purchases, with dollar-cost averaging and averaging-down explained.">
+<link rel="canonical" href="https://finance.fixoraa.tech/cryptoavg/">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Crypto Average Price Calculator: Average Cost After DCA Buys">
+<meta property="og:description" content="Calculate your crypto average buy price after new purchases, with dollar-cost averaging and averaging-down explained.">
+<meta property="og:url" content="https://finance.fixoraa.tech/cryptoavg/">
+<meta property="og:type" content="website">
+<script defer src="https://t.fixoraa.tech/track.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "CryptoAvg",
+      "url": "https://finance.fixoraa.tech/cryptoavg/",
+      "applicationCategory": "Finance",
+      "operatingSystem": "Web",
+      "description": "Calculate your crypto average buy price after new purchases, with dollar-cost averaging and averaging-down explained.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I calculate my crypto average price?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Multiply each purchase by its price, add the totals, and divide by the total number of coins. One coin at $30,000 plus one at $40,000 gives an average of $35,000."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is dollar-cost averaging in crypto?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Investing a fixed amount at regular intervals regardless of price. You buy more coins when prices are low and fewer when they are high, smoothing out volatility over time."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does a small dip buy lower my average much?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only in proportion to its size. A small buy barely moves the average of a large holding, which is why averaging down requires increasingly large purchases to matter."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I include fees in my average price?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, for an accurate cost basis. Exchange and network fees add to what you paid, and they usually form part of the cost basis for tax purposes too."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is averaging down a good strategy?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It can be, if you have a plan: a maximum allocation, a valuation reason for buying, and a stopping point. Without a plan, averaging down into a falling asset just increases your losses."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does average price relate to profit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Subtract your average from the current market price and multiply by your coins. That is your unrealised profit or loss, which becomes real only when you sell."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do crypto-to-crypto trades affect my cost basis?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. In many countries, swapping one coin for another is a taxable event, and it changes your holdings and cost basis for both coins. Keep records of every swap."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What about staking rewards and airdrops?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They add coins at zero or unclear cost, which changes your average. Record them separately, as their tax treatment varies by jurisdiction."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+
+:root{
+  --bg:#FFF9E6; --surface:#FFFFFF; --accent:#854D0E; --accent-ink:#FFFFFF;
+  --ink:#2A1E08; --muted:#63542C; --line:#EADFB0;
+  --display:'Space Grotesk',serif; --body:'DM Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+.fx-container{max-width:72rem;margin:0 auto;padding-left:1rem;padding-right:1rem}
+@media(min-width:640px){.fx-container{padding-left:1.5rem;padding-right:1.5rem}}
+/* ad utilities (for the verbatim ad snippets) */
+.no-print{}
+.mx-auto{margin-left:auto;margin-right:auto}.max-w-6xl{max-width:72rem}
+.px-4{padding-left:1rem;padding-right:1rem}.pt-4{padding-top:1rem}.pb-4{padding-bottom:1rem}
+@media(min-width:640px){.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:scale-100{transform:scale(1)}}
+.text-center{text-align:center}.block{display:block}
+.text-\[10px\]{font-size:10px}.tracking-\[0\.18em\]{letter-spacing:.18em}.uppercase{text-transform:uppercase}
+.text-slate-400{color:#94a3b8}.mb-1\.5{margin-bottom:.375rem}
+.flex{display:flex}.justify-center{justify-content:center}.overflow-hidden{overflow:hidden}
+.origin-top{transform-origin:top}.scale-\[0\.44\]{transform:scale(.44)}.shrink-0{flex-shrink:0}
+/* header */
+.fx-header{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.fx-header-in{display:flex;align-items:center;gap:.9rem;padding:.8rem 0;flex-wrap:wrap}
+.fx-logo{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--ink)}
+.fx-logo-tile{width:44px;height:44px;border-radius:14px;background:var(--accent);color:var(--accent-ink);
+  display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;flex-shrink:0;
+  box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.fx-brand{font-family:var(--display);font-size:1.45rem;font-weight:700;letter-spacing:-.01em;line-height:1.1}
+.fx-nav{margin-left:auto;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.fx-btn{display:inline-block;padding:.55rem 1.1rem;border-radius:999px;text-decoration:none;font-weight:600;font-size:.92rem;
+  border:2px solid var(--accent);color:var(--accent);background:transparent;transition:all .18s ease;min-height:44px;line-height:1.5}
+.fx-btn:hover{background:var(--accent);color:var(--accent-ink)}
+.fx-btn.solid{background:var(--accent);color:var(--accent-ink)}
+.fx-btn.solid:hover{filter:brightness(.94)}
+.fx-badge{display:inline-flex;align-items:center;gap:.35rem;font-size:.78rem;font-weight:700;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--accent);border:1.5px dashed var(--accent);border-radius:999px;padding:.3rem .8rem;white-space:nowrap}
+/* tool section */
+.tool-sec{padding:2.2rem 0 1rem}
+/* article */
+.article-sec{padding:2.5rem 0;max-width:46rem;margin:0 auto}
+.article-sec h2{font-family:var(--display);font-size:1.55rem;margin:2rem 0 .8rem;line-height:1.25;letter-spacing:-.01em}
+.article-sec h3{font-size:1.15rem;margin:1.5rem 0 .6rem}
+.article-sec p,.article-sec li{margin-bottom:.85rem;color:var(--ink)}
+.article-sec ul,.article-sec ol{padding-left:1.4rem;margin-bottom:1rem}
+.article-sec table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.95rem}
+.article-sec th,.article-sec td{border:1px solid var(--line);padding:.55rem .7rem;text-align:left}
+.article-sec th{background:var(--surface);font-weight:700}
+/* faq */
+.faq-sec{padding:1rem 0 3rem;max-width:46rem;margin:0 auto}
+.faq-sec h2{font-family:var(--display);font-size:1.55rem;margin-bottom:1.2rem}
+.faq-sec details{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:.7rem;overflow:hidden}
+.faq-sec summary{padding:1rem 1.2rem;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:44px}
+.faq-sec summary::-webkit-details-marker{display:none}
+.faq-sec summary::after{content:'+';font-size:1.4rem;color:var(--accent);flex-shrink:0}
+.faq-sec details[open] summary::after{content:'\2013'}
+.faq-sec details p{padding:0 1.2rem 1.1rem;color:var(--muted)}
+/* footer */
+.fx-footer{background:var(--surface);border-top:1px solid var(--line);padding:2.2rem 0;margin-top:1rem}
+.fx-footer .fx-brand{font-size:1.2rem}
+.fx-footer p{color:var(--muted);font-size:.95rem;max-width:44rem;margin:.5rem 0}
+.fx-footer nav{display:flex;gap:1.2rem;margin:1rem 0;flex-wrap:wrap}
+.fx-footer nav a{color:var(--accent);font-weight:600;text-decoration:none}
+.fx-footer nav a:hover{text-decoration:underline}
+.fx-credit{font-size:.9rem;color:var(--muted)}
+.fx-credit a{color:var(--accent);font-weight:700;text-decoration:none}
+@media(max-width:640px){.fx-brand{font-size:1.2rem}.tool-sec{padding:1.4rem 0 .6rem}}
+@media print{.no-print{display:none!important}}
+
+
+.tool-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:1.5rem;box-shadow:0 10px 28px rgba(0,0,0,.06)}
+.tool-card h1{font-family:var(--display);font-size:1.75rem;line-height:1.2;margin-bottom:.4rem}
+.tool-card .sub{color:var(--muted);margin-bottom:1.1rem}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:.8rem}
+.fld label{display:block;font-weight:600;margin-bottom:.3rem}
+.fld input,.fld select{width:100%;padding:.65rem .8rem;border:1.5px solid var(--line);border-radius:10px;font-size:1rem;background:var(--surface);color:var(--ink);min-height:44px}
+.presets{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.presets button{padding:.5rem 1rem;border-radius:999px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);font-weight:600;cursor:pointer;min-height:40px}
+.btn{background:var(--accent);color:var(--accent-ink);border:none;border-radius:999px;padding:.8rem 1.6rem;font-size:1rem;font-weight:700;cursor:pointer;min-height:48px}
+.btn2{background:transparent;color:var(--accent);border:1.5px solid var(--accent);border-radius:999px;padding:.6rem 1.2rem;font-weight:600;cursor:pointer;min-height:44px}
+.result{margin-top:1.1rem;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:1rem;font-size:1.05rem}
+.result b{font-size:1.25rem}
+.hist{margin-top:.8rem;color:var(--muted);font-size:.9rem}
+@media (max-width:640px){.row{grid-template-columns:1fr}.tool-card{padding:1rem}.tool-card h1{font-size:1.4rem}}
+
+</style>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Crypto Average Price Calculator: Average Cost After DCA Buys">
+<meta name="twitter:description" content="Calculate your crypto average buy price after new purchases, with dollar-cost averaging and averaging-down explained.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fixoraa", "item": "https://fixoraa.tech/"}, {"@type": "ListItem", "position": 2, "name": "Finance tools", "item": "https://finance.fixoraa.tech/"}, {"@type": "ListItem", "position": 3, "name": "Crypto Average Price Calculator: Average Cost After DCA Buys", "item": "https://finance.fixoraa.tech/cryptoavg/"}]}</script>
+<meta property="og:image" content="https://finance.fixoraa.tech/og.png"><meta name="twitter:image" content="https://finance.fixoraa.tech/og.png">
+</head>
+<body>
+<header class="fx-header">
+  <div class="fx-container fx-header-in">
+    <a class="fx-logo" href="https://fixoraa.tech" aria-label="CryptoAvg home">
+      <span class="fx-logo-tile" aria-hidden="true">🪙</span>
+      <span class="fx-brand">CryptoAvg</span>
+    </a>
+    <nav class="fx-nav" aria-label="Site">
+      <a class="fx-btn" href="https://fixoraa.tech">Home</a>
+      <a class="fx-btn solid" href="https://fixoraa.tech">More Tools</a>
+      <span class="fx-badge" aria-label="Free forever">&#8734; Unlimited Free Usage</span>
+    </nav>
+  </div>
+</header>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 pt-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:728px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.44] sm:scale-100 shrink-0">
+        <script>
+          atOptions = { 'key' : '4e68ac77881c17fe128a46565d9a4e8c', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+        </script>
+        <script src="https://www.highrevenueformat.com/4e68ac77881c17fe128a46565d9a4e8c/invoke.js"></script>
+      </div>
+    </div>
+  </div>
+</div>
+<main class="fx-container">
+  <section class="tool-sec tpl-crypto-coin" aria-label="CryptoAvg tool">
+<div class="tool-card"><h1>Crypto Average Price Calculator</h1><p class="sub">Work out your new average buy price after dollar-cost averaging into a coin.</p>
+<div class="presets"><button type="button" data-preset="pc:1,pa:30000,nc:1,np:40000">1 coin at $30k, add 1 at $40k</button><button type="button" data-preset="pc:2,pa:20000,nc:2,np:30000">2 coins at $20k, add 2 at $30k</button><button type="button" data-preset="pc:0,pa:0,nc:1,np:50000">First buy: 1 coin at $50k</button></div>
+<div class="row"><div class="fld"><label for="pc">Coins already owned</label><input id="pc" type="number" value="1" min="0" max="1000000" step="0.0001"></div>
+<div class="fld"><label for="pa">Previous average price ($)</label><input id="pa" type="number" value="30000" min="0" max="10000000" step="1"></div>
+<div class="fld"><label for="nc">New coins bought</label><input id="nc" type="number" value="1" min="0" max="1000000" step="0.0001"></div>
+<div class="fld"><label for="np">New buy price ($)</label><input id="np" type="number" value="40000" min="0" max="10000000" step="1"></div>
+</div>
+<div><button class="btn" id="calcBtn10" type="button">Calculate new average</button></div>
+<div class="result" id="res" aria-live="polite">Enter your holdings and new buy to see your updated average price.</div>
+<p><button class="btn2" id="copyBtn" type="button">Copy result</button></p><p class="hist" id="hist"></p></div>
+  </section>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 py-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:468px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.72] sm:scale-100 shrink-0">
+<script>
+  atOptions = {
+    'key' : 'a16c0fcd26ca339248720236d7830743',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/a16c0fcd26ca339248720236d7830743"></script>
+      </div>
+    </div>
+  </div>
+</div>
+  <article class="article-sec" aria-label="Guide">
+<h2>What is a crypto average price?</h2>
+<p>Your average buy price, also called your cost basis, is the weighted average of every price you paid for a cryptocurrency. If you bought one coin at $30,000 and another at $40,000, your average is $35,000, not the price of either individual purchase. That average is the single most useful number in your portfolio, because it tells you whether you are in profit or loss at any market price, and by how much. The calculator above updates your average instantly when you add a new buy, using the same weighted formula professional traders rely on.</p>
+<p>Average price matters because crypto is rarely bought in one go. Most investors buy over time, sometimes deliberately through dollar-cost averaging, and sometimes opportunistically during dips. Without a running average, it is easy to lose track of what you actually paid, especially across several exchanges or wallets. Keeping a correct average prevents the common mistake of thinking you are in profit because the latest buy was cheap, when earlier expensive buys still dominate your position.</p>
+<h2>How dollar-cost averaging works</h2>
+<p>Dollar-cost averaging means investing a fixed amount at regular intervals, regardless of price, rather than trying to time the market. Buying $100 of a coin every week means you buy more coins when the price is low and fewer when it is high, which smooths out volatility over time. The strategy does not guarantee profits, and it cannot turn a bad asset into a good one, but it removes the emotional decisions that cause most investors to buy high in excitement and sell low in panic. For volatile assets like crypto, that emotional discipline is worth a great deal.</p>
+<p>The mathematics of averaging explain why it feels so reassuring. Each new buy pulls your average toward the new price, but only in proportion to its size relative to your existing holding. A small buy at a low price barely moves the average of a large holding, which is why averaging down, buying more as the price falls, requires increasingly large purchases to make a difference. Understanding that proportion helps you judge whether a dip buy is meaningful or merely symbolic, and it stops you from averaging down indefinitely into a falling asset.</p>
+<h2>Calculating your average: the weighted formula</h2>
+<p>The formula is simple: multiply each purchase by its price, add those values together, and divide by the total number of coins. For two purchases, one coin at $30,000 and one at $40,000, the calculation is (30,000 plus 40,000) divided by 2, which is $35,000. For unequal purchases, the weighting matters: two coins at $20,000 and two coins at $30,000 give (40,000 plus 60,000) divided by 4, which is $25,000. The calculator performs this calculation for any holding, including fractional coins, which are common in crypto where you might own 0.05 of a coin.</p>
+<p>Fees complicate the calculation slightly, because exchange fees and network fees add to your true cost. For a precise cost basis, add fees to the amount paid for each purchase before averaging. Some portfolio trackers do this automatically by importing exchange data, but a manual calculation that ignores fees will slightly understate your average, making your position look more profitable than it is. For tax purposes, fees usually form part of the cost basis, so keeping fee records matters beyond simple profit tracking.</p>
+<h2>Averaging down: smart strategy or falling trap?</h2>
+<p>Averaging down means buying more of an asset as its price falls, lowering your average and reducing the price needed to break even. It works when the asset recovers, and it feels proactive during a downturn, which is why it is so popular. It fails when the asset keeps falling, because each new buy increases your exposure to a losing position, and the average falls more slowly with each purchase as your holding grows. The investors who lose most from averaging down are those who do it without a plan, buying on every dip until their cash runs out.</p>
+<p>A disciplined approach sets rules in advance: a maximum total allocation for the asset, a minimum price or valuation trigger for each buy, and a point at which you stop buying regardless of price. If you cannot explain why the asset is worth more than its current price, apart from the fact that it used to be higher, averaging down is speculation, not strategy. A price that has fallen is not automatically a bargain; sometimes it is the market correctly repricing a failed project. Distinguishing those cases requires research, not just arithmetic.</p>
+<h2>Average price, profit, and tax</h2>
+<p>Your average price determines your profit or loss at any market price: subtract the average from the current price and multiply by your coins. If your average is $35,000, you hold two coins, and the market price is $40,000, your unrealised profit is $10,000. That profit is unrealised until you sell, and it can vanish if the price falls, which is why experienced investors distinguish carefully between paper gains and banked gains. Taking partial profits, selling a portion of a winning position, is a common way to bank gains while keeping exposure to further rises.</p>
+<p>For tax, many jurisdictions require you to track the cost basis of each disposal, and the method allowed varies: some require first-in-first-out, some allow average cost, and some allow specific identification of which coins you sold. Crypto-to-crypto trades are taxable events in many countries, not just sales for fiat currency, which surprises many investors. Keep a complete record of every buy, sell, swap, and fee, ideally through a portfolio tracker that exports tax reports, because reconstructing years of trades from exchange histories is painful and error-prone.</p>
+<h2>Tracking across exchanges, wallets, and coins</h2>
+<p>Most active crypto investors hold coins across several exchanges and wallets, which makes manual averaging difficult. A portfolio tracker that aggregates all your holdings, or a simple spreadsheet updated after every trade, solves the problem. The spreadsheet needs only a few columns: date, coin, amount bought, price paid, fees, and total cost. From those, the average for each coin follows from the weighted formula, and the portfolio total follows by adding the values. Update it at the time of the trade, not at the end of the month, because details fade quickly.</p>
+<p>Be careful with staking rewards, airdrops, and forks, which add coins to your holding at zero or unclear cost, and therefore change your average in ways that depend on your tax jurisdiction's rules. Some investors treat these as income at their market value when received, which raises the cost basis; others treat them as zero-cost acquisitions, which lowers the average. The treatment affects both your average and your tax bill, so record these events separately and take advice if the amounts are significant. A clean average is only as good as the records behind it.</p>
+<h2>Average price examples</h2><table><tr><th>Buys</th><th>Average price</th></tr><tr><td>1 at $30,000 + 1 at $40,000</td><td>$35,000</td></tr><tr><td>2 at $20,000 + 2 at $30,000</td><td>$25,000</td></tr><tr><td>First buy: 1 at $50,000</td><td>$50,000</td></tr></table>
+<h2>Know your number before you trade</h2>
+<p>Before buying more of any coin, check your current average, calculate what the new buy will do to it, and ask whether the resulting average is one you are comfortable holding. The calculator above gives you that answer in seconds, for any holding size and any new purchase. Combined with a simple trade record, it keeps your cost basis honest, your profit calculations accurate, and your averaging decisions deliberate rather than emotional. In a market as volatile as crypto, that discipline is the difference between investing and guessing.</p>
+  </article>
+  <section class="faq-sec" aria-label="Frequently asked questions">
+    <h2>Frequently asked questions</h2>
+<details><summary>How do I calculate my crypto average price?</summary><p>Multiply each purchase by its price, add the totals, and divide by the total number of coins. One coin at $30,000 plus one at $40,000 gives an average of $35,000.</p></details>
+<details><summary>What is dollar-cost averaging in crypto?</summary><p>Investing a fixed amount at regular intervals regardless of price. You buy more coins when prices are low and fewer when they are high, smoothing out volatility over time.</p></details>
+<details><summary>Does a small dip buy lower my average much?</summary><p>Only in proportion to its size. A small buy barely moves the average of a large holding, which is why averaging down requires increasingly large purchases to matter.</p></details>
+<details><summary>Should I include fees in my average price?</summary><p>Yes, for an accurate cost basis. Exchange and network fees add to what you paid, and they usually form part of the cost basis for tax purposes too.</p></details>
+<details><summary>Is averaging down a good strategy?</summary><p>It can be, if you have a plan: a maximum allocation, a valuation reason for buying, and a stopping point. Without a plan, averaging down into a falling asset just increases your losses.</p></details>
+<details><summary>How does average price relate to profit?</summary><p>Subtract your average from the current market price and multiply by your coins. That is your unrealised profit or loss, which becomes real only when you sell.</p></details>
+<details><summary>Do crypto-to-crypto trades affect my cost basis?</summary><p>Yes. In many countries, swapping one coin for another is a taxable event, and it changes your holdings and cost basis for both coins. Keep records of every swap.</p></details>
+<details><summary>What about staking rewards and airdrops?</summary><p>They add coins at zero or unclear cost, which changes your average. Record them separately, as their tax treatment varies by jurisdiction.</p></details>
+  </section>
+</main>
+<section data-seo-related="1" aria-label="Related free tools" style="max-width:72rem;margin:2.5rem auto;padding:0 1.5rem"><h2 style="font-size:1.35rem;margin:0 0 1rem">Related free tools</h2><ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.65rem 1.5rem;list-style:none;padding:0;margin:0"><li style="margin:0"><a href="https://finance.fixoraa.tech/shareavg/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">ShareAvg</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/marginmark/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">MarginMark</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/cruisecost/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Cruise Cost Calculator: Total Cruise Price Estimator</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/stumpgrind/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Stump Grinding Cost Calculator: Price by Stump Diameter</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/treetrim/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Tree Trimming Cost Calculator: Price by Tree Height &amp; Stump Removal</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/discountwish/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Discount Calculator</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/leaselimit/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">LeaseLimit</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/shelfcheck/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">ShelfCheck</a></li></ul></section>
+<footer class="fx-footer">
+  <div class="fx-container">
+    <div class="fx-brand">CryptoAvg</div>
+    <p>CryptoAvg calculates your new average crypto buy price after each additional purchase.</p>
+    <nav aria-label="Footer">
+      <a href="https://fixoraa.tech">Home</a>
+      <a href="https://fixoraa.tech">More Tools</a>
+    </nav>
+    <p class="fx-credit">Made by <a href="https://fixoraa.tech">Fixoraa</a> &middot; Free forever, no signup.</p>
+  </div>
+</footer>
+<script>
+function cryptoAvg(prevCoins, prevAvg, newCoins, newPrice) {
+  var totalCoins = prevCoins + newCoins;
+  if (totalCoins === 0) { return { avg: 0, totalCoins: 0 }; }
+  var avg = Math.round(((prevCoins * prevAvg + newCoins * newPrice) / totalCoins) * 100) / 100;
+  return { avg: avg, totalCoins: totalCoins };
+}
+
+if (typeof document !== 'undefined') {
+  var histKey = 'fxhist_calcBtn10';
+  function showHist() {
+    try {
+      var h = JSON.parse(localStorage.getItem(histKey) || '[]');
+      var el = document.getElementById('hist');
+      if (el && h.length) { el.textContent = 'Recent: ' + h.slice(-3).join('  |  '); }
+    } catch (e) {}
+  }
+  function saveHist(s) {
+    try {
+      var h = JSON.parse(localStorage.getItem(histKey) || '[]');
+      h.push(s); if (h.length > 5) { h.shift(); }
+      localStorage.setItem(histKey, JSON.stringify(h));
+    } catch (e) {}
+  }
+  var btn = document.getElementById('calcBtn10');
+  if (btn) { btn.onclick = function () {
+        var r = cryptoAvg(parseFloat(document.getElementById('pc').value) || 0, parseFloat(document.getElementById('pa').value) || 0, parseFloat(document.getElementById('nc').value) || 0, parseFloat(document.getElementById('np').value) || 0);
+        var out = '<b>New average price: $' + r.avg + '</b> across ' + r.totalCoins + ' coin(s). That is the price your coin must beat for your position to be in profit.';
+        var resEl = document.getElementById('res');
+        if (resEl) { resEl.innerHTML = out; }
+        saveHist('$' + r.avg + ' average over ' + r.totalCoins + ' coins');
+        showHist();
+  }; }
+  var cp = document.getElementById('copyBtn');
+  if (cp) { cp.onclick = function () {
+    var el = document.getElementById('res');
+    if (!el) { return; }
+    try { if (typeof navigator !== 'undefined' && navigator.clipboard) { navigator.clipboard.writeText(el.textContent || ''); } } catch (e) {}
+  }; }
+  var ps = document.querySelectorAll('[data-preset]');
+  for (var i = 0; i < ps.length; i++) {
+    (function (b) {
+      b.onclick = function () {
+        var v = b.getAttribute('data-preset');
+        var parts = v.split(',');
+        for (var j = 0; j < parts.length; j++) {
+          var kv = parts[j].split(':');
+          var inp = document.getElementById(kv[0]);
+          if (inp) { inp.value = kv[1]; }
+        }
+        if (btn) { btn.click(); }
+      };
+    })(ps[i]);
+  }
+  showHist();
+}
+
+</script>
+</body>
+</html>

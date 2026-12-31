@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GreekLab — Option Greeks Calculator: Delta, Gamma, Theta & Vega (Black-Scholes)</title>
+<title>Option Greeks Calculator: Delta | GreekLab</title>
 <meta name="description" content="Compute option delta, gamma, theta and vega with GreekLab, a Black-Scholes option greeks calculator for calls and puts.">
 <link rel="canonical" href="https://finance.fixoraa.tech/optiongreeks/">
 <script defer src="https://t.fixoraa.tech/track.js"></script>
@@ -25,7 +25,18 @@ label{display:block;font-weight:700;margin:12px 0 4px} input,select,textarea{wid
 .faq details{background:#fff;border:1px solid #DBEAFE;border-radius:12px;padding:14px;margin:10px 0} .faq summary{font-weight:700;cursor:pointer}
 footer{background:#1E3A8A;color:#FFFFFF;padding:28px 16px;margin-top:24px} footer a{color:#FFFFFF;font-weight:700}
 .hist{font-size:14px;background:#fff;border:1px dashed #2563EB;padding:10px;border-radius:10px;margin-top:12px;white-space:pre-wrap}
-</style></head>
+</style><meta property="og:title" content="Option Greeks Calculator: Delta | GreekLab">
+<meta property="og:description" content="Compute option delta, gamma, theta and vega with GreekLab, a Black-Scholes option greeks calculator for calls and puts.">
+<meta property="og:url" content="https://finance.fixoraa.tech/optiongreeks/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Option Greeks Calculator: Delta | GreekLab">
+<meta name="twitter:description" content="Compute option delta, gamma, theta and vega with GreekLab, a Black-Scholes option greeks calculator for calls and puts.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fixoraa", "item": "https://fixoraa.tech/"}, {"@type": "ListItem", "position": 2, "name": "Finance tools", "item": "https://finance.fixoraa.tech/"}, {"@type": "ListItem", "position": 3, "name": "GreekLab", "item": "https://finance.fixoraa.tech/optiongreeks/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "How to use this calculator", "step": [{"@type": "HowToStep", "position": 1, "text": "Enter the underlying spot price and the option strike price in the same currency."}, {"@type": "HowToStep", "position": 2, "text": "Enter time to expiry in years, converting months by dividing by twelve."}, {"@type": "HowToStep", "position": 3, "text": "Enter the risk-free interest rate and implied volatility as percentages, for example 5 and 20."}, {"@type": "HowToStep", "position": 4, "text": "Choose call or put, because delta and theta signs differ between the two."}, {"@type": "HowToStep", "position": 5, "text": "Press Calculate and read delta first, then gamma, theta and vega."}, {"@type": "HowToStep", "position": 6, "text": "Use the sensitivity row to see how the greeks change if volatility rises or falls by five points."}]}</script>
+<meta property="og:image" content="https://finance.fixoraa.tech/og.png"><meta name="twitter:image" content="https://finance.fixoraa.tech/og.png">
+</head>
 <body>
 <header><a class="logo" href="https://fixoraa.tech"><span class="mark">Δ</span>GreekLab</a>
 <nav><a class="btn btn2" href="https://fixoraa.tech">Home</a> <a class="btn btn2" href="https://fixoraa.tech">More Tools</a></nav></header>
@@ -55,20 +66,25 @@ footer{background:#1E3A8A;color:#FFFFFF;padding:28px 16px;margin-top:24px} foote
 <div id="hist" class="hist" style="display:none"></div>
 <div id='sens' style='margin-top:12px'></div>
 </section>
-<div class="flex justify-center overflow-hidden">
-      <script>
-      (function(grnp){
-      var d = document,
-          s = d.createElement('script'),
-          l = d.currentScript || d.scripts[d.scripts.length - 1];
-      s.settings = grnp || {};
-      s.src = "\/\/peacefulbicycle.com\/bnXtVJsnd.GElF0oYVWQcY\/Qe\/mf9qu-ZqUtlZk\/PzTHcx1LM\/jWIZwkMTj\/U\/t-NrzmUnyOMsj\/AzydO\/Qx";
-      s.async = true;
-      s.referrerPolicy = 'no-referrer-when-downgrade';
-      l.parentNode.insertBefore(s, l);
-      })({})
-      </script>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 py-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:468px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.72] sm:scale-100 shrink-0">
+<script>
+  atOptions = {
+    'key' : 'a16c0fcd26ca339248720236d7830743',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/a16c0fcd26ca339248720236d7830743"></script>
+      </div>
     </div>
+  </div>
+</div>
 <article><p>Option greeks translate the abstract Black-Scholes price into practical sensitivities: how much an option price moves when the underlying moves, how quickly that sensitivity itself changes, how much value decays each day, and how much volatility matters. Traders use delta to hedge, gamma to judge hedge stability, theta to understand time decay, and vega to measure volatility exposure, and this option greeks calculator computes all four from five inputs. It is designed for learning and position checking, not as a substitute for a broker pricing engine, and it assumes European exercise with constant volatility and interest rates.</p>
 <h2>How to use this calculator</h2>
 <p>Enter the current spot price and strike price, time to expiry in years, the risk-free rate as a percentage, and implied volatility as a percentage, then choose call or put. One year is entered as 1, six months as 0.5, and one month as approximately 0.083. The calculator returns delta, gamma, theta per year and per day, and vega per unit and per one percent of volatility, plus a small sensitivity table across nearby volatilities.</p>
@@ -94,12 +110,8 @@ footer{background:#1E3A8A;color:#FFFFFF;padding:28px 16px;margin-top:24px} foote
 </article>
 <section class="faq"><h2>Frequently asked questions</h2><details><summary>What is option delta?</summary><p>Delta measures how much an option price changes for a one-unit move in the underlying, ranging from 0 to 1 for calls and -1 to 0 for puts.</p></details><details><summary>What does gamma tell me?</summary><p>Gamma measures how fast delta changes when the underlying moves, so high gamma means hedges need frequent adjustment.</p></details><details><summary>Is theta always negative for buyers?</summary><p>For long options theta is normally negative, meaning time decay reduces value each day, accelerating near expiry.</p></details><details><summary>How is vega quoted?</summary><p>Vega is often shown per 1% change in implied volatility; this tool also shows the per-unit figure and divides it by 100 for convenience.</p></details><details><summary>Does this work for American options?</summary><p>This calculator uses the European Black-Scholes model, so it does not account for early exercise, which can matter for American puts and dividend-paying stocks.</p></details><details><summary>Why do greeks change over time?</summary><p>Spot, volatility and time to expiry all move together, and each greek is a partial sensitivity that must be recomputed as inputs change.</p></details></section>
 </main>
-<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 pb-4" role="complementary" aria-label="Advertisement">
-  <div class="mx-auto text-center" style="max-width:300px">
-    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
-    
-  </div>
-</div>
+
+<section data-seo-related="1" aria-label="Related free tools" style="max-width:72rem;margin:2.5rem auto;padding:0 1.5rem"><h2 style="font-size:1.35rem;margin:0 0 1rem">Related free tools</h2><ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.65rem 1.5rem;list-style:none;padding:0;margin:0"><li style="margin:0"><a href="https://finance.fixoraa.tech/rentorown/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">RentOrOwn</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/fundshield/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">FundShield</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/hikemath/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">HikeMath</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/evenpoint/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">EvenPoint</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/cardzero/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">CardZero</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/compomint/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">CompoMint</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/discountwish/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Discount Calculator</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/emi-compare/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Credit Card EMI vs Full Payment Calculator</a></li></ul></section>
 <footer><p><strong>GreekLab</strong> — Black-Scholes greeks, explained clearly.</p>
 <p>GreekLab calculates delta, gamma, theta and vega for European options using the Black-Scholes model.</p>
 <p><a href="https://fixoraa.tech">Home</a> &nbsp;|&nbsp; <a href="https://fixoraa.tech">More Tools</a></p>

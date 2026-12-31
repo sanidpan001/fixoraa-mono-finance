@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Full &amp; Final Settlement Generator</title>
+<meta name="description" content="Free Full and Final Settlement (FnF) statement generator. Build an itemised employee exit settlement with pro-rata salary, leave encashment, gratuity, bonus and…">
+<link rel="canonical" href="https://finance.fixoraa.tech/fnfstatement/">
+<meta property="og:title" content="Full & Final Settlement Generator — FnF Statement | SettleDesk">
+<meta property="og:description" content="Generate a clean, itemised FnF settlement statement at employee exit: pro-rata pay, leave encashment, gratuity, notice-pay recovery and net payable in words. Free, printable, no signup.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://finance.fixoraa.tech/fnfstatement/">
+<link rel="preconnect" href="https://www.highrevenueformat.com">
+<script defer src="https://t.fixoraa.tech/track.js"></script>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"SettleDesk — Full & Final Settlement Generator","url":"https://finance.fixoraa.tech/fnfstatement/","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free FnF settlement statement generator with pro-rata salary, leave encashment, gratuity, bonus and notice-pay recovery, net payable in words, printable statement."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is a full and final settlement statement?","acceptedAnswer":{"@type":"Answer","text":"A full and final (FnF) settlement statement is the itemised document an employer prepares when an employee leaves. It lists everything the company owes the employee for the final period — pro-rata salary for days worked, leave encashment, gratuity and any bonus or incentive — minus everything recoverable, such as notice-pay shortfall, tax, PF and loan recovery. The difference is the net amount payable (or recoverable), and the signed statement closes the employment financially."}},
+{"@type":"Question","name":"How is pro-rata salary calculated for the final month?","acceptedAnswer":{"@type":"Answer","text":"Pro-rata salary = monthly gross salary × (days worked in the final month ÷ days in that month). The days-in-month basis is either a fixed 30 days or the actual calendar days of the exit month, depending on company policy. Example: a monthly gross of ₹60,000 with 15 days worked on a 30-day basis gives ₹60,000 × 15/30 = ₹30,000."}},
+{"@type":"Question","name":"How is leave encashment calculated in an FnF settlement?","acceptedAnswer":{"@type":"Answer","text":"Leave encashment = unused earned leave days × per-day salary. Per-day salary is usually monthly salary divided by 26 (working-day basis) or by 30 (calendar-day basis), as per company policy. Example: 12 unused days at ₹60,000 a month on the /26 basis gives 12 × ₹2,307.69 = ₹27,692.31. Only earned/privilege leave is normally encashable; sick and casual leave usually lapse."}},
+{"@type":"Question","name":"When is gratuity payable in a full and final settlement?","acceptedAnswer":{"@type":"Answer","text":"Under India's Payment of Gratuity Act, gratuity is generally payable when an employee completes about five years of continuous service (four years and ten months is widely treated as eligible in practice, and the five-year condition does not apply in cases of death or disablement). A common formula is last drawn salary × 15/26 × completed years of service. SettleDesk shows an automatic eligibility hint from the joining and last working dates and can suggest an estimate, which you can adjust to your exact policy."}},
+{"@type":"Question","name":"What is notice-pay recovery and how is it calculated?","acceptedAnswer":{"@type":"Answer","text":"If an employee leaves without serving the full notice period in their appointment terms, the employer may recover pay for the shortfall days. Notice-pay recovery = shortfall days × per-day salary, using the same per-day basis (monthly ÷ 26 or ÷ 30) as the rest of the settlement. Example: 30 days required, 20 served = 10 shortfall days; at ₹60,000 a month on the /30 basis that is 10 × ₹2,000 = ₹20,000 recovered in the FnF."}},
+{"@type":"Question","name":"How soon should the FnF settlement be paid after the last working day, and is this tool free?","acceptedAnswer":{"@type":"Answer","text":"In India, wages for the final period are commonly expected within two working days of separation under wage-payment rules, while many companies complete the full FnF cycle (including gratuity and encashment) within 30 to 45 days as per policy and contract terms; gratuity itself is payable within 30 days of becoming due. Always follow the appointment letter and local law. SettleDesk is completely free with unlimited usage, no signup, and everything is calculated in your browser — no employee data is uploaded or stored."}}
+]}
+</script>
+<style>
+  :root{--ivory:#FDF8EE;--ink:#1C2B29;--inkdeep:#123B36;--teal:#0B5E57;--tealdark:#08463F;--coral:#A83A12;--muted:#44564F;--sand:#E9DCC0;--paper:#FFFDF7}
+  html{scroll-behavior:smooth}
+  body{background:var(--ivory);color:var(--ink);font-family:'Inter',system-ui,sans-serif}
+  .font-display{font-family:'Fraunces',serif}
+  .font-mono2{font-family:'IBM Plex Mono',monospace}
+  .ribbon-tab{position:relative}
+  .ribbon-tab::before{content:"";position:absolute;left:-14px;top:14px;width:14px;height:34px;background:var(--teal);border-radius:4px 0 0 4px}
+  .ribbon-tab.coral::before{background:var(--coral)}
+  .paper-spine{background:linear-gradient(180deg,#0B5E57 0%,#0B5E57 78%,#A83A12 78%,#A83A12 100%)}
+  .torn{height:12px;background:radial-gradient(circle at 8px -3px,transparent 9px,var(--paper) 9.5px);background-size:20px 12px;background-repeat:repeat-x;transform:rotate(180deg)}
+  input,select,textarea{outline:none}
+  .fld{width:100%;border:1.5px solid #D8CBA9;background:#FFFDF7;border-radius:10px;padding:9px 12px;font-size:14px;color:var(--ink)}
+  .fld:focus{border-color:#0B5E57;box-shadow:0 0 0 3px rgba(11,94,87,.15)}
+  .lbl{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+  .num-in{font-family:'IBM Plex Mono',monospace;text-align:right}
+  .stmt-row{display:flex;justify-content:space-between;gap:16px;padding:5px 0;border-bottom:1px dashed #E3D7B8;font-size:13.5px}
+  .stmt-row span:last-child{font-family:'IBM Plex Mono',monospace;white-space:nowrap}
+  @media print{
+    body{background:#fff}
+    .no-print{display:none !important}
+    #statementCard{box-shadow:none !important;border:none !important;width:100%}
+    #previewWrap{position:static !important}
+  }
+</style>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Full &amp; Final Settlement Generator">
+<meta name="twitter:description" content="Free Full and Final Settlement (FnF) statement generator. Build an itemised employee exit settlement with pro-rata salary, leave encashment, gratuity, bonus and…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fixoraa", "item": "https://fixoraa.tech/"}, {"@type": "ListItem", "position": 2, "name": "Finance tools", "item": "https://finance.fixoraa.tech/"}, {"@type": "ListItem", "position": 3, "name": "Full & Final Settlement Generator", "item": "https://finance.fixoraa.tech/fnfstatement/"}]}</script>
+<meta property="og:image" content="https://finance.fixoraa.tech/og.png"><meta name="twitter:image" content="https://finance.fixoraa.tech/og.png">
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="no-print sticky top-0 z-40 border-b" style="background:rgba(253,248,238,.94);backdrop-filter:blur(8px);border-color:var(--sand)">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 py-3 flex items-center gap-3 flex-wrap">
+    <a href="https://finance.fixoraa.tech/fnfstatement/" class="flex items-center gap-3">
+      <span class="flex items-center justify-center w-11 h-11 rounded-xl text-white font-display font-extrabold text-lg shadow" style="background:linear-gradient(135deg,#0B5E57,#08463F)">SD</span>
+      <span class="leading-tight">
+        <span class="block font-display font-extrabold text-xl" style="color:var(--inkdeep)">SettleDesk</span>
+        <span class="block text-[11px] font-semibold tracking-wide" style="color:var(--muted)">FULL &amp; FINAL SETTLEMENTS, DONE CLEAN</span>
+      </span>
+    </a>
+    <span class="ml-1 inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full text-white" style="background:var(--coral)">★ Unlimited Free Usage</span>
+    <nav class="ml-auto flex items-center gap-2">
+      <a href="https://fixoraa.tech" class="px-4 py-2 rounded-lg text-sm font-bold text-white shadow-sm" style="background:var(--teal)">Home</a>
+      <a href="https://fixoraa.tech" class="px-4 py-2 rounded-lg text-sm font-bold border-2" style="border-color:var(--teal);color:var(--tealdark);background:#fff">More Tools</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="no-print mx-auto max-w-6xl px-4 sm:px-6 pt-8 pb-2 text-center">
+  <p class="text-[11px] font-extrabold tracking-[0.22em] uppercase mb-3" style="color:var(--coral)">Employee Exit · HR &amp; Payroll</p>
+  <h1 class="font-display font-extrabold text-3xl sm:text-5xl leading-tight max-w-3xl mx-auto" style="color:var(--inkdeep)">Full &amp; Final Settlement Generator — an FnF Statement That <em class="not-italic" style="color:var(--teal)">Adds Up, Line by Line</em></h1>
+  <p class="mt-4 max-w-2xl mx-auto text-[15px] leading-relaxed" style="color:var(--muted)">Fill in the exit details once and SettleDesk builds the complete settlement: pro-rata salary for the final month, leave encashment, gratuity, bonus — minus notice-pay recovery and deductions — with the net payable in words, ready to print and sign. No signup, nothing leaves your browser.</p>
+  <div class="mt-5 flex items-center justify-center gap-0 max-w-xl mx-auto" aria-hidden="true">
+    <span class="flex-1 h-1.5 rounded-l-full" style="background:var(--teal)"></span>
+    <span class="flex-1 h-1.5" style="background:#3E8E86"></span>
+    <span class="flex-1 h-1.5" style="background:#C97B4A"></span>
+    <span class="flex-1 h-1.5 rounded-r-full" style="background:var(--coral)"></span>
+  </div>
+  <div class="mt-3 flex flex-wrap justify-center gap-x-6 gap-y-1 text-[12px] font-bold" style="color:var(--muted)">
+    <span>1 · EMPLOYEE &amp; SERVICE</span><span>2 · EARNINGS</span><span>3 · DEDUCTIONS</span><span>4 · SIGN &amp; PRINT</span>
+  </div>
+</section>
+
+<!-- ===== TOP AD ===== -->
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 pt-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:728px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.44] sm:scale-100 shrink-0">
+        <script>
+          atOptions = { 'key' : '4e68ac77881c17fe128a46565d9a4e8c', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+        </script>
+        <script src="https://www.highrevenueformat.com/4e68ac77881c17fe128a46565d9a4e8c/invoke.js"></script>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TOOL ===== -->
+<main class="mx-auto max-w-6xl px-4 sm:px-6 py-8">
+  <div class="grid lg:grid-cols-[1fr_460px] gap-8 items-start">
+
+    <!-- FORM COLUMN -->
+    <div class="no-print space-y-6 min-w-0">
+
+      <!-- Card 1: Company + Employee -->
+      <section class="ribbon-tab rounded-2xl border bg-white p-5 sm:p-6 shadow-sm ml-3" style="border-color:var(--sand)">
+        <h2 class="font-display font-bold text-lg mb-1" style="color:var(--inkdeep)"><span style="color:var(--teal)">01</span> · Company &amp; Employee</h2>
+        <p class="text-[13px] mb-4" style="color:var(--muted)">These details head the statement. Service duration and gratuity eligibility are worked out automatically from the two dates.</p>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div class="sm:col-span-2"><label class="lbl" for="coName">Company name</label><input class="fld" id="coName" type="text" placeholder="e.g. Northbeam Retail Pvt. Ltd."></div>
+          <div class="sm:col-span-2"><label class="lbl" for="coAddr">Company address (optional)</label><input class="fld" id="coAddr" type="text" placeholder="e.g. 4th Floor, Tower B, Sector 62, Noida"></div>
+          <div><label class="lbl" for="empName">Employee name</label><input class="fld" id="empName" type="text" placeholder="e.g. Priya Nair"></div>
+          <div><label class="lbl" for="empId">Employee ID</label><input class="fld" id="empId" type="text" placeholder="e.g. EMP-1042"></div>
+          <div><label class="lbl" for="empDesg">Designation</label><input class="fld" id="empDesg" type="text" placeholder="e.g. Senior Sales Executive"></div>
+          <div><label class="lbl" for="empDept">Department</label><input class="fld" id="empDept" type="text" placeholder="e.g. Sales"></div>
+          <div><label class="lbl" for="doj">Date of joining</label><input class="fld" id="doj" type="date"></div>
+          <div><label class="lbl" for="lwd">Last working day</label><input class="fld" id="lwd" type="date"></div>
+          <div><label class="lbl" for="settleDate">Settlement date</label><input class="fld" id="settleDate" type="date"></div>
+          <div><label class="lbl" for="payMode">Payment mode</label>
+            <select class="fld" id="payMode"><option>Bank transfer</option><option>Cheque</option><option>UPI</option><option>Cash</option></select></div>
+        </div>
+        <div class="mt-4 rounded-xl px-4 py-3 text-[13px] leading-relaxed" style="background:#EFF7F3;border:1px solid #CBE3D6">
+          <strong style="color:var(--tealdark)">Service duration:</strong> <span id="svcText" class="font-semibold">Enter joining &amp; last working dates</span><br>
+          <strong style="color:var(--tealdark)">Gratuity hint:</strong> <span id="gratHint">—</span>
+        </div>
+      </section>
+
+      <!-- Card 2: Earnings -->
+      <section class="ribbon-tab rounded-2xl border bg-white p-5 sm:p-6 shadow-sm ml-3" style="border-color:var(--sand)">
+        <h2 class="font-display font-bold text-lg mb-1" style="color:var(--inkdeep)"><span style="color:var(--teal)">02</span> · Final-Month Salary &amp; Earnings</h2>
+        <p class="text-[13px] mb-4" style="color:var(--muted)">Pro-rata pay, encashment and the notice recovery all share one per-day basis, so the statement stays internally consistent.</p>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div><label class="lbl" for="gross">Monthly gross salary (₹)</label><input class="fld num-in" id="gross" type="number" min="0" step="any" value="60000"></div>
+          <div><label class="lbl" for="perDayBasis">Per-day salary basis</label>
+            <select class="fld" id="perDayBasis"><option value="26">Monthly ÷ 26 (working days)</option><option value="30" selected>Monthly ÷ 30 (calendar days)</option></select></div>
+          <div><label class="lbl" for="daysWorked">Days worked in final month</label><input class="fld num-in" id="daysWorked" type="number" min="0" step="any" value="15"></div>
+          <div><label class="lbl" for="dimMode">Days-in-month basis</label>
+            <select class="fld" id="dimMode"><option value="30" selected>Fixed 30 days</option><option value="actual">Actual days in exit month</option></select></div>
+          <div><label class="lbl" for="dim">Days in month (resolved)</label><input class="fld num-in" id="dim" type="number" min="1" step="1" value="30"></div>
+          <div><label class="lbl">Per-day salary (auto)</label><div class="fld num-in" style="background:#F4EDDA" id="perDayOut">₹2,000.00</div></div>
+          <div><label class="lbl">Pro-rata salary earned (auto)</label><div class="fld num-in font-semibold" style="background:#EFF7F3" id="proRataOut">₹30,000.00</div></div>
+          <div><label class="lbl" for="leaveDays">Unused earned leave (days)</label><input class="fld num-in" id="leaveDays" type="number" min="0" step="any" value="12"></div>
+          <div><label class="lbl">Leave encashment (auto)</label><div class="fld num-in font-semibold" style="background:#EFF7F3" id="encashOut">₹24,000.00</div></div>
+          <div><label class="lbl" for="gratuityAmt">Gratuity payable (₹)</label><input class="fld num-in" id="gratuityAmt" type="number" min="0" step="any" value="0"></div>
+          <div class="flex items-end"><button type="button" id="gratSuggestBtn" class="w-full px-3 py-2.5 rounded-lg text-[13px] font-bold border-2" style="border-color:var(--teal);color:var(--tealdark);background:#EFF7F3">Suggest gratuity (15/26 formula)</button></div>
+          <div><label class="lbl" for="bonusAmt">Bonus / incentive payable (₹)</label><input class="fld num-in" id="bonusAmt" type="number" min="0" step="any" value="5000"></div>
+          <div><label class="lbl" for="otherEarnAmt">Other earnings (₹)</label><input class="fld num-in" id="otherEarnAmt" type="number" min="0" step="any" value="0"></div>
+          <div class="sm:col-span-2"><label class="lbl" for="otherEarnLbl">Other earnings — label</label><input class="fld" id="otherEarnLbl" type="text" placeholder="e.g. Reimbursement / arrears"></div>
+        </div>
+        <div class="mt-4 flex items-center justify-between rounded-xl px-4 py-3" style="background:var(--teal)">
+          <span class="text-white text-sm font-bold tracking-wide">TOTAL EARNINGS</span>
+          <span class="font-mono2 text-white text-lg font-semibold" id="earnTotalOut">₹59,000.00</span>
+        </div>
+      </section>
+
+      <!-- Card 3: Deductions -->
+      <section class="ribbon-tab coral rounded-2xl border bg-white p-5 sm:p-6 shadow-sm ml-3" style="border-color:var(--sand)">
+        <h2 class="font-display font-bold text-lg mb-1" style="color:var(--inkdeep)"><span style="color:var(--coral)">03</span> · Notice Pay &amp; Deductions</h2>
+        <p class="text-[13px] mb-4" style="color:var(--muted)">The notice shortfall is calculated for you — required days minus days actually served — and priced at the same per-day salary used above.</p>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div><label class="lbl" for="noticeReq">Notice period required (days)</label><input class="fld num-in" id="noticeReq" type="number" min="0" step="any" value="30"></div>
+          <div><label class="lbl" for="noticeServed">Notice actually served (days)</label><input class="fld num-in" id="noticeServed" type="number" min="0" step="any" value="20"></div>
+          <div><label class="lbl">Shortfall (auto)</label><div class="fld num-in" style="background:#FBEEE6" id="shortfallOut">10 days</div></div>
+          <div><label class="lbl" for="noticeRecovery">Notice-pay recovery (₹)</label><input class="fld num-in" id="noticeRecovery" type="number" min="0" step="any" value="20000"></div>
+          <div class="sm:col-span-2 -mt-1"><button type="button" id="noticeResetBtn" class="text-[12px] font-bold underline underline-offset-2" style="color:var(--coral)">Reset recovery to auto-calculated value</button>
+          <span class="text-[12px]" style="color:var(--muted)"> — edit the amount freely if your policy caps or waives it.</span></div>
+          <div><label class="lbl" for="pfAmt">Provident fund (₹)</label><input class="fld num-in" id="pfAmt" type="number" min="0" step="any" value="1800"></div>
+          <div><label class="lbl" for="tdsAmt">Income tax / TDS (₹)</label><input class="fld num-in" id="tdsAmt" type="number" min="0" step="any" value="0"></div>
+          <div><label class="lbl" for="loanAmt">Loan / advance recovery (₹)</label><input class="fld num-in" id="loanAmt" type="number" min="0" step="any" value="0"></div>
+          <div><label class="lbl" for="otherDedAmt">Other deductions (₹)</label><input class="fld num-in" id="otherDedAmt" type="number" min="0" step="any" value="0"></div>
+          <div class="sm:col-span-2"><label class="lbl" for="otherDedLbl">Other deductions — label</label><input class="fld" id="otherDedLbl" type="text" placeholder="e.g. Asset not returned / ID card recovery"></div>
+        </div>
+        <div class="mt-4 flex items-center justify-between rounded-xl px-4 py-3" style="background:var(--coral)">
+          <span class="text-white text-sm font-bold tracking-wide">TOTAL DEDUCTIONS</span>
+          <span class="font-mono2 text-white text-lg font-semibold" id="dedTotalOut">₹21,800.00</span>
+        </div>
+      </section>
+
+      <!-- Card 4: Sign-off -->
+      <section class="ribbon-tab rounded-2xl border bg-white p-5 sm:p-6 shadow-sm ml-3" style="border-color:var(--sand)">
+        <h2 class="font-display font-bold text-lg mb-1" style="color:var(--inkdeep)"><span style="color:var(--teal)">04</span> · Sign-Off</h2>
+        <div class="grid sm:grid-cols-2 gap-4 mt-3">
+          <div><label class="lbl" for="signName">Authorised signatory</label><input class="fld" id="signName" type="text" placeholder="e.g. Rohan Mehta"></div>
+          <div><label class="lbl" for="signDesg">Signatory designation</label><input class="fld" id="signDesg" type="text" placeholder="e.g. HR Manager"></div>
+        </div>
+        <div class="mt-5 flex flex-wrap gap-3">
+          <button type="button" id="printBtn" class="px-5 py-3 rounded-xl text-white font-bold text-sm shadow" style="background:var(--teal)">🖨 Print / Save as PDF</button>
+          <button type="button" id="copyBtn" class="px-5 py-3 rounded-xl font-bold text-sm border-2" style="border-color:var(--teal);color:var(--tealdark);background:#fff">📋 Copy statement as text</button>
+          <span id="copyMsg" class="self-center text-[13px] font-semibold" style="color:var(--tealdark)"></span>
+        </div>
+        <p class="mt-3 text-[12px]" style="color:var(--muted)">Rounding rule: line amounts are computed from the exact (unrounded) per-day rate and rounded to 2 decimals — so 12 days × ₹60,000/26 = ₹27,692.31; the per-day rate shown is rounded to 2 decimals for display. Totals are the sum of the rounded lines; the net is shown to 2 decimals and written in words at whole rupees.</p>
+      </section>
+    </div>
+
+    <!-- PREVIEW COLUMN -->
+    <div id="previewWrap" class="lg:sticky lg:top-24 min-w-0">
+      <p class="no-print text-[11px] font-extrabold tracking-[0.2em] uppercase mb-2 text-center" style="color:var(--muted)">Live statement preview</p>
+      <div id="statementCard" class="rounded-2xl shadow-xl overflow-hidden border" style="background:var(--paper);border-color:var(--sand)">
+        <div class="flex">
+          <div class="paper-spine w-2.5 shrink-0" aria-hidden="true"></div>
+          <div class="flex-1 p-6 sm:p-7 min-w-0">
+            <div class="text-center border-b-2 pb-4" style="border-color:var(--inkdeep)">
+              <p class="font-display font-extrabold text-xl leading-snug" id="pCoName" style="color:var(--inkdeep)">Your Company Pvt. Ltd.</p>
+              <p class="text-[12px]" id="pCoAddr" style="color:var(--muted)">Company address</p>
+              <p class="mt-2 inline-block text-[11px] font-extrabold tracking-[0.18em] uppercase px-3 py-1 rounded-full text-white" style="background:var(--teal)">Full &amp; Final Settlement Statement</p>
+            </div>
+            <div class="grid grid-cols-2 gap-x-4 gap-y-1.5 text-[13px] mt-4">
+              <p><strong>Employee:</strong> <span id="pEmpName">—</span></p>
+              <p><strong>Emp ID:</strong> <span id="pEmpId">—</span></p>
+              <p><strong>Designation:</strong> <span id="pEmpDesg">—</span></p>
+              <p><strong>Department:</strong> <span id="pEmpDept">—</span></p>
+              <p><strong>Joined:</strong> <span id="pDoj">—</span></p>
+              <p><strong>Last working day:</strong> <span id="pLwd">—</span></p>
+              <p class="col-span-2"><strong>Service:</strong> <span id="pSvc">—</span></p>
+            </div>
+            <h3 class="font-display font-bold text-[15px] mt-5 mb-1" style="color:var(--tealdark)">Earnings</h3>
+            <div id="pEarnings"></div>
+            <div class="stmt-row font-bold" style="border-bottom:2px solid var(--inkdeep)"><span>Total earnings</span><span id="pEarnTotal">₹0.00</span></div>
+            <h3 class="font-display font-bold text-[15px] mt-4 mb-1" style="color:var(--coral)">Deductions</h3>
+            <div id="pDeductions"></div>
+            <div class="stmt-row font-bold" style="border-bottom:2px solid var(--inkdeep)"><span>Total deductions</span><span id="pDedTotal">₹0.00</span></div>
+            <div class="mt-4 rounded-xl px-4 py-3" style="background:#EFF7F3;border:1.5px solid var(--teal)">
+              <div class="flex justify-between items-baseline gap-3">
+                <span class="font-display font-extrabold text-[15px]" id="pNetLabel" style="color:var(--inkdeep)">NET PAYABLE</span>
+                <span class="font-mono2 font-semibold text-xl" id="pNet" style="color:var(--tealdark)">₹0.00</span>
+              </div>
+              <p class="text-[12.5px] mt-1.5 leading-relaxed" id="pWords" style="color:var(--ink)">—</p>
+              <p class="text-[12px] mt-1" style="color:var(--muted)"><span id="pPayMode">Bank transfer</span> · Settlement date: <span id="pSettleDate">—</span></p>
+            </div>
+            <div class="flex justify-between items-end mt-8 text-[12.5px]" style="color:var(--muted)">
+              <div><p class="border-t pt-1.5" style="border-color:#B9A97F">Employee signature</p></div>
+              <div class="text-right"><p class="font-semibold text-[13.5px]" id="pSignName" style="color:var(--ink)">Authorised signatory</p><p id="pSignDesg">—</p><p class="border-t pt-1.5 mt-0.5" style="border-color:#B9A97F">For <span id="pCoName2">the company</span></p></div>
+            </div>
+          </div>
+        </div>
+        <div class="torn" aria-hidden="true"></div>
+      </div>
+      <p class="no-print text-center text-[12px] mt-3" style="color:var(--muted)">The preview updates as you type. Figures are estimates for statement drafting — confirm against your appointment letter, payroll records and local law before paying.</p>
+    </div>
+  </div>
+</main>
+
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 py-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:468px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.72] sm:scale-100 shrink-0">
+<script>
+  atOptions = {
+    'key' : 'a16c0fcd26ca339248720236d7830743',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/a16c0fcd26ca339248720236d7830743"></script>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ARTICLE ===== -->
+<article class="no-print mx-auto max-w-3xl px-4 sm:px-6 py-10" style="color:var(--ink)">
+  <h2 class="font-display font-extrabold text-2xl sm:text-3xl leading-snug" style="color:var(--inkdeep)">Full and Final Settlement, Explained: How an FnF Statement Is Built, Line by Line</h2>
+  <p class="mt-4 leading-relaxed text-[15px]">A <strong>full and final settlement</strong> — almost always shortened to <strong>FnF</strong> — is the financial closing of an employment relationship. When an employee resigns, is relieved after serving notice, retires, or is separated for any other reason, the employer owes a final accounting: salary for the part-month worked, the value of leave that was earned but never taken, any gratuity, bonus or incentive that has fallen due, and on the other side, anything the employee owes back — most commonly pay for notice days not served, plus tax, provident fund and loan recoveries. The <strong>FnF settlement statement</strong> is the single document that puts all of those lines in one place and arrives at one number: the net amount the company must pay the employee, or, occasionally, the amount recoverable from the employee. This generator builds that statement for you, in the browser, in a format you can print, sign and file.</p>
+  <p class="mt-3 leading-relaxed text-[15px]">Why does the statement matter so much? Because the last payslip is where disputes are born. An employee who receives a single unexplained lump sum has no way to verify it, and an employer who pays without an itemised record has no proof of what was settled. A line-by-line FnF statement protects both sides: every rupee is labelled, every formula can be re-performed, and the signed copy becomes part of the employee's exit file alongside the relieving letter and experience certificate. If a question surfaces six months later — about leave balance, a notice deduction, or a missing incentive — the statement is the document everyone reaches for.</p>
+
+  <h3 class="font-display font-bold text-xl mt-8" style="color:var(--inkdeep)">The earnings side: what the company owes</h3>
+  <p class="mt-3 leading-relaxed text-[15px]"><strong>Pro-rata salary for the final month</strong> is almost always the largest earning line. Employees are rarely relieved exactly on a month-end, so the final month's salary is paid only for the days actually worked: monthly gross salary multiplied by days worked, divided by the days in the month. Companies differ on the denominator — some use a fixed 30 days, others use the actual calendar days of the exit month (28 to 31). SettleDesk lets you choose either basis, and if you pick the actual-days option it reads the calendar month of the last working day automatically. What counts as "days worked" should follow your attendance and leave records for that final month, including paid leave and weekly offs as per policy.</p>
+  <p class="mt-3 leading-relaxed text-[15px]"><strong>Leave encashment</strong> converts unused earned leave into money. The standard method multiplies the unused earned (privilege) leave balance by a per-day salary rate. That per-day rate is where policies diverge most: many Indian employers divide the monthly salary by 26 — the conventional working-days figure that also appears in gratuity law — while others divide by 30. On a ₹60,000 salary, that choice alone moves the per-day rate from ₹2,000 to ₹2,307.69, a difference of over ₹3,600 on a 12-day balance. This is why SettleDesk uses <em>one per-day basis selector for the whole statement</em>: the same rate prices the encashment on the earnings side and the notice recovery on the deductions side, so the two sides can never quietly use different arithmetic. Note that only earned leave is normally encashable; sick leave and casual leave typically lapse at exit unless a policy or state law says otherwise, and some employers encash only up to a capped number of days.</p>
+  <p class="mt-3 leading-relaxed text-[15px]"><strong>Gratuity</strong> is a statutory lump sum for long service. Under India's Payment of Gratuity Act, 1972, it generally becomes payable after about five years of continuous service — four years and ten months is widely treated as satisfying the condition in practice, and the service condition is waived in cases of death or disablement. The familiar formula is last drawn salary (basic plus dearness allowance, in strict statutory terms) × 15/26 × completed years of service, with service beyond six months in the final year usually rounded up. Because most quick settlements are worked on gross salary, SettleDesk shows an automatic eligibility hint computed from the joining and last working dates, and its "suggest" button fills in an estimate using the 15/26 formula on the monthly gross you entered. Treat that figure as a starting point and overwrite it with your payroll's exact statutory calculation before issuing the statement; the field is fully editable for exactly that reason.</p>
+  <p class="mt-3 leading-relaxed text-[15px]">The remaining earning lines are simpler: a <strong>bonus or incentive</strong> that has fallen due for a completed period (sales incentives and performance bonuses are frequent flashpoints, so state the period they cover), statutory bonus where applicable, salary arrears from a revision that took effect before exit, and reimbursements or other earnings, which you can label in your own words — for example "travel reimbursement, October" — rather than burying them in an unexplained total.</p>
+
+  <h3 class="font-display font-bold text-xl mt-8" style="color:var(--inkdeep)">The deductions side: what is recovered, and why</h3>
+  <p class="mt-3 leading-relaxed text-[15px]"><strong>Notice-pay recovery</strong> is the deduction employees question most, so it deserves the clearest arithmetic. Most appointment letters require a notice period — 30 days is common, 60 or 90 for senior roles. If the employee serves fewer days than required and the employer does not waive the balance, the shortfall is recovered in pay: shortfall days × per-day salary. SettleDesk calculates the shortfall automatically (required minus served, never below zero) and prices it at the same per-day rate used for leave encashment. The amount is editable, because real life includes waivers, partial caps in some contracts, and buy-outs paid by a new employer — but if you change it, the "reset to auto" link restores the formula value so the statement's logic stays auditable.</p>
+  <p class="mt-3 leading-relaxed text-[15px]">Alongside notice pay sit the routine recoveries: the employee's <strong>provident fund</strong> contribution for the final part-month, <strong>income tax (TDS)</strong> computed on the total taxable payout — remember that leave encashment and gratuity have their own tax treatments and exemptions, so let payroll confirm the TDS figure — any outstanding <strong>salary advance or loan</strong>, and labelled other deductions such as unreturned assets. Each line on the statement is separate, because clubbing deductions into one figure is precisely what makes employees suspect the whole settlement.</p>
+  <p class="mt-3 leading-relaxed text-[15px]">Subtract total deductions from total earnings and you get the <strong>net settlement</strong>. Usually it is positive — a net payable to the employee, which this statement also writes out in words in the Indian numbering system (lakhs and crores), the way a cheque or a formal voucher would, so the figure cannot be misread. Occasionally the deductions are larger — a short notice period combined with a loan recovery can do it — and then the net is genuinely negative. SettleDesk handles that case honestly: the statement switches its wording to "net recoverable from employee," which is the correct description of the position and the starting point for a recovery discussion or a waiver decision, rather than printing a misleading "payable" with a minus sign.</p>
+
+  <h3 class="font-display font-bold text-xl mt-8" style="color:var(--inkdeep)">How an FnF statement differs from a payslip, severance pay and a relieving letter</h3>
+  <p class="mt-3 leading-relaxed text-[15px]">These exit documents are often confused, so it is worth being precise. A <strong>payslip</strong> (you can make one with a payslip generator) is a recurring monthly record of salary and deductions during employment; it never includes leave encashment, gratuity or notice recovery. <strong>Severance pay</strong> is a negotiated or statutory payment made when employment is terminated by the employer — it answers "what compensation is fair for losing this job," which is a different question from the FnF's "what is owed on the books." A <strong>relieving letter</strong> is a short formal letter confirming that the employee has been relieved of duties; it contains no figures at all. The FnF statement is the only one of the four that is a complete, itemised financial settlement of the exit — which is exactly the document this page generates, and why it is not a duplicate of a payslip maker, a severance calculator or a letter template.</p>
+
+  <h3 class="font-display font-bold text-xl mt-8" style="color:var(--inkdeep)">Timelines, good practice and common mistakes</h3>
+  <p class="mt-3 leading-relaxed text-[15px]">How quickly must the settlement be paid? Wage-payment law in India expects final wages promptly — commonly within two working days of separation for the wage component — while gratuity is payable within 30 days of becoming due, and many company policies complete the entire FnF cycle within 30 to 45 days of the last working day. Whatever your policy states, honour it: a delayed FnF is the single most common cause of ex-employee complaints, legal notices and damaging word of mouth. Good practice is to start the calculation before the last working day, confirm the leave balance and notice position in writing, and share the draft statement with the employee so errors surface while they can still be fixed calmly.</p>
+  <p class="mt-3 leading-relaxed text-[15px]">The mistakes that recur in real settlements are almost all visible in the lines above: using ÷26 for encashment but ÷30 for notice recovery on the same statement; forgetting that the final month's PF applies only to the pro-rata salary; paying an incentive twice (once in the last payroll, once in the FnF); encashing sick leave that the policy excludes; and issuing a net figure without the amount in words, which invites transcription errors when the voucher reaches accounts. A generated statement with one consistent per-day basis, separate labelled lines and the net in words removes most of these failure modes before they happen. Finally, a practical note on privacy: this tool performs every calculation in your browser and stores nothing, which is the right way to handle an employee's salary data — generate the statement, print or save it to your own records, and share the signed copy only with the employee and your payroll file.</p>
+</article>
+
+<!-- ===== FAQ ===== -->
+<section class="no-print mx-auto max-w-3xl px-4 sm:px-6 pb-12">
+  <h2 class="font-display font-extrabold text-2xl" style="color:var(--inkdeep)">Frequently Asked Questions</h2>
+  <div class="mt-5 space-y-3">
+    <details class="rounded-xl border bg-white p-4" style="border-color:var(--sand)"><summary class="font-bold cursor-pointer" style="color:var(--inkdeep)">What is a full and final settlement statement?</summary><p class="mt-2 text-[14px] leading-relaxed" style="color:var(--muted)">A full and final (FnF) settlement statement is the itemised document an employer prepares when an employee leaves. It lists everything the company owes the employee for the final period — pro-rata salary for days worked, leave encashment, gratuity and any bonus or incentive — minus everything recoverable, such as notice-pay shortfall, tax, PF and loan recovery. The difference is the net amount payable (or recoverable), and the signed statement closes the employment financially.</p></details>
+    <details class="rounded-xl border bg-white p-4" style="border-color:var(--sand)"><summary class="font-bold cursor-pointer" style="color:var(--inkdeep)">How is pro-rata salary calculated for the final month?</summary><p class="mt-2 text-[14px] leading-relaxed" style="color:var(--muted)">Pro-rata salary = monthly gross salary × (days worked in the final month ÷ days in that month). The days-in-month basis is either a fixed 30 days or the actual calendar days of the exit month, depending on company policy. Example: a monthly gross of ₹60,000 with 15 days worked on a 30-day basis gives ₹60,000 × 15/30 = ₹30,000.</p></details>
+    <details class="rounded-xl border bg-white p-4" style="border-color:var(--sand)"><summary class="font-bold cursor-pointer" style="color:var(--inkdeep)">How is leave encashment calculated in an FnF settlement?</summary><p class="mt-2 text-[14px] leading-relaxed" style="color:var(--muted)">Leave encashment = unused earned leave days × per-day salary. Per-day salary is usually monthly salary divided by 26 (working-day basis) or by 30 (calendar-day basis), as per company policy. Example: 12 unused days at ₹60,000 a month on the /26 basis gives 12 × ₹2,307.69 = ₹27,692.31. Only earned/privilege leave is normally encashable; sick and casual leave usually lapse.</p></details>
+    <details class="rounded-xl border bg-white p-4" style="border-color:var(--sand)"><summary class="font-bold cursor-pointer" style="color:var(--inkdeep)">When is gratuity payable in a full and final settlement?</summary><p class="mt-2 text-[14px] leading-relaxed" style="color:var(--muted)">Under India's Payment of Gratuity Act, gratuity is generally payable when an employee completes about five years of continuous service (four years and ten months is widely treated as eligible in practice, and the five-year condition does not apply in cases of death or disablement). A common formula is last drawn salary × 15/26 × completed years of service. SettleDesk shows an automatic eligibility hint from the joining and last working dates and can suggest an estimate, which you can adjust to your exact policy.</p></details>
+    <details class="rounded-xl border bg-white p-4" style="border-color:var(--sand)"><summary class="font-bold cursor-pointer" style="color:var(--inkdeep)">What is notice-pay recovery and how is it calculated?</summary><p class="mt-2 text-[14px] leading-relaxed" style="color:var(--muted)">If an employee leaves without serving the full notice period in their appointment terms, the employer may recover pay for the shortfall days. Notice-pay recovery = shortfall days × per-day salary, using the same per-day basis (monthly ÷ 26 or ÷ 30) as the rest of the settlement. Example: 30 days required, 20 served = 10 shortfall days; at ₹60,000 a month on the /30 basis that is 10 × ₹2,000 = ₹20,000 recovered in the FnF.</p></details>
+    <details class="rounded-xl border bg-white p-4" style="border-color:var(--sand)"><summary class="font-bold cursor-pointer" style="color:var(--inkdeep)">How soon should the FnF settlement be paid after the last working day, and is this tool free?</summary><p class="mt-2 text-[14px] leading-relaxed" style="color:var(--muted)">In India, wages for the final period are commonly expected within two working days of separation under wage-payment rules, while many companies complete the full FnF cycle (including gratuity and encashment) within 30 to 45 days as per policy and contract terms; gratuity itself is payable within 30 days of becoming due. Always follow the appointment letter and local law. SettleDesk is completely free with unlimited usage, no signup, and everything is calculated in your browser — no employee data is uploaded or stored.</p></details>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<section data-seo-related="1" aria-label="Related free tools" style="max-width:72rem;margin:2.5rem auto;padding:0 1.5rem"><h2 style="font-size:1.35rem;margin:0 0 1rem">Related free tools</h2><ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.65rem 1.5rem;list-style:none;padding:0;margin:0"><li style="margin:0"><a href="https://finance.fixoraa.tech/discountwish/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Discount Calculator</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/emi-compare/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Credit Card EMI vs Full Payment Calculator</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/invoicecraft/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Free Invoice &amp; Receipt Generator</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/quoteforge/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">QuoteForge</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/proposalgen/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">ProposalGen</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/followup/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">FollowUp</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/rentreceipt/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Rent Receipt Generator: Printable Rent Receipt Format</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/payslipgen/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Payslip Generator</a></li></ul></section>
+<footer class="no-print border-t" style="background:#F4EDDA;border-color:var(--sand)">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 py-8 text-center">
+    <p class="font-display font-extrabold text-lg" style="color:var(--inkdeep)">SettleDesk</p>
+    <p class="text-[13px] mt-1 max-w-md mx-auto" style="color:var(--muted)">Free full &amp; final settlement statement generator for clean, itemised employee exits — pro-rata pay, leave encashment, gratuity and notice-pay recovery in one printable statement.</p>
+    <p class="mt-3 text-sm font-semibold"><a href="https://fixoraa.tech" class="underline underline-offset-2" style="color:var(--tealdark)">Home</a> · <a href="https://fixoraa.tech" class="underline underline-offset-2" style="color:var(--tealdark)">More Tools</a></p>
+    <p class="mt-3 text-[13px]" style="color:var(--muted)">Made by <a href="https://fixoraa.tech" class="font-bold underline underline-offset-2" style="color:var(--tealdark)">Fixoraa</a></p>
+  </div>
+</footer>
+
+<!-- ===== CORE LOGIC (pure, testable) ===== -->
+<script id="fnf-core">
+function r2(n){ return Math.round((+n||0)*100)/100; }
+function rawPerDay(monthlyGross, basis){ basis = (+basis===26)?26:30; var g=+monthlyGross||0; return g>0 ? g/basis : 0; }
+function perDaySalary(monthlyGross, basis){ return r2(rawPerDay(monthlyGross,basis)); }
+function proRataSalary(monthlyGross, daysWorked, daysInMonth){ var g=+monthlyGross||0, w=+daysWorked||0, m=+daysInMonth||0; if(g<=0||w<=0||m<=0) return 0; return r2(g*w/m); }
+function daysInMonthOf(dateStr){ if(!dateStr) return 30; var d=new Date(dateStr+'T00:00:00'); if(isNaN(d)) return 30; return new Date(d.getFullYear(), d.getMonth()+1, 0).getDate(); }
+function leaveEncashment(unusedDays, monthlyGross, basis){ var d=+unusedDays||0; if(d<=0) return 0; return r2(d*rawPerDay(monthlyGross,basis)); }
+function noticeShortfall(required, served){ var s=(+required||0)-(+served||0); return s>0?s:0; }
+function noticeRecovery(required, served, monthlyGross, basis){ return r2(noticeShortfall(required,served)*rawPerDay(monthlyGross,basis)); }
+function serviceDuration(dojStr, lwdStr){
+  if(!dojStr||!lwdStr) return null;
+  var a=new Date(dojStr+'T00:00:00'), b=new Date(lwdStr+'T00:00:00');
+  if(isNaN(a)||isNaN(b)||b<a) return null;
+  var years=b.getFullYear()-a.getFullYear(), months=b.getMonth()-a.getMonth(), days=b.getDate()-a.getDate();
+  if(days<0){ months-=1; days+=new Date(b.getFullYear(), b.getMonth(), 0).getDate(); }
+  if(months<0){ years-=1; months+=12; }
+  var totalMonths=years*12+months;
+  return { years:years, months:months, days:days, totalMonths:totalMonths, totalDays:Math.round((b-a)/86400000)+1 };
+}
+function gratuityEligible(svc){ if(!svc) return false; return svc.totalMonths>=58; } /* 4y10m = 58 months */
+function gratuityYearsForFormula(svc){ if(!svc) return 0; return (svc.months>6) ? svc.years+1 : svc.years; } /* Act practice: final-year service beyond 6 months counts as a full year */
+function gratuitySuggest(monthlyGross, svc){ if(!svc||!gratuityEligible(svc)) return 0; var yrs=gratuityYearsForFormula(svc); var g=+monthlyGross||0; if(g<=0||yrs<=0) return 0; return r2(g*(15/26)*yrs); }
+function netPayable(earnings, deductions){ return r2((+earnings||0)-(+deductions||0)); }
+var ONES=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'];
+var TENS=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+function twoDigit(n){ if(n<20) return ONES[n]; var t=Math.floor(n/10), o=n%10; return TENS[t]+(o?' '+ONES[o]:''); }
+function threeDigit(n){ var h=Math.floor(n/100), r=n%100; return (h?ONES[h]+' Hundred'+(r?' ':''):'')+(r?twoDigit(r):''); }
+function amountInWordsIndian(amount){
+  var n=Math.round(Math.abs(+amount||0));
+  if(n===0) return 'Rupees Zero Only';
+  var parts=[];
+  var crore=Math.floor(n/10000000); n%=10000000;
+  var lakh=Math.floor(n/100000); n%=100000;
+  var thou=Math.floor(n/1000); n%=1000;
+  if(crore) parts.push(threeDigit(crore)+' Crore');
+  if(lakh) parts.push(twoDigit(lakh)+' Lakh');
+  if(thou) parts.push(twoDigit(thou)+' Thousand');
+  if(n) parts.push(threeDigit(n));
+  return 'Rupees '+parts.join(' ')+' Only';
+}
+if(typeof module!=='undefined'&&module.exports){ module.exports={r2:r2,perDaySalary:perDaySalary,proRataSalary:proRataSalary,daysInMonthOf:daysInMonthOf,leaveEncashment:leaveEncashment,noticeShortfall:noticeShortfall,noticeRecovery:noticeRecovery,serviceDuration:serviceDuration,gratuityEligible:gratuityEligible,gratuitySuggest:gratuitySuggest,netPayable:netPayable,amountInWordsIndian:amountInWordsIndian}; }
+</script>
+
+<!-- ===== UI LOGIC ===== -->
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var ids=['coName','coAddr','empName','empId','empDesg','empDept','doj','lwd','settleDate','payMode','gross','perDayBasis','daysWorked','dimMode','dim','leaveDays','gratuityAmt','bonusAmt','otherEarnAmt','otherEarnLbl','noticeReq','noticeServed','noticeRecovery','pfAmt','tdsAmt','loanAmt','otherDedAmt','otherDedLbl','signName','signDesg'];
+  var noticeTouched=false;
+  $('noticeRecovery').addEventListener('input',function(){ noticeTouched=true; });
+  $('noticeResetBtn').addEventListener('click',function(){ noticeTouched=false; render(); });
+  $('gratSuggestBtn').addEventListener('click',function(){
+    var svc=serviceDuration($('doj').value,$('lwd').value);
+    var s=gratuitySuggest(parseFloat($('gross').value)||0, svc);
+    if(s>0){ $('gratuityAmt').value=s; }
+    else { $('gratHint').textContent='Not eligible yet under the ~5-year rule (4 years 10 months), so the 15/26 suggestion is ₹0. Enter gratuity manually only if your policy pays ex-gratia.'; }
+    render();
+  });
+  function fmt(n){ return '₹'+(Math.round(r2(n)*100)/100).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+  function fmtDate(s){ if(!s) return '—'; var d=new Date(s+'T00:00:00'); if(isNaN(d)) return '—'; return d.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}); }
+  function val(id){ var v=parseFloat($(id).value); return isNaN(v)?0:v; }
+  function row(label,amount){ return '<div class="stmt-row"><span>'+label+'</span><span>'+fmt(amount)+'</span></div>'; }
+  function render(){
+    var gross=val('gross'), basis=parseInt($('perDayBasis').value,10);
+    if($('dimMode').value==='actual'){ $('dim').value=daysInMonthOf($('lwd').value); $('dim').disabled=true; } else { $('dim').disabled=false; }
+    var dim=val('dim')||30;
+    var pd=perDaySalary(gross,basis);
+    var pro=proRataSalary(gross, val('daysWorked'), dim);
+    var enc=leaveEncashment(val('leaveDays'), gross, basis);
+    var autoRec=noticeRecovery(val('noticeReq'), val('noticeServed'), gross, basis);
+    if(!noticeTouched){ $('noticeRecovery').value=autoRec; }
+    $('perDayOut').textContent=fmt(pd)+(basis===26?'  (÷26)':'  (÷30)');
+    $('proRataOut').textContent=fmt(pro);
+    $('encashOut').textContent=fmt(enc);
+    $('shortfallOut').textContent=noticeShortfall(val('noticeReq'),val('noticeServed'))+' days';
+    var svc=serviceDuration($('doj').value,$('lwd').value);
+    if(svc){ $('svcText').textContent=svc.years+' year(s), '+svc.months+' month(s), '+svc.days+' day(s) ('+svc.totalDays+' days incl. both end dates)';
+      $('gratHint').textContent=gratuityEligible(svc)?'Appears ELIGIBLE under the ~5-year rule (4y 10m+). Use the suggest button in section 02 for a 15/26 estimate, then adjust to your statutory (basic + DA) figure.':'Not yet eligible under the ~5-year rule (needs ~4 years 10 months). Gratuity is normally ₹0 unless your policy pays ex-gratia.';
+    } else { $('svcText').textContent='Enter joining & last working dates'; $('gratHint').textContent='—'; }
+    var grat=val('gratuityAmt'), bonus=val('bonusAmt'), oEarn=val('otherEarnAmt');
+    var earnTotal=r2(pro+enc+grat+bonus+oEarn);
+    var nRec=val('noticeRecovery'), pf=val('pfAmt'), tds=val('tdsAmt'), loan=val('loanAmt'), oDed=val('otherDedAmt');
+    var dedTotal=r2(nRec+pf+tds+loan+oDed);
+    var net=netPayable(earnTotal,dedTotal);
+    $('earnTotalOut').textContent=fmt(earnTotal);
+    $('dedTotalOut').textContent=fmt(dedTotal);
+    /* preview */
+    $('pCoName').textContent=$('coName').value.trim()||'Your Company Pvt. Ltd.';
+    $('pCoName2').textContent=$('coName').value.trim()||'the company';
+    $('pCoAddr').textContent=$('coAddr').value.trim()||'Company address';
+    $('pEmpName').textContent=$('empName').value.trim()||'—';
+    $('pEmpId').textContent=$('empId').value.trim()||'—';
+    $('pEmpDesg').textContent=$('empDesg').value.trim()||'—';
+    $('pEmpDept').textContent=$('empDept').value.trim()||'—';
+    $('pDoj').textContent=fmtDate($('doj').value);
+    $('pLwd').textContent=fmtDate($('lwd').value);
+    $('pSvc').textContent=svc?(svc.years+' yrs '+svc.months+' mos '+svc.days+' days'):'—';
+    var eh='';
+    eh+=row('Pro-rata salary — '+ (val('daysWorked')||0) +' of '+dim+' days in final month', pro);
+    eh+=row('Leave encashment — '+(val('leaveDays')||0)+' unused day(s) @ '+fmt(pd), enc);
+    if(grat) eh+=row('Gratuity', grat);
+    if(bonus) eh+=row('Bonus / incentive payable', bonus);
+    if(oEarn) eh+=row(($('otherEarnLbl').value.trim()||'Other earnings'), oEarn);
+    $('pEarnings').innerHTML=eh;
+    $('pEarnTotal').textContent=fmt(earnTotal);
+    var dh='';
+    if(nRec) dh+=row('Notice-pay recovery — '+noticeShortfall(val('noticeReq'),val('noticeServed'))+' shortfall day(s) @ '+fmt(pd), nRec);
+    if(pf) dh+=row('Provident fund', pf);
+    if(tds) dh+=row('Income tax / TDS', tds);
+    if(loan) dh+=row('Loan / advance recovery', loan);
+    if(oDed) dh+=row(($('otherDedLbl').value.trim()||'Other deductions'), oDed);
+    if(!dh) dh='<div class="stmt-row"><span>No deductions</span><span>₹0.00</span></div>';
+    $('pDeductions').innerHTML=dh;
+    $('pDedTotal').textContent=fmt(dedTotal);
+    var negative=net<0;
+    $('pNetLabel').textContent=negative?'NET RECOVERABLE FROM EMPLOYEE':'NET PAYABLE TO EMPLOYEE';
+    $('pNet').textContent=fmt(Math.abs(net));
+    $('pNet').style.color=negative?'#A83A12':'#08463F';
+    $('pWords').textContent=(negative?'Recoverable: ':'Payable: ')+amountInWordsIndian(net)+(val('settleDate')?'':'') ;
+    $('pPayMode').textContent=$('payMode').value;
+    $('pSettleDate').textContent=fmtDate($('settleDate').value);
+    $('pSignName').textContent=$('signName').value.trim()||'Authorised signatory';
+    $('pSignDesg').textContent=$('signDesg').value.trim()||'—';
+    return {earnTotal:earnTotal,dedTotal:dedTotal,net:net,pro:pro,enc:enc,autoRec:autoRec};
+  }
+  ids.forEach(function(id){ var el=$(id); if(el){ el.addEventListener('input',render); el.addEventListener('change',render); } });
+  $('printBtn').addEventListener('click',function(){ window.print(); });
+  $('copyBtn').addEventListener('click',function(){
+    var r=render();
+    var lines=[];
+    lines.push('FULL & FINAL SETTLEMENT STATEMENT');
+    lines.push(($('coName').value.trim()||'Company'));
+    lines.push('Employee: '+($('empName').value.trim()||'—')+' | ID: '+($('empId').value.trim()||'—'));
+    lines.push('Designation: '+($('empDesg').value.trim()||'—')+' | Department: '+($('empDept').value.trim()||'—'));
+    lines.push('Joined: '+fmtDate($('doj').value)+' | Last working day: '+fmtDate($('lwd').value));
+    lines.push('--- EARNINGS ---');
+    lines.push('Total earnings: '+fmt(r.earnTotal));
+    lines.push('--- DEDUCTIONS ---');
+    lines.push('Total deductions: '+fmt(r.dedTotal));
+    lines.push((r.net<0?'NET RECOVERABLE FROM EMPLOYEE: ':'NET PAYABLE TO EMPLOYEE: ')+fmt(Math.abs(r.net)));
+    lines.push('In words: '+amountInWordsIndian(r.net));
+    lines.push('Settlement date: '+fmtDate($('settleDate').value)+' | Mode: '+$('payMode').value);
+    var text=lines.join('\n');
+    function done(){ $('copyMsg').textContent='Copied ✓'; setTimeout(function(){$('copyMsg').textContent='';},2500); }
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); }); } else { fallback(); }
+    function fallback(){ var ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy'); done();}catch(e){ $('copyMsg').textContent='Copy failed — use Print instead'; } document.body.removeChild(ta); }
+  });
+  render();
+})();
+</script>
+</body>
+</html>

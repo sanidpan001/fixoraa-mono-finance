@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create a Salary Slip Online Free | Payslip Generator</title>
+<meta name="description" content="Free payslip generator: create a clean, professional salary slip online in minutes. Add earnings, deductions, EPF and tax, see a live A4 preview, net pay in…">
+<link rel="canonical" href="https://finance.fixoraa.tech/payslipgen/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Payslip Generator — Create a Salary Slip Online Free, Printable | SlipSmith">
+<meta property="og:description" content="Make a professional monthly salary slip with earnings, deductions and net pay in words. Live A4 preview, print-ready, completely free.">
+<meta property="og:url" content="https://finance.fixoraa.tech/payslipgen/">
+<link rel="preconnect" href="https://www.highrevenueformat.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script defer src="https://t.fixoraa.tech/track.js"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"SlipSmith — Payslip Generator","url":"https://finance.fixoraa.tech/payslipgen/","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"description":"Free online payslip generator to create a professional, printable salary slip with earnings, deductions, net pay and net pay in words."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is this payslip generator really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. SlipSmith is completely free with unlimited usage. There is no signup, no paywall and no watermark on the payslip you print or save as a PDF."}},
+{"@type":"Question","name":"How do I download the payslip as a PDF?","acceptedAnswer":{"@type":"Answer","text":"Click Print / Save PDF, choose 'Save as PDF' (or 'Microsoft Print to PDF') as the printer in the print dialog, and save. The print layout contains only the clean A4 salary slip — no ads, buttons or editor panels."}},
+{"@type":"Question","name":"What is the difference between gross pay and net pay on a payslip?","acceptedAnswer":{"@type":"Answer","text":"Gross pay is the total of all earnings for the month — basic salary, HRA, conveyance, special allowance and any other earnings — before anything is taken away. Net pay is what the employee actually receives after all deductions such as EPF, ESI, professional tax and TDS are subtracted from gross pay."}},
+{"@type":"Question","name":"How is EPF calculated on a salary slip?","acceptedAnswer":{"@type":"Answer","text":"In India the employee's EPF contribution is commonly 12% of basic salary (often calculated on basic plus dearness allowance, and in many organisations capped at a wage ceiling). SlipSmith has a one-click '12% of Basic' helper that fills the EPF row for you, and you can edit the figure if your organisation uses a cap or a different basis."}},
+{"@type":"Question","name":"Can I add my own earnings or deduction rows?","acceptedAnswer":{"@type":"Answer","text":"Yes. Use the 'Add row' buttons under Earnings and Deductions to add custom components such as a performance bonus, arrears, a loan recovery or an advance deduction, name them whatever your payroll uses, and remove any row with its × button. Totals and net pay update instantly."}},
+{"@type":"Question","name":"Does SlipSmith store my salary data?","acceptedAnswer":{"@type":"Answer","text":"No. Everything runs in your browser. The company, employee and salary figures you type are never uploaded to a server, so the payslip exists only on your screen and in the copy you print or save."}}
+]}
+</script>
+<style>
+  :root{--ink:#22304a;--ink-soft:#43536e;--royal:#1d4ed8;--royal-dark:#173a8f;--paper:#f8f4e8;--paper-blue:#eef3fb;--line:#d9deeb}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,#f3f6fd 0%,#f8f4e8 340px,#f8f4e8 100%)}
+  .font-display{font-family:'Fraunces',Georgia,serif}
+  .font-mono-num{font-family:'IBM Plex Mono',ui-monospace,monospace}
+  .field label{display:block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#43536e;margin-bottom:.35rem}
+  .field input,.field select{width:100%;border:1.5px solid var(--line);border-radius:.65rem;padding:.55rem .7rem;font-size:.92rem;background:#fff;color:var(--ink);outline:none;transition:border-color .15s, box-shadow .15s}
+  .field input:focus,.field select:focus{border-color:var(--royal);box-shadow:0 0 0 3px rgba(29,78,216,.14)}
+  .row-input{border:1.5px solid var(--line);border-radius:.55rem;padding:.45rem .6rem;font-size:.9rem;background:#fff;color:var(--ink);outline:none;width:100%}
+  .row-input:focus{border-color:var(--royal);box-shadow:0 0 0 3px rgba(29,78,216,.14)}
+  .chip-btn{font-size:.75rem;font-weight:700;border:1.5px solid #b9c8ee;color:#173a8f;background:#eef3fb;border-radius:999px;padding:.32rem .7rem;cursor:pointer}
+  .chip-btn:hover{background:#dbe7fd}
+  .slip-sheet{background:#fff;border:1px solid #e2e6f0;box-shadow:0 24px 50px -18px rgba(23,58,143,.28),0 4px 14px rgba(23,58,143,.08)}
+  .slip-table th,.slip-table td{padding:.42rem .6rem;font-size:.83rem}
+  details.faq{border:1.5px solid var(--line);background:#fff;border-radius:1rem;padding:1rem 1.15rem}
+  details.faq summary{cursor:pointer;font-weight:700;color:#173a8f}
+  @page{size:A4;margin:11mm}
+  @media print{
+    body{background:#fff !important}
+    body *{visibility:hidden !important}
+    #slipSheet,#slipSheet *{visibility:visible !important}
+    #slipSheet{position:absolute !important;inset:0 auto auto 0 !important;width:100% !important;max-width:100% !important;box-shadow:none !important;border:none !important;margin:0 !important}
+    #slipSheet *{-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important}
+  }
+</style>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Create a Salary Slip Online Free | Payslip Generator">
+<meta name="twitter:description" content="Free payslip generator: create a clean, professional salary slip online in minutes. Add earnings, deductions, EPF and tax, see a live A4 preview, net pay in…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fixoraa", "item": "https://fixoraa.tech/"}, {"@type": "ListItem", "position": 2, "name": "Finance tools", "item": "https://finance.fixoraa.tech/"}, {"@type": "ListItem", "position": 3, "name": "Payslip Generator", "item": "https://finance.fixoraa.tech/payslipgen/"}]}</script>
+<meta property="og:image" content="https://finance.fixoraa.tech/og.png"><meta name="twitter:image" content="https://finance.fixoraa.tech/og.png">
+</head>
+<body class="antialiased">
+
+<!-- ===== Header ===== -->
+<header class="no-print sticky top-0 z-40 backdrop-blur" style="background:rgba(248,244,232,.92);border-bottom:1.5px solid #e3ddc9">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 py-3 flex items-center gap-3 flex-wrap">
+    <a href="https://finance.fixoraa.tech/payslipgen/" class="flex items-center gap-3 shrink-0">
+      <span class="flex items-center justify-center w-11 h-11 rounded-2xl text-white font-display font-black text-xl shadow-md" style="background:linear-gradient(135deg,#1d4ed8,#173a8f)">S<span class="text-amber-300">.</span></span>
+      <span class="leading-tight">
+        <span class="block font-display font-bold text-xl" style="color:#173a8f">SlipSmith</span>
+        <span class="block text-[11px] font-semibold tracking-[0.14em] uppercase" style="color:#43536e">Payslip Generator</span>
+      </span>
+    </a>
+    <span class="ml-1 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold text-white" style="background:#15803d">✓ Unlimited Free Usage</span>
+    <nav class="ml-auto flex items-center gap-2">
+      <a href="https://fixoraa.tech" class="rounded-xl px-4 py-2 text-sm font-bold text-white shadow-sm" style="background:#1d4ed8">Home</a>
+      <a href="https://fixoraa.tech" class="rounded-xl px-4 py-2 text-sm font-bold border-[1.5px]" style="border-color:#1d4ed8;color:#173a8f;background:#fff">More Tools</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== Hero ===== -->
+<section class="no-print mx-auto max-w-7xl px-4 sm:px-6 pt-8 pb-2 text-center">
+  <p class="text-xs font-bold tracking-[0.22em] uppercase mb-3" style="color:#1d4ed8">For small employers, HR teams &amp; employees</p>
+  <h1 class="font-display font-black text-4xl sm:text-5xl leading-tight" style="color:#173a8f">Payslip Generator — Make a Salary Slip That Looks <em class="not-italic underline decoration-amber-400 decoration-4 underline-offset-4">Properly Official</em></h1>
+  <p class="mx-auto mt-4 max-w-2xl text-base sm:text-lg" style="color:#43536e">Type the salary details on the left and watch a clean, print-ready A4 payslip build itself on the right — earnings, deductions, net pay and net pay in words, all worked out for you. No signup, no watermark, nothing leaves your browser.</p>
+</section>
+
+<!-- ===== TOP AD (Adsterra) ===== -->
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 pt-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:728px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.44] sm:scale-100 shrink-0">
+        <script>
+          atOptions = { 'key' : '4e68ac77881c17fe128a46565d9a4e8c', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+        </script>
+        <script src="https://www.highrevenueformat.com/4e68ac77881c17fe128a46565d9a4e8c/invoke.js"></script>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Tool: Ledger Desk layout ===== -->
+<main class="mx-auto max-w-7xl px-4 sm:px-6 py-8">
+  <div class="grid lg:grid-cols-[460px_1fr] gap-8 items-start">
+
+    <!-- Editor column -->
+    <section class="no-print rounded-3xl bg-white p-5 sm:p-6 shadow-sm" style="border:1.5px solid #e3ddc9" aria-label="Payslip editor">
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <h2 class="font-display font-bold text-xl" style="color:#173a8f">1 · Fill the details</h2>
+        <div class="flex gap-2">
+          <button type="button" id="sampleBtn" class="chip-btn">Quick-fill sample</button>
+          <button type="button" id="clearBtn" class="chip-btn" style="border-color:#e5c4c4;color:#8f1d1d;background:#fdf1f1">Clear all</button>
+        </div>
+      </div>
+
+      <div class="field mt-5">
+        <label for="currency">Currency (symbol only)</label>
+        <select id="currency">
+          <option value="INR" selected>₹ — Indian Rupee</option>
+          <option value="USD">$ — US Dollar</option>
+          <option value="GBP">£ — British Pound</option>
+          <option value="EUR">€ — Euro</option>
+        </select>
+      </div>
+
+      <fieldset class="mt-6">
+        <legend class="font-display font-bold text-base mb-3" style="color:#173a8f">Company</legend>
+        <div class="grid gap-3">
+          <div class="field"><label for="companyName">Company name</label><input id="companyName" type="text" placeholder="e.g. BrightLeaf Technologies Pvt. Ltd."></div>
+          <div class="field"><label for="companyAddr">Company address</label><input id="companyAddr" type="text" placeholder="e.g. 4th Floor, MG Road, Bengaluru 560001"></div>
+        </div>
+      </fieldset>
+
+      <fieldset class="mt-6">
+        <legend class="font-display font-bold text-base mb-3" style="color:#173a8f">Employee &amp; pay period</legend>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="field col-span-2"><label for="empName">Employee name</label><input id="empName" type="text" placeholder="e.g. Aarav Sharma"></div>
+          <div class="field"><label for="empId">Employee ID</label><input id="empId" type="text" placeholder="e.g. EMP-1042"></div>
+          <div class="field"><label for="empDept">Department</label><input id="empDept" type="text" placeholder="e.g. Engineering"></div>
+          <div class="field col-span-2"><label for="empDesig">Designation</label><input id="empDesig" type="text" placeholder="e.g. Senior Software Engineer"></div>
+          <div class="field"><label for="payMonth">Pay month</label><input id="payMonth" type="month"></div>
+          <div class="field"><label for="payDate">Pay date</label><input id="payDate" type="date"></div>
+          <div class="field"><label for="daysPaid">Days paid</label><input id="daysPaid" type="number" min="0" max="31" step="1" placeholder="e.g. 30"></div>
+          <div class="field"><label for="lopDays">LOP days (loss of pay)</label><input id="lopDays" type="number" min="0" max="31" step="1" placeholder="e.g. 0"></div>
+        </div>
+        <p class="mt-2 text-xs leading-relaxed" style="color:#43536e">Days paid and LOP days are printed on the slip for the record. Enter the earnings below as the amounts actually payable for the month, after any loss-of-pay adjustment your payroll has already made.</p>
+      </fieldset>
+
+      <fieldset class="mt-6">
+        <legend class="font-display font-bold text-base mb-1" style="color:#173a8f">2 · Earnings</legend>
+        <p class="text-xs mb-3" style="color:#43536e">One-click helpers: HRA and EPF are usually set as a percentage of Basic.</p>
+        <div class="flex gap-2 flex-wrap mb-3">
+          <button type="button" class="chip-btn" data-helper="hra40">HRA = 40% of Basic</button>
+          <button type="button" class="chip-btn" data-helper="hra50">HRA = 50% of Basic</button>
+          <button type="button" class="chip-btn" data-helper="epf12">EPF = 12% of Basic</button>
+        </div>
+        <div id="earnRows" class="grid gap-2"></div>
+        <button type="button" id="addEarn" class="chip-btn mt-3">+ Add earnings row</button>
+      </fieldset>
+
+      <fieldset class="mt-6">
+        <legend class="font-display font-bold text-base mb-3" style="color:#173a8f">3 · Deductions</legend>
+        <div id="dedRows" class="grid gap-2"></div>
+        <button type="button" id="addDed" class="chip-btn mt-3">+ Add deduction row</button>
+      </fieldset>
+
+      <div class="mt-7 rounded-2xl p-4" style="background:#eef3fb;border:1.5px solid #b9c8ee">
+        <div class="flex justify-between text-sm font-semibold" style="color:#43536e"><span>Gross earnings</span><span class="font-mono-num" id="sumGross">₹ 0</span></div>
+        <div class="flex justify-between text-sm font-semibold mt-1" style="color:#43536e"><span>Total deductions</span><span class="font-mono-num" id="sumDed">₹ 0</span></div>
+        <div class="flex justify-between items-baseline mt-2 pt-2" style="border-top:1.5px dashed #b9c8ee"><span class="font-display font-bold" style="color:#173a8f">Net pay</span><span class="font-mono-num font-semibold text-xl" style="color:#173a8f" id="sumNet">₹ 0</span></div>
+      </div>
+
+      <button type="button" id="printBtn" class="mt-5 w-full rounded-2xl py-3.5 text-white font-bold text-base shadow-md" style="background:linear-gradient(135deg,#1d4ed8,#173a8f)">🖨 Print / Save as PDF</button>
+      <p class="mt-2 text-center text-xs" style="color:#43536e">In the print dialog, pick “Save as PDF” to download the slip. Only the slip prints — never the ads or this editor.</p>
+    </section>
+
+    <!-- Preview column -->
+    <section aria-label="Live payslip preview" class="lg:sticky lg:top-24">
+      <h2 class="no-print font-display font-bold text-xl mb-3 text-center lg:text-left" style="color:#173a8f">Your payslip — live preview</h2>
+      <div id="slipSheet" class="slip-sheet rounded-md p-6 sm:p-9 max-w-[820px] mx-auto">
+        <div class="text-center pb-4" style="border-bottom:3px double #173a8f">
+          <p class="font-display font-black text-2xl sm:text-[1.7rem] leading-tight" style="color:#173a8f" id="pvCompany">Your Company Name</p>
+          <p class="text-sm mt-1" style="color:#43536e" id="pvAddr">Company address</p>
+          <p class="mt-3 inline-block rounded-full px-4 py-1 text-xs font-bold tracking-[0.18em] uppercase text-white" style="background:#1d4ed8">Payslip · <span id="pvMonth">—</span></p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-x-6 gap-y-1.5 mt-5 text-sm">
+          <p><span class="font-semibold" style="color:#43536e">Employee:</span> <span class="font-bold" id="pvName">—</span></p>
+          <p><span class="font-semibold" style="color:#43536e">Employee ID:</span> <span id="pvId">—</span></p>
+          <p><span class="font-semibold" style="color:#43536e">Designation:</span> <span id="pvDesig">—</span></p>
+          <p><span class="font-semibold" style="color:#43536e">Department:</span> <span id="pvDept">—</span></p>
+          <p><span class="font-semibold" style="color:#43536e">Days Paid:</span> <span id="pvDays">—</span></p>
+          <p><span class="font-semibold" style="color:#43536e">LOP Days:</span> <span id="pvLop">—</span></p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-0 mt-6" style="border:1.5px solid #c9d3ea">
+          <table class="slip-table w-full" aria-label="Earnings">
+            <thead><tr style="background:#eef3fb"><th class="text-left font-bold" style="color:#173a8f">Earnings</th><th class="text-right font-bold" style="color:#173a8f">Amount</th></tr></thead>
+            <tbody id="pvEarnBody"></tbody>
+            <tfoot><tr style="background:#eef3fb;border-top:1.5px solid #c9d3ea"><td class="font-bold" style="color:#173a8f">Gross Earnings</td><td class="text-right font-bold font-mono-num" style="color:#173a8f" id="pvGross">₹ 0</td></tr></tfoot>
+          </table>
+          <table class="slip-table w-full" aria-label="Deductions" style="border-left:1.5px solid #c9d3ea">
+            <thead><tr style="background:#fdf1f1"><th class="text-left font-bold" style="color:#7f1d1d">Deductions</th><th class="text-right font-bold" style="color:#7f1d1d">Amount</th></tr></thead>
+            <tbody id="pvDedBody"></tbody>
+            <tfoot><tr style="background:#fdf1f1;border-top:1.5px solid #e5c4c4"><td class="font-bold" style="color:#7f1d1d">Total Deductions</td><td class="text-right font-bold font-mono-num" style="color:#7f1d1d" id="pvDedTotal">₹ 0</td></tr></tfoot>
+          </table>
+        </div>
+
+        <div class="mt-5 rounded-xl px-5 py-4 flex flex-wrap items-center justify-between gap-2" style="background:#173a8f">
+          <span class="font-display font-bold text-white text-lg">Net Pay</span>
+          <span class="font-mono-num font-semibold text-white text-2xl" id="pvNet">₹ 0</span>
+        </div>
+        <p class="mt-3 text-sm"><span class="font-semibold" style="color:#43536e">Net pay in words:</span> <span class="font-semibold" style="color:#173a8f" id="pvWords">Rupees Zero Only</span></p>
+        <p class="mt-1 text-sm"><span class="font-semibold" style="color:#43536e">Pay date:</span> <span id="pvPayDate">—</span></p>
+
+        <div class="mt-8 pt-4 flex items-end justify-between gap-6" style="border-top:1.5px solid #e2e6f0">
+          <p class="text-xs max-w-sm" style="color:#43536e">This is a computer-generated payslip and does not require a physical signature. Please retain it for your records and for income-tax and loan documentation.</p>
+          <div class="text-center shrink-0">
+            <div class="w-40" style="border-bottom:1.5px solid #43536e;height:2.2rem"></div>
+            <p class="text-xs mt-1.5 font-semibold" style="color:#43536e">Authorised Signatory</p>
+          </div>
+        </div>
+      </div>
+      <p class="no-print mt-3 text-center text-xs" style="color:#43536e">Preview updates as you type. On paper it prints as a single clean A4 sheet.</p>
+    </section>
+  </div>
+</main>
+
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 py-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:468px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.72] sm:scale-100 shrink-0">
+<script>
+  atOptions = {
+    'key' : 'a16c0fcd26ca339248720236d7830743',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/a16c0fcd26ca339248720236d7830743"></script>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Article ===== -->
+<article class="no-print mx-auto max-w-4xl px-4 sm:px-6 py-10">
+  <h2 class="font-display font-bold text-3xl mb-4" style="color:#173a8f">Payslip Generator: How to Create a Professional Salary Slip (and Read One Correctly)</h2>
+  <p class="mb-4 leading-relaxed">A payslip, also called a salary slip, is the one-page document an employer gives an employee each month to show exactly how that month's pay was worked out. It lists everything the employee earned, everything that was deducted, and the final amount that actually reached the employee's bank account. For a small business owner or a one-person HR function, producing that document every month can feel like a chore that is easy to postpone — until an employee needs it urgently for a home-loan application, a visa interview, a rental agreement or an income-tax filing, and asks why last month's slip is still not ready. A good payslip generator removes that friction entirely: you enter the figures once, the totals and the amount in words are calculated for you, and a clean, official-looking document is ready to print or save as a PDF in under two minutes. This guide explains what belongs on a salary slip, how each figure is calculated, how to use the generator above step by step, and how to check a payslip — your own or an employee's — for the mistakes that cause the most confusion.</p>
+
+  <h3 class="font-display font-bold text-2xl mt-8 mb-3" style="color:#173a8f">What a payslip is — and what it is not</h3>
+  <p class="mb-4 leading-relaxed">A payslip is a record of one employee's pay for one specific period, usually one calendar month. It is issued by the employer, it names the employee, and it breaks a single net payment into its components so that anyone reading it can trace the arithmetic from the top to the bottom. That traceability is the whole point. A bank statement only shows that money arrived; a payslip shows why that exact amount arrived, which is why banks, landlords, embassies and tax authorities ask for payslips rather than statements when they want evidence of stable, legitimate income. A payslip is not an invoice. An invoice is raised by a seller or a freelancer on a client for goods or services, it usually carries tax on the amount billed, and it asks for payment. A payslip does the opposite job: it documents a payment the employer has already made to an employee, and instead of adding tax to a bill, it shows the statutory deductions that were taken out of salary before payment. It is also different from a salary certificate or an experience letter, which are free-text letters on company letterhead summarising employment; a payslip is a structured, month-specific statement of figures, and most institutions ask for the last three to six months of payslips precisely because the month-by-month pattern is hard to fake and easy to verify.</p>
+
+  <h3 class="font-display font-bold text-2xl mt-8 mb-3" style="color:#173a8f">The anatomy of a salary slip, section by section</h3>
+  <p class="mb-4 leading-relaxed">Almost every professional payslip, whatever the country or company size, follows the same skeleton, and the preview above is built on exactly that skeleton. At the top sits the employer's identity: the company name and address, which establish who issued the document. Underneath comes the pay period — the month and year the slip covers — followed by the employee's own details: full name, employee ID, designation and department. Many slips also record attendance information here, typically the number of days paid and the number of LOP (loss of pay) days in the month, because those two numbers explain why a month with leave without pay shows lower earnings than a full month. The heart of the document is the two-column table. On the left are earnings; on the right are deductions. Below the table, a clearly separated net pay figure closes the document, written both in numbers and in words, with the pay date and a signature or computer-generated note at the foot. If a payslip you receive is missing any of these elements — above all the company identity, the pay period, or the net pay in words — it is reasonable to ask the issuer to reissue it in full, because third parties who verify the document will look for exactly those elements.</p>
+
+  <h3 class="font-display font-bold text-2xl mt-8 mb-3" style="color:#173a8f">Earnings: basic, HRA and everything else</h3>
+  <p class="mb-4 leading-relaxed">The earnings column is headed, in most salary structures, by basic salary. Basic is not just the largest component; it is the anchor for several others. House rent allowance (HRA) is very commonly set as a percentage of basic — 40% of basic is a widely used figure, and 50% is common in metro cities — which is why the generator offers one-click HRA helpers at both percentages. Conveyance or transport allowance covers commuting costs and is often a modest fixed monthly amount. Special allowance is the flexible balancing component many Indian salary structures use: whatever remains of the agreed monthly pay after basic, HRA and the fixed allowances have been set is frequently labelled special allowance. Beyond these standard rows, real payrolls include overtime, performance incentives, arrears from a salary revision, bonuses and reimbursements that are paid through payroll. The generator's custom rows exist for exactly these cases: add a row, name it the way your own payroll names it, and it flows into the total. The sum of the entire earnings column is the gross pay for the month — the amount the employee earned before anything was taken away. When you enter figures into a generator like this one, enter the amounts actually payable for that month. If an employee joined mid-month or took unpaid leave and your payroll has already reduced the month's earnings accordingly, the reduced figures are the ones that belong on the slip, with the days paid and LOP days shown in the header so the reduction is transparent rather than mysterious.</p>
+
+  <h3 class="font-display font-bold text-2xl mt-8 mb-3" style="color:#173a8f">Deductions: EPF, ESI, professional tax and TDS</h3>
+  <p class="mb-4 leading-relaxed">The deductions column explains the gap between gross pay and take-home pay, and each line usually falls into one of two families: statutory deductions, which law requires, and organisational deductions, which the employment arrangement requires. The best-known statutory deduction in India is the employee's contribution to the Employees' Provident Fund (EPF), commonly 12% of basic salary — again, the generator includes a one-click helper for this, and you can overwrite the result if your organisation calculates EPF on basic plus dearness allowance or applies the standard wage ceiling. ESI, the Employees' State Insurance contribution, applies to employees below a wage threshold and provides medical and related benefits; it appears on the slips of employees who fall within that scheme. Professional tax is a small state-level tax on employment, deducted monthly in the states that levy it, with the amount varying by state and salary slab. TDS — tax deducted at source — is income tax withheld by the employer and deposited with the government on the employee's behalf; it typically rises sharply in the final months of the financial year if earlier months were under-deducted. Organisational deductions include things like loan or advance recoveries, canteen or transport charges where applicable, and corrections for a previous month's overpayment. Employees sometimes feel a payslip is “wrong” simply because a deduction appeared that they did not expect; a clearly itemised deductions column, where every rupee between gross and net is named, is what turns that suspicion into a conversation that can actually be resolved.</p>
+
+  <h3 class="font-display font-bold text-2xl mt-8 mb-3" style="color:#173a8f">Gross pay, net pay and why the words matter</h3>
+  <p class="mb-4 leading-relaxed">The arithmetic of a payslip has only one real equation: gross earnings minus total deductions equals net pay. Everything else on the document exists to make that equation auditable. Net pay is the figure that should match the credit in the employee's bank account for that month, and reconciling the two is the single most useful check either party can perform. The tradition of also writing net pay in words — “Rupees Thirty-Nine Thousand Eight Hundred Only”, for instance — comes from cheque-era banking, where words were considered harder to alter than digits, and it survives because it still works: a slipped digit in a number is easy to miss, but a mismatch between the numeric net pay and the written amount is immediately obvious to anyone proofreading the slip. Indian payslips express amounts in words using the Indian numbering system, with lakhs and crores rather than millions, so one hundred thousand is written as “One Lakh”, not “One Hundred Thousand”. The generator follows that convention automatically, converting your net pay into Indian-style words for rupee payslips and the same lakh-and-crore grouping with the matching currency name — Dollars, Pounds or Euros — when you switch the currency selector, which changes symbols and currency words only, never the underlying numbers.</p>
+
+  <h3 class="font-display font-bold text-2xl mt-8 mb-3" style="color:#173a8f">How to use this payslip generator, step by step</h3>
+  <p class="mb-4 leading-relaxed">Start with the currency, then the company name and address exactly as they should appear on the issued document. Add the employee's name, ID, designation and department, choose the pay month and pay date, and record days paid and LOP days. If you are in a hurry or want to see a finished example first, the “Quick-fill sample” button loads a complete, realistic payslip you can then edit field by field. Next, build the earnings: type the basic salary, use the percentage helpers for HRA if your structure sets it that way, fill in conveyance and special allowance, and add custom rows for anything else paid that month. Then build the deductions the same way — the EPF helper sets 12% of basic in one click, and professional tax, ESI and TDS take a few seconds each to type. Watch the preview on the right as you work: totals, net pay and the amount in words update with every keystroke, so an error is visible before the document ever leaves your screen, not after. When the preview looks right, press “Print / Save as PDF” and either send it to a printer or choose “Save as PDF” in the print dialog. The printed output is deliberately only the slip itself, laid out as a single A4 sheet — the editor, the buttons and the advertisements on this page never appear on paper. Finally, a matter of good practice: because this tool runs entirely in your browser and stores nothing, save the PDF you generated in your own payroll folder immediately, named with the employee and month, so your records do not depend on re-creating the slip later.</p>
+
+  <h3 class="font-display font-bold text-2xl mt-8 mb-3" style="color:#173a8f">Checking a payslip: a two-minute verification routine</h3>
+  <p class="mb-4 leading-relaxed">Whether you are an employer issuing a slip or an employee receiving one, the same short routine catches nearly every real error. First, confirm the identity block: names, employee ID and pay month are the fields most often carried over wrongly from a previous month's document. Second, re-add the earnings column yourself and compare it with the printed gross; then do the same for deductions. Third, subtract deductions from gross and check that you land exactly on the printed net pay, and that the net pay in words says the same amount as the net pay in figures. Fourth, compare the net pay with the actual bank credit for the month — these two must agree to the rupee, and if they do not, the difference itself is the clue: it is frequently an entire deduction line, an arrears item, or a recovery that was processed in payroll but left off the slip, or vice versa. Fifth, sanity-check the percentage-based components: is HRA the expected percentage of basic, and does EPF look like roughly 12% of basic (or of the capped wage, where a cap applies)? A payslip that survives these five checks is almost certainly correct, and keeping the routine to two minutes makes it far more likely to actually happen every month rather than only when a dispute forces it.</p>
+
+  <h3 class="font-display font-bold text-2xl mt-8 mb-3" style="color:#173a8f">Common payslip mistakes — and how to avoid them</h3>
+  <p class="mb-4 leading-relaxed">The most frequent mistake is the carry-over error: last month's slip is edited to make this month's, and a one-off item — a festival bonus, a loan recovery, an arrears payment — silently survives into a month where it does not belong. A generator with explicit rows and a live preview reduces this risk because every row is visible at once, but the discipline of a “clear all” fresh start for unusual months still helps. The second mistake is mixing monthly figures with annual ones, most often entering an annual basic or an annual tax figure into a monthly document; if a number looks roughly twelve times too large, that is usually why. Third is forgetting that net pay in words must be regenerated whenever a figure changes — trivial with a live tool, painfully common in hand-edited documents, where the words belong to an older draft. Fourth is inconsistency of names: the employee's name spelled one way on the slip and another way in bank and identity records, which can stall a loan or visa verification that would otherwise have passed without comment. Finally, small employers often skip payslips entirely in quiet months and reconstruct several at once when an employee asks; reconstructed slips are where arithmetic slips and wrong-period figures creep in. Issuing the slip in the same week as the salary, every month, from the same simple routine, is the cheapest accuracy measure there is. Nothing in this guide is legal or tax advice — deduction rates, ceilings and state taxes change over time, and for anything beyond a straightforward monthly slip, your accountant or payroll advisor is the right authority — but a clear, consistent, arithmetically sound payslip will serve employees and employers well in almost every everyday situation where proof of salary is what is actually needed.</p>
+</article>
+
+<!-- ===== FAQ ===== -->
+<section class="no-print mx-auto max-w-4xl px-4 sm:px-6 pb-12">
+  <h2 class="font-display font-bold text-3xl mb-5" style="color:#173a8f">Frequently asked questions</h2>
+  <div class="grid gap-3">
+    <details class="faq"><summary>Is this payslip generator really free?</summary><p class="mt-2 leading-relaxed" style="color:#43536e">Yes. SlipSmith is completely free with unlimited usage. There is no signup, no paywall and no watermark on the payslip you print or save as a PDF.</p></details>
+    <details class="faq"><summary>How do I download the payslip as a PDF?</summary><p class="mt-2 leading-relaxed" style="color:#43536e">Click Print / Save PDF, choose “Save as PDF” (or “Microsoft Print to PDF”) as the printer in the print dialog, and save. The print layout contains only the clean A4 salary slip — no ads, buttons or editor panels.</p></details>
+    <details class="faq"><summary>What is the difference between gross pay and net pay on a payslip?</summary><p class="mt-2 leading-relaxed" style="color:#43536e">Gross pay is the total of all earnings for the month — basic salary, HRA, conveyance, special allowance and any other earnings — before anything is taken away. Net pay is what the employee actually receives after all deductions such as EPF, ESI, professional tax and TDS are subtracted from gross pay.</p></details>
+    <details class="faq"><summary>How is EPF calculated on a salary slip?</summary><p class="mt-2 leading-relaxed" style="color:#43536e">In India the employee's EPF contribution is commonly 12% of basic salary (often calculated on basic plus dearness allowance, and in many organisations capped at a wage ceiling). SlipSmith has a one-click “12% of Basic” helper that fills the EPF row for you, and you can edit the figure if your organisation uses a cap or a different basis.</p></details>
+    <details class="faq"><summary>Can I add my own earnings or deduction rows?</summary><p class="mt-2 leading-relaxed" style="color:#43536e">Yes. Use the “Add row” buttons under Earnings and Deductions to add custom components such as a performance bonus, arrears, a loan recovery or an advance deduction, name them whatever your payroll uses, and remove any row with its × button. Totals and net pay update instantly.</p></details>
+    <details class="faq"><summary>Does SlipSmith store my salary data?</summary><p class="mt-2 leading-relaxed" style="color:#43536e">No. Everything runs in your browser. The company, employee and salary figures you type are never uploaded to a server, so the payslip exists only on your screen and in the copy you print or save.</p></details>
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<section data-seo-related="1" aria-label="Related free tools" style="max-width:72rem;margin:2.5rem auto;padding:0 1.5rem"><h2 style="font-size:1.35rem;margin:0 0 1rem">Related free tools</h2><ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.65rem 1.5rem;list-style:none;padding:0;margin:0"><li style="margin:0"><a href="https://finance.fixoraa.tech/rentagreement/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Rent Agreement Generator</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/deliverychallan/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Delivery Challan Generator</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/proformainvoice/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Proforma Invoice Generator</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/invoicecraft/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Free Invoice &amp; Receipt Generator</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/partnershipdeed/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Partnership Deed Generator</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/cashflowcalc/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Cash Flow Calculator</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/clickthroughrate/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Click Through Rate Calculator</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/coffeeyearcost/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Coffee Yearly Cost Calculator</a></li></ul></section>
+<footer class="no-print" style="background:#173a8f;color:#dbe7fd">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 py-10">
+    <div class="flex items-center gap-3">
+      <span class="flex items-center justify-center w-10 h-10 rounded-xl font-display font-black text-lg" style="background:#fff;color:#173a8f">S<span style="color:#b45309">.</span></span>
+      <span class="font-display font-bold text-lg text-white">SlipSmith</span>
+    </div>
+    <p class="mt-3 max-w-xl text-sm leading-relaxed">SlipSmith is a free payslip generator that helps small employers and HR teams create clean, professional, print-ready salary slips in minutes — no signup, no watermark, and your data never leaves your browser.</p>
+    <nav class="mt-5 flex gap-3 flex-wrap">
+      <a href="https://fixoraa.tech" class="rounded-lg px-4 py-2 text-sm font-bold bg-white" style="color:#173a8f">Home</a>
+      <a href="https://fixoraa.tech" class="rounded-lg px-4 py-2 text-sm font-bold border" style="border-color:#7ea2f0;color:#fff">More Tools</a>
+    </nav>
+    <p class="mt-7 pt-5 text-sm" style="border-top:1px solid #2b4fa8;color:#dbe7fd">Made by <a href="https://fixoraa.tech" class="font-bold underline text-white">Fixoraa</a> · SlipSmith — free payslip generator &amp; salary slip maker.</p>
+  </div>
+</footer>
+
+<script id="payslip-logic">
+(function(){
+  var CURRENCIES = {
+    INR:{symbol:'₹', word:'Rupees', subunit:'Paise', locale:'en-IN'},
+    USD:{symbol:'$', word:'Dollars', subunit:'Cents', locale:'en-US'},
+    GBP:{symbol:'£', word:'Pounds', subunit:'Pence', locale:'en-GB'},
+    EUR:{symbol:'€', word:'Euros', subunit:'Cents', locale:'en-IE'}
+  };
+  var ONES = ['Zero','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'];
+  var TENS = ['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+  function twoDigits(n){
+    if(n < 20) return ONES[n];
+    var t = Math.floor(n/10), r = n % 10;
+    return r === 0 ? TENS[t] : TENS[t] + '-' + ONES[r];
+  }
+  function threeDigits(n){
+    var h = Math.floor(n/100), r = n % 100;
+    if(h === 0) return twoDigits(r);
+    return r === 0 ? ONES[h] + ' Hundred' : ONES[h] + ' Hundred ' + twoDigits(r);
+  }
+  function indianWords(n){
+    n = Math.floor(Math.abs(n));
+    if(n === 0) return 'Zero';
+    var parts = [];
+    var crore = Math.floor(n / 10000000); n = n % 10000000;
+    var lakh = Math.floor(n / 100000); n = n % 100000;
+    var thousand = Math.floor(n / 1000); n = n % 1000;
+    if(crore > 0) parts.push(threeDigits(crore) + ' Crore');
+    if(lakh > 0) parts.push(twoDigits(lakh) + ' Lakh');
+    if(thousand > 0) parts.push(twoDigits(thousand) + ' Thousand');
+    if(n > 0) parts.push(threeDigits(n));
+    return parts.join(' ');
+  }
+  function amountInWords(amount, code){
+    var c = CURRENCIES[code] || CURRENCIES.INR;
+    var rounded = Math.round((Number(amount) || 0) * 100) / 100;
+    var sign = rounded < 0 ? 'Minus ' : '';
+    var abs = Math.abs(rounded);
+    var whole = Math.floor(abs);
+    var sub = Math.round((abs - whole) * 100);
+    if(sub === 100){ whole += 1; sub = 0; }
+    var text = sign + c.word + ' ' + indianWords(whole);
+    if(sub > 0) text += ' and ' + c.subunit + ' ' + indianWords(sub);
+    return text + ' Only';
+  }
+  function currencyCode(){ var el = document.getElementById('currency'); return el ? el.value : 'INR'; }
+  function fmt(amount, code){
+    var c = CURRENCIES[code] || CURRENCIES.INR;
+    var v = Number(amount) || 0;
+    return c.symbol + ' ' + v.toLocaleString(c.locale, {minimumFractionDigits: (v % 1 === 0 ? 0 : 2), maximumFractionDigits: 2});
+  }
+
+  // ---- dynamic rows ----
+  function makeRow(container, label, amount, key){
+    var row = document.createElement('div');
+    row.className = 'flex items-center gap-2 row-line';
+    if(key) row.setAttribute('data-key', key);
+    row.innerHTML = '<input type="text" class="row-input row-label" style="flex:1.4" value="">' +
+      '<input type="number" class="row-input row-amount font-mono-num" style="flex:1" min="0" step="any" value="">' +
+      '<button type="button" class="row-remove shrink-0 w-8 h-8 rounded-lg font-bold" style="border:1.5px solid #e5c4c4;color:#8f1d1d;background:#fdf1f1" aria-label="Remove row">×</button>';
+    row.querySelector('.row-label').value = label;
+    row.querySelector('.row-amount').value = (amount === '' || amount === null || amount === undefined) ? '' : amount;
+    row.querySelector('.row-remove').addEventListener('click', function(){ row.remove(); recalc(); });
+    container.appendChild(row);
+    return row;
+  }
+  function sumRows(container){
+    var total = 0;
+    container.querySelectorAll('.row-amount').forEach(function(i){ total += parseFloat(i.value) || 0; });
+    return total;
+  }
+  function findRow(container, key){
+    return container.querySelector('[data-key="' + key + '"]');
+  }
+  function getAmount(container, key){
+    var r = findRow(container, key);
+    if(!r) return 0;
+    return parseFloat(r.querySelector('.row-amount').value) || 0;
+  }
+  function setAmount(container, key, value){
+    var r = findRow(container, key);
+    if(r) r.querySelector('.row-amount').value = value;
+  }
+
+  var earnBox = document.getElementById('earnRows');
+  var dedBox = document.getElementById('dedRows');
+
+  function val(id){ var el = document.getElementById(id); return el ? el.value.trim() : ''; }
+  function esc(s){ var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+
+  function renderPreviewRow(tbody, container, code){
+    tbody.innerHTML = '';
+    var any = false;
+    container.querySelectorAll('.row-line').forEach(function(r){
+      var label = r.querySelector('.row-label').value.trim();
+      var amt = parseFloat(r.querySelector('.row-amount').value) || 0;
+      if(!label && amt === 0) return;
+      any = true;
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td>' + esc(label || '—') + '</td><td class="text-right font-mono-num">' + esc(fmt(amt, code)) + '</td>';
+      tbody.appendChild(tr);
+    });
+    if(!any){
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td colspan="2" style="color:#43536e">—</td>';
+      tbody.appendChild(tr);
+    }
+  }
+
+  function recalc(){
+    var code = currencyCode();
+    var gross = sumRows(earnBox);
+    var ded = sumRows(dedBox);
+    var net = gross - ded;
+    document.getElementById('sumGross').textContent = fmt(gross, code);
+    document.getElementById('sumDed').textContent = fmt(ded, code);
+    document.getElementById('sumNet').textContent = fmt(net, code);
+
+    document.getElementById('pvCompany').textContent = val('companyName') || 'Your Company Name';
+    document.getElementById('pvAddr').textContent = val('companyAddr') || 'Company address';
+    document.getElementById('pvName').textContent = val('empName') || '—';
+    document.getElementById('pvId').textContent = val('empId') || '—';
+    document.getElementById('pvDesig').textContent = val('empDesig') || '—';
+    document.getElementById('pvDept').textContent = val('empDept') || '—';
+    document.getElementById('pvDays').textContent = val('daysPaid') || '—';
+    document.getElementById('pvLop').textContent = val('lopDays') || '—';
+
+    var m = val('payMonth');
+    if(m){
+      var parts = m.split('-');
+      var d = new Date(Number(parts[0]), Number(parts[1]) - 1, 1);
+      document.getElementById('pvMonth').textContent = d.toLocaleString('en-GB', {month:'long', year:'numeric'});
+    } else {
+      document.getElementById('pvMonth').textContent = '—';
+    }
+    var pd = val('payDate');
+    document.getElementById('pvPayDate').textContent = pd ? new Date(pd + 'T00:00:00').toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'}) : '—';
+
+    renderPreviewRow(document.getElementById('pvEarnBody'), earnBox, code);
+    renderPreviewRow(document.getElementById('pvDedBody'), dedBox, code);
+    document.getElementById('pvGross').textContent = fmt(gross, code);
+    document.getElementById('pvDedTotal').textContent = fmt(ded, code);
+    document.getElementById('pvNet').textContent = fmt(net, code);
+    document.getElementById('pvWords').textContent = amountInWords(net, code);
+  }
+
+  function buildDefaultRows(){
+    earnBox.innerHTML = ''; dedBox.innerHTML = '';
+    makeRow(earnBox, 'Basic Salary', '', 'basic');
+    makeRow(earnBox, 'House Rent Allowance (HRA)', '', 'hra');
+    makeRow(earnBox, 'Conveyance Allowance', '', 'conveyance');
+    makeRow(earnBox, 'Special Allowance', '', 'special');
+    makeRow(dedBox, 'EPF (Provident Fund)', '', 'epf');
+    makeRow(dedBox, 'ESI', '', 'esi');
+    makeRow(dedBox, 'Professional Tax', '', 'pt');
+    makeRow(dedBox, 'TDS (Income Tax)', '', 'tds');
+  }
+
+  document.addEventListener('input', function(e){
+    if(e.target.closest('#earnRows') || e.target.closest('#dedRows') ||
+       ['companyName','companyAddr','empName','empId','empDept','empDesig','payMonth','payDate','daysPaid','lopDays','currency'].indexOf(e.target.id) !== -1){
+      recalc();
+    }
+  });
+  document.getElementById('currency').addEventListener('change', recalc);
+  document.getElementById('addEarn').addEventListener('click', function(){ makeRow(earnBox, '', ''); recalc(); });
+  document.getElementById('addDed').addEventListener('click', function(){ makeRow(dedBox, '', ''); recalc(); });
+
+  document.querySelectorAll('[data-helper]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var basic = getAmount(earnBox, 'basic');
+      var kind = btn.getAttribute('data-helper');
+      if(kind === 'hra40') setAmount(earnBox, 'hra', Math.round(basic * 0.40));
+      if(kind === 'hra50') setAmount(earnBox, 'hra', Math.round(basic * 0.50));
+      if(kind === 'epf12') setAmount(dedBox, 'epf', Math.round(basic * 0.12));
+      recalc();
+    });
+  });
+
+  document.getElementById('sampleBtn').addEventListener('click', function(){
+    document.getElementById('companyName').value = 'BrightLeaf Technologies Pvt. Ltd.';
+    document.getElementById('companyAddr').value = '4th Floor, MG Road, Bengaluru 560001';
+    document.getElementById('empName').value = 'Aarav Sharma';
+    document.getElementById('empId').value = 'EMP-1042';
+    document.getElementById('empDept').value = 'Engineering';
+    document.getElementById('empDesig').value = 'Senior Software Engineer';
+    var now = new Date();
+    var prev = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+    document.getElementById('payMonth').value = prev.getFullYear() + '-' + String(prev.getMonth() + 1).padStart(2, '0');
+    document.getElementById('payDate').value = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-01';
+    document.getElementById('daysPaid').value = '30';
+    document.getElementById('lopDays').value = '0';
+    buildDefaultRows();
+    setAmount(earnBox, 'basic', 30000);
+    setAmount(earnBox, 'hra', 12000);
+    setAmount(earnBox, 'conveyance', 1600);
+    setAmount(earnBox, 'special', 0);
+    setAmount(dedBox, 'epf', 3600);
+    setAmount(dedBox, 'esi', 0);
+    setAmount(dedBox, 'pt', 200);
+    setAmount(dedBox, 'tds', 0);
+    recalc();
+  });
+
+  document.getElementById('clearBtn').addEventListener('click', function(){
+    ['companyName','companyAddr','empName','empId','empDept','empDesig','payMonth','payDate','daysPaid','lopDays'].forEach(function(id){ document.getElementById(id).value = ''; });
+    buildDefaultRows();
+    recalc();
+  });
+
+  document.getElementById('printBtn').addEventListener('click', function(){ window.print(); });
+
+  buildDefaultRows();
+  recalc();
+
+  // Exposed for automated verification
+  window.__slip = { indianWords: indianWords, amountInWords: amountInWords, fmt: fmt };
+})();
+</script>
+</body>
+</html>

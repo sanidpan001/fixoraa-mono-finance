@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rent Agreement Generator — Create a Rental Agreement Draft</title>
+<meta name="description" content="Free rent agreement generator for India. Fill in landlord, tenant, rent and deposit details and get a complete, numbered rental agreement draft with signature…">
+<link rel="canonical" href="https://finance.fixoraa.tech/rentagreement/">
+<meta property="og:title" content="Rent Agreement Generator — Create a Rental Agreement Draft Online Free | RentDraft">
+<meta property="og:description" content="Generate a complete, correctly-structured rental agreement draft for India in minutes. Live preview, clause options, print-ready.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://finance.fixoraa.tech/rentagreement/">
+<link rel="preconnect" href="https://www.highrevenueformat.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Karla:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script defer src="https://t.fixoraa.tech/track.js"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { ink:'#2E211A', maroon:{ DEFAULT:'#7A1E2B', deep:'#5E1420', soft:'#F6E3E0' }, ivory:'#FBF5EA', paper:'#FFFDF8', sand:'#F1E6D2', muted:'#6B543E', gold:'#B07D2B' },
+  fontFamily: { serif:['Fraunces','Georgia','serif'], sans:['Karla','system-ui','sans-serif'] }
+}}};
+</script>
+<style>
+  html{scroll-behavior:smooth}
+  body{background:#FBF5EA;color:#2E211A;font-family:'Karla',system-ui,sans-serif}
+  .doc-sheet{background:#FFFDF8;box-shadow:0 1px 2px rgba(94,20,32,.08),0 12px 32px -12px rgba(94,20,32,.25);border:1px solid #EAD9BE}
+  .doc-sheet::before{content:"";display:block;height:6px;background:repeating-linear-gradient(90deg,#7A1E2B 0 14px,#B07D2B 14px 20px)}
+  .field{width:100%;border:1.5px solid #E3D3B4;background:#FFFDF8;border-radius:10px;padding:.55rem .75rem;font-size:.925rem;color:#2E211A;outline:none;transition:border-color .15s, box-shadow .15s}
+  .field:focus{border-color:#7A1E2B;box-shadow:0 0 0 3px rgba(122,30,43,.14)}
+  .flabel{display:block;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6B543E;margin-bottom:.3rem}
+  .preset-btn{border:1.5px solid #E3D3B4;background:#FFFDF8;border-radius:999px;padding:.35rem .8rem;font-size:.8rem;font-weight:700;color:#5E1420;cursor:pointer}
+  .preset-btn.active{background:#7A1E2B;color:#FFFDF8;border-color:#7A1E2B}
+  .toggle-row{display:flex;align-items:flex-start;gap:.6rem;padding:.55rem .7rem;border:1.5px solid #EDE0C6;border-radius:10px;background:#FFFDF8;cursor:pointer}
+  .toggle-row input{margin-top:.2rem;accent-color:#7A1E2B;width:1.05rem;height:1.05rem;flex:none}
+  .clause-num{font-family:'Fraunces',serif;color:#7A1E2B;font-weight:700}
+  details.faq{border:1.5px solid #EDE0C6;border-radius:14px;background:#FFFDF8}
+  details.faq summary{cursor:pointer;font-weight:700;padding:1rem 1.15rem;list-style:none}
+  details.faq summary::-webkit-details-marker{display:none}
+  details.faq p{padding:0 1.15rem 1.05rem;color:#4A382A;line-height:1.65}
+  @media print{
+    body{background:#fff}
+    .no-print, header, footer, .ad-slot{display:none !important}
+    #docWrap{box-shadow:none !important;border:none !important;margin:0 !important;padding:0 !important;max-width:100% !important}
+    #docWrap::before{display:none}
+    #printArea{display:block !important}
+    main, section, div{overflow:visible !important}
+  }
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Rent Agreement Generator — RentDraft","url":"https://finance.fixoraa.tech/rentagreement/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"description":"Free online rent agreement generator for India. Create a complete rental agreement draft with numbered clauses, rent and deposit table, and signature and witness blocks."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is an online rent agreement draft legally valid in India?","acceptedAnswer":{"@type":"Answer","text":"A draft becomes enforceable once it is printed on stamp paper of the correct value for your state, signed by both parties and two witnesses, and — where your state requires it — notarised or registered. This generator produces the draft document; the stamping and execution steps are what give it legal force."}},
+{"@type":"Question","name":"Why are most rent agreements made for 11 months?","acceptedAnswer":{"@type":"Answer","text":"Under the Registration Act, 1908, a lease of one year or more must be compulsorily registered, which adds cost and a sub-registrar visit. An 11-month term stays below that threshold, so most residential agreements use 11 months and are simply renewed with a fresh agreement when the term ends."}},
+{"@type":"Question","name":"How much stamp duty is payable on a rent agreement?","acceptedAnswer":{"@type":"Answer","text":"Stamp duty varies by state and is usually calculated as a percentage of the total rent for the term plus the deposit, or as a fixed slab. Maharashtra, Delhi, Karnataka and other states all use different rates and offer e-stamping. Check your state stamp act or the e-stamping portal before you print the final agreement."}},
+{"@type":"Question","name":"How much security deposit can a landlord charge?","acceptedAnswer":{"@type":"Answer","text":"There is no single national cap in practice, but norms vary widely: Bengaluru commonly sees 5–10 months of rent, while Mumbai and Delhi are often 2–6 months. The Model Tenancy Act, 2021 proposes a cap of two months of rent for residential premises where a state adopts it."}},
+{"@type":"Question","name":"Does a rent agreement need to be notarised or registered?","acceptedAnswer":{"@type":"Answer","text":"For terms under 12 months, notarisation is common and accepted for most purposes such as address proof, though it is not the same as registration. Agreements of 12 months or longer must be registered under the Registration Act, 1908 to be fully enforceable."}},
+{"@type":"Question","name":"Can I edit the clauses in the generated agreement?","acceptedAnswer":{"@type":"Answer","text":"Yes. Use the clause toggles to include or leave out pets, visitors, subletting, society charges, repairs and late-fee clauses — the numbering updates automatically. After printing or copying the draft, you can further edit the text in any word processor before execution."}}
+]}
+</script>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rent Agreement Generator — Create a Rental Agreement Draft">
+<meta name="twitter:description" content="Free rent agreement generator for India. Fill in landlord, tenant, rent and deposit details and get a complete, numbered rental agreement draft with signature…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fixoraa", "item": "https://fixoraa.tech/"}, {"@type": "ListItem", "position": 2, "name": "Finance tools", "item": "https://finance.fixoraa.tech/"}, {"@type": "ListItem", "position": 3, "name": "Rent Agreement Generator", "item": "https://finance.fixoraa.tech/rentagreement/"}]}</script>
+<meta property="og:image" content="https://finance.fixoraa.tech/og.png"><meta name="twitter:image" content="https://finance.fixoraa.tech/og.png">
+</head>
+<body class="antialiased">
+
+<!-- HEADER -->
+<header class="no-print sticky top-0 z-40 bg-[#FBF5EA]/95 backdrop-blur border-b border-[#EAD9BE]">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 py-3 flex items-center gap-3 flex-wrap">
+    <a href="https://finance.fixoraa.tech/rentagreement/" class="flex items-center gap-2.5 mr-auto">
+      <span class="w-10 h-10 rounded-xl bg-maroon text-[#FFFDF8] flex items-center justify-center font-serif font-bold text-xl shadow-sm">R<span class="text-gold">.</span></span>
+      <span class="leading-tight">
+        <span class="block font-serif font-bold text-lg text-maroon-deep">RentDraft</span>
+        <span class="block text-[11px] font-semibold tracking-wide text-muted uppercase">Rent Agreement Generator</span>
+      </span>
+    </a>
+    <span class="hidden md:inline-flex items-center gap-1.5 bg-maroon-soft text-maroon-deep text-xs font-bold px-3 py-1.5 rounded-full border border-[#EAC9C2]">✓ Unlimited Free Usage</span>
+    <nav class="flex items-center gap-2">
+      <a href="https://fixoraa.tech" class="px-4 py-2 rounded-full border-[1.5px] border-maroon text-maroon-deep font-bold text-sm hover:bg-maroon hover:text-white transition">Home</a>
+      <a href="https://fixoraa.tech" class="px-4 py-2 rounded-full bg-maroon text-white font-bold text-sm hover:bg-maroon-deep transition">More Tools</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="no-print mx-auto max-w-7xl px-4 sm:px-6 pt-8 pb-2">
+  <h1 class="font-serif font-bold text-3xl sm:text-[2.6rem] leading-tight text-maroon-deep max-w-3xl">Rent Agreement Generator — Draft a Complete Rental Agreement in Minutes</h1>
+  <p class="mt-3 text-[1.05rem] leading-relaxed text-[#4A382A] max-w-3xl">Fill in the landlord, tenant, property and rent details on the left. Your formal agreement — numbered clauses, rent &amp; deposit table, signature and witness blocks — builds itself live on the right, ready to print on stamp paper.</p>
+  <p class="mt-3 inline-block bg-[#FFF3D6] border border-[#E8CF8F] text-[#6d5310] text-sm font-semibold rounded-lg px-3 py-2">⚠ Honest note: this is a <strong>draft template, not legal advice</strong>. Stamp duty and registration rules vary by state — verify yours before signing.</p>
+</section>
+
+<!-- TOP AD -->
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 pt-4 ad-slot" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:728px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.44] sm:scale-100 shrink-0">
+        <script>
+          atOptions = { 'key' : '4e68ac77881c17fe128a46565d9a4e8c', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+        </script>
+        <script src="https://www.highrevenueformat.com/4e68ac77881c17fe128a46565d9a4e8c/invoke.js"></script>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOOL -->
+<main class="mx-auto max-w-7xl px-4 sm:px-6 py-8">
+  <div class="grid lg:grid-cols-[430px,1fr] gap-8 items-start">
+
+    <!-- FORM -->
+    <form id="rentForm" class="no-print bg-paper border border-[#EAD9BE] rounded-2xl p-5 sm:p-6 shadow-sm lg:sticky lg:top-24" autocomplete="off">
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <h2 class="font-serif font-bold text-xl text-maroon-deep">Agreement details</h2>
+        <div class="flex gap-2">
+          <button type="button" id="sampleBtn" class="text-xs font-bold px-3 py-1.5 rounded-full bg-sand text-maroon-deep border border-[#E3D3B4] hover:bg-[#EADfc4]">Sample fill</button>
+          <button type="button" id="resetBtn" class="text-xs font-bold px-3 py-1.5 rounded-full border-[1.5px] border-[#E3D3B4] text-muted hover:text-maroon-deep">Reset</button>
+        </div>
+      </div>
+
+      <fieldset class="mt-5">
+        <legend class="font-serif font-semibold text-maroon text-[1.02rem] border-b border-[#EDE0C6] w-full pb-1.5 mb-3">Landlord &amp; tenant</legend>
+        <div class="space-y-3">
+          <div><label class="flabel" for="landlordName">Landlord full name</label><input class="field" id="landlordName" placeholder="e.g. Ramesh Chandra Gupta"></div>
+          <div><label class="flabel" for="landlordAddress">Landlord address</label><textarea class="field" id="landlordAddress" rows="2" placeholder="Landlord's residential address"></textarea></div>
+          <div><label class="flabel" for="tenantName">Tenant full name</label><input class="field" id="tenantName" placeholder="e.g. Priya Sharma"></div>
+          <div><label class="flabel" for="tenantAddress">Tenant address (permanent)</label><textarea class="field" id="tenantAddress" rows="2" placeholder="Tenant's permanent address"></textarea></div>
+        </div>
+      </fieldset>
+
+      <fieldset class="mt-6">
+        <legend class="font-serif font-semibold text-maroon text-[1.02rem] border-b border-[#EDE0C6] w-full pb-1.5 mb-3">Property</legend>
+        <div class="space-y-3">
+          <div><label class="flabel" for="propertyAddress">Property address</label><textarea class="field" id="propertyAddress" rows="2" placeholder="Full address of the rented premises"></textarea></div>
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="flabel" for="propertyType">Property type</label>
+              <select class="field" id="propertyType">
+                <option value="Apartment / Flat">Apartment / Flat</option>
+                <option value="Independent House">Independent House</option>
+                <option value="Room / PG Accommodation">Room / PG</option>
+                <option value="Commercial Space">Commercial Space</option>
+              </select></div>
+            <div><label class="flabel" for="floor">Floor (optional)</label><input class="field" id="floor" placeholder="e.g. 4th floor"></div>
+          </div>
+          <div><label class="flabel" for="furnishing">Furnishing</label>
+            <select class="field" id="furnishing">
+              <option value="Semi-furnished">Semi-furnished</option>
+              <option value="Fully furnished">Fully furnished</option>
+              <option value="Unfurnished">Unfurnished</option>
+            </select></div>
+        </div>
+      </fieldset>
+
+      <fieldset class="mt-6">
+        <legend class="font-serif font-semibold text-maroon text-[1.02rem] border-b border-[#EDE0C6] w-full pb-1.5 mb-3">Money</legend>
+        <div class="grid grid-cols-2 gap-3">
+          <div><label class="flabel" for="rent">Monthly rent (₹)</label><input class="field" id="rent" type="number" min="0" placeholder="25000"></div>
+          <div><label class="flabel" for="deposit">Security deposit (₹)</label><input class="field" id="deposit" type="number" min="0" placeholder="50000"></div>
+          <div><label class="flabel" for="maintenance">Maintenance / month (₹, optional)</label><input class="field" id="maintenance" type="number" min="0" placeholder="2000"></div>
+          <div><label class="flabel" for="dueDay">Rent due day</label><input class="field" id="dueDay" type="number" min="1" max="31" placeholder="5"></div>
+          <div class="col-span-2"><label class="flabel" for="increase">Annual rent increase (%)</label><input class="field" id="increase" type="number" min="0" max="50" step="0.5" placeholder="5"></div>
+        </div>
+      </fieldset>
+
+      <fieldset class="mt-6">
+        <legend class="font-serif font-semibold text-maroon text-[1.02rem] border-b border-[#EDE0C6] w-full pb-1.5 mb-3">Term</legend>
+        <div class="flex gap-2 mb-3" role="group" aria-label="Duration presets">
+          <button type="button" class="preset-btn active" data-months="11">11 months · standard</button>
+          <button type="button" class="preset-btn" data-months="12">12 months</button>
+          <button type="button" class="preset-btn" data-months="custom">Custom</button>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div><label class="flabel" for="startDate">Start date</label><input class="field" id="startDate" type="date"></div>
+          <div><label class="flabel" for="duration">Duration (months)</label><input class="field" id="duration" type="number" min="1" max="120" value="11"></div>
+          <div><label class="flabel" for="lockin">Lock-in (months)</label><input class="field" id="lockin" type="number" min="0" max="120" placeholder="6"></div>
+          <div><label class="flabel" for="notice">Notice period (months)</label><input class="field" id="notice" type="number" min="0" max="12" step="0.5" placeholder="1"></div>
+        </div>
+        <p class="mt-2.5 text-sm font-semibold text-maroon-deep" id="endDateLine">End date: —</p>
+        <div class="mt-3"><label class="flabel" for="place">Place of agreement (optional)</label><input class="field" id="place" placeholder="e.g. Bengaluru"></div>
+      </fieldset>
+
+      <fieldset class="mt-6">
+        <legend class="font-serif font-semibold text-maroon text-[1.02rem] border-b border-[#EDE0C6] w-full pb-1.5 mb-3">Optional clauses</legend>
+        <div class="space-y-2">
+          <label class="toggle-row"><input type="checkbox" id="clPets" checked><span><strong class="text-sm">Pets allowed</strong><br><span class="text-[13px] text-[#4A382A]">Tenant may keep pets, responsible for damage &amp; cleanliness.</span></span></label>
+          <label class="toggle-row"><input type="checkbox" id="clVisitors" checked><span><strong class="text-sm">Visitors &amp; overnight guests</strong><br><span class="text-[13px] text-[#4A382A]">Guests may stay up to 15 consecutive nights.</span></span></label>
+          <label class="toggle-row"><input type="checkbox" id="clSubletting" checked><span><strong class="text-sm">No subletting</strong><br><span class="text-[13px] text-[#4A382A]">Subletting or sharing without written consent is barred.</span></span></label>
+          <label class="toggle-row"><input type="checkbox" id="clSociety" checked><span><strong class="text-sm">Society charges</strong><br><span class="text-[13px] text-[#4A382A]">Who pays society/common-area charges, and society rules apply.</span></span></label>
+          <label class="toggle-row"><input type="checkbox" id="clRepairs" checked><span><strong class="text-sm">Repairs split</strong><br><span class="text-[13px] text-[#4A382A]">Minor repairs on tenant, structural/major repairs on landlord.</span></span></label>
+          <label class="toggle-row"><input type="checkbox" id="clLateFee" checked><span><strong class="text-sm">Late fee</strong><br><span class="text-[13px] text-[#4A382A]">Grace period, then a late fee on delayed rent.</span></span></label>
+        </div>
+      </fieldset>
+
+      <p class="mt-5 text-[13px] leading-relaxed text-[#4A382A] bg-maroon-soft/60 border border-[#EAC9C2] rounded-xl px-3.5 py-3">The preview updates as you type. When it reads right, print it on stamp paper of the value your state requires, sign with two witnesses, and notarise or register where applicable.</p>
+    </form>
+
+    <!-- PREVIEW -->
+    <div>
+      <div class="no-print flex items-center gap-2 flex-wrap mb-4">
+        <h2 class="font-serif font-bold text-xl text-maroon-deep mr-auto">Live agreement preview</h2>
+        <button type="button" id="printBtn" class="px-4 py-2 rounded-full bg-maroon text-white font-bold text-sm hover:bg-maroon-deep transition">🖨 Print agreement</button>
+        <button type="button" id="copyBtn" class="px-4 py-2 rounded-full border-[1.5px] border-maroon text-maroon-deep font-bold text-sm hover:bg-maroon-soft transition">Copy as text</button>
+        <span id="copyMsg" class="text-sm font-bold text-maroon hidden">Copied ✓</span>
+      </div>
+      <div id="docWrap" class="doc-sheet rounded-md px-6 py-8 sm:px-10 sm:py-10">
+        <div id="printArea" class="font-serif text-[#2E211A]"></div>
+      </div>
+      <p class="no-print mt-3 text-[13px] text-muted">Printing uses a clean stylesheet — only the agreement document prints, without the form, ads or this page's article.</p>
+    </div>
+  </div>
+</main>
+
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 py-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:468px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.72] sm:scale-100 shrink-0">
+<script>
+  atOptions = {
+    'key' : 'a16c0fcd26ca339248720236d7830743',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/a16c0fcd26ca339248720236d7830743"></script>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ARTICLE -->
+<article class="no-print mx-auto max-w-4xl px-4 sm:px-6 py-10">
+  <h2 class="font-serif font-bold text-3xl text-maroon-deep">Rent Agreements in India: What They Must Contain, Why 11 Months, and How Stamp Duty Works</h2>
+  <p class="mt-4 leading-[1.8] text-[#3D2C1E]">A rent agreement is the single document that stands between a smooth tenancy and a months-long dispute. Whether you are a landlord handing over the keys to your flat or a tenant moving into a new city for work, the agreement records who promised what, for how long, and at what price. When rent is delayed, when a deposit is withheld, or when a neighbour complains, both sides reach for the same sheet of paper. Yet most tenancies in India still begin with a handshake, a photocopied format from a stationery shop, or a WhatsApp forward of someone else's agreement with the names half-changed. This guide explains what a proper rental agreement must contain, why the 11-month term became the national convention, how stamp duty and registration actually work, what deposit norms look like across cities, and the mistakes that quietly make agreements useless. The generator above turns all of it into a clean, numbered draft you can review, print and execute.</p>
+
+  <h3 class="font-serif font-semibold text-2xl text-maroon-deep mt-8">What a rent agreement must contain</h3>
+  <p class="mt-3 leading-[1.8] text-[#3D2C1E]">A complete agreement identifies both parties unambiguously: the landlord's full name and address, the tenant's full name and permanent address, and a precise description of the premises — the full postal address, the type of property, the floor, and whether it is furnished, semi-furnished or unfurnished. Vague property descriptions are a common source of trouble, because a dispute later turns on exactly which premises were let out. The term must be stated with a start date, a duration and an end date, together with any lock-in period during which neither side can exit early, and the notice period either side must give to end the tenancy. Money terms deserve the most care: the monthly rent in figures and words, the day of the month by which rent falls due, the security deposit and the conditions for its refund, any separate maintenance charge, and the agreed annual increase when the agreement is renewed. A well-drafted agreement then covers the practical clauses that govern daily life in the property — who pays society and common-area charges, who handles minor repairs versus structural ones, whether pets and overnight guests are permitted, whether subletting is barred, what happens when rent is late, and how the deposit is adjusted against the final month's dues. Finally, the document must end with signature blocks for the landlord and the tenant and space for two witnesses, whose signatures are what most landlords, employers and authorities look for when the agreement is produced as address proof.</p>
+
+  <h3 class="font-serif font-semibold text-2xl text-maroon-deep mt-8">The 11-month convention — and why it exists</h3>
+  <p class="mt-3 leading-[1.8] text-[#3D2C1E]">Almost every residential rent agreement in India runs for 11 months, and the reason is a single line of law. Section 17 of the Registration Act, 1908 makes registration compulsory for any lease of immovable property for a term exceeding one year. A registered agreement means higher stamp duty, a registration fee, and a visit to the sub-registrar's office for both parties. An 11-month term stays safely below that threshold, so the agreement can be executed on stamp paper and, in most states, simply notarised. The convention is not a loophole that weakens the tenant or the landlord: an 11-month agreement on proper stamp paper, signed and witnessed, is a valid and enforceable contract for its term. When the term ends, the parties sign a fresh agreement — ideally with the agreed rent increase applied — rather than letting the tenancy drift month to month on an expired document, which is when deposit and notice disputes usually begin. If you genuinely need a longer term, or the property is commercial, budget for registration instead of splitting a long tenancy into artificial short ones.</p>
+
+  <h3 class="font-serif font-semibold text-2xl text-maroon-deep mt-8">Stamp duty and registration: the basics</h3>
+  <p class="mt-3 leading-[1.8] text-[#3D2C1E]">An agreement printed on plain paper and merely signed is vulnerable: under the Indian Stamp Act and the state stamp acts, an unstamped or under-stamped document can be impounded and may not be admitted as evidence until the duty and a penalty are paid. Stamp duty on a rent agreement is charged by the state where the property sits, and the method differs — many states charge a percentage of the total rent payable over the term plus the deposit, while others use slabs or a percentage of the average annual rent. Maharashtra's leave-and-licence regime, Delhi's e-stamp system and Karnataka's e-stamping through authorised vendors all produce the same legal effect through different counters. Most states now offer e-stamp paper online or through licensed vendors, and several allow fully online registration of leave-and-licence agreements. Two practical rules follow. First, buy stamp paper of the value your state prescribes for your rent level and term, in the name of one of the parties. Second, remember that notarisation and registration are not the same thing: a notary attests signatures, while registration records the document with the government and is compulsory for terms of a year or more. Because rates and procedures change and differ by state, treat the figures in any guide — including this one — as orientation, and confirm the current duty on your state's e-stamping portal or with the sub-registrar before you print the final copy.</p>
+
+  <h3 class="font-serif font-semibold text-2xl text-maroon-deep mt-8">Security deposit norms</h3>
+  <p class="mt-3 leading-[1.8] text-[#3D2C1E]">The security deposit is the most negotiated number in Indian renting, and there is no single national figure in day-to-day practice. Bengaluru has long been known for deposits of five to ten months of rent, Mumbai and Pune commonly see two to six months, and Delhi typically ranges between two and six months depending on furnishing. The Model Tenancy Act, 2021 — which states may adopt — proposes capping the residential deposit at two months of rent, and where a state has enacted it, that cap prevails. Whatever the amount, the agreement should state it plainly, record that it is interest-free and refundable, fix the timeline for refund after vacating (thirty days is a common, fair term), and list the only permitted deductions: unpaid rent, unpaid utility or society dues, and damage beyond normal wear and tear. Tenants should pay the deposit by bank transfer so the payment is traceable, and landlords should acknowledge receipt in the agreement itself. Most deposit fights are not about the amount but about silence — the agreement said nothing about deductions or timelines, so both sides invented their own.</p>
+
+  <h3 class="font-serif font-semibold text-2xl text-maroon-deep mt-8">Common mistakes that weaken an agreement</h3>
+  <p class="mt-3 leading-[1.8] text-[#3D2C1E]">The first mistake is copying a format blindly: an agreement downloaded from the internet may carry another state's clauses, an obsolete deposit norm, or a notice period neither party actually agreed to. The second is leaving money vague — writing "rent as mutually decided" or omitting the due date and the increase percentage — which converts the most important term of the contract into an argument. Third, parties forget the fixtures: if the flat comes with furniture, appliances or a vehicle parking slot, an inventory annexure signed by both sides prevents end-of-tenancy claims in both directions. Fourth, the lock-in and notice clauses are skipped, so a tenant who must relocate for work, or a landlord who needs the property back, has no agreed exit and the departure turns adversarial. Fifth, agreements are signed but never stamped correctly, or the stamp paper is bought after the date written in the agreement, which invites questions about when the document was really executed. Finally, many tenants hand over a deposit without insisting that the landlord's name in the agreement matches the person receiving the money and, where relevant, the property's ownership — a two-minute check that prevents the worst category of rental fraud. Every one of these mistakes is a drafting mistake, which means a careful twenty minutes with the terms, before anyone signs, eliminates nearly all of them.</p>
+
+  <h3 class="font-serif font-semibold text-2xl text-maroon-deep mt-8">How to use this generator</h3>
+  <p class="mt-3 leading-[1.8] text-[#3D2C1E]">Work through the form from top to bottom: parties, property, money, term, and then the optional clauses. Switch off any clause you do not want — pets, visitors, subletting, society charges, the repairs split or the late fee — and the document renumbers itself automatically with no gaps. Pick the standard 11-month preset or enter a custom duration; the end date is computed for you. Read the live preview once as the other party would read it, then print only the agreement using the print button, or copy it as plain text into a word processor for final touches. This tool produces a draft template based on widely used Indian practice; it is not legal advice, and it does not replace a lawyer for high-value, commercial or disputed tenancies. Stamp duty, registration thresholds and tenancy law vary by state, so verify the requirements where your property is located before you execute the document.</p>
+</article>
+
+<!-- FAQ -->
+<section class="no-print mx-auto max-w-4xl px-4 sm:px-6 pb-12">
+  <h2 class="font-serif font-bold text-3xl text-maroon-deep mb-5">Frequently asked questions</h2>
+  <div class="space-y-3">
+    <details class="faq"><summary>Is an online rent agreement draft legally valid in India?</summary><p>A draft becomes enforceable once it is printed on stamp paper of the correct value for your state, signed by both parties and two witnesses, and — where your state requires it — notarised or registered. This generator produces the draft document; the stamping and execution steps are what give it legal force.</p></details>
+    <details class="faq"><summary>Why are most rent agreements made for 11 months?</summary><p>Under the Registration Act, 1908, a lease of one year or more must be compulsorily registered, which adds cost and a sub-registrar visit. An 11-month term stays below that threshold, so most residential agreements use 11 months and are simply renewed with a fresh agreement when the term ends.</p></details>
+    <details class="faq"><summary>How much stamp duty is payable on a rent agreement?</summary><p>Stamp duty varies by state and is usually calculated as a percentage of the total rent for the term plus the deposit, or as a fixed slab. Maharashtra, Delhi, Karnataka and other states all use different rates and offer e-stamping. Check your state stamp act or the e-stamping portal before you print the final agreement.</p></details>
+    <details class="faq"><summary>How much security deposit can a landlord charge?</summary><p>There is no single national cap in practice, but norms vary widely: Bengaluru commonly sees 5–10 months of rent, while Mumbai and Delhi are often 2–6 months. The Model Tenancy Act, 2021 proposes a cap of two months of rent for residential premises where a state adopts it.</p></details>
+    <details class="faq"><summary>Does a rent agreement need to be notarised or registered?</summary><p>For terms under 12 months, notarisation is common and accepted for most purposes such as address proof, though it is not the same as registration. Agreements of 12 months or longer must be registered under the Registration Act, 1908 to be fully enforceable.</p></details>
+    <details class="faq"><summary>Can I edit the clauses in the generated agreement?</summary><p>Yes. Use the clause toggles to include or leave out pets, visitors, subletting, society charges, repairs and late-fee clauses — the numbering updates automatically. After printing or copying the draft, you can further edit the text in any word processor before execution.</p></details>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<section data-seo-related="1" aria-label="Related free tools" style="max-width:72rem;margin:2.5rem auto;padding:0 1.5rem"><h2 style="font-size:1.35rem;margin:0 0 1rem">Related free tools</h2><ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.65rem 1.5rem;list-style:none;padding:0;margin:0"><li style="margin:0"><a href="https://finance.fixoraa.tech/rentreceipt/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Rent Receipt Generator: Printable Rent Receipt Format</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/payslipgen/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Payslip Generator</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/deliverychallan/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Delivery Challan Generator</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/proformainvoice/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Proforma Invoice Generator</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/partnershipdeed/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Partnership Deed Generator</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/rentorown/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">RentOrOwn</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/invoicecraft/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Free Invoice &amp; Receipt Generator</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/leaselimit/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">LeaseLimit</a></li></ul></section>
+<footer class="no-print bg-maroon-deep text-[#F6E8DC]">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 py-10 grid sm:grid-cols-3 gap-8">
+    <div>
+      <div class="flex items-center gap-2.5">
+        <span class="w-9 h-9 rounded-lg bg-[#FFFDF8] text-maroon-deep flex items-center justify-center font-serif font-bold text-lg">R<span class="text-gold">.</span></span>
+        <span class="font-serif font-bold text-lg">RentDraft</span>
+      </div>
+      <p class="mt-3 text-sm leading-relaxed text-[#EAD3C6]">A free rent agreement generator for India — complete, numbered rental agreement drafts with signature and witness blocks, ready for stamp paper.</p>
+    </div>
+    <div>
+      <h3 class="font-bold text-sm tracking-wide uppercase text-[#EAC9C2]">Quick links</h3>
+      <ul class="mt-3 space-y-2 text-sm">
+        <li><a class="underline underline-offset-4 hover:text-white" href="https://fixoraa.tech">Home</a></li>
+        <li><a class="underline underline-offset-4 hover:text-white" href="https://fixoraa.tech">More Tools</a></li>
+        <li><a class="underline underline-offset-4 hover:text-white" href="https://finance.fixoraa.tech/rentagreement/">Rent Agreement Generator</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="font-bold text-sm tracking-wide uppercase text-[#EAC9C2]">Please note</h3>
+      <p class="mt-3 text-sm leading-relaxed text-[#EAD3C6]">RentDraft provides a draft template for general use and is not a law firm. Stamp duty and registration rules vary by state — please verify before executing your agreement.</p>
+    </div>
+  </div>
+  <div class="border-t border-[#7A3040]">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 py-4 text-sm flex flex-wrap gap-2 items-center justify-between">
+      <span>© 2026 RentDraft — free to use, no signup, no watermark.</span>
+      <span>Made by <a href="https://fixoraa.tech" class="font-bold underline underline-offset-4 hover:text-white">Fixoraa</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="rent-lib">
+/* RentDraft core logic — pure functions, shared by the page and the test gate. */
+function fmtINR(n){
+  var v = Number(n);
+  if(!isFinite(v) || isNaN(v) || n === '' || n === null || n === undefined) return '';
+  return '₹' + Math.round(v).toLocaleString('en-IN');
+}
+var MONTH_NAMES = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+function fmtDate(iso){
+  if(!iso) return '';
+  var p = String(iso).split('-');
+  if(p.length !== 3) return '';
+  var y = Number(p[0]), m = Number(p[1]), d = Number(p[2]);
+  if(!y || m < 1 || m > 12 || !d) return '';
+  return d + ' ' + MONTH_NAMES[m-1] + ' ' + y;
+}
+function computeEndDate(startISO, months){
+  if(!startISO) return '';
+  var mo = Number(months);
+  if(!mo || mo < 1) return '';
+  var p = String(startISO).split('-');
+  var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+  d.setMonth(d.getMonth() + mo);
+  d.setDate(d.getDate() - 1);
+  var mm = String(d.getMonth() + 1).padStart(2,'0');
+  var dd = String(d.getDate()).padStart(2,'0');
+  return d.getFullYear() + '-' + mm + '-' + dd;
+}
+function numWords(num){
+  var n = Math.floor(Math.abs(Number(num) || 0));
+  if(n === 0) return 'Zero';
+  var ones = ['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'];
+  var tens = ['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+  function two(x){ return x < 20 ? ones[x] : tens[Math.floor(x/10)] + (x % 10 ? ' ' + ones[x % 10] : ''); }
+  function three(x){ return (x >= 100 ? ones[Math.floor(x/100)] + ' Hundred' + (x % 100 ? ' ' : '') : '') + (x % 100 ? two(x % 100) : ''); }
+  var parts = [];
+  var crore = Math.floor(n / 10000000); n %= 10000000;
+  var lakh = Math.floor(n / 100000); n %= 100000;
+  var thou = Math.floor(n / 1000); n %= 1000;
+  if(crore) parts.push(three(crore) + ' Crore');
+  if(lakh) parts.push(two(lakh) + ' Lakh');
+  if(thou) parts.push(two(thou) + ' Thousand');
+  if(n) parts.push(three(n));
+  return parts.join(' ');
+}
+function clean(s){ return (s === null || s === undefined) ? '' : String(s).trim(); }
+
+/* Builds the clause list. Optional clauses are included only when their
+   toggle is on, and numbering is assigned after filtering — so removing a
+   clause never leaves a gap. */
+function buildClauses(d){
+  var landlord = clean(d.landlordName) || 'the Landlord named above';
+  var tenant = clean(d.tenantName) || 'the Tenant named above';
+  var rentStr = fmtINR(d.rent);
+  var rentWords = d.rent !== '' && d.rent !== null && d.rent !== undefined && Number(d.rent) > 0 ? ' (Rupees ' + numWords(d.rent) + ' only)' : '';
+  var depStr = fmtINR(d.deposit);
+  var depWords = d.deposit !== '' && d.deposit !== null && d.deposit !== undefined && Number(d.deposit) > 0 ? ' (Rupees ' + numWords(d.deposit) + ' only)' : '';
+  var dueDay = Number(d.dueDay) > 0 ? Number(d.dueDay) : 5;
+  var endISO = computeEndDate(d.startDate, d.duration);
+  var clauses = [];
+
+  var propDesc = 'the ' + (clean(d.propertyType) || 'residential premises');
+  if(clean(d.floor)) propDesc += ' situated on the ' + clean(d.floor);
+  propDesc += ', described in the Property section above';
+  clauses.push({ h:'The Premises', b:'The Landlord agrees to let, and the Tenant agrees to take, ' + propDesc + ', together with the use of the common areas of the building, for residential use only, in its ' + (clean(d.furnishing) || 'Semi-furnished').toLowerCase() + ' condition as inspected and accepted by the Tenant at the time of handover.' });
+
+  var termText = 'This Agreement shall commence on ' + (fmtDate(d.startDate) || 'the Start Date stated above') + ' and shall remain in force for a period of ' + (Number(d.duration) || 11) + ' month(s)';
+  if(endISO) termText += ', ending on ' + fmtDate(endISO);
+  termText += '.';
+  if(Number(d.lockin) > 0) termText += ' The first ' + Number(d.lockin) + ' month(s) shall be a lock-in period, during which neither party may terminate this Agreement except for a material breach by the other party.';
+  termText += ' On expiry, this Agreement may be renewed only by a fresh written agreement signed by both parties.';
+  clauses.push({ h:'Term', b:termText });
+
+  var rentText = 'The Tenant shall pay a monthly rent of ' + (rentStr ? rentStr + rentWords : 'the amount stated above') + ', payable in advance on or before the ' + dueDay + ordinalSuffix(dueDay) + ' day of each calendar month, by bank transfer or any other mode agreed in writing.';
+  if(Number(d.increase) > 0) rentText += ' If this Agreement is renewed, the rent shall increase by ' + Number(d.increase) + '% over the then-current rent for each renewed year.';
+  clauses.push({ h:'Rent and Payment', b:rentText });
+
+  var depText = 'The Tenant has paid to the Landlord a refundable, interest-free security deposit of ' + (depStr ? depStr + depWords : 'the amount stated above') + '. The Landlord shall refund the deposit within 30 days of the Tenant vacating the premises and handing over vacant possession, after deducting only unpaid rent, unpaid utility or society dues, and the reasonable cost of damage beyond normal wear and tear.';
+  clauses.push({ h:'Security Deposit', b:depText });
+
+  var maintText = Number(d.maintenance) > 0
+    ? 'A monthly maintenance amount of ' + fmtINR(d.maintenance) + ' shall be payable by the Tenant along with the rent, towards the upkeep of the building and common facilities.'
+    : 'No separate monthly maintenance amount is payable by the Tenant under this Agreement, except charges expressly assigned to the Tenant in the clauses below.';
+  maintText += ' Electricity, water and other metered utility charges for the premises shall be borne by the Tenant for the period of occupation, as per actual bills.';
+  clauses.push({ h:'Maintenance and Utilities', b:maintText });
+
+  if(d.clSociety) clauses.push({ h:'Society Charges and Rules', b:'Society and common-area charges not covered by the maintenance amount above shall be borne by the Tenant during the term, and the Tenant shall abide by the bye-laws and reasonable rules of the housing society or residents\u2019 association, including rules on parking, waste disposal and use of common facilities.' });
+  if(d.clRepairs) clauses.push({ h:'Repairs and Maintenance of the Premises', b:'The Tenant shall bear the cost of minor, day-to-day repairs such as taps, switches, bulbs and minor plumbing blockages. The Landlord shall bear the cost of major and structural repairs, including roof or wall leakage, structural defects and failure of fixtures not caused by the Tenant\u2019s misuse. The Tenant shall keep the premises in good and habitable condition and return it in the same condition, fair wear and tear excepted.' });
+  if(d.clLateFee) clauses.push({ h:'Late Payment', b:'A grace period of 5 days from the due date shall apply to each month\u2019s rent. If rent remains unpaid after the grace period, a late fee of 1% of the monthly rent for each week of delay (or part thereof) shall become payable, without prejudice to the Landlord\u2019s other rights under this Agreement.' });
+  if(d.clPets) clauses.push({ h:'Pets', b:'The Tenant is permitted to keep pet animals at the premises. The Tenant shall be responsible for the cleanliness of the premises and common areas in connection with the pet, for any damage caused by the pet, and for compliance with society rules and applicable municipal regulations regarding pets.' });
+  if(d.clVisitors) clauses.push({ h:'Visitors and Overnight Guests', b:'The Tenant may receive visitors and overnight guests at the premises. A guest staying for more than 15 consecutive nights shall be treated as a long-stay guest and shall be permitted only with the Landlord\u2019s prior written consent, which shall not be unreasonably withheld.' });
+  if(d.clSubletting) clauses.push({ h:'No Subletting or Assignment', b:'The Tenant shall not sublet, assign, share or part with possession of the premises, or any part of it, to any person, and shall not use the premises for any commercial or unlawful purpose, without the prior written consent of the Landlord.' });
+
+  var noticeMonths = Number(d.notice) > 0 ? Number(d.notice) : 1;
+  clauses.push({ h:'Notice and Termination', b:'After the lock-in period (if any), either party may terminate this Agreement by giving ' + noticeMonths + ' month(s) written notice to the other party. On termination, the Tenant shall hand over vacant and peaceful possession of the premises in good condition, and the parties shall settle all dues up to the date of handover.' });
+  clauses.push({ h:'General', b:'This Agreement constitutes the entire understanding between the parties regarding the premises and supersedes all prior oral or written discussions. Any change to this Agreement shall be valid only if made in writing and signed by both parties. Notices under this Agreement may be given at the addresses stated above. This is a draft template prepared for general use and does not constitute legal advice.' });
+
+  for(var i = 0; i < clauses.length; i++) clauses[i].n = i + 1;
+  return clauses;
+}
+function ordinalSuffix(n){
+  var s = ['th','st','nd','rd'], v = n % 100;
+  return (s[(v - 20) % 10] || s[v] || s[0]);
+}
+function buildPlainText(d){
+  var lines = [];
+  lines.push('RENTAL AGREEMENT');
+  lines.push('');
+  lines.push('This Rental Agreement is made and entered into on the date of execution below, at ' + (clean(d.place) || 'the place of execution') + ', by and between:');
+  lines.push('');
+  lines.push('LANDLORD: ' + (clean(d.landlordName) || '________________') + (clean(d.landlordAddress) ? ', residing at ' + clean(d.landlordAddress) : '') + ' (hereinafter referred to as the "Landlord"),');
+  lines.push('AND');
+  lines.push('TENANT: ' + (clean(d.tenantName) || '________________') + (clean(d.tenantAddress) ? ', residing at ' + clean(d.tenantAddress) : '') + ' (hereinafter referred to as the "Tenant").');
+  lines.push('The Landlord and the Tenant are individually a "Party" and collectively the "Parties".');
+  lines.push('');
+  lines.push('PROPERTY: ' + (clean(d.propertyAddress) || '________________') + ' — ' + (clean(d.propertyType) || 'Premises') + (clean(d.floor) ? ', ' + clean(d.floor) : '') + ', ' + (clean(d.furnishing) || 'Semi-furnished') + '.');
+  lines.push('');
+  lines.push('SUMMARY OF TERMS');
+  lines.push('Monthly Rent: ' + (fmtINR(d.rent) || '—'));
+  lines.push('Security Deposit: ' + (fmtINR(d.deposit) || '—'));
+  if(Number(d.maintenance) > 0) lines.push('Maintenance (monthly): ' + fmtINR(d.maintenance));
+  lines.push('Rent Due Day: ' + (Number(d.dueDay) > 0 ? Number(d.dueDay) : 5) + ' of each month');
+  lines.push('Term: ' + (Number(d.duration) || 11) + ' month(s), from ' + (fmtDate(d.startDate) || '—') + ' to ' + (fmtDate(computeEndDate(d.startDate, d.duration)) || '—'));
+  if(Number(d.lockin) > 0) lines.push('Lock-in Period: ' + Number(d.lockin) + ' month(s)');
+  lines.push('Notice Period: ' + (Number(d.notice) > 0 ? Number(d.notice) : 1) + ' month(s)');
+  lines.push('');
+  lines.push('TERMS AND CONDITIONS');
+  var cls = buildClauses(d);
+  for(var i = 0; i < cls.length; i++) lines.push(cls[i].n + '. ' + cls[i].h + ' — ' + cls[i].b);
+  lines.push('');
+  lines.push('IN WITNESS WHEREOF, the Parties have signed this Agreement on the date written below.');
+  lines.push('');
+  lines.push('LANDLORD: ' + (clean(d.landlordName) || '________________') + '    Signature: ________________    Date: __________');
+  lines.push('TENANT: ' + (clean(d.tenantName) || '________________') + '    Signature: ________________    Date: __________');
+  lines.push('WITNESS 1: Name ________________    Signature ________________');
+  lines.push('WITNESS 2: Name ________________    Signature ________________');
+  lines.push('');
+  lines.push('Note: This is a draft template and not legal advice. Stamp duty and registration rules vary by state; please verify and execute on stamp paper of the appropriate value.');
+  return lines.join('\n');
+}
+</script>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var ids = ['landlordName','landlordAddress','tenantName','tenantAddress','propertyAddress','propertyType','floor','furnishing','rent','deposit','maintenance','dueDay','increase','startDate','duration','lockin','notice','place','clPets','clVisitors','clSubletting','clSociety','clRepairs','clLateFee'];
+  function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function readData(){
+    return {
+      landlordName: $('landlordName').value, landlordAddress: $('landlordAddress').value,
+      tenantName: $('tenantName').value, tenantAddress: $('tenantAddress').value,
+      propertyAddress: $('propertyAddress').value, propertyType: $('propertyType').value,
+      floor: $('floor').value, furnishing: $('furnishing').value,
+      rent: $('rent').value, deposit: $('deposit').value, maintenance: $('maintenance').value,
+      dueDay: $('dueDay').value, increase: $('increase').value,
+      startDate: $('startDate').value, duration: $('duration').value,
+      lockin: $('lockin').value, notice: $('notice').value, place: $('place').value,
+      clPets: $('clPets').checked, clVisitors: $('clVisitors').checked,
+      clSubletting: $('clSubletting').checked, clSociety: $('clSociety').checked,
+      clRepairs: $('clRepairs').checked, clLateFee: $('clLateFee').checked
+    };
+  }
+  function render(){
+    var d = readData();
+    var endISO = computeEndDate(d.startDate, d.duration);
+    $('endDateLine').textContent = 'End date: ' + (endISO ? fmtDate(endISO) : '— pick a start date');
+    var cls = buildClauses(d);
+    var rentRow = fmtINR(d.rent) ? '<tr class="border-b border-[#EDE0C6]"><td class="py-2 pr-4 font-semibold">Monthly Rent</td><td class="py-2">' + esc(fmtINR(d.rent)) + (Number(d.rent) > 0 ? ' (Rupees ' + esc(numWords(d.rent)) + ' only)' : '') + '</td></tr>' : '';
+    var depRow = fmtINR(d.deposit) ? '<tr class="border-b border-[#EDE0C6]"><td class="py-2 pr-4 font-semibold">Security Deposit</td><td class="py-2">' + esc(fmtINR(d.deposit)) + (Number(d.deposit) > 0 ? ' (Rupees ' + esc(numWords(d.deposit)) + ' only)' : '') + '</td></tr>' : '';
+    var maintRow = Number(d.maintenance) > 0 ? '<tr class="border-b border-[#EDE0C6]"><td class="py-2 pr-4 font-semibold">Maintenance (monthly)</td><td class="py-2">' + esc(fmtINR(d.maintenance)) + '</td></tr>' : '';
+    var table = (rentRow || depRow || maintRow) ? '<table class="w-full text-[0.95rem] my-4 border-t border-b border-[#E3D3B4]">' + rentRow + depRow + maintRow +
+      '<tr class="border-b border-[#EDE0C6]"><td class="py-2 pr-4 font-semibold">Term</td><td class="py-2">' + esc(String(Number(d.duration) || 11)) + ' month(s)' + (d.startDate ? ', from ' + esc(fmtDate(d.startDate)) : '') + (endISO ? ' to ' + esc(fmtDate(endISO)) : '') + '</td></tr>' +
+      '<tr><td class="py-2 pr-4 font-semibold">Rent Due Day</td><td class="py-2">' + esc(String(Number(d.dueDay) > 0 ? Number(d.dueDay) : 5)) + ' of each month</td></tr></table>' : '';
+    var clauseHtml = cls.map(function(c){ return '<div class="mt-4"><p class="leading-[1.75] text-[0.98rem]"><span class="clause-num">' + c.n + '. ' + esc(c.h) + '.</span> ' + esc(c.b) + '</p></div>'; }).join('');
+    $('printArea').innerHTML =
+      '<h2 class="text-center font-bold text-[1.6rem] tracking-wide text-maroon-deep">RENTAL AGREEMENT</h2>' +
+      '<p class="text-center text-[0.85rem] tracking-[0.14em] uppercase text-muted mt-1">Draft — to be executed on stamp paper</p>' +
+      '<hr class="my-5 border-[#E3D3B4]">' +
+      '<p class="leading-[1.75] text-[0.98rem]">This Rental Agreement is made and entered into at ' + esc(clean(d.place) || 'the place of execution') + ', by and between:</p>' +
+      '<p class="leading-[1.75] text-[0.98rem] mt-3"><strong>' + esc(clean(d.landlordName) || '________________') + '</strong>' + (clean(d.landlordAddress) ? ', residing at ' + esc(clean(d.landlordAddress)) : '') + ' (hereinafter referred to as the &ldquo;Landlord&rdquo;),</p>' +
+      '<p class="text-center font-semibold my-2">AND</p>' +
+      '<p class="leading-[1.75] text-[0.98rem]"><strong>' + esc(clean(d.tenantName) || '________________') + '</strong>' + (clean(d.tenantAddress) ? ', residing at ' + esc(clean(d.tenantAddress)) : '') + ' (hereinafter referred to as the &ldquo;Tenant&rdquo;).</p>' +
+      '<p class="leading-[1.75] text-[0.98rem] mt-3">The Landlord and the Tenant are individually a &ldquo;Party&rdquo; and collectively the &ldquo;Parties&rdquo;. The Landlord is the owner / authorised occupier of the premises described below and has agreed to let the same to the Tenant on the following terms.</p>' +
+      '<h3 class="font-bold text-[1.05rem] mt-6 text-maroon-deep">The Property</h3>' +
+      '<p class="leading-[1.75] text-[0.98rem]">' + esc(clean(d.propertyAddress) || '________________') + ' — ' + esc(clean(d.propertyType) || 'Premises') + (clean(d.floor) ? ', ' + esc(clean(d.floor)) : '') + ', ' + esc(clean(d.furnishing) || 'Semi-furnished') + '.</p>' +
+      table + clauseHtml +
+      '<p class="leading-[1.75] text-[0.98rem] mt-6">IN WITNESS WHEREOF, the Parties have signed this Agreement on the date written below.</p>' +
+      '<div class="grid grid-cols-2 gap-8 mt-8 text-[0.95rem]">' +
+        '<div><p class="font-bold">Landlord</p><p class="mt-1">' + esc(clean(d.landlordName) || '') + '</p><p class="mt-10 border-t border-[#C9B896] pt-1.5">Signature &amp; Date</p></div>' +
+        '<div><p class="font-bold">Tenant</p><p class="mt-1">' + esc(clean(d.tenantName) || '') + '</p><p class="mt-10 border-t border-[#C9B896] pt-1.5">Signature &amp; Date</p></div>' +
+        '<div><p class="font-bold">Witness 1</p><p class="mt-10 border-t border-[#C9B896] pt-1.5">Name &amp; Signature</p></div>' +
+        '<div><p class="font-bold">Witness 2</p><p class="mt-10 border-t border-[#C9B896] pt-1.5">Name &amp; Signature</p></div>' +
+      '</div>' +
+      '<p class="mt-8 text-[0.82rem] leading-relaxed text-muted border-t border-[#EDE0C6] pt-3">Note: This document is a draft template generated with RentDraft and is not legal advice. Stamp duty and registration rules vary by state — please verify the applicable duty, print on stamp paper of the appropriate value, and notarise or register where required before relying on it.</p>';
+  }
+  ids.forEach(function(id){ var el = $(id); el.addEventListener('input', render); el.addEventListener('change', render); });
+  document.querySelectorAll('.preset-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('.preset-btn').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      if(btn.dataset.months !== 'custom'){ $('duration').value = btn.dataset.months; }
+      else { $('duration').focus(); }
+      render();
+    });
+  });
+  $('duration').addEventListener('input', function(){
+    var v = $('duration').value;
+    document.querySelectorAll('.preset-btn').forEach(function(b){
+      b.classList.toggle('active', b.dataset.months === String(v) || (b.dataset.months === 'custom' && v !== '11' && v !== '12'));
+    });
+  });
+  var SAMPLE = { landlordName:'Ramesh Chandra Gupta', landlordAddress:'B-42, Malviya Nagar, New Delhi — 110017', tenantName:'Priya Sharma', tenantAddress:'House No. 118, Sector 9, Rohini, Delhi — 110085', propertyAddress:'Flat 704, Tower C, Green Heights Apartments, HSR Layout Sector 2, Bengaluru — 560102', propertyType:'Apartment / Flat', floor:'7th floor', furnishing:'Semi-furnished', rent:'25000', deposit:'50000', maintenance:'2000', dueDay:'5', increase:'5', startDate:'2026-12-01', duration:'11', lockin:'6', notice:'1', place:'Bengaluru' };
+  function applySample(){ Object.keys(SAMPLE).forEach(function(k){ $(k).value = SAMPLE[k]; }); ['clPets','clVisitors','clSubletting','clSociety','clRepairs','clLateFee'].forEach(function(id){ $(id).checked = true; }); document.querySelectorAll('.preset-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.months === '11'); }); render(); }
+  $('sampleBtn').addEventListener('click', applySample);
+  $('resetBtn').addEventListener('click', function(){ $('rentForm').reset(); $('duration').value = '11'; $('startDate').value = ''; render(); });
+  $('printBtn').addEventListener('click', function(){ window.print(); });
+  $('copyBtn').addEventListener('click', function(){
+    var text = buildPlainText(readData());
+    function done(){ $('copyMsg').classList.remove('hidden'); setTimeout(function(){ $('copyMsg').classList.add('hidden'); }, 2000); }
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); }); } else { fallback(); }
+    function fallback(){ var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch(e){} document.body.removeChild(ta); }
+  });
+  applySample();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<!-- Template family: warning-card-ledger-v1 -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Credit Card Minimum Due &amp; Interest Calculator India — CardTrap</title>
+<meta name="description" content="Free credit card interest calculator for India. See how long minimum due payments take to clear your balance, total interest plus GST, and how much a fixed monthly payment saves you.">
+<link rel="canonical" href="https://finance.fixoraa.tech/creditcardinterest/">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="CardTrap — Credit Card Minimum Due &amp; Interest Calculator India">
+<meta property="og:description" content="Minimum due vs fixed payment vs paying in full: months to clear, total interest, GST and the payment needed to finish in 12 months.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://finance.fixoraa.tech/creditcardinterest/">
+<script defer src="https://t.fixoraa.tech/track.js"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"CardTrap — Credit Card Minimum Due and Interest Calculator","url":"https://finance.fixoraa.tech/creditcardinterest/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"description":"Simulates minimum-due, fixed-payment and full-payment paths for an Indian credit card balance, including monthly interest, GST on interest, payoff time, savings and a 12-month payoff solver."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How is credit card interest calculated in India?","acceptedAnswer":{"@type":"Answer","text":"Most Indian cards charge a monthly finance rate, commonly around 3% to 3.75% per month, on the outstanding balance once the interest-free grace period is lost. Interest is usually worked out on daily balances and billed monthly, and 18% GST applies on the interest. A 3.5% monthly rate compounds to about 51.11% effective per year."}},
+{"@type":"Question","name":"What happens if I pay only the minimum due every month?","acceptedAnswer":{"@type":"Answer","text":"You avoid a late fee, but the remaining balance keeps attracting interest and the minimum itself shrinks as the balance falls, so repayment stretches for years. On a Rs 50,000 balance at 3.5% per month with a 5% minimum due and no GST counted, minimum-only payments take about 185 months and cost about Rs 99,095 in interest in this calculator's model."}},
+{"@type":"Question","name":"Does paying the minimum due hurt my credit score?","acceptedAnswer":{"@type":"Answer","text":"Paying at least the minimum due on time generally avoids a late-payment mark, but carrying a high balance for a long time keeps your credit utilisation high, which can hold your score down. Missing even the minimum due is far more damaging."}},
+{"@type":"Question","name":"Is GST charged on credit card interest?","acceptedAnswer":{"@type":"Answer","text":"Yes. In India, 18% GST applies on credit card interest and most card fees. It is charged on the interest amount, not on your purchases themselves, and it adds to the balance you must repay."}},
+{"@type":"Question","name":"How much should I pay to clear my card in 12 months?","acceptedAnswer":{"@type":"Answer","text":"Use the 12-month solver in CardTrap. For example, Rs 50,000 at 3.5% per month needs about Rs 5,174 a month with GST switched off, or about Rs 5,368 a month with 18% GST on interest included, assuming no new spending."}},
+{"@type":"Question","name":"Is a balance transfer or EMI conversion better than minimum due?","acceptedAnswer":{"@type":"Answer","text":"Usually yes, if the transfer or EMI rate is genuinely lower after processing fees and GST, and you stop using the card. Compare the total cost over the full term, not just the monthly instalment, and check foreclosure charges before converting."}},
+{"@type":"Question","name":"Why did my minimum due go down even though I still owe a lot?","acceptedAnswer":{"@type":"Answer","text":"The minimum due is normally a percentage of the outstanding balance, so as the balance slowly falls, the minimum falls with it. That shrinking payment is exactly why minimum-only repayment takes so long."}},
+{"@type":"Question","name":"Does this calculator assume I keep spending on the card?","acceptedAnswer":{"@type":"Answer","text":"No. CardTrap assumes no new spending, no late fees and no annual fee during repayment, so you can see the pure cost of the existing balance. New purchases would extend every payoff date shown."}}
+]}
+</script>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#FFF6F4;--card:#FFFFFF;--ink:#3F1D24;--muted:#6B3A44;--red:#9B1C31;--red2:#7F1D2D;--blush:#FFE4E0;--line:#F3C6C0;--good:#14532D}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.6}
+a{color:var(--red);font-weight:600}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+/* utility classes used by the verbatim ad blocks */
+.no-print{} .mx-auto{margin-left:auto;margin-right:auto} .max-w-6xl{max-width:72rem}
+.px-4{padding-left:1rem;padding-right:1rem} .pt-4{padding-top:1rem} .pb-4{padding-bottom:1rem}
+.text-center{text-align:center} .block{display:block} .uppercase{text-transform:uppercase}
+.flex{display:flex} .justify-center{justify-content:center} .overflow-hidden{overflow:hidden}
+.shrink-0{flex-shrink:0} .origin-top{transform-origin:top}
+[class~="text-[10px]"]{font-size:10px} [class~="tracking-[0.18em]"]{letter-spacing:.18em}
+.text-slate-400{color:#6B3A44} [class~="mb-1.5"]{margin-bottom:.375rem}
+[class~="scale-[0.44]"]{transform:scale(.44)}
+@media(min-width:640px){.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:scale-100{transform:scale(1)}}
+header.site{padding:20px 0 6px}
+.headrow{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:52px;height:52px;border-radius:14px;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;box-shadow:0 8px 20px rgba(155,28,49,.28);transform:rotate(-3deg)}
+.brand .name{font-size:28px;font-weight:800;letter-spacing:-.5px;color:var(--red2);line-height:1.1}
+.brand .tag{font-size:13px;color:var(--muted)}
+.navbtns{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-block;padding:10px 18px;border-radius:999px;border:2px solid var(--red);color:var(--red);text-decoration:none;font-weight:700;background:#fff}
+.btn.solid{background:var(--red);color:#fff}
+.badge{display:inline-block;background:var(--blush);color:var(--red2);border:1px dashed var(--red);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700;margin-top:12px}
+.hero{background:linear-gradient(135deg,#fff 0%,#FFEDEA 100%);border:2px solid var(--line);border-left:10px solid var(--red);border-radius:20px;padding:26px 28px;margin:14px 0 22px}
+.hero h1{margin:0 0 8px;font-size:clamp(26px,4.5vw,40px);line-height:1.15;color:var(--red2);letter-spacing:-.5px}
+.hero p{margin:0;color:var(--muted);max-width:760px;font-size:17px}
+.grid{display:grid;grid-template-columns:380px 1fr;gap:22px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 10px 30px rgba(127,29,45,.07)}
+.panel h2{margin:0 0 16px;font-size:20px;color:var(--red2)}
+label{display:block;font-weight:700;font-size:14px;margin:16px 0 6px}
+label:first-of-type{margin-top:0}
+.hint{font-weight:400;color:var(--muted);font-size:13px}
+input[type=number]{width:100%;padding:13px 14px;font-size:18px;border:2px solid var(--line);border-radius:12px;color:var(--ink);background:#FFFDFC}
+input[type=number]:focus{outline:3px solid var(--blush);border-color:var(--red)}
+.presets{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.presets button{padding:7px 14px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--red2);font-weight:700;cursor:pointer;font-size:14px}
+.presets button.on{background:var(--red);border-color:var(--red);color:#fff}
+.toggle{display:flex;align-items:center;gap:10px;margin-top:18px;font-weight:700;font-size:14px}
+.toggle input{width:22px;height:22px;accent-color:var(--red)}
+.assump{background:var(--blush);border-radius:12px;padding:12px 14px;font-size:13.5px;color:var(--red2);margin-top:18px}
+.paths{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:640px){.paths{grid-template-columns:1fr}}
+.path{border:2px solid var(--line);border-radius:18px;padding:18px;background:#fff}
+.path.min{border-color:var(--red);background:#FFF1EF}
+.path.fixed{border-color:var(--good);background:#F2FBF4}
+.path h3{margin:0 0 4px;font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.path .big{font-size:34px;font-weight:800;line-height:1.1;color:var(--red2)}
+.path.fixed .big{color:var(--good)}
+.path .sub{font-size:13px;color:var(--muted);margin-bottom:10px}
+.path dl{margin:0;font-size:14.5px}
+.path dl div{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px dashed var(--line)}
+.path dt{color:var(--muted)} .path dd{margin:0;font-weight:700;text-align:right}
+.savings{margin-top:16px;background:var(--red);color:#fff;border-radius:18px;padding:20px 22px;font-size:17px}
+.savings b{font-size:26px}
+.warn{display:none;margin-top:16px;background:#7F1D2D;color:#fff;border-radius:18px;padding:18px 22px;font-weight:600}
+.warn.show{display:block}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+@media(max-width:640px){.stats{grid-template-columns:1fr}}
+.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.stat .v{font-size:26px;font-weight:800;color:var(--red2)}
+.stat .k{font-size:13px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:10px 0 4px}
+th,td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--red2)}
+.scrollx{overflow-x:auto}
+.chartbox{margin-top:16px}
+svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:18px;font-size:13.5px;color:var(--muted);flex-wrap:wrap}
+.dot{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+article{max-width:820px;margin:34px auto 0;background:#fff;border:1px solid var(--line);border-radius:22px;padding:34px 38px}
+@media(max-width:640px){article{padding:24px 18px}}
+article h2{color:var(--red2);font-size:27px;line-height:1.25;margin:38px 0 12px;letter-spacing:-.3px}
+article h2:first-of-type{margin-top:10px}
+article h3{color:var(--red);font-size:20px;margin:26px 0 8px}
+article p,article li{font-size:16.5px}
+.toc{background:#FFF1EF;border:1px solid var(--line);border-radius:16px;padding:18px 24px}
+.toc ol{margin:8px 0;padding-left:22px}
+.callout{background:#FFF1EF;border-left:6px solid var(--red);border-radius:10px;padding:14px 18px;margin:18px 0}
+.faq h3{margin-bottom:4px}
+footer.site{margin:40px 0 0;background:var(--red2);color:#FFE4E0;padding:34px 0 30px}
+footer.site a{color:#fff}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer .fname{font-size:22px;font-weight:800;color:#fff}
+.small{font-size:13.5px;color:var(--muted)}
+.updated{font-size:13.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="site">
+  <div class="headrow">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">!</div>
+      <div>
+        <div class="name">CardTrap</div>
+        <div class="tag">Credit card minimum due &amp; interest calculator — India</div>
+      </div>
+    </div>
+    <nav class="navbtns" aria-label="Main">
+      <a class="btn" href="https://fixoraa.tech">Home</a>
+      <a class="btn solid" href="https://fixoraa.tech">More Tools</a>
+    </nav>
+  </div>
+  <span class="badge">✦ Unlimited Free Usage — no signup, no paywall</span>
+</header>
+</div>
+
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 pt-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:728px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.44] sm:scale-100 shrink-0">
+        <script>
+          atOptions = { 'key' : '4e68ac77881c17fe128a46565d9a4e8c', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+        </script>
+        <script src="https://www.highrevenueformat.com/4e68ac77881c17fe128a46565d9a4e8c/invoke.js"></script>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+<section class="hero">
+  <h1>Credit Card Minimum Due Calculator: See the Trap Before It Costs You Lakhs</h1>
+  <p>Paying only the minimum due feels safe — but it can keep a ₹50,000 balance alive for over 15 years. Enter your balance and compare three futures side by side: minimum-only, a fixed monthly payment, and paying in full. <strong>Assumption: no new spending on the card while you repay.</strong></p>
+</section>
+
+<div class="grid">
+  <section class="panel" aria-label="Calculator inputs">
+    <h2>Your card, your numbers</h2>
+    <label for="balance">Outstanding balance (₹)</label>
+    <input type="number" id="balance" value="50000" min="0" step="500" inputmode="decimal">
+    <label for="rate">Monthly interest rate (%) <span class="hint">— check your statement; Indian cards are often 3–3.75%</span></label>
+    <input type="number" id="rate" value="3.5" min="0" max="10" step="0.05" inputmode="decimal">
+    <div class="presets" role="group" aria-label="Rate presets">
+      <button type="button" data-rate="3">3.0%</button>
+      <button type="button" data-rate="3.5" class="on">3.5%</button>
+      <button type="button" data-rate="3.75">3.75%</button>
+    </div>
+    <label for="minpct">Minimum due (% of total due)</label>
+    <input type="number" id="minpct" value="5" min="0" max="100" step="0.5" inputmode="decimal">
+    <label for="floor">Minimum due floor (₹) <span class="hint">— the smallest minimum your bank bills</span></label>
+    <input type="number" id="floor" value="200" min="0" step="50" inputmode="decimal">
+    <label for="fixed">Your fixed monthly payment (₹)</label>
+    <input type="number" id="fixed" value="5000" min="0" step="250" inputmode="decimal">
+    <div class="toggle">
+      <input type="checkbox" id="gst" checked>
+      <label for="gst" style="margin:0">Include 18% GST on interest</label>
+    </div>
+    <div class="assump">⚠ Model: each month interest (plus GST if on) is added to the balance, then your payment is applied. Minimum due = the higher of your floor and the % of total due. No new spending, no late or annual fees. Simulation capped at 600 months.</div>
+  </section>
+
+  <section aria-label="Results">
+    <div class="paths">
+      <div class="path min">
+        <h3>🚩 Minimum only</h3>
+        <div class="big" id="minMonths">—</div>
+        <div class="sub" id="minYears">to clear</div>
+        <dl>
+          <div><dt>Interest + GST</dt><dd id="minInt">—</dd></div>
+          <div><dt>Total paid</dt><dd id="minTotal">—</dd></div>
+          <div><dt>First minimum</dt><dd id="minFirst">—</dd></div>
+        </dl>
+      </div>
+      <div class="path fixed">
+        <h3>✅ Fixed payment</h3>
+        <div class="big" id="fixMonths">—</div>
+        <div class="sub" id="fixYears">to clear</div>
+        <dl>
+          <div><dt>Interest + GST</dt><dd id="fixInt">—</dd></div>
+          <div><dt>Total paid</dt><dd id="fixTotal">—</dd></div>
+          <div><dt>Per month</dt><dd id="fixPer">—</dd></div>
+        </dl>
+      </div>
+      <div class="path">
+        <h3>🏁 Pay in full now</h3>
+        <div class="big">0 months</div>
+        <div class="sub">done today, grace period protected</div>
+        <dl>
+          <div><dt>Interest + GST</dt><dd>₹0</dd></div>
+          <div><dt>Total paid</dt><dd id="fullTotal">—</dd></div>
+          <div><dt>Per month</dt><dd>—</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="warn" id="warn" role="alert"></div>
+    <div class="savings" id="savings">—</div>
+
+    <div class="stats">
+      <div class="stat"><div class="v" id="ear">—</div><div class="k">Effective annual rate (1+r)¹²−1 — what your “monthly” rate really costs per year</div></div>
+      <div class="stat"><div class="v" id="solver">—</div><div class="k">Pay this every month to clear the balance in exactly 12 months</div></div>
+      <div class="stat"><div class="v" id="principalShare">—</div><div class="k">Share of your first minimum payment that actually reduces the balance</div></div>
+    </div>
+
+    <div class="panel chartbox">
+      <h2>Balance over time — minimum vs fixed</h2>
+      <div id="chart" role="img" aria-label="Line chart comparing balance over time for minimum-only and fixed payments"></div>
+      <div class="legend"><span><span class="dot" style="background:#9B1C31"></span>Minimum only</span><span><span class="dot" style="background:#14532D"></span>Fixed payment</span></div>
+    </div>
+
+    <div class="panel chartbox">
+      <h2>First month, rupee by rupee</h2>
+      <div class="scrollx"><table>
+        <thead><tr><th>First month</th><th>Minimum path</th><th>Fixed path</th></tr></thead>
+        <tbody id="firstTable"></tbody>
+      </table></div>
+    </div>
+
+    <div class="panel chartbox">
+      <h2>Year by year on the minimum-only path</h2>
+      <div class="scrollx"><table>
+        <thead><tr><th>After</th><th>Balance left</th><th>Paid so far</th><th>Interest + GST so far</th></tr></thead>
+        <tbody id="yearTable"></tbody>
+      </table></div>
+      <p class="small">Notice how slowly the balance falls at first — most of each early minimum payment is interest, not repayment.</p>
+    </div>
+  </section>
+</div>
+</main>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 py-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:468px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.72] sm:scale-100 shrink-0">
+<script>
+  atOptions = {
+    'key' : 'a16c0fcd26ca339248720236d7830743',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/a16c0fcd26ca339248720236d7830743"></script>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<div class="wrap">
+<article id="article">
+<p class="updated">Last updated: 28 December 2026 · CardTrap by Fixoraa · Reading time: about 25 minutes</p>
+
+<nav class="toc" aria-label="Table of contents">
+<strong>Contents</strong>
+<ol>
+<li><a href="#how-interest-works">How credit card interest really works</a></li>
+<li><a href="#grace-period">The grace period — and how you lose it</a></li>
+<li><a href="#minimum-formula">How the minimum due is calculated</a></li>
+<li><a href="#worked-examples">Worked examples: ₹50,000 at 3%, 3.5% and 3.75%</a></li>
+<li><a href="#why-minimum-shrinks">Why the minimum due keeps shrinking</a></li>
+<li><a href="#apr">Monthly rate vs APR vs effective annual rate</a></li>
+<li><a href="#gst">GST on credit card interest</a></li>
+<li><a href="#late-fee-score">Late fees and credit score impact</a></li>
+<li><a href="#escape-plan">The escape plan: clearing a card balance step by step</a></li>
+<li><a href="#transfer-emi">Balance transfer and EMI conversion: pros and cons</a></li>
+<li><a href="#mistakes">Common mistakes that keep people in the trap</a></li>
+<li><a href="#faq">Frequently asked questions</a></li>
+</ol>
+</nav>
+
+<h2 id="how-interest-works">How credit card interest really works</h2>
+<p>A credit card is two products stitched into one piece of plastic. The first product is a free short-term loan: buy today, pay when the statement arrives, and the bank charges you nothing for those few weeks. The second product is one of the most expensive loans available to an ordinary household: revolving credit at a monthly finance charge that, in India, commonly sits somewhere between 3% and 3.75% per month. Which of the two products you are using depends entirely on one habit — whether you pay the total amount due, in full, by the due date. Pay in full and you are using the free product. Pay anything less, even one rupee less, and you have quietly switched to the expensive one, often without realising how expensive it is.</p>
+<p>The interest itself is not calculated the way most people imagine. Many cardholders assume interest is charged once, on the statement balance, at the end of the month. In reality, most Indian issuers calculate finance charges on a daily-balance basis. Every day, the bank looks at what you owe that day — purchases, carried-over balance, fees and previously billed interest — and applies a daily rate derived from your monthly rate. Those daily charges are then added up and billed in the next statement. This daily method has two consequences that surprise people. First, interest starts accruing from the date of each transaction once the grace period is gone, not from the statement date or the due date. A purchase made on the second day of your billing cycle can attract interest for almost the whole cycle. Second, paying part of the balance midway through the month genuinely helps, because it reduces the daily balance for every remaining day. Paying ₹10,000 on the 5th instead of the 25th is not the same thing, even though the amount is identical.</p>
+<p>Compounding is the other force at work. When interest is billed and you do not pay it off, that interest becomes part of the balance on which next month's interest is calculated. You begin paying interest on interest. At small rates this effect is gentle; at 3.5% per month it is brutal. A balance left completely untouched at 3.5% per month does not grow by 42% in a year, as simple multiplication would suggest (3.5 × 12). It grows by about 51.11%, because each month's interest itself earns interest in the following months. CardTrap shows this figure as the effective annual rate, calculated as (1 + r)<sup>12</sup> − 1, where r is your monthly rate. It is the single most honest number on your card, and it is the number banks are least eager to print in large type.</p>
+<p>It also helps to understand what the interest is charged on. Once you revolve a balance, interest typically applies to the entire outstanding amount: old purchases, new purchases, cash advances if any, fees, and billed interest. Cash withdrawals usually attract interest from day one, with no grace period at all, plus a cash advance fee. EMI conversions are carved out separately and charged at their own rate. And on top of the interest itself, Indian cardholders pay 18% GST on the interest amount, which we will examine in its own section below. The practical lesson is simple: the moment you carry a balance, every rupee on the card starts costing you roughly 3.5 paise a month, every month, until it is gone.</p>
+<p>None of this makes credit cards bad products. Used as a payment tool and cleared in full, a card gives you an interest-free float, purchase protection, rewards and a clean credit history. The danger is purely in the revolving mode, where the pricing is closer to a moneylender than to a bank loan. A personal loan in India might cost 11–18% per year. A home loan might cost 8–9.5%. A revolving card balance at 3.5% per month costs about 51% per year before GST. That gap — roughly three to five times the price of ordinary bank credit — is why financial advisers treat card debt as the first debt to kill, ahead of almost everything else. CardTrap exists to make that cost visible in rupees and months, because percentages per month are easy to shrug off and a six-figure interest bill is not.</p>
+
+<h2 id="grace-period">The grace period — and how you lose it</h2>
+<p>The interest-free period, often advertised as “up to 50 days”, is the gap between a purchase and the payment due date for the statement that contains it. If your billing cycle runs from the 1st to the 30th and payment is due on the 20th of the next month, a purchase on the 1st enjoys roughly 50 interest-free days, while a purchase on the 30th enjoys only about 20. The “up to” in the advertisement is doing a lot of work. Still, even 20 free days is a genuinely useful float — provided you pay the total amount due by the due date.</p>
+<p>The trapdoor is this: the grace period is all-or-nothing. If you pay the full statement balance, interest is zero and the grace period renews for the next cycle. If you pay anything less — the minimum due, half the bill, even 99% of the bill — the grace period is lost, and interest is charged not merely on the unpaid remainder but, under most issuers' terms, on the full outstanding from the transaction dates. People are often shocked to receive an interest charge after paying “almost everything”. They paid ₹49,000 of a ₹50,000 bill and still see a finance charge computed as though the whole ₹50,000 had been revolving. That is not a billing error; it is how the product is designed.</p>
+<p>Regaining the grace period usually requires paying the total outstanding in full and then waiting for a clean statement cycle with no carried balance. The exact rule varies by issuer — some restore the interest-free period once the full balance including billed interest is cleared, others effectively need a zero-balance statement. If you have been revolving and finally clear the card, do not be surprised by a small residual interest charge on the next statement. That trailing interest covers the days between your last statement and the day your payment actually landed. Pay that too, in full, or the cycle restarts over a trivial amount. Many people have paid months of fresh interest because they ignored a ₹137 trailing-interest bill, thinking the card was already cleared.</p>
+<p>A related misunderstanding concerns the due date itself. Interest and late fees are triggered by when the payment is credited, not when you tap “pay” in an app. Payments from another bank, cheque payments and some third-party apps can take one to three working days to reflect. Paying on the due date through a slow channel can therefore register as a late payment, with a late fee, interest and potentially a credit-bureau mark, even though you acted in good faith. The safe habit is to pay two or three days before the due date, or better, to set an autopay for the total amount due and simply ensure the linked account holds enough balance.</p>
+
+<h2 id="minimum-formula">How the minimum due is calculated</h2>
+<p>The minimum amount due is the smallest payment that keeps your account in good standing for that month: no late fee, no delinquency mark, card stays usable. It is not designed to clear your debt in any reasonable time. It is designed to keep the account performing for the bank while the balance — and the interest on it — lives as long as possible. Understanding its formula is the first step out of the trap.</p>
+<p>Indian issuers use a few variants. The most common structure is a percentage of the total outstanding, typically around 5%, subject to a floor such as ₹200. CardTrap models exactly this: each month, interest (and GST, if you switch it on) is added to the balance, and the minimum due is the higher of ₹200 and 5% of that total due, capped so it never exceeds what you actually owe. A second variant, used by some banks, is “interest and fees plus a small percentage of principal” — for example, all billed interest and charges plus 1–5% of the principal balance. This variant guarantees the principal shrinks at least a little faster, but the difference is modest when interest itself is 3.5% of the balance. A third variant adds overdue amounts and any EMI instalment due that month on top of the percentage. If you missed last month's minimum, this month's minimum will include the missed amount, which is why a single missed payment can make the next bill feel suddenly unpayable.</p>
+<p>Run the arithmetic on a ₹50,000 balance at 3.5% per month and the design becomes obvious. The month's interest is ₹1,750. The total due becomes ₹51,750. Five percent of that is ₹2,588, which is your minimum due. Of that ₹2,588, some ₹1,750 merely pays the interest; only about ₹838 actually reduces what you borrowed. In other words, barely 32% of your payment attacks the debt, and the rest is rent paid to the bank for having owed money for one month. Switch GST on and it gets worse: GST adds ₹315, the minimum becomes about ₹2,603, and only about ₹538 reduces the balance — roughly a fifth of your payment. CardTrap shows this split as the “share of your first minimum payment that actually reduces the balance”, because that one percentage explains the entire trap.</p>
+<p>It is worth pausing on the floor — the ₹200 in our model. Floors matter only near the end of repayment, when 5% of a small balance would otherwise be a trivial sum. On a ₹3,000 balance, 5% is ₹150, so the ₹200 floor applies and repayment accelerates slightly. This is why minimum-only simulations eventually finish rather than trailing off forever: the floor, and finally the rule that the minimum can never exceed the total due, drag the last few thousand rupees to zero. But “eventually” can mean fifteen to thirty years, as the worked examples below show. The floor rescues you from infinity; it does not rescue you from a very long, very expensive road.</p>
+<p>One more nuance: the minimum due is not a fixed instalment like a loan EMI. A loan EMI is calculated backwards from a finish line — pay this much for this many months and you are done. The minimum due is calculated forwards from today's balance with no finish line at all. Nothing in its formula asks when you will be debt-free. That is precisely the calculation CardTrap performs for you, and precisely the calculation the statement does not print.</p>
+
+<h2 id="worked-examples">Worked examples: ₹50,000 at 3%, 3.5% and 3.75%</h2>
+<p>Numbers persuade where warnings do not, so let us simulate one realistic balance three ways. The setup is identical in every row: an outstanding balance of ₹50,000, a minimum due of 5% of the total due with a ₹200 floor, no new spending, no late fees, and — for this comparison table — GST switched off, so you can see the pure effect of the interest rate. The GST section below then shows what switching GST on does to the same balance. Every figure here comes from the same month-by-month simulation that powers the calculator above, so you can reproduce any row by typing the same inputs.</p>
+<div class="scrollx"><table>
+<thead><tr><th>Monthly rate</th><th>Effective annual rate</th><th>Minimum only</th><th>Interest (minimum)</th><th>Total paid (minimum)</th><th>Fixed ₹2,500/mo</th><th>Fixed ₹5,000/mo</th></tr></thead>
+<tbody>
+<tr><td>3.00%</td><td>42.58%</td><td>148 months (12.3 yrs)</td><td>₹66,375</td><td>₹1,16,375</td><td>31 months · ₹27,497 interest</td><td>13 months · ₹10,338 interest</td></tr>
+<tr><td>3.50%</td><td>51.11%</td><td>185 months (15.4 yrs)</td><td>₹99,095</td><td>₹1,49,095</td><td>35 months · ₹37,494 interest</td><td>13 months · ₹12,633 interest</td></tr>
+<tr><td>3.75%</td><td>55.55%</td><td>212 months (17.7 yrs)</td><td>₹1,23,494</td><td>₹1,73,494</td><td>38 months · ₹44,152 interest</td><td>13 months · ₹13,851 interest</td></tr>
+</tbody></table></div>
+<p>Read the middle row slowly, because 3.5% is the most common Indian card rate. A ₹50,000 balance paid at the minimum due every single month, never missing once, never spending another rupee, takes 185 months — fifteen years and five months — to clear. Along the way you pay ₹99,095 in interest, almost exactly twice what you borrowed, for a total outgo of ₹1,49,095. You will have paid for the same ₹50,000 of spending three times over. A child born the month you made those purchases would be preparing for board exams by the time the balance reached zero.</p>
+<p>Now compare the fixed-payment columns. Paying a flat ₹2,500 a month — slightly less than the first minimum due of ₹2,588 — clears the same balance in 35 months with ₹37,494 of interest. Paying ₹5,000 a month clears it in 13 months with ₹12,633 of interest. The jump from minimum-only to ₹5,000 fixed saves ₹86,462 and finishes 172 months sooner. Notice that ₹2,500 fixed beats the minimum path so decisively even though the first minimum is higher: the minimum shrinks every month, while the fixed payment does not. Discipline about the amount matters less than refusal to let the amount fall.</p>
+<p>The rate rows carry their own lesson. Moving from 3% to 3.75% per month sounds like a rounding difference — three quarters of one percent. On the minimum-only path it stretches repayment from 148 to 212 months and adds ₹57,119 of extra interest. On the ₹5,000 fixed path, the same rate difference costs only about ₹3,513 and no extra months at all. Speed is armour against rate: the faster you repay, the less any rate can hurt you. This is why negotiating a slightly lower rate while continuing to pay the minimum is a weak strategy, while fixing a payment and holding it is a strong one.</p>
+<p>Two more reference points help calibrate other balances, still at 3.5% per month with GST off. A ₹20,000 balance on minimum-only takes about 131 months and ₹36,408 of interest — again, interest approaching twice the principal — while ₹2,000 fixed clears it in 13 months with about ₹5,053 of interest. At the other end, ₹1,00,000 on minimum-only takes about 226 months, nearly nineteen years, with roughly ₹2,03,573 of interest; ₹5,000 fixed clears it in 35 months, and ₹10,000 fixed in 13 months. The pattern never changes: minimum-only interest lands somewhere between one-and-a-half and two-and-a-half times the amount borrowed, and a fixed payment of roughly a tenth of the balance clears the card in just over a year. If you remember one rule of thumb, make it that one — pay at least 10% of the outstanding balance every month, as a fixed rupee amount, and the trap loses its grip.</p>
+<p>What about clearing the card in exactly one year? CardTrap's solver answers this directly. For ₹50,000 at 3.5% per month, the required payment is about ₹5,174 a month with GST off, or about ₹5,368 with GST on. That is barely more than the ₹5,000 fixed example, which is why that example finishes in month thirteen. The solver uses the standard amortisation formula with the effective monthly cost — the interest rate, grossed up by GST when the toggle is on — so the figure it gives is the exact level payment that lands the balance on zero in the twelfth month, assuming no new spending. If twelve months feels too aggressive, the same logic scales: pick a finish line you can genuinely hold, then let the calculator convert it into a monthly amount.</p>
+
+<h2 id="why-minimum-shrinks">Why the minimum due keeps shrinking</h2>
+<p>The minimum due is a percentage of a falling balance, so it falls too — gently, every month, in a way that feels like relief. In the ₹50,000 example at 3.5%, the first minimum is ₹2,588. After a year of minimum payments you have handed over ₹28,343, yet the balance has only fallen to ₹40,826, because ₹19,169 of what you paid was interest. The new minimum is now about ₹2,113. After two years you have paid ₹51,486 — more than the original balance — and still owe ₹33,335. The minimum has drifted down to roughly ₹1,725. Each statement feels a little lighter than the last, and that feeling is the trap working as designed: the bank's revenue continues, your payment shrinks, and the finish line recedes at almost exactly the speed you approach it.</p>
+<p>Mathematicians would describe this as exponential decay with a very slow constant. Each month the balance is multiplied by roughly (1 + interest rate − minimum percentage adjusted for the interest added). With a 5% minimum and 3.5% interest, the balance shrinks by only about 1.7% a month. Halving the balance takes around forty months. Getting from ₹50,000 to ₹5,000 — a 90% reduction — takes well over a decade, which is why the year-by-year table in the calculator looks so dispiriting: after five years of faithful minimum payments totalling ₹98,411, you still owe ₹18,147. You have paid nearly twice the original balance and cleared less than two-thirds of it.</p>
+<p>The shrinking minimum also interacts badly with human psychology. A falling bill reads as progress, so the urgency to do more fades. Meanwhile the freed-up cash — the difference between the old minimum and the new one — tends to be absorbed into everyday spending rather than redirected at the balance. Economists call this lifestyle creep; card issuers call it a performing account. The antidote is to freeze your payment at the first month's minimum, or higher, and treat it as a fixed instalment. In the example above, simply refusing to let the payment drop below the initial ₹2,588 would clear the card in roughly three years instead of fifteen, without finding a single extra rupee beyond what the first statement already demanded.</p>
+<p>There is a second, quieter reason the minimum shrinks in real life: banks set the percentage. If an issuer lowers its minimum-due percentage from 5% to 3% — presented as customer-friendly flexibility — the repayment period does not grow by a little; it can nearly double, because the slice of each payment that reaches the principal becomes wafer-thin. At a 3% minimum against 3.5% interest, the payment would not even cover the interest, and the balance would grow while you paid every month on time. Always check the minimum-due formula in your card's most important terms and conditions, and be suspicious of any “lower minimum” offered as a benefit.</p>
+
+<h2 id="apr">Monthly rate vs APR vs effective annual rate</h2>
+<p>Indian card statements quote a monthly finance charge, and monthly numbers look small. “3.5%” sounds comparable to the 8–9% on a home loan until you notice the units differ: one is per month, the other per year. Multiplying by twelve gives 42%, which is the nominal annual rate, sometimes labelled APR in other countries. But even 42% understates the true cost, because interest compounds monthly. The effective annual rate, (1.035)<sup>12</sup> − 1, is 51.11%. That is the rate at which an untouched balance actually grows over a year, and it is the only figure honestly comparable with a loan's annual rate.</p>
+<p>The same conversion at the other common card rates: 3% per month is 42.58% effective per year, and 3.75% per month is 55.55% effective per year. Add 18% GST on the interest and the true carrying cost climbs higher still — at 3.5% per month with GST, the monthly cost of carrying a balance is effectively 4.13% of the balance (3.5% interest plus 0.63% GST on that interest), which compounds to roughly 62–63% over a year. No mainstream Indian loan product prices anywhere near this. Even unsecured personal loans for weaker credit profiles rarely exceed the mid-twenties. Revolving card credit is, by a wide margin, the most expensive formal credit most households will ever touch.</p>
+<p>Why do banks price it this way? Partly risk: card credit is unsecured, instantly available and granted without the income scrutiny of a loan. Partly behaviour: the customers who revolve are, by definition, the ones who did not clear the bill, and demand among them is not very price-sensitive because the alternative — not paying — is worse. And partly presentation: a monthly rate is simply less alarming than an annual one, so the market has settled on quoting the smaller-looking number. None of these reasons oblige you to pay it. They only explain why the price exists and why escaping it, rather than negotiating it down a fraction, should be the goal.</p>
+<p>When comparing any alternative — a personal loan to clear the card, a balance transfer, an EMI conversion — insist on comparing effective annual costs including fees and GST, over the same period. A loan at 14% per year that clears a card revolving at 51% effective is not a marginal improvement; it is a different universe of cost. CardTrap's effective-annual-rate figure exists to make that comparison one glance instead of a spreadsheet. If you are weighing a loan for this purpose, run its instalment through an EMI calculator such as <a href="https://finance.fixoraa.tech/emi-vault/">EMI Vault on Fixoraa</a> and compare total interest, not just the monthly payment.</p>
+
+<h2 id="gst">GST on credit card interest</h2>
+<p>India levies 18% GST on credit card interest and on most card-related fees — annual fees, late fees, cash advance fees, processing charges. The tax is charged on the interest amount, not on your purchases, so a cardholder who pays in full and incurs no interest also pays no GST on interest. The moment you revolve, however, every rupee of interest carries an extra eighteen paise of tax, and that tax is added to your outstanding balance, where it too begins attracting interest in the following months. You pay interest on the tax on the interest. Few line items on a statement illustrate compounding quite so bleakly.</p>
+<p>The worked examples above deliberately switched GST off to isolate the interest rate. Switch it on for the central case — ₹50,000 at 3.5% per month, 5% minimum due — and the picture darkens dramatically. The minimum-only path stretches from 185 months to about 277 months, just over twenty-three years. Interest plus GST totals roughly ₹1,81,036, of which about ₹27,616 is GST alone, and total payments reach about ₹2,31,036 for ₹50,000 of original spending. The reason the effect is so outsized is the thin principal slice discussed earlier: with GST, the monthly carrying cost is 4.13% of the balance while the minimum is only about 5.2% of the balance, leaving barely 1% a month to reduce principal. Small changes in that gap produce enormous changes in duration. This is also why the calculator defaults to GST on — it is the real-world Indian setting, and the GST-off view should be treated as the optimistic case.</p>
+<p>Fixed payments blunt GST just as they blunt interest. At ₹5,000 a month with GST on, the same ₹50,000 clears in 14 months with about ₹15,832 of interest plus GST — only about ₹3,199 more than the GST-off figure, and one extra month. At ₹2,500 fixed with GST on, clearance takes about 44 months and roughly ₹58,033 of interest plus GST. The lesson repeats: duration is the multiplier for every cost, tax included. Anything that shortens the repayment — a fixed payment, a lump sum, a cheaper transfer — shrinks the GST bill along with the interest bill, automatically.</p>
+<p>A practical detail: because GST is charged on billed interest and fees, your statement will show it as a separate line, and it forms part of the total amount due. Paying “the balance minus the GST” is not paying in full; the unpaid GST will revolve and attract interest like anything else. When you finally clear a card, clear the statement total to the last rupee, then watch the next statement for trailing interest and its GST, and clear that too. The grace period only truly resets on a fully clean cycle.</p>
+
+<h2 id="late-fee-score">Late fees and credit score impact</h2>
+<p>Everything so far has assumed you pay at least the minimum due, on time, every month. Missing the minimum entirely adds a second layer of damage. Indian issuers charge a late payment fee that is typically slab-based — a few hundred rupees on smaller balances, rising to ₹1,000 or more on larger ones — plus GST on the fee. Interest continues on the whole balance regardless. And the missed minimum is added to next month's minimum due, so the following bill demands the missed amount, the new minimum, interest and the fee together. One bad month can therefore create a catch-up bill that a stretched household cannot meet, turning a single miss into a spiral. If you genuinely cannot pay, paying something — even a partial amount — and calling the bank before the due date is almost always better than silence.</p>
+<p>The credit-score consequences divide into two very different cases. Paying the minimum due on time keeps the account current: no late-payment mark is reported, and your payment history — the heaviest-weighted factor in most scoring models — stays clean. That is the one genuine service the minimum due performs. But a large revolving balance keeps your credit utilisation high. Utilisation is the share of your total credit limit currently in use, and scoring models generally view sustained utilisation above roughly 30% unfavourably, with higher bands worse. A card maxed out and paid at the minimum for years can therefore hold a score down even with a perfect payment record, and it can also signal distress to any lender reviewing the report manually for a home or car loan.</p>
+<p>Missing payments is categorically worse. A payment reported 30 days past due, then 60, then 90, leaves marks that remain on Indian credit reports for years and can drop a score by a large margin in one stroke. Settlements and write-offs — where the bank accepts less than the full amount or gives up collecting — are recorded as such and are treated by future lenders as serious negatives, far worse than a high balance repaid slowly. This hierarchy matters for strategy: if money is desperately tight, protecting the minimum payment on every card, even while interest accrues, is usually worth more than clearing one card completely while missing another. Keep every account current first; then attack balances with whatever is left, starting with the highest rate.</p>
+<p>There is also a limit-reduction risk. Issuers periodically review revolving accounts and may cut the credit limit of a card that stays near its ceiling, which mechanically raises your utilisation percentage further and can squeeze the score again. Conversely, as you pay a balance down, utilisation falls month by month, and scores typically recover steadily. Clearing a card in full and then using it lightly — small purchases paid in full — is one of the more reliable ways to rebuild a score over six to twelve months, because it demonstrates both low utilisation and perfect payment behaviour on the same account.</p>
+
+<h2 id="escape-plan">The escape plan: clearing a card balance step by step</h2>
+<p>Escaping card debt is rarely about a clever product. It is about converting an open-ended, shrinking payment into a fixed, dated commitment, and then protecting that commitment from new spending. The steps below are ordered the way experienced debt counsellors usually order them: stop the bleeding, set the payment, then optimise the rate.</p>
+<h3>Step 1: Stop using the card</h3>
+<p>Every simulation in this article assumes no new spending, and real life must match the assumption. New purchases on a revolving card attract interest from the transaction date because the grace period is gone, so the “interest-free” shopping you are used to no longer exists. Remove the card from shopping apps and wallets, switch recurring subscriptions to a debit card or bank account, and if willpower is a concern, ask the issuer to temporarily block or reduce the limit. This single step is worth more than any rate negotiation, because a balance that grows by ₹8,000 of fresh spending a month cannot be cleared by a ₹5,000 payment no matter how disciplined the payment is.</p>
+<h3>Step 2: Freeze a fixed payment — at least the first minimum, ideally 10% of the balance</h3>
+<p>Take the current minimum due and commit to paying at least that rupee amount every month, regardless of how far the printed minimum falls. Better, commit to roughly 10% of the current balance as a fixed amount: on ₹50,000, that is ₹5,000, which our simulation clears in 13 months with GST off and 14 with GST on. If 10% is genuinely impossible, use CardTrap's solver logic in reverse — choose the longest finish line you can accept, then read off the payment that achieves it. What matters is that the amount is fixed in rupees and tied to a date, not a percentage that decays. Set it as an autopay or a standing instruction dated a few days after salary credit, so the decision is made once rather than re-fought monthly.</p>
+<h3>Step 3: Throw lump sums at it whenever they appear</h3>
+<p>Bonuses, refunds, festival money, the sale of something unused — any lump sum paid into a revolving balance saves interest at 51% effective per year, a return no safe investment can match. A ₹10,000 lump sum into the ₹50,000 example at the start is equivalent to removing a fifth of the debt and roughly a fifth of all future interest. There is no prepayment penalty on ordinary card balances; you may pay any amount at any time. Pay lump sums the day they arrive rather than at the due date, because daily-balance interest rewards every day of earliness.</p>
+<h3>Step 4: If you have several cards, order them by rate</h3>
+<p>Pay the minimum on every card to protect your credit record, then direct every spare rupee at the card with the highest monthly rate — the avalanche method. When that card clears, roll its entire payment into the next card. Some people prefer clearing the smallest balance first for motivation, the snowball method; the interest difference between the two is usually modest, and the best method is the one you will actually sustain. What is not optional is the ordering principle itself: spare money spread thinly across three cards clears none of them, while the same money concentrated clears one, frees a whole payment, and accelerates everything after it.</p>
+<h3>Step 5: Only then, shop for a cheaper rate</h3>
+<p>With spending stopped and a fixed payment running, a balance transfer, EMI conversion or a personal loan used to clear the card can cut the rate dramatically. The next section weighs those options honestly, including their fees and traps. The ordering matters because a cheaper rate applied to a still-growing balance merely slows the growth; a cheaper rate applied to a fixed-payment plan shortens it. Products amplify behaviour; they do not replace it.</p>
+<h3>Step 6: Rebuild the buffer so it does not happen again</h3>
+<p>Most revolving balances begin as an emergency absorbed by the only credit at hand. Once the card is clear, redirect the same fixed payment into a savings account or liquid fund until you hold at least one month of expenses, then build toward three. The payment habit is already built; only its destination changes. Households that skip this step frequently return to the card at the next emergency, and the second trip through the trap is usually larger than the first. While rebuilding, keep the cleared card alive with small purchases paid in full — it maintains the credit history and the grace period, and proves the new habit monthly.</p>
+<div class="callout"><strong>The one-line version:</strong> stop spending on the card, fix a payment of about 10% of the balance, automate it, add lump sums when they come, and only then look for a cheaper rate. On ₹50,000 at 3.5% a month, that turns a 185-month, ₹99,095-interest problem (GST off) into a 13-month, ₹12,633-interest one.</div>
+
+<h2 id="transfer-emi">Balance transfer and EMI conversion: pros and cons</h2>
+<p>Two bank products exist specifically to refinance card debt at a lower rate: balance transfer, where another issuer takes over your outstanding, and EMI conversion, where your own issuer converts the outstanding (or a large purchase) into fixed monthly instalments. Both can be genuinely useful. Both are also sold with headline rates that omit fees, and both fail in the same predictable way — the freed-up card gets used again, and the household ends up with the transfer instalment and a fresh revolving balance.</p>
+<h3>Balance transfer</h3>
+<p>In a balance transfer, a new issuer pays off your old card and you owe the new issuer instead, typically at a promotional rate for a fixed period — sometimes very low, occasionally near zero for a few months — after which the standard revolving rate applies to whatever remains. The advantages are real: a promotional rate can cut interest to a fraction of 3.5% a month, and the transfer itself imposes a natural deadline. The costs hide in the processing fee, commonly a percentage of the transferred amount plus GST, and in the cliff edge when the promotional period ends. A transfer only wins if the balance is fully cleared inside the promotional window, or if the post-promotion rate is still well below your current one. Run the numbers before signing: total fees plus interest over your realistic repayment period, compared with staying put on a fixed payment. If you are comparing offers, a balance-transfer comparison tool such as ShiftZero and other finance tools are listed on the <a href="https://fixoraa.tech">Fixoraa home page</a> — browse from there rather than trusting any single bank's brochure arithmetic.</p>
+<p>Eligibility is the other constraint. Transfers are offered to customers with decent credit scores and repayment records — which is to say, often not to the people who need them most. Applying repeatedly and being declined can itself leave enquiry marks on your report. One well-chosen application, after checking the total cost, is a strategy; a scatter of applications is not.</p>
+<h3>EMI conversion</h3>
+<p>Converting an outstanding balance to EMI with the same issuer replaces revolving interest with a fixed instalment at a stated annual rate, commonly in the mid-teens to low-twenties percent per year — far below the 51% effective cost of revolving. The instalment is predictable, the finish date is printed, and the converted amount usually stops attracting revolving interest. Against that, there is typically a processing fee plus GST, interest is charged on the reducing balance but the quoted rate may be a flat rate in some offers (always ask whether the rate is flat or reducing — a 12% flat rate costs roughly as much as a 21–22% reducing rate), and foreclosing early may attract a charge. The EMI amount also gets added to your minimum due each month, so the commitment is firmer than a voluntary fixed payment: miss it and you have missed a loan instalment, with the credit-report consequences that implies.</p>
+<h3>A personal loan to clear the card</h3>
+<p>The third route is an ordinary personal loan, used to pay the card in full. At typical rates of 11–18% per year for salaried borrowers with good scores, this is usually the cheapest refinancing of all, and it cleanly separates the debt from the card. The risks are behavioural and structural: the loan term may stretch to three or five years, so total interest can exceed a disciplined one-year card payoff despite the lower rate; and the cleared card, sitting empty, tempts fresh spending that recreates the original problem alongside the loan. If you take this route, choose the shortest term whose instalment you can hold, consider asking the issuer to reduce the card limit, and compare total interest using an EMI calculator before signing anything.</p>
+<div class="scrollx"><table>
+<thead><tr><th>Option</th><th>Typical cost</th><th>Main advantage</th><th>Main trap</th></tr></thead>
+<tbody>
+<tr><td>Minimum due only</td><td>42–56% effective p.a. + GST</td><td>No application; keeps account current</td><td>15–30 year repayment; interest 2× principal</td></tr>
+<tr><td>Fixed payment (10% of balance)</td><td>Same rate, ~13–14 months</td><td>No fees, no application, full control</td><td>Requires monthly discipline</td></tr>
+<tr><td>Balance transfer</td><td>Promo rate + processing fee + GST</td><td>Very low rate inside promo window</td><td>Rate cliff after promo; eligibility</td></tr>
+<tr><td>EMI conversion</td><td>Mid-teens to low-20s % p.a. + fee + GST</td><td>Fixed instalment and end date</td><td>Flat vs reducing rate confusion; foreclosure fee</td></tr>
+<tr><td>Personal loan</td><td>~11–18% p.a. for good profiles</td><td>Cheapest rate; card fully cleared</td><td>Long term can inflate total interest; re-spending</td></tr>
+</tbody></table></div>
+<p>The honest summary is that refinancing is a multiplier on a plan, not a substitute for one. A fixed payment alone already captures most of the available saving — in our central example it avoids roughly ₹86,000 of the ₹99,095 minimum-only interest bill. Refinancing that fixed payment at a lower rate captures much of the remainder. Doing it in the opposite order, refinancing first and planning later, is how households end up with two debts instead of one cheaper one.</p>
+
+<h2 id="mistakes">Common mistakes that keep people in the trap</h2>
+<p><strong>Treating the minimum due as “the bill”.</strong> The statement prints two numbers, total due and minimum due, and the smaller one anchors attention. The minimum is a compliance threshold, not a repayment plan. Any month in which you pay it should be a conscious, temporary decision — never the default.</p>
+<p><strong>Paying a percentage instead of a fixed amount.</strong> “I pay 10% of the balance every month” sounds disciplined but decays exactly like the minimum due, just from a higher start. Fix the rupee amount. When the balance halves, your payment should not.</p>
+<p><strong>Continuing to spend on a revolving card.</strong> With the grace period gone, new purchases attract interest immediately, and payments are typically applied in an order that may not clear the newest spending first. A card being repaid must be a card not being used. Move everyday spending to debit until the balance is zero and a clean statement has restored the grace period.</p>
+<p><strong>Ignoring trailing interest.</strong> Clearing the statement balance does not stop interest that accrued between the statement date and your payment date. That residual charge appears on the next statement, and ignoring it restarts revolving on a small amount — which then grows, attracts fees if the minimum is missed, and can quietly rebuild. Always check the statement after a full payoff, and pay whatever appears.</p>
+<p><strong>Withdrawing cash on the card.</strong> Cash advances usually carry a fee of around 2.5% plus GST and interest from the day of withdrawal at the full revolving rate, with no grace period ever. It is among the most expensive ways to obtain cash in the formal financial system. An ATM withdrawal on a debit card, or even a small personal loan, is cheaper in almost every circumstance.</p>
+<p><strong>Comparing monthly rates with annual rates.</strong> “3.5%” on a card and “14%” on a loan are not in the same units. Convert the card rate to its effective annual figure — 51.11% at 3.5% monthly — before comparing anything. This single conversion prevents most bad refinancing decisions in both directions.</p>
+<p><strong>Chasing rewards while revolving.</strong> Reward points are typically worth well under 1% of spending. Interest on a revolving balance costs about 3.5% of the balance every month. Earning points on fresh spending while an old balance revolves is paying fifty rupees of interest to earn one rupee of points. Rewards only make sense on a card paid in full.</p>
+<p><strong>Waiting for a lump sum that may not come.</strong> “I will clear it when the bonus arrives” leaves the balance compounding at 51% effective in the meantime, and bonuses have a way of being smaller or later than hoped. Start the fixed payment now; let the lump sum, when it arrives, shorten the plan rather than start it.</p>
+<p><strong>Missing the minimum while paying extra elsewhere.</strong> Overpaying one card while missing the minimum on another trades a small interest saving for a late fee and a credit-report mark. Minimums on all cards first, extra money by highest rate second — always in that order.</p>
+<p><strong>Not checking the statement.</strong> Rates change, fees appear, subscriptions renew, and occasionally errors or fraud occur. A five-minute monthly statement check — total due, interest charged, GST, any fee you do not recognise — is the cheapest financial hygiene there is. If the interest line surprises you, CardTrap's first-month breakdown will show you exactly how it was built.</p>
+
+<h2 id="faq">Frequently asked questions</h2>
+<div class="faq">
+<h3>How is credit card interest calculated in India?</h3>
+<p>Most Indian cards charge a monthly finance rate, commonly around 3% to 3.75% per month, on the outstanding balance once the interest-free grace period is lost. Interest is usually worked out on daily balances and billed monthly, and 18% GST applies on the interest. A 3.5% monthly rate compounds to about 51.11% effective per year.</p>
+<h3>What happens if I pay only the minimum due every month?</h3>
+<p>You avoid a late fee, but the remaining balance keeps attracting interest and the minimum itself shrinks as the balance falls, so repayment stretches for years. On a ₹50,000 balance at 3.5% per month with a 5% minimum due and no GST counted, minimum-only payments take about 185 months and cost about ₹99,095 in interest in this calculator's model. With GST included, the same path takes roughly 277 months.</p>
+<h3>Does paying the minimum due hurt my credit score?</h3>
+<p>Paying at least the minimum due on time generally avoids a late-payment mark, but carrying a high balance for a long time keeps your credit utilisation high, which can hold your score down. Missing even the minimum due is far more damaging, and settlements or write-offs are worse still.</p>
+<h3>Is GST charged on credit card interest?</h3>
+<p>Yes. In India, 18% GST applies on credit card interest and most card fees. It is charged on the interest amount, not on your purchases themselves, and it adds to the balance you must repay — which is why CardTrap includes it by default and lets you switch it off only to see the optimistic case.</p>
+<h3>How much should I pay to clear my card in 12 months?</h3>
+<p>Use the 12-month solver in CardTrap. For example, ₹50,000 at 3.5% per month needs about ₹5,174 a month with GST switched off, or about ₹5,368 a month with 18% GST on interest included, assuming no new spending. As a rule of thumb, a fixed payment near 10% of the balance clears most cards in a little over a year.</p>
+<h3>Is a balance transfer or EMI conversion better than minimum due?</h3>
+<p>Usually yes, if the transfer or EMI rate is genuinely lower after processing fees and GST, and you stop using the card. Compare the total cost over the full term, not just the monthly instalment, check whether an EMI rate is flat or reducing, and check foreclosure charges before converting.</p>
+<h3>Why did my minimum due go down even though I still owe a lot?</h3>
+<p>The minimum due is normally a percentage of the outstanding balance, so as the balance slowly falls, the minimum falls with it. That shrinking payment is exactly why minimum-only repayment takes so long — in the ₹50,000 example, the minimum drifts from ₹2,588 to about ₹2,113 within the first year while over ₹40,000 is still owed.</p>
+<h3>Does this calculator assume I keep spending on the card?</h3>
+<p>No. CardTrap assumes no new spending, no late fees and no annual fee during repayment, so you can see the pure cost of the existing balance. New purchases would extend every payoff date shown, which is why stopping card use is step one of the escape plan.</p>
+</div>
+
+<h2>Related Fixoraa tools</h2>
+<p>If you are refinancing card debt into a loan or EMI, compare the instalment and total interest with <a href="https://finance.fixoraa.tech/emi-vault/">EMI Vault, Fixoraa's EMI calculator</a>. For card rewards and balance-transfer comparisons such as PerkWise and ShiftZero, start from the <a href="https://fixoraa.tech">Fixoraa home page</a> and browse the finance tools — and remember that rewards only make sense once the balance is cleared in full every month. Whatever route you choose, run your own balance through CardTrap first: the most expensive debt is the one whose true cost you have never seen written down.</p>
+
+<div class="callout"><strong>Disclaimer:</strong> CardTrap is an educational calculator, not financial advice. Its simulation uses a simplified monthly model — interest added monthly at your chosen rate, minimum due as the higher of your floor and percentage of total due, optional 18% GST on interest, no new spending and no fees. Your issuer's exact daily-balance method, minimum-due formula, fees and rate may differ, so your statement remains the authoritative figure. For advice on your specific situation, consider a qualified financial adviser. Last updated 28 December 2026.</div>
+</article>
+</div>
+
+<footer class="site">
+  <div class="wrap foot">
+    <div>
+      <div class="fname">CardTrap</div>
+      <p style="margin:6px 0;max-width:420px">A free credit card minimum due and interest calculator for India — see the true cost of revolving before it costs you lakhs.</p>
+      <p style="margin:6px 0">Made by <a href="https://fixoraa.tech">Fixoraa</a></p>
+    </div>
+    <nav aria-label="Footer">
+      <p style="margin:6px 0"><a href="https://fixoraa.tech">Home</a></p>
+      <p style="margin:6px 0"><a href="https://fixoraa.tech">More Tools</a></p>
+      <p style="margin:6px 0"><a href="https://finance.fixoraa.tech/emi-vault/">EMI Vault</a></p>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+function inr(n){if(!isFinite(n))return"—";return "₹"+Math.round(n).toLocaleString("en-IN");}
+function simulate(B,rPct,minPct,floor,gstOn,fixed){
+  var r=rPct/100, gstRate=gstOn?0.18:0;
+  function path(mode){
+    var bal=B,months=0,totInt=0,totGst=0,totPaid=0,yearly=[],first=null,never=false,series=[B];
+    while(bal>0.005&&months<600){
+      months++;
+      var interest=bal*r,gst=interest*gstRate,due=bal+interest+gst;
+      var pay=mode==="min"?Math.min(due,Math.max(floor,due*minPct/100)):Math.min(due,fixed);
+      if(months===1)first={interest:interest,gst:gst,due:due,pay:pay,principal:pay-interest-gst,balanceAfter:due-pay};
+      if(pay<=interest+gst+1e-9&&due-pay>=bal-1e-9)never=true;
+      bal=due-pay;totInt+=interest;totGst+=gst;totPaid+=pay;
+      series.push(Math.max(0,bal));
+      if(months%12===0||bal<=0.005)yearly.push({month:months,balance:Math.max(0,bal),paid:totPaid,int:totInt+totGst});
+      if(never&&months>2)break;
+    }
+    return{months:months,interest:totInt,gst:totGst,interestPlusGst:totInt+totGst,totalPaid:totPaid,first:first,yearly:yearly,never:never,cleared:bal<=0.005,series:series};
+  }
+  var eff=r*(1+gstRate);
+  var p12=eff===0?B/12:B*eff*Math.pow(1+eff,12)/(Math.pow(1+eff,12)-1);
+  return{min:path("min"),fixed:path("fixed"),ear:(Math.pow(1+r,12)-1)*100,p12:p12};
+}
+function yrs(m){var y=Math.floor(m/12),mo=m%12;if(y===0)return mo+" month"+(mo===1?"":"s");return y+" yr"+(y===1?"":"s")+(mo?" "+mo+" mo":"");}
+function chart(minS,fixS,B){
+  var W=720,H=300,padL=64,padR=14,padT=16,padB=36;
+  var maxM=Math.max(minS.length,fixS.length)-1; if(maxM<1)maxM=1;
+  var maxB=Math.max(B,1);
+  function pts(s){var step=Math.max(1,Math.floor(s.length/240)),out=[];
+    for(var i=0;i<s.length;i+=step){out.push((padL+(W-padL-padR)*i/maxM).toFixed(1)+","+(padT+(H-padT-padB)*(1-s[i]/maxB)).toFixed(1));}
+    var last=s.length-1;out.push((padL+(W-padL-padR)*last/maxM).toFixed(1)+","+(padT+(H-padT-padB)*(1-s[last]/maxB)).toFixed(1));
+    return out.join(" ");}
+  var grid="";
+  for(var g=0;g<=4;g++){var val=maxB*g/4,y=padT+(H-padT-padB)*(1-g/4);
+    grid+='<line x1="'+padL+'" y1="'+y+'" x2="'+(W-padR)+'" y2="'+y+'" stroke="#F3C6C0" stroke-width="1"/>'+
+    '<text x="'+(padL-8)+'" y="'+(y+4)+'" text-anchor="end" font-size="12" fill="#6B3A44">'+inr(val)+'</text>';}
+  var xlab="";
+  var ticks=[0,Math.round(maxM/2),maxM];
+  for(var t=0;t<ticks.length;t++){var x=padL+(W-padL-padR)*ticks[t]/maxM;
+    xlab+='<text x="'+x+'" y="'+(H-12)+'" text-anchor="middle" font-size="12" fill="#6B3A44">month '+ticks[t]+'</text>';}
+  return '<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'+grid+xlab+
+    '<polyline fill="none" stroke="#9B1C31" stroke-width="3" points="'+pts(minS)+'"/>'+
+    '<polyline fill="none" stroke="#14532D" stroke-width="3" points="'+pts(fixS)+'"/></svg>';
+}
+function run(){
+  var B=Math.max(0,parseFloat($("balance").value)||0);
+  var rate=Math.max(0,parseFloat($("rate").value)||0);
+  var minPct=Math.max(0,parseFloat($("minpct").value)||0);
+  var floor=Math.max(0,parseFloat($("floor").value)||0);
+  var fixed=Math.max(0,parseFloat($("fixed").value)||0);
+  var gstOn=$("gst").checked;
+  var s=simulate(B,rate,minPct,floor,gstOn,fixed);
+  $("minMonths").textContent=s.min.cleared?s.min.months+" months":">600 months";
+  $("minYears").textContent=s.min.cleared?yrs(s.min.months)+" to clear":"does not clear within 50 years";
+  $("minInt").textContent=inr(s.min.interestPlusGst);
+  $("minTotal").textContent=inr(s.min.totalPaid);
+  $("minFirst").textContent=s.min.first?inr(s.min.first.pay):"—";
+  $("fixMonths").textContent=s.fixed.cleared?s.fixed.months+" months":(s.fixed.never?"Never":"—");
+  $("fixYears").textContent=s.fixed.cleared?yrs(s.fixed.months)+" to clear":"payment does not beat the interest";
+  $("fixInt").textContent=s.fixed.cleared?inr(s.fixed.interestPlusGst):"grows forever";
+  $("fixTotal").textContent=s.fixed.cleared?inr(s.fixed.totalPaid):"—";
+  $("fixPer").textContent=inr(fixed);
+  $("fullTotal").textContent=inr(B);
+  var warn=$("warn");
+  if(B>0&&s.fixed.never){
+    var monthlyCost=B*(rate/100)*(gstOn?1.18:1);
+    warn.textContent="⚠ Warning: your fixed payment of "+inr(fixed)+" does not even cover the first month's interest"+(gstOn?" plus GST":"")+" of about "+inr(monthlyCost)+". The balance will never clear — it will grow. Pay more than "+inr(monthlyCost)+" a month to start moving backwards out of debt.";
+    warn.className="warn show";
+  }else{warn.className="warn";warn.textContent="";}
+  if(s.min.cleared&&s.fixed.cleared&&B>0){
+    var save=s.min.interestPlusGst-s.fixed.interestPlusGst;
+    var sooner=s.min.months-s.fixed.months;
+    $("savings").innerHTML="Paying <b>"+inr(fixed)+"/month</b> instead of the minimum saves you <b>"+inr(Math.max(0,save))+"</b> in interest"+(gstOn?" and GST":"")+" and clears the card <b>"+Math.max(0,sooner)+" months sooner</b> ("+yrs(Math.max(0,sooner))+").";
+  }else if(B>0){
+    $("savings").innerHTML="Raise the fixed payment above the monthly interest to see your savings versus the minimum-only path.";
+  }else{$("savings").textContent="Enter a balance to see the comparison.";}
+  $("ear").textContent=s.ear.toFixed(2)+"%";
+  $("solver").textContent=inr(s.p12)+"/mo";
+  if(s.min.first&&s.min.first.pay>0){
+    $("principalShare").textContent=Math.max(0,Math.round(100*s.min.first.principal/s.min.first.pay))+"%";
+  }else{$("principalShare").textContent="—";}
+  $("chart").innerHTML=chart(s.min.series,s.fixed.series,B);
+  function row(label,a,b){return "<tr><td>"+label+"</td><td>"+a+"</td><td>"+b+"</td></tr>";}
+  if(s.min.first&&s.fixed.first){
+    $("firstTable").innerHTML=
+      row("Opening balance",inr(B),inr(B))+
+      row("Interest added",inr(s.min.first.interest),inr(s.fixed.first.interest))+
+      row("GST on interest (18%)",gstOn?inr(s.min.first.gst):"₹0 (off)",gstOn?inr(s.fixed.first.gst):"₹0 (off)")+
+      row("Total due",inr(s.min.first.due),inr(s.fixed.first.due))+
+      row("You pay",inr(s.min.first.pay),inr(s.fixed.first.pay))+
+      row("Of which reduces balance",inr(Math.max(0,s.min.first.principal)),inr(Math.max(0,s.fixed.first.principal)))+
+      row("Balance after payment",inr(s.min.first.balanceAfter),inr(s.fixed.first.balanceAfter));
+  }else{$("firstTable").innerHTML=row("—","—","—");}
+  var yt="";
+  for(var i=0;i<s.min.yearly.length;i++){var y=s.min.yearly[i];
+    var label=y.month%12===0?"Year "+(y.month/12):"Month "+y.month+" (final)";
+    yt+="<tr><td>"+label+"</td><td>"+inr(y.balance)+"</td><td>"+inr(y.paid)+"</td><td>"+inr(y.int)+"</td></tr>";}
+  $("yearTable").innerHTML=yt||"<tr><td colspan='4'>No balance to simulate.</td></tr>";
+}
+["balance","rate","minpct","floor","fixed","gst"].forEach(function(id){
+  $(id).addEventListener("input",run);$(id).addEventListener("change",run);
+});
+var presetBtns=document.querySelectorAll(".presets button");
+presetBtns.forEach(function(btn){
+  btn.addEventListener("click",function(){
+    $("rate").value=btn.getAttribute("data-rate");
+    presetBtns.forEach(function(b){b.classList.remove("on");});
+    btn.classList.add("on");run();
+  });
+});
+$("rate").addEventListener("input",function(){
+  presetBtns.forEach(function(b){b.classList.toggle("on",parseFloat(b.getAttribute("data-rate"))===parseFloat($("rate").value));});
+});
+run();
+})();
+</script>
+</body>
+</html>

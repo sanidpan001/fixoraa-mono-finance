@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<!-- Template family: hr-document-split-preview-v1 (use count: 1) -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salary Slip Generator India – Free Payslip Maker with PF &amp; ESI | SlipCraft</title>
+<meta name="description" content="Create a professional salary slip online for India in minutes. SlipCraft auto-calculates PF, ESI, professional tax, TDS and loss-of-pay proration, shows net pay in words, and prints a clean A4 payslip. Free, no signup, nothing uploaded.">
+<link rel="canonical" href="https://finance.fixoraa.tech/salaryslip/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Salary Slip Generator India – Free Payslip Maker with PF &amp; ESI">
+<meta property="og:description" content="Make a print-ready A4 salary slip with automatic PF, ESI, PT, TDS and LOP proration. Free and private — everything runs in your browser.">
+<meta property="og:url" content="https://finance.fixoraa.tech/salaryslip/">
+<script defer src="https://t.fixoraa.tech/track.js"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"SlipCraft – Salary Slip Generator India","url":"https://finance.fixoraa.tech/salaryslip/","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"description":"Free online salary slip (payslip) generator for India with automatic PF, ESI, professional tax, TDS, loss-of-pay proration and A4 print output.","featureList":"Live A4 payslip preview, PF 12% with editable wage ceiling, ESI 0.75% with Rs 21,000 threshold, LOP proration, net pay in Indian words, print-ready A4 slip"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How do I create a salary slip online for free?","acceptedAnswer":{"@type":"Answer","text":"Enter the company and employee details, the pay month, and the monthly earnings such as basic salary and HRA. SlipCraft prorates earnings for loss-of-pay days, calculates PF and ESI automatically, and shows a live A4 slip preview. Click Print / Save as PDF to get the finished payslip. There is no signup and no charge."}},
+{"@type":"Question","name":"How is PF calculated in a salary slip?","acceptedAnswer":{"@type":"Answer","text":"The employee PF contribution is 12% of earned basic salary plus dearness allowance, subject to the statutory wage ceiling. SlipCraft applies the ceiling you set (Rs 25,000 by default in this tool) and prorates the basic first when there are loss-of-pay days. Always check the current EPFO wage ceiling before issuing a slip."}},
+{"@type":"Question","name":"When does ESI apply on a payslip?","acceptedAnswer":{"@type":"Answer","text":"ESI generally applies when the employee's gross monthly wages are Rs 21,000 or less. The employee contribution is 0.75% of earned gross wages and the employer contribution is 3.25%. SlipCraft checks the full-month gross against Rs 21,000 and rounds the employee share up to the next rupee."}},
+{"@type":"Question","name":"What is loss of pay (LOP) and how does it affect the slip?","acceptedAnswer":{"@type":"Answer","text":"Loss of pay is unpaid absence. Earnings are prorated by paid days divided by days in the month, so two LOP days in a 30-day month pay 28/30 of each earning. PF and ESI are then calculated on the reduced earned amounts."}},
+{"@type":"Question","name":"Is my salary data uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. SlipCraft runs entirely in your browser. Company names, employee details, PAN, UAN and salary figures never leave your device, and nothing is stored on a server."}},
+{"@type":"Question","name":"Can I print the salary slip or save it as a PDF?","acceptedAnswer":{"@type":"Answer","text":"Yes. The Print / Save as PDF button uses print styles that output only the slip itself on A4, without the form, ads or article. Choose A4 and 'Save as PDF' in your browser's print dialog if you need a file."}},
+{"@type":"Question","name":"What is the difference between gross salary and net salary?","acceptedAnswer":{"@type":"Answer","text":"Gross salary is the total of all earnings before deductions. Net salary, or take-home pay, is gross minus deductions such as PF, ESI, professional tax and TDS. CTC is higher still because it also includes employer contributions and benefits that never reach the employee's bank account."}},
+{"@type":"Question","name":"Do I have to show PAN, UAN and bank details on a payslip?","acceptedAnswer":{"@type":"Answer","text":"They are optional in SlipCraft. Many employers show the UAN and a masked bank account (last four digits) so the employee can verify PF credit and payment, but a slip is still useful without them. Never print a full bank account number or full PAN unnecessarily."}}
+]}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#eceaf3;--panel:#ffffff;--ink:#211d3d;--muted:#4b4767;--accent:#4338ca;--accent-dark:#3730a3;--line:#d8d4e8;--soft:#eef0fe;--good:#166534}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:var(--accent-dark)}
+/* utility classes used by the verbatim ad snippets */
+.mx-auto{margin-left:auto;margin-right:auto}.max-w-6xl{max-width:72rem}.px-4{padding-left:1rem;padding-right:1rem}.pt-4{padding-top:1rem}.pb-4{padding-bottom:1rem}.text-center{text-align:center}.block{display:block}.uppercase{text-transform:uppercase}.overflow-hidden{overflow:hidden}.flex{display:flex}.justify-center{justify-content:center}.shrink-0{flex-shrink:0}.origin-top{transform-origin:top}
+@media(min-width:640px){.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}}
+.text-\[10px\]{font-size:10px}.tracking-\[0\.18em\]{letter-spacing:.18em}.text-slate-400{color:#5b567a}.mb-1\.5{margin-bottom:.375rem}
+.scale-\[0\.44\]{transform:scale(.44);margin-bottom:-50px}
+@media(min-width:640px){.sm\:scale-100{transform:scale(1);margin-bottom:0}}
+header.top{background:#f7f6fc;border-bottom:1px solid var(--line)}
+.top-in{max-width:1180px;margin:0 auto;padding:14px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink)}
+.logo-mark{width:42px;height:42px;border-radius:11px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;letter-spacing:.5px;box-shadow:0 4px 12px rgba(67,56,202,.35)}
+.logo b{font-size:21px;letter-spacing:-.3px}
+.logo small{display:block;font-size:11.5px;color:var(--muted);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+nav.top-nav{margin-left:auto;display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-block;padding:9px 16px;border-radius:9px;border:1.5px solid var(--accent);color:var(--accent-dark);background:#fff;font-weight:700;font-size:14px;text-decoration:none;cursor:pointer;font-family:inherit}
+.btn:hover{background:var(--soft)}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-dark)}
+.badge{background:#dcfce7;color:#14532d;font-weight:800;font-size:12px;padding:6px 11px;border-radius:999px;border:1px solid #86efac}
+.hero{max-width:1180px;margin:0 auto;padding:30px 18px 6px}
+.hero h1{font-size:clamp(26px,4.4vw,40px);line-height:1.15;letter-spacing:-.6px;max-width:820px}
+.hero h1 span{color:var(--accent-dark)}
+.hero p{color:var(--muted);max-width:780px;margin-top:10px;font-size:16.5px}
+.wrap{max-width:1180px;margin:0 auto;padding:18px}
+.tool-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:22px;align-items:start}
+@media(max-width:920px){.tool-grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 6px 24px rgba(49,46,129,.08)}
+.card h2{font-size:17px;margin-bottom:4px}
+.card .hint{font-size:13px;color:var(--muted);margin-bottom:14px}
+fieldset{border:none;margin-bottom:18px}
+legend{font-weight:800;font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--accent-dark);padding-bottom:8px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:11px}
+.frow.one{grid-template-columns:1fr}
+.frow.three{grid-template-columns:1fr 1fr 1fr}
+@media(max-width:480px){.frow,.frow.three{grid-template-columns:1fr}}
+label{font-size:13px;font-weight:650;color:var(--ink);display:block}
+label span{display:block;margin-bottom:4px}
+input,select,textarea{width:100%;padding:10px 11px;border:1.5px solid var(--line);border-radius:9px;font:inherit;font-size:14.5px;background:#fbfbfe;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2.5px solid #a5b4fc;border-color:var(--accent)}
+.earn-row{display:grid;grid-template-columns:1fr 130px 34px;gap:8px;margin-bottom:8px;align-items:center}
+.earn-row .del{width:34px;height:40px;border:1.5px solid var(--line);background:#fff;border-radius:9px;cursor:pointer;font-size:16px;color:#b91c1c}
+.switch-row{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:650;padding:8px 0}
+.switch-row input{width:19px;height:19px;accent-color:var(--accent)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.actions .btn{flex:1;min-width:150px;text-align:center;padding:12px 16px;font-size:15px}
+.privacy{background:var(--soft);border:1px solid #c7d2fe;border-radius:11px;padding:12px 14px;font-size:13.5px;color:#312e81;margin-top:16px}
+.preview-col{position:sticky;top:16px}
+@media(max-width:920px){.preview-col{position:static}}
+.preview-label{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+/* ---- the slip itself ---- */
+.slip{background:#fff;border:1px solid #c9c4de;border-radius:6px;padding:30px 32px;box-shadow:0 14px 38px rgba(49,46,129,.16);font-size:13.5px;color:#1c1a30}
+.slip-head{text-align:center;border-bottom:2.5px solid var(--accent);padding-bottom:12px;margin-bottom:14px}
+.slip-head .co{font-size:21px;font-weight:800;letter-spacing:-.2px;color:#26215c}
+.slip-head .addr{color:#4b4767;font-size:12.5px;white-space:pre-line}
+.slip-head .title{margin-top:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:13px;color:var(--accent-dark)}
+.emp-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 26px;margin-bottom:14px}
+.emp-grid div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dotted #d8d4e8;padding:3.5px 0}
+.emp-grid dt{color:#4b4767;font-weight:600}
+.emp-grid dd{font-weight:700;text-align:right;word-break:break-word}
+table.pay{width:100%;border-collapse:collapse;margin-bottom:4px}
+table.pay th{background:var(--soft);color:#26215c;text-align:left;padding:7px 9px;font-size:12px;letter-spacing:.05em;text-transform:uppercase;border:1px solid #d8d4e8}
+table.pay td{padding:6px 9px;border:1px solid #e3e0f0;vertical-align:top}
+table.pay td.amt,table.pay th.amt{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.pay tr.total td{font-weight:800;background:#f7f6fc}
+.netbox{margin-top:14px;background:#26215c;color:#fff;border-radius:10px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.netbox .lbl{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:#c7d2fe}
+.netbox .val{font-size:25px;font-weight:800;font-variant-numeric:tabular-nums}
+.words{margin-top:10px;font-size:13px}
+.words b{color:#26215c}
+.employer{margin-top:12px;background:#f7f6fc;border:1px dashed #b9b3d9;border-radius:9px;padding:10px 13px;font-size:12.5px;color:#37335c}
+.sig{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:34px;font-size:12.5px;color:#4b4767}
+.sig div{border-top:1px solid #8f89b5;padding-top:6px}
+.slip-foot{margin-top:16px;text-align:center;font-size:11.5px;color:#6d6890}
+@media(max-width:480px){.slip{padding:18px 15px;font-size:12.5px}.emp-grid{grid-template-columns:1fr}.earn-row{grid-template-columns:1fr 104px 34px}.netbox .val{font-size:21px}}
+/* ---- article ---- */
+article{max-width:860px;margin:0 auto;padding:8px 18px 30px}
+.toc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:18px 0 8px}
+.toc h2{font-size:16px;margin-bottom:8px}
+.toc ol{margin-left:20px;color:var(--muted);font-size:14.5px}
+.toc li{margin:3px 0}
+article h2{font-size:26px;letter-spacing:-.4px;margin:34px 0 10px;color:#26215c}
+article h3{font-size:19px;margin:22px 0 8px;color:#312e81}
+article p{margin:0 0 13px;font-size:16px;color:#2c2947}
+article ul,article ol{margin:0 0 14px 22px;font-size:16px;color:#2c2947}
+article li{margin-bottom:6px}
+article table{width:100%;border-collapse:collapse;margin:14px 0 18px;background:#fff;font-size:14.5px}
+article th,article td{border:1px solid var(--line);padding:8px 11px;text-align:left}
+article th{background:var(--soft);color:#26215c}
+article td.num,article th.num{text-align:right;font-variant-numeric:tabular-nums}
+.callout{background:#fff;border-left:4px solid var(--accent);border-radius:0 12px 12px 0;padding:14px 18px;margin:16px 0;box-shadow:0 4px 16px rgba(49,46,129,.07)}
+.callout p:last-child{margin-bottom:0}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+.faq summary{font-weight:750;cursor:pointer;font-size:16px;color:#26215c}
+.faq details p{margin-top:9px}
+.updated{font-size:13.5px;color:var(--muted);font-weight:650}
+footer.site{background:#26215c;color:#e0e7ff;margin-top:26px}
+.foot-in{max-width:1180px;margin:0 auto;padding:30px 18px;display:grid;gap:8px}
+footer.site a{color:#c7d2fe;font-weight:700}
+.foot-brand{font-size:19px;font-weight:800;color:#fff}
+.foot-links{display:flex;gap:16px;flex-wrap:wrap}
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:#fff}
+  header.top,.hero,.form-col,.preview-label,.no-print,article,footer.site{display:none !important}
+  .wrap{padding:0;max-width:none}
+  .tool-grid{display:block}
+  .preview-col{position:static}
+  .slip{box-shadow:none;border:1px solid #999;border-radius:0;padding:8mm 6mm}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="logo" href="https://finance.fixoraa.tech/salaryslip/" aria-label="SlipCraft home">
+      <span class="logo-mark" aria-hidden="true">S₹</span>
+      <span><b>SlipCraft</b><small>Salary Slip Generator</small></span>
+    </a>
+    <nav class="top-nav" aria-label="Main">
+      <span class="badge">Unlimited Free Usage</span>
+      <a class="btn" href="https://fixoraa.tech">Home</a>
+      <a class="btn" href="https://fixoraa.tech">More Tools</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>Salary Slip Generator for India — <span>payslip maker with PF &amp; ESI built in</span></h1>
+  <p>Fill the form on the left and watch a clean, print-ready A4 salary slip build itself on the right. PF, ESI, professional tax, TDS and loss-of-pay proration are calculated for you, net pay is written out in words, and nothing you type ever leaves your browser.</p>
+</section>
+
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 pt-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:728px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.44] sm:scale-100 shrink-0">
+        <script>
+          atOptions = { 'key' : '4e68ac77881c17fe128a46565d9a4e8c', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+        </script>
+        <script src="https://www.highrevenueformat.com/4e68ac77881c17fe128a46565d9a4e8c/invoke.js"></script>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+<div class="tool-grid">
+  <div class="form-col">
+    <form class="card" id="slipForm" autocomplete="off">
+      <h2>Build your salary slip</h2>
+      <p class="hint">Every field updates the preview instantly. Amounts are full-month figures — loss-of-pay days are prorated automatically.</p>
+
+      <fieldset>
+        <legend>Company</legend>
+        <div class="frow one"><label><span>Company name</span><input id="coName" type="text" placeholder="e.g. Sharma Textiles Pvt. Ltd."></label></div>
+        <div class="frow one"><label><span>Company address</span><textarea id="coAddr" rows="2" placeholder="Street, city, state, PIN"></textarea></label></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Employee</legend>
+        <div class="frow">
+          <label><span>Employee name</span><input id="empName" type="text" placeholder="e.g. Priya Nair"></label>
+          <label><span>Employee ID</span><input id="empId" type="text" placeholder="e.g. EMP-1042"></label>
+        </div>
+        <div class="frow">
+          <label><span>Designation</span><input id="empDesig" type="text" placeholder="e.g. Senior Executive"></label>
+          <label><span>Department</span><input id="empDept" type="text" placeholder="e.g. Operations"></label>
+        </div>
+        <div class="frow three">
+          <label><span>PAN (optional)</span><input id="empPan" type="text" maxlength="10" placeholder="ABCDE1234F" style="text-transform:uppercase"></label>
+          <label><span>UAN (optional)</span><input id="empUan" type="text" inputmode="numeric" placeholder="12-digit UAN"></label>
+          <label><span>Bank A/c last 4 (optional)</span><input id="empBank" type="text" inputmode="numeric" maxlength="4" placeholder="e.g. 4821"></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Pay period</legend>
+        <div class="frow three">
+          <label><span>Pay month</span><input id="payMonth" type="month"></label>
+          <label><span>Days in month</span><input id="daysInMonth" type="number" min="28" max="31" step="1"></label>
+          <label><span>Loss-of-pay days</span><input id="lopDays" type="number" min="0" step="0.5" value="0"></label>
+        </div>
+        <p class="hint" id="paidDaysHint" style="margin:0"></p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Earnings (full month, ₹)</legend>
+        <div id="earnRows"></div>
+        <button type="button" class="btn" id="addRowBtn">+ Add custom earning</button>
+        <p class="hint" style="margin:10px 0 0">Tip: name a custom row “DA” (dearness allowance) and it is included in the PF wage along with Basic, exactly as EPFO rules require.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Deductions</legend>
+        <div class="switch-row"><input type="checkbox" id="pfOn" checked><label for="pfOn">Deduct PF — 12% of earned Basic + DA</label></div>
+        <div class="frow">
+          <label><span>PF wage ceiling (₹/month)</span><input id="pfCeiling" type="number" min="0" step="500" value="25000"></label>
+          <label><span>Professional tax (₹)</span><input id="ptAmt" type="number" min="0" step="1" value="200"></label>
+        </div>
+        <div class="switch-row"><input type="checkbox" id="esiOn" checked><label for="esiOn">Deduct ESI — 0.75% when full-month gross ≤ ₹21,000</label></div>
+        <div class="frow">
+          <label><span>TDS (₹)</span><input id="tdsAmt" type="number" min="0" step="1" value="0"></label>
+          <label><span>Other deduction (₹)</span><input id="otherAmt" type="number" min="0" step="1" value="0"></label>
+        </div>
+        <div class="frow one"><label><span>Other deduction label</span><input id="otherLabel" type="text" placeholder="e.g. Salary advance recovery" value="Other deduction"></label></div>
+      </fieldset>
+
+      <div class="actions">
+        <button type="button" class="btn" id="sampleBtn">Fill sample data</button>
+        <button type="button" class="btn primary" id="printBtn">Print / Save as PDF</button>
+      </div>
+      <div class="privacy"><strong>Private by design:</strong> this payslip maker runs 100% in your browser. Company details, PAN, UAN and salary figures are never uploaded, stored or shared. Close the tab and everything is gone.</div>
+    </form>
+  </div>
+
+  <div class="preview-col">
+    <p class="preview-label">Live A4 preview</p>
+    <div class="slip" id="slip" aria-live="polite">
+      <div class="slip-head">
+        <div class="co" id="sCo">Your Company Name</div>
+        <div class="addr" id="sAddr"></div>
+        <div class="title" id="sTitle">Salary Slip</div>
+      </div>
+      <dl class="emp-grid" id="sEmp"></dl>
+      <table class="pay" aria-label="Earnings and deductions">
+        <thead><tr><th>Earnings</th><th class="amt">Amount (₹)</th><th>Deductions</th><th class="amt">Amount (₹)</th></tr></thead>
+        <tbody id="sBody"></tbody>
+      </table>
+      <div class="netbox">
+        <div><div class="lbl">Net Pay (Take-Home)</div><div style="font-size:12.5px;color:#c7d2fe" id="sNetSub"></div></div>
+        <div class="val" id="sNet">₹0</div>
+      </div>
+      <p class="words" id="sWords"></p>
+      <div class="employer" id="sEmployer"></div>
+      <div class="sig"><div>Employee signature</div><div>For the company (authorised signatory)</div></div>
+      <p class="slip-foot">This is a computer-generated salary slip and does not require a physical signature unless your company policy says otherwise.</p>
+    </div>
+  </div>
+</div>
+</main>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 py-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:468px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.72] sm:scale-100 shrink-0">
+<script>
+  atOptions = {
+    'key' : 'a16c0fcd26ca339248720236d7830743',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/a16c0fcd26ca339248720236d7830743"></script>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<script>
+"use strict";
+/* ---------- pure calculation core (unit-tested in Node) ---------- */
+function inr(n){return "₹"+Math.round(n).toLocaleString("en-IN");}
+function amountInWords(num){
+  num=Math.round(Math.abs(num));
+  if(num===0)return "Zero Rupees Only";
+  var ones=["","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven","Twelve","Thirteen","Fourteen","Fifteen","Sixteen","Seventeen","Eighteen","Nineteen"];
+  var tens=["","","Twenty","Thirty","Forty","Fifty","Sixty","Seventy","Eighty","Ninety"];
+  function two(n){return n<20?ones[n]:tens[Math.floor(n/10)]+(n%10?"-"+ones[n%10]:"");}
+  function three(n){var h=Math.floor(n/100),r=n%100;return (h?ones[h]+" Hundred"+(r?" ":""):"")+(r?two(r):"");}
+  var parts=[];
+  var crore=Math.floor(num/10000000);num%=10000000;
+  var lakh=Math.floor(num/100000);num%=100000;
+  var thousand=Math.floor(num/1000);num%=1000;
+  if(crore)parts.push(three(crore)+" Crore");
+  if(lakh)parts.push(two(lakh)+" Lakh");
+  if(thousand)parts.push(two(thousand)+" Thousand");
+  if(num)parts.push(three(num));
+  return parts.join(" ")+" Rupees Only";
+}
+function isPfWageRow(name){var n=String(name||"").trim().toLowerCase();return n==="basic"||n.indexOf("basic")===0||n==="da"||n.indexOf("dearness")===0;}
+function computePay(o){
+  var days=Math.max(1,o.daysInMonth||30);
+  var lop=Math.min(days,Math.max(0,o.lopDays||0));
+  var paidDays=days-lop;
+  var factor=paidDays/days;
+  var rows=(o.earnings||[]).map(function(r){
+    return {name:r.name,full:Math.max(0,+r.amount||0),earned:Math.round(Math.max(0,+r.amount||0)*factor)};
+  });
+  var fullGross=rows.reduce(function(s,r){return s+r.full;},0);
+  var grossEarned=rows.reduce(function(s,r){return s+r.earned;},0);
+  var pfWageEarned=rows.filter(function(r){return isPfWageRow(r.name);}).reduce(function(s,r){return s+r.earned;},0);
+  var ceiling=(o.pfCeiling==null?25000:Math.max(0,+o.pfCeiling||0));
+  var pfWageCapped=ceiling>0?Math.min(pfWageEarned,ceiling):pfWageEarned;
+  var pf=o.pfOn?Math.round(pfWageCapped*0.12):0;
+  var employerPf=o.pfOn?Math.round(pfWageCapped*0.12):0;
+  var esiApplicable=!!o.esiOn&&fullGross>0&&fullGross<=21000;
+  var esi=esiApplicable?Math.ceil(grossEarned*0.0075):0;
+  var employerEsi=esiApplicable?Math.ceil(grossEarned*0.0325):0;
+  var pt=Math.max(0,+o.professionalTax||0);
+  var tds=Math.max(0,+o.tds||0);
+  var other=Math.max(0,+o.otherDeduction||0);
+  var deductions=[];
+  if(o.pfOn)deductions.push({name:"Provident Fund (PF) 12%",amount:pf});
+  if(esiApplicable)deductions.push({name:"ESI 0.75%",amount:esi});
+  if(pt>0)deductions.push({name:"Professional Tax",amount:pt});
+  if(tds>0)deductions.push({name:"TDS (Income Tax)",amount:tds});
+  if(other>0)deductions.push({name:o.otherLabel||"Other deduction",amount:other});
+  var totalDeductions=deductions.reduce(function(s,d){return s+d.amount;},0);
+  var net=grossEarned-totalDeductions;
+  return {daysInMonth:days,lopDays:lop,paidDays:paidDays,factor:factor,rows:rows,fullGross:fullGross,
+    grossEarned:grossEarned,pfWageEarned:pfWageEarned,pfWageCapped:pfWageCapped,pf:pf,employerPf:employerPf,
+    esiApplicable:esiApplicable,esi:esi,employerEsi:employerEsi,deductions:deductions,
+    totalDeductions:totalDeductions,net:net,netWords:amountInWords(net)};
+}
+if(typeof module!=="undefined"&&module.exports){module.exports={computePay:computePay,amountInWords:amountInWords};}
+
+/* ---------- browser UI ---------- */
+if(typeof document!=="undefined"){
+  var $=function(id){return document.getElementById(id);};
+  var DEFAULT_ROWS=[["Basic",11000],["HRA",4400],["Conveyance",1600],["Special Allowance",3000]];
+  function addRow(name,amount,removable){
+    var div=document.createElement("div");div.className="earn-row";
+    div.innerHTML='<input type="text" class="e-name" aria-label="Earning name"><input type="number" class="e-amt" min="0" step="1" aria-label="Earning amount in rupees">';
+    div.querySelector(".e-name").value=name;
+    div.querySelector(".e-amt").value=amount;
+    if(removable){
+      var b=document.createElement("button");b.type="button";b.className="del";b.textContent="×";b.title="Remove row";b.setAttribute("aria-label","Remove "+name);
+      b.addEventListener("click",function(){div.remove();render();});
+      div.appendChild(b);
+    }else{div.appendChild(document.createElement("span"));}
+    $("earnRows").appendChild(div);
+  }
+  DEFAULT_ROWS.forEach(function(r){addRow(r[0],r[1],false);});
+  var now=new Date();
+  $("payMonth").value=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0");
+  function syncDays(){
+    var v=$("payMonth").value;
+    if(v){var p=v.split("-");$("daysInMonth").value=new Date(+p[0],+p[1],0).getDate();}
+  }
+  syncDays();
+  function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function monthLabel(){
+    var v=$("payMonth").value;if(!v)return "Salary Slip";
+    var p=v.split("-");var d=new Date(+p[0],+p[1]-1,1);
+    return "Salary Slip — "+d.toLocaleString("en-IN",{month:"long",year:"numeric"});
+  }
+  function render(){
+    var earnings=[].map.call(document.querySelectorAll("#earnRows .earn-row"),function(div){
+      return {name:div.querySelector(".e-name").value.trim()||"Earning",amount:+div.querySelector(".e-amt").value||0};
+    });
+    var r=computePay({earnings:earnings,daysInMonth:+$("daysInMonth").value||30,lopDays:+$("lopDays").value||0,
+      pfOn:$("pfOn").checked,pfCeiling:+$("pfCeiling").value,esiOn:$("esiOn").checked,
+      professionalTax:+$("ptAmt").value,tds:+$("tdsAmt").value,otherDeduction:+$("otherAmt").value,
+      otherLabel:$("otherLabel").value.trim()||"Other deduction"});
+    $("paidDaysHint").textContent="Paid days: "+r.paidDays+" of "+r.daysInMonth+" — earnings are paid at "+Math.round(r.factor*1000)/10+"% of the full-month amount.";
+    $("sCo").textContent=$("coName").value.trim()||"Your Company Name";
+    $("sAddr").textContent=$("coAddr").value.trim();
+    $("sTitle").textContent=monthLabel();
+    var emp=[["Employee Name",$("empName").value],["Employee ID",$("empId").value],
+      ["Designation",$("empDesig").value],["Department",$("empDept").value],
+      ["PAN",$("empPan").value.toUpperCase()],["UAN",$("empUan").value],
+      ["Bank A/c",$("empBank").value?"XXXXXX"+$("empBank").value:""],
+      ["Paid Days",r.paidDays+" / "+r.daysInMonth+(r.lopDays?" ("+r.lopDays+" LOP)":"")]];
+    $("sEmp").innerHTML=emp.filter(function(e){return String(e[1]||"").trim()!=="";})
+      .map(function(e){return "<div><dt>"+esc(e[0])+"</dt><dd>"+esc(e[1])+"</dd></div>";}).join("");
+    var maxLen=Math.max(r.rows.length,r.deductions.length);
+    var html="";
+    for(var i=0;i<maxLen;i++){
+      var e=r.rows[i],d=r.deductions[i];
+      html+="<tr><td>"+(e?esc(e.name):"")+"</td><td class='amt'>"+(e?inr(e.earned):"")+"</td><td>"+(d?esc(d.name):"")+"</td><td class='amt'>"+(d?inr(d.amount):"")+"</td></tr>";
+    }
+    html+="<tr class='total'><td>Gross Earnings</td><td class='amt'>"+inr(r.grossEarned)+"</td><td>Total Deductions</td><td class='amt'>"+inr(r.totalDeductions)+"</td></tr>";
+    $("sBody").innerHTML=html;
+    $("sNet").textContent=inr(r.net);
+    $("sNetSub").textContent=inr(r.grossEarned)+" gross − "+inr(r.totalDeductions)+" deductions";
+    $("sWords").innerHTML="Net pay in words: <b>"+esc(r.netWords)+"</b>";
+    var info=[];
+    if($("pfOn").checked)info.push("Employer PF contribution: <b>"+inr(r.employerPf)+"</b> (on PF wage "+inr(r.pfWageCapped)+")");
+    if(r.esiApplicable)info.push("Employer ESI contribution (3.25%): <b>"+inr(r.employerEsi)+"</b>");
+    else if($("esiOn").checked&&r.fullGross>21000)info.push("ESI not applicable — full-month gross "+inr(r.fullGross)+" exceeds the ₹21,000 limit.");
+    $("sEmployer").innerHTML="<strong>Employer contributions (for information — not deducted from your pay):</strong><br>"+(info.length?info.join("<br>"):"None applicable for this slip.");
+    $("sEmployer").style.display=info.length?"block":"none";
+  }
+  $("slipForm").addEventListener("input",render);
+  $("payMonth").addEventListener("change",function(){syncDays();render();});
+  $("addRowBtn").addEventListener("click",function(){addRow("",0,true);render();});
+  $("printBtn").addEventListener("click",function(){window.print();});
+  $("sampleBtn").addEventListener("click",function(){
+    $("coName").value="Sharma Textiles Pvt. Ltd.";
+    $("coAddr").value="Plot 14, MIDC Industrial Area, Andheri East, Mumbai – 400093";
+    $("empName").value="Priya Nair";$("empId").value="EMP-1042";
+    $("empDesig").value="Senior Executive";$("empDept").value="Operations";
+    $("empPan").value="";$("empUan").value="100987654321";$("empBank").value="4821";
+    $("lopDays").value=2;$("ptAmt").value=200;$("tdsAmt").value=0;$("otherAmt").value=0;
+    $("pfOn").checked=true;$("esiOn").checked=true;$("pfCeiling").value=25000;
+    var rows=document.querySelectorAll("#earnRows .earn-row");
+    DEFAULT_ROWS.forEach(function(rw,i){if(rows[i]){rows[i].querySelector(".e-name").value=rw[0];rows[i].querySelector(".e-amt").value=rw[1];}});
+    render();
+  });
+  render();
+}
+</script>
+
+<!--ARTICLE_START-->
+<article id="guide">
+<p class="updated">Last updated: 28 December 2026 · SlipCraft payslip guide for Indian employers and employees</p>
+<nav class="toc" aria-label="Table of contents">
+<h2>Table of contents</h2>
+<ol>
+<li><a href="#what-is">What a salary slip is and why it matters</a></li>
+<li><a href="#must-show">What every Indian salary slip must show</a></li>
+<li><a href="#earnings">Earnings components explained: Basic, HRA, conveyance and allowances</a></li>
+<li><a href="#pf">Provident Fund (PF): the 12% rule and the wage ceiling</a></li>
+<li><a href="#esi">ESI: 0.75%, 3.25% and the ₹21,000 limit</a></li>
+<li><a href="#pt-tds">Professional tax and TDS</a></li>
+<li><a href="#lop">Loss of pay (LOP) proration with a worked example</a></li>
+<li><a href="#ctc">CTC vs gross salary vs net salary</a></li>
+<li><a href="#read">How to read your salary slip line by line</a></li>
+<li><a href="#mistakes">Common mistakes employers make on payslips</a></li>
+<li><a href="#how-to">How to make a salary slip with SlipCraft</a></li>
+<li><a href="#faq">Frequently asked questions</a></li>
+</ol>
+</nav>
+
+<h2 id="what-is">What a salary slip is and why it matters</h2>
+<p>A salary slip, also called a payslip or pay slip, is the monthly statement an employer gives an employee showing exactly how that month's pay was calculated. It lists every earning the employee was entitled to, every deduction that was taken out, and the final net amount that was credited to the bank account. It sounds like a boring piece of paperwork, but in India a salary slip quietly does a lot of heavy lifting. Banks ask for the last three salary slips when you apply for a home loan, a car loan or a credit card, because the slip proves not just how much you earn but how stable and structured that income is. Landlords in metro cities routinely ask for payslips before renting out a flat. When you switch jobs, the new employer's HR team asks for your last three slips to verify your current salary and to structure your offer. Visa officers, background-verification agencies and even some government application processes treat the salary slip as primary evidence of employment and income.</p>
+<p>For the employer, the salary slip is equally important. It is the employee-facing record of statutory compliance: it shows that provident fund was deducted and, by implication, deposited; that ESI was collected where it applied; that professional tax and tax deducted at source were handled correctly. When an employee later questions a deduction, the slip is the first document both sides look at. A clear, consistent payslip prevents most payroll disputes before they start, because the employee can see the arithmetic instead of guessing. Small businesses, startups, shops, clinics, coaching institutes and agencies that pay a handful of staff often skip formal slips because payroll software feels expensive or complicated. That is exactly the gap a free salary slip generator fills: you get a professional, correctly calculated document in a couple of minutes, without buying HR software and without uploading anyone's salary data to a stranger's server.</p>
+<p>SlipCraft was built for that situation. It understands the Indian payroll rules that actually appear on a slip — PF at 12 percent with a wage ceiling, ESI at 0.75 percent with the ₹21,000 gross limit, professional tax, TDS and loss-of-pay proration — and it produces a clean A4 document you can print, save as PDF, email or hand over. This guide explains everything that goes into a correct Indian salary slip, with real numbers, so that whether you are an employer preparing slips or an employee checking one, you know what every line means and how it was calculated.</p>
+
+<h2 id="must-show">What every Indian salary slip must show</h2>
+<p>There is no single government-prescribed payslip format for private employers in India, but labour laws such as the Payment of Wages Act and the various Shops and Establishments Acts, together with PF and ESI compliance practice, have settled into a widely accepted set of elements. A slip that contains all of the following will satisfy employees, banks and auditors in almost every situation.</p>
+<h3>Company and employee identification</h3>
+<p>The slip should start with the employer's legal or trading name and address, followed by the pay period — for example, "Salary Slip — December 2026". Below that comes the employee block: full name, employee ID or code, designation, department, and, where relevant, the date of joining. Many employers also print the employee's PAN, the Universal Account Number (UAN) for provident fund, the ESI insurance number where applicable, and a masked bank account number showing only the last four digits. The UAN is particularly useful because it lets the employee verify on the EPFO portal that the PF deducted on the slip actually reached their PF account. Masking matters for privacy: a full bank account number or a full PAN printed on a document that gets emailed around is an unnecessary risk, which is why SlipCraft asks only for the last four digits of the bank account and makes PAN and UAN optional.</p>
+<h3>Attendance and paid days</h3>
+<p>Every slip should state the number of days in the month, the number of paid days, and any loss-of-pay (LOP) or leave-without-pay days. This one line explains most month-to-month variation in take-home pay. If an employee's net salary drops in a particular month, the paid-days figure tells them immediately whether the reason was unpaid absence rather than a pay cut or an error. SlipCraft prints paid days prominently in the employee block and shows the LOP count alongside it.</p>
+<h3>Earnings, deductions and net pay</h3>
+<p>The heart of the slip is the two-column statement of earnings and deductions, each with its own total: gross earnings on one side, total deductions on the other, and the net pay — gross minus deductions — highlighted, ideally also written out in words to prevent alteration. The amount in words is a small detail that banks appreciate and that makes the document harder to tamper with. Finally, a good slip carries a note that it is computer-generated, and space for signatures if the company's policy requires them. Employer contributions towards PF and ESI are best shown separately as information, clearly labelled as not deducted from the employee's pay, because mixing them into the deduction column is one of the most common sources of employee confusion.</p>
+<div class="callout"><p><strong>Quick checklist:</strong> company name and address, pay month, employee name and ID, designation and department, paid days and LOP days, itemised earnings, itemised deductions, gross, total deductions, net pay in figures and words, and employer PF/ESI shown separately. If your slip has all of these, it will pass almost any scrutiny.</p></div>
+
+<h2 id="earnings">Earnings components explained: Basic, HRA, conveyance and allowances</h2>
+<p>Indian salary structures split the monthly gross into components, and the split is not cosmetic — it decides how much PF is deducted, how much HRA exemption can be claimed, and how gratuity will eventually be computed. Understanding each component helps both the person designing the structure and the person receiving it.</p>
+<h3>Basic salary</h3>
+<p>Basic salary is the foundation of the structure, typically 40 to 50 percent of gross pay in many private-sector structures, though there is no single statutory percentage for most employees. Basic matters far beyond its own amount: PF is calculated on basic plus dearness allowance, gratuity is calculated on last-drawn basic plus DA, and HRA exemption is linked to basic. A structure with a very low basic and very high allowances increases take-home pay today because PF deduction falls, but it reduces the PF corpus, the eventual gratuity and the pension base. Employers should also remember that wage definitions under the newer labour codes look at the proportion of allowances in total wages, so an artificially tiny basic can create compliance problems. SlipCraft treats the row named Basic — and any custom row you name DA or Dearness Allowance — as the PF wage, which mirrors how EPFO looks at it.</p>
+<h3>House Rent Allowance (HRA)</h3>
+<p>HRA is paid to help with rent and is commonly set at 40 or 50 percent of basic depending on the city. For employees who actually pay rent, part of the HRA can be exempt from income tax under the old tax regime, subject to the familiar least-of-three calculation: actual HRA received, rent paid minus 10 percent of basic, or 50 percent of basic in metro cities and 40 percent elsewhere. If you are working out your own exemption, our companion tool <a href="https://fixoraa.tech">Rently, the HRA exemption calculator</a>, walks through that calculation. On the salary slip itself, HRA simply appears as an earning; the exemption is claimed through the employer's tax computation or in the employee's return, not by reducing the HRA line.</p>
+<h3>Conveyance and transport allowance</h3>
+<p>Conveyance allowance covers commuting costs. Older structures often show ₹1,600 a month, a figure that comes from the erstwhile tax-exempt limit, but employers are free to pay more; the amount is simply taxable beyond any applicable exemption. Some companies fold transport into a general allowance instead. Either way, it appears as a straightforward earning line and is prorated for LOP days like everything else.</p>
+<h3>Special allowance and other components</h3>
+<p>Special allowance is the balancing figure in most structures — whatever remains of the agreed gross after basic, HRA and other named components. Beyond these four, real slips may show medical allowance, education allowance, leave travel allowance, performance incentives, overtime, shift allowance, arrears and reimbursements. SlipCraft lets you add as many custom earning rows as you need, each with its own name and amount, so the slip can mirror your actual structure instead of forcing it into a template. One caution: reimbursements against bills are not really salary and many accountants prefer to keep them off the payslip or show them separately below net pay, so that gross salary remains a clean, comparable number for banks and future employers.</p>
+<h3>How earnings behave in a short month</h3>
+<p>When an employee joins mid-month, resigns mid-month or takes unpaid leave, earnings are prorated: each component is multiplied by paid days divided by days in the month. A person who works 20 of 30 days earns two-thirds of basic, two-thirds of HRA and so on. This proration is the single most important mechanical rule on the slip, and it is where manual spreadsheets most often go wrong, because someone prorates the gross but forgets that PF and ESI must then be recalculated on the reduced earned amounts. SlipCraft prorates every earning row first and only then computes PF and ESI, which is the correct order.</p>
+
+<h2 id="pf">Provident Fund (PF): the 12% rule and the wage ceiling</h2>
+<p>The Employees' Provident Fund is the backbone of retirement savings for salaried India. For most employees, both the employee and the employer contribute 12 percent of the PF wage, which is basic salary plus dearness allowance plus any retaining allowance. The employee's 12 percent is deducted on the salary slip; the employer's 12 percent is paid over and above gross salary and is split between the provident fund itself and the Employees' Pension Scheme, with a small portion going towards administrative charges and the deposit-linked insurance scheme. On the slip, only the employee share belongs in the deductions column. The employer share should be shown, if at all, as information — which is exactly how SlipCraft presents it.</p>
+<h3>The wage ceiling, and why you must check it</h3>
+<p>PF contribution is mandatory only up to a statutory wage ceiling. For many years that ceiling was ₹15,000 a month, meaning that even if your basic salary was ₹60,000, the mandatory PF deduction was 12 percent of ₹15,000, which is ₹1,800, unless you and your employer voluntarily chose to contribute on the full wage. Ceilings get revised from time to time as wages rise, and recent research for this tool indicates the ceiling moving to ₹25,000 with effect from 17 September 2026. Because ceiling changes are notified by the government and take effect on specific dates, the safe practice is simple: <strong>check the current EPFO wage ceiling</strong> on the EPFO website or with your payroll advisor before issuing slips for a new period, and then set that figure in the tool. That is why SlipCraft makes the ceiling an editable field, pre-filled at ₹25,000, rather than hard-coding a number that could go stale. If your organisation contributes PF on the full basic without any cap — many do, as a matter of policy or because of a higher voluntary agreement — set the ceiling to a very large number or to zero, which this tool treats as "no cap".</p>
+<h3>A cap example</h3>
+<p>Suppose an employee's basic salary is ₹60,000 a month and the applicable ceiling is ₹25,000. The PF wage for contribution purposes is capped at ₹25,000, so the employee PF deduction is 12 percent of ₹25,000, which is ₹3,000 — not the ₹7,200 that 12 percent of the full basic would suggest. The employer contributes a matching ₹3,000. If the same employee had two loss-of-pay days in a 30-day month, the earned basic would first be prorated to ₹56,000, which is still above the ceiling, so PF would remain ₹3,000. Proration only reduces PF when the earned basic-plus-DA falls below the ceiling. SlipCraft handles both steps in the right order: prorate first, then apply the cap, then take 12 percent.</p>
+<h3>Who must be covered, and common PF questions</h3>
+<p>Establishments with 20 or more employees are generally required to register under the EPF Act, and employees whose PF wage at joining is within the ceiling are mandatory members. Employees earning above the ceiling at joining may be excluded or may join voluntarily with the employer's agreement. Once a person is a PF member, they generally remain one even if their wages later rise above the ceiling, though contribution can be restricted to the ceiling. International workers and certain other categories have special rules. For a deeper dive into balances, interest and withdrawal, see our companion tool <a href="https://fixoraa.tech">EPFCalc, the EPF calculator</a>. For the salary slip itself, what matters is accuracy and transparency: show the deduction, show the UAN so the employee can verify the credit, and deposit the money by the due date — deducting PF from salary and not depositing it is a serious offence, not a cash-flow technique.</p>
+
+<h2 id="esi">ESI: 0.75%, 3.25% and the ₹21,000 limit</h2>
+<p>The Employees' State Insurance scheme provides medical care and cash benefits to lower-wage employees and their families, funded by contributions from both sides. The employee contributes 0.75 percent of wages and the employer contributes 3.25 percent, a combined 4 percent that buys access to ESIC hospitals and dispensaries, sickness benefit, maternity benefit and more. On the salary slip, the employee's 0.75 percent appears as a deduction, and the employer's 3.25 percent is shown as information, exactly like employer PF.</p>
+<h3>The ₹21,000 threshold</h3>
+<p>ESI applies to employees whose gross monthly wages are ₹21,000 or less (₹25,000 for persons with disability). The test is applied on the full-month gross wage, not on the prorated amount in a month with unpaid leave. This distinction matters: an employee whose normal gross is ₹20,000 but who takes unpaid leave and earns only ₹18,667 in a month is still covered, and ESI is calculated on the ₹18,667 actually earned. Conversely, an employee whose normal gross is ₹22,000 does not come under ESI merely because a short month pulled earnings below ₹21,000. There is also a contribution-period rule in real ESI practice: if wages cross the limit in the middle of a contribution period (April–September or October–March), coverage typically continues until the end of that period. SlipCraft implements the core rule — full-month gross at or below ₹21,000 switches ESI on, and the 0.75 percent is charged on earned gross, rounded up to the next rupee, since ESI contributions are rounded up in practice. If your establishment follows the contribution-period continuation, you can keep the ESI toggle on and the tool will still compute the amount correctly for that month; if an employee is not covered at all, switch the toggle off.</p>
+<h3>Why ESI is calculated on gross, not basic</h3>
+<p>Unlike PF, which looks only at basic plus DA, ESI looks at total wages — basic, HRA, allowances and most other cash earnings, with limited exclusions such as the employer's PF contribution and certain reimbursements. That is why two employees with the same basic can have different ESI deductions if their allowances differ, and why adding a custom earning row in SlipCraft automatically increases the ESI base. It is also why the ESI line is usually small: 0.75 percent of ₹20,000 is just ₹150, in exchange for which the employee's family gets medical cover. Employers sometimes forget ESI entirely for staff just under the threshold, or keep deducting it for staff who have crossed well above it; both errors create reconciliation headaches during ESIC inspections, and both are avoided when the slip generator applies the threshold mechanically every month.</p>
+
+<h2 id="pt-tds">Professional tax and TDS</h2>
+<h3>Professional tax: a state subject</h3>
+<p>Professional tax is a small monthly tax levied by state governments on employment, and it varies so much by state that no single national figure exists. Some states levy it on a slab basis, some levy a flat amount above an income threshold, and some states — Delhi being the most commonly cited example — do not levy professional tax on employees at all. Maharashtra is the example most payroll teams know by heart: employees earning above the threshold generally pay ₹200 a month, with February carrying ₹300 so that the annual total comes to ₹2,500, the constitutional cap for the tax. Karnataka, West Bengal, Tamil Nadu, Gujarat, Andhra Pradesh, Telangana, Kerala, Madhya Pradesh and several other states each have their own slabs, thresholds and payment schedules, and the amounts are revised from time to time. Because of this variation, SlipCraft treats professional tax as a simple input field rather than pretending to know your state's current slab. Enter the amount that applies to the employee for that month — ₹200, ₹300 in a Maharashtra February, zero in Delhi — and it will appear as its own deduction line. If you run payroll across states, keep a small reference table of the slabs for the states where your employees are located, and review it whenever a state budget is announced.</p>
+<h3>TDS: income tax deducted monthly</h3>
+<p>Tax deducted at source is the employer's estimate of the employee's annual income-tax liability, spread across the months of the financial year. The employer projects annual salary, applies the chosen tax regime, accounts for exemptions such as HRA where applicable, deductions the employee declares, the standard deduction and any rebate, and then divides the expected tax by the remaining months. That monthly figure is the TDS line on the slip. It is an advance collection, not a final settlement: the employee reconciles everything in their income-tax return, claiming a refund if too much was deducted. TDS on salary is reported by the employer in Form 24Q each quarter and summarised for the employee in Form 16 after the year ends. Because the correct TDS depends on the employee's declarations, regime choice and other income, SlipCraft takes TDS as an input rather than guessing. If you want to sanity-check what a given salary should yield after all deductions, our companion tool <a href="https://fixoraa.tech">TakeHome, the in-hand salary calculator</a>, works from CTC down to monthly take-home.</p>
+<h3>Other deductions</h3>
+<p>Real slips also carry deductions that are neither statutory nor tax: salary-advance recovery, loan EMI deducted at source, canteen or transport charges, notice-period recovery, and contributions to a company welfare fund. SlipCraft provides an "other deduction" amount with an editable label, so the slip can say "Salary advance recovery" instead of a mysterious lump sum. Transparency here is not optional decoration — unexplained deductions are the fastest way to lose employee trust, and several labour laws restrict what may be deducted from wages at all. If a deduction is not authorised by law, by the employment contract or by the employee's written consent, it should not be on the slip.</p>
+
+<h2 id="lop">Loss of pay (LOP) proration with a worked example</h2>
+<p>Loss of pay — also called leave without pay or LWP — is absence that is not covered by paid leave, so salary is reduced proportionately. The standard method in Indian payroll is calendar-day proration: earned salary equals full-month salary multiplied by paid days and divided by the total days in the month. Some employers use a fixed 30-day divisor or working days instead; whichever method a company chooses, it should be written in the HR policy and applied consistently, because employees compare slips across months and across employers. SlipCraft uses the actual days in the selected month, which it fills in automatically when you pick the pay month, and lets you enter LOP days including half days.</p>
+<h3>The worked example, step by step</h3>
+<p>Take an employee whose full-month gross salary is ₹20,000, made up of basic salary ₹11,000, HRA ₹4,400, conveyance ₹1,600 and special allowance ₹3,000. In a 30-day month the employee takes two days of unpaid leave, so paid days are 28 and the proration factor is 28 divided by 30, or about 93.33 percent. Every earning is multiplied by this factor. Basic becomes ₹11,000 × 28/30 = ₹10,267 when rounded to the nearest rupee. HRA becomes ₹4,107, conveyance ₹1,493 and special allowance ₹2,800. Adding the prorated components gives gross earned of ₹18,667 — which matches the direct calculation, ₹20,000 × 28/30 = ₹18,667. That cross-check, components summing to the prorated gross, is worth doing on any slip you receive.</p>
+<p>Now the deductions, each calculated on the earned amounts rather than the full-month amounts. PF is 12 percent of earned basic: 12 percent of ₹10,267 is ₹1,232. The wage ceiling does not bite here because the earned basic is well below it. ESI applies because the full-month gross of ₹20,000 is within the ₹21,000 limit, and it is charged at 0.75 percent of earned gross: 0.75 percent of ₹18,667 is ₹140.00 and a fraction, which rounds up to ₹141. Professional tax is a flat ₹200 for the month — note that professional tax is generally not prorated for a couple of LOP days, since it follows state slabs rather than attendance. There is no TDS in this example. Total deductions are therefore ₹1,232 + ₹141 + ₹200 = ₹1,573, and net pay is ₹18,667 − ₹1,573 = <strong>₹17,094</strong>. In words, the slip prints "Seventeen Thousand Ninety-Four Rupees Only". The employer, meanwhile, contributes a matching ₹1,232 towards PF and 3.25 percent of ₹18,667, which is ₹607 when rounded up, towards ESI — both shown on the slip as information, neither touching the employee's take-home.</p>
+<table>
+<tr><th>Line</th><th class="num">Full month (₹)</th><th class="num">Earned, 28/30 days (₹)</th></tr>
+<tr><td>Basic</td><td class="num">11,000</td><td class="num">10,267</td></tr>
+<tr><td>HRA</td><td class="num">4,400</td><td class="num">4,107</td></tr>
+<tr><td>Conveyance</td><td class="num">1,600</td><td class="num">1,493</td></tr>
+<tr><td>Special allowance</td><td class="num">3,000</td><td class="num">2,800</td></tr>
+<tr><td><strong>Gross earnings</strong></td><td class="num"><strong>20,000</strong></td><td class="num"><strong>18,667</strong></td></tr>
+<tr><td>PF (12% of earned basic)</td><td class="num">—</td><td class="num">1,232</td></tr>
+<tr><td>ESI (0.75% of earned gross, rounded up)</td><td class="num">—</td><td class="num">141</td></tr>
+<tr><td>Professional tax</td><td class="num">—</td><td class="num">200</td></tr>
+<tr><td><strong>Net pay</strong></td><td class="num">—</td><td class="num"><strong>17,094</strong></td></tr>
+</table>
+<p>Notice what did not happen in this example: PF was not charged on the full ₹11,000 basic, which would have over-deducted by ₹88, and ESI was not switched off merely because earned gross fell below the full-month figure. These two ordering rules — prorate first, then calculate statutory deductions on earned amounts, while testing the ESI threshold on full-month gross — are the difference between a slip that reconciles and one that generates a query from every employee who takes unpaid leave. You can reproduce this exact example in SlipCraft with the "Fill sample data" button, which loads this very structure with two LOP days.</p>
+
+<h2 id="ctc">CTC vs gross salary vs net salary</h2>
+<p>Few things confuse new employees more than discovering that the CTC in the offer letter, the gross salary on the slip and the amount that lands in the bank are three different numbers. Cost to company, or CTC, is everything the employer spends on the employee in a year: gross salary, the employer's PF and ESI contributions, gratuity accrual, insurance premiums, and sometimes bonuses and benefits in kind. Gross salary is the monthly total of cash earnings before deductions — basic, HRA and allowances added together. Net salary, or take-home pay, is gross minus the employee's deductions: PF, ESI, professional tax, TDS and anything else recovered that month.</p>
+<p>Consider the employee from the worked example in a full month with no LOP. Gross is ₹20,000. Deductions are PF ₹1,320 (12 percent of ₹11,000), ESI ₹150 (0.75 percent of ₹20,000) and professional tax ₹200, totalling ₹1,670, so net pay is ₹18,330. The employer's cost, however, is higher than ₹20,000: add employer PF of ₹1,320, employer ESI of ₹650 and a gratuity accrual of roughly 4.81 percent of basic, about ₹529, and the true monthly cost is around ₹22,499 before insurance or bonus. Annualised, a CTC near ₹2.7 lakh produces a take-home of about ₹2.2 lakh. Neither number is a trick; they simply measure different things. Problems arise only when an offer letter quotes CTC as if it were take-home, or when a slip quietly includes employer contributions inside gross. A well-made salary slip keeps the three concepts visibly separate: earnings and gross on one side, employee deductions on the other, net pay highlighted, and employer contributions labelled as information. When you compare job offers, always convert both to expected monthly take-home before deciding, and when you issue slips, never let the deduction column contain money that was never the employee's to begin with.</p>
+
+<h2 id="read">How to read your salary slip line by line</h2>
+<p>Reading a slip takes two minutes once you know the order. Start at the top: confirm the pay month, your name, employee ID and designation are correct, because a slip with the wrong name or month is useless for a bank even if the numbers are perfect. Check the paid-days line next. If you took no unpaid leave, paid days should equal the days in the month; if you did, the LOP count should match the leave you actually took. Then scan the earnings column and compare each component with your appointment letter or latest increment letter. Basic, HRA and allowances should match the agreed structure in a full month, or the correctly prorated figures in a short month. Add the earnings yourself — the total should be the gross printed on the slip.</p>
+<p>Move to deductions. PF should be 12 percent of earned basic plus DA, subject to the ceiling your company follows; if your basic is ₹11,000 and PF shows ₹1,320 in a full month, that is right, and if it shows something else, ask why. ESI, if present, should be 0.75 percent of earned gross rounded up, and it should only be present if your gross is within the ₹21,000 limit or you are inside a contribution period. Professional tax should match your state's slab for your income level — ₹200 in most Maharashtra months, for example, and nothing at all in Delhi. TDS should be roughly one-twelfth of your expected annual tax, though it legitimately jumps in the last quarter when declarations are finalised. Finally, subtract total deductions from gross and confirm the net, then match the net against the actual bank credit, allowing for the value date. Once a quarter, log in to the EPFO portal and confirm that the PF deducted across those three slips has been credited to your UAN, split between the EPF and pension columns. That single habit catches the most serious payroll failure — deduction without deposit — while it is still easy to fix.</p>
+
+<h2 id="mistakes">Common mistakes employers make on payslips</h2>
+<p>Most payslip errors are not fraud; they are spreadsheet habits that were never checked. The first is calculating PF on gross salary instead of basic plus DA, which over-deducts from the employee and overstates the employer's liability. The mirror error is forgetting the wage ceiling, so a senior employee's PF is deducted on the full basic when company policy restricts it to the ceiling, or the reverse — applying an outdated ceiling after a revision, which is why this guide keeps repeating: check the current EPFO ceiling and set it deliberately in the tool. The second classic error is ESI handling: deducting ESI from employees well above ₹21,000 gross, forgetting it for employees below the limit, or testing the threshold on the prorated amount so that coverage flickers on and off with attendance.</p>
+<p>The third family of mistakes is proration. Employers prorate the gross as a single number but leave PF calculated on the full basic, or prorate basic but not allowances, or use 30 days for February and 31 for April out of habit. Each produces a slip whose components do not sum to its totals, which is precisely what a bank's verification team notices. The fourth is presentation: no paid-days line, no amount in words, employer PF shown as a deduction so the employee thinks money was taken from them, full bank account numbers printed on a document that circulates by email, and slips issued as editable spreadsheets that anyone can alter. The fifth is timing and consistency — slips issued weeks after salary credit, formats that change every month, and structures on the slip that do not match the appointment letter. None of these requires expensive software to fix. They require a consistent template, correct statutory logic and the discipline to issue the slip with the salary, every month. That is the standard SlipCraft is designed to make effortless for a small team.</p>
+
+<h2 id="how-to">How to make a salary slip with SlipCraft</h2>
+<p>Making a slip takes about two minutes. First, type the company name and address exactly as they should appear on the document; the preview updates as you type, so you can see line breaks in the address before printing. Second, fill the employee block: name, employee ID, designation and department, plus the optional PAN, UAN and bank account last four digits if your policy includes them. Third, choose the pay month — the days in the month fill in automatically, including February in leap years — and enter any loss-of-pay days, using half-day steps if needed. Fourth, enter the full-month earnings: basic, HRA, conveyance and special allowance are pre-filled with a sample structure, and you can add custom rows for DA, medical allowance, incentives or anything else your structure contains. Remember that a row named DA is included in the PF wage automatically. Fifth, review the deduction switches: PF on or off with its wage ceiling, ESI on or off, professional tax for your state, TDS for the month, and any other deduction with a clear label. The preview on the right is the finished document at every moment, so when it looks right, click Print / Save as PDF. The print layout contains only the slip on A4 — no form, no advertisements, no article — and choosing "Save as PDF" in the print dialog gives you a file you can email or archive.</p>
+<h3>Who uses a salary slip generator</h3>
+<p>The typical users are small employers who pay between one and fifty people: a CA firm paying articled staff and accountants, a clinic paying nurses and receptionists, a restaurant or retail chain paying store staff, a startup that has not yet bought an HRMS, a housing society paying maintenance staff, or a family employing a driver and domestic help who needs an income document for a loan. Employees use it too, to understand what their slip should look like, to recreate a lost slip for a bank application with the employer's knowledge, or to check whether the deductions on the slip they received are arithmetically correct. In every case the attraction is the same: correct Indian statutory logic, a professional document, and complete privacy, because the calculation happens in the browser and no salary data is uploaded anywhere. A salary slip contains some of the most sensitive information about a person — where they work, what they earn, their PAN and UAN — and a tool that asks you to upload that to an unknown server in exchange for a PDF is asking for a great deal of trust. SlipCraft asks for none.</p>
+<h3>Keeping records</h3>
+<p>Employers should keep a copy of every slip issued, along with the PF and ESI challans, professional-tax returns and TDS filings for the same month, so that the four records reconcile. Saving the PDF with a consistent file name — employee ID, year and month — makes retrieval painless during an audit, an inspection or an employee query two years later. Employees should keep their own folder of slips for at least the last two to three years, since banks and new employers routinely ask for the most recent three and occasionally for a full year. If you ever spot a mismatch between the slip and the bank credit, raise it in the same month; payroll corrections are trivial in the month they occur and surprisingly hard three quarters later, after statutory returns have been filed.</p>
+<p>Related free tools on Fixoraa that pair well with this payslip maker: <a href="https://fixoraa.tech">TakeHome</a> to convert CTC into monthly in-hand salary, <a href="https://fixoraa.tech">Rently</a> to calculate HRA exemption from rent paid, and <a href="https://fixoraa.tech">EPFCalc</a> to project provident-fund balances. Together they cover the questions employees actually ask around payday: what will I take home, how much rent exemption can I claim, what is my PF growing into, and can I have that in writing on a proper slip.</p>
+
+<h2 id="faq">Frequently asked questions</h2>
+<div class="faq">
+<details><summary>How do I create a salary slip online for free?</summary><p>Enter the company and employee details, the pay month, and the monthly earnings such as basic salary and HRA. SlipCraft prorates earnings for loss-of-pay days, calculates PF and ESI automatically, and shows a live A4 slip preview. Click Print / Save as PDF to get the finished payslip. There is no signup and no charge.</p></details>
+<details><summary>How is PF calculated in a salary slip?</summary><p>The employee PF contribution is 12% of earned basic salary plus dearness allowance, subject to the statutory wage ceiling. SlipCraft applies the ceiling you set (₹25,000 by default in this tool) and prorates the basic first when there are loss-of-pay days. Always check the current EPFO wage ceiling before issuing a slip.</p></details>
+<details><summary>When does ESI apply on a payslip?</summary><p>ESI generally applies when the employee's gross monthly wages are ₹21,000 or less. The employee contribution is 0.75% of earned gross wages and the employer contribution is 3.25%. SlipCraft checks the full-month gross against ₹21,000 and rounds the employee share up to the next rupee.</p></details>
+<details><summary>What is loss of pay (LOP) and how does it affect the slip?</summary><p>Loss of pay is unpaid absence. Earnings are prorated by paid days divided by days in the month, so two LOP days in a 30-day month pay 28/30 of each earning. PF and ESI are then calculated on the reduced earned amounts.</p></details>
+<details><summary>Is my salary data uploaded anywhere?</summary><p>No. SlipCraft runs entirely in your browser. Company names, employee details, PAN, UAN and salary figures never leave your device, and nothing is stored on a server.</p></details>
+<details><summary>Can I print the salary slip or save it as a PDF?</summary><p>Yes. The Print / Save as PDF button uses print styles that output only the slip itself on A4, without the form, ads or article. Choose A4 and "Save as PDF" in your browser's print dialog if you need a file.</p></details>
+<details><summary>What is the difference between gross salary and net salary?</summary><p>Gross salary is the total of all earnings before deductions. Net salary, or take-home pay, is gross minus deductions such as PF, ESI, professional tax and TDS. CTC is higher still because it also includes employer contributions and benefits that never reach the employee's bank account.</p></details>
+<details><summary>Do I have to show PAN, UAN and bank details on a payslip?</summary><p>They are optional in SlipCraft. Many employers show the UAN and a masked bank account (last four digits) so the employee can verify PF credit and payment, but a slip is still useful without them. Never print a full bank account number or full PAN unnecessarily.</p></details>
+</div>
+
+<h2>Disclaimer</h2>
+<p>SlipCraft is a calculation and document tool, not a payroll, legal or tax advisor. PF wage ceilings, ESI thresholds, professional-tax slabs and income-tax rules change through government notifications, and their application depends on your establishment's registration, your state, your employees' wage levels and your company's policies. The figures this tool produces follow the rules described in this guide — PF at 12 percent of earned basic plus DA up to the ceiling you set, ESI at 0.75 percent when full-month gross is ₹21,000 or less, and calendar-day proration for loss of pay — but you should verify the current EPFO ceiling, your state's professional-tax slab and each employee's TDS computation before issuing slips, and consult a qualified payroll professional or chartered accountant for compliance decisions. Salary slips must reflect salary actually paid and deductions actually deposited; never use this or any generator to create a document that misrepresents employment or income. Last updated 28 December 2026.</p>
+</article>
+<!--ARTICLE_END-->
+
+<footer class="site">
+  <div class="foot-in">
+    <div class="foot-brand">SlipCraft</div>
+    <p>Free salary slip generator for India — PF, ESI, professional tax, TDS and loss-of-pay proration calculated in your browser, with a print-ready A4 payslip and unlimited free usage.</p>
+    <div class="foot-links">
+      <a href="https://fixoraa.tech">Home</a>
+      <a href="https://fixoraa.tech">More Tools</a>
+      <a href="https://finance.fixoraa.tech/salaryslip/">Salary Slip Generator</a>
+    </div>
+    <p>Made by <a href="https://fixoraa.tech">Fixoraa</a> · 2,200+ free tools, no signup.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="preconnect" href="https://www.highrevenueformat.com">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tuition Loan Repayment Calculator: Monthly Payment and Total</title>
+<meta name="description" content="Work out the monthly payment, total repayment, and interest on a tuition loan from the amount, rate, and term.">
+<link rel="canonical" href="https://finance.fixoraa.tech/tuitionloan/">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Tuition Loan Repayment Calculator: Monthly Payment and Total Interest">
+<meta property="og:description" content="Work out the monthly payment, total repayment, and interest on a tuition loan from the amount, rate, and term.">
+<meta property="og:url" content="https://finance.fixoraa.tech/tuitionloan/">
+<meta property="og:type" content="website">
+<script defer src="https://t.fixoraa.tech/track.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "TuitionLoan",
+      "url": "https://finance.fixoraa.tech/tuitionloan/",
+      "applicationCategory": "Finance",
+      "operatingSystem": "Web",
+      "description": "Work out the monthly payment, total repayment, and interest on a tuition loan from the amount, rate, and term.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How is a tuition loan monthly payment calculated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Using the loan amount, the monthly interest rate, and the number of payments. The same payment each month covers interest and gradually repays principal until the balance reaches zero."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does a longer loan term save money?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No, it lowers the monthly payment but increases total interest, often substantially. Compare total cost, not just the monthly figure."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I overpay my tuition loan?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "If there is no prepayment penalty, extra payments toward principal shorten the loan and save interest. Check that extras reduce principal first."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is loan capitalisation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "When unpaid interest is added to the principal, so you later pay interest on interest. Paying interest while studying can prevent it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are government student loans better than private loans?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually, because government loans often offer income-driven repayment, forgiveness options, and borrower protections that private loans rarely match."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What should I do if I cannot afford my loan payment?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Contact your servicer early about forbearance, deferment, or income-driven repayment, and seek free non-profit financial counselling before missing payments."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+
+:root{
+  --bg:#FFF7ED; --surface:#FFFFFF; --accent:#9A3412; --accent-ink:#FFFFFF;
+  --ink:#2A1A0E; --muted:#5C3A24; --line:#EAD9C4;
+  --display:'Work Sans',serif; --body:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+.fx-container{max-width:72rem;margin:0 auto;padding-left:1rem;padding-right:1rem}
+@media(min-width:640px){.fx-container{padding-left:1.5rem;padding-right:1.5rem}}
+/* ad utilities (for the verbatim ad snippets) */
+.no-print{}
+.mx-auto{margin-left:auto;margin-right:auto}.max-w-6xl{max-width:72rem}
+.px-4{padding-left:1rem;padding-right:1rem}.pt-4{padding-top:1rem}.pb-4{padding-bottom:1rem}
+@media(min-width:640px){.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:scale-100{transform:scale(1)}}
+.text-center{text-align:center}.block{display:block}
+.text-\[10px\]{font-size:10px}.tracking-\[0\.18em\]{letter-spacing:.18em}.uppercase{text-transform:uppercase}
+.text-slate-400{color:#94a3b8}.mb-1\.5{margin-bottom:.375rem}
+.flex{display:flex}.justify-center{justify-content:center}.overflow-hidden{overflow:hidden}
+.origin-top{transform-origin:top}.scale-\[0\.44\]{transform:scale(.44)}.shrink-0{flex-shrink:0}
+/* header */
+.fx-header{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.fx-header-in{display:flex;align-items:center;gap:.9rem;padding:.8rem 0;flex-wrap:wrap}
+.fx-logo{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--ink)}
+.fx-logo-tile{width:44px;height:44px;border-radius:14px;background:var(--accent);color:var(--accent-ink);
+  display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;flex-shrink:0;
+  box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.fx-brand{font-family:var(--display);font-size:1.45rem;font-weight:700;letter-spacing:-.01em;line-height:1.1}
+.fx-nav{margin-left:auto;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.fx-btn{display:inline-block;padding:.55rem 1.1rem;border-radius:999px;text-decoration:none;font-weight:600;font-size:.92rem;
+  border:2px solid var(--accent);color:var(--accent);background:transparent;transition:all .18s ease;min-height:44px;line-height:1.5}
+.fx-btn:hover{background:var(--accent);color:var(--accent-ink)}
+.fx-btn.solid{background:var(--accent);color:var(--accent-ink)}
+.fx-btn.solid:hover{filter:brightness(.94)}
+.fx-badge{display:inline-flex;align-items:center;gap:.35rem;font-size:.78rem;font-weight:700;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--accent);border:1.5px dashed var(--accent);border-radius:999px;padding:.3rem .8rem;white-space:nowrap}
+/* tool section */
+.tool-sec{padding:2.2rem 0 1rem}
+/* article */
+.article-sec{padding:2.5rem 0;max-width:46rem;margin:0 auto}
+.article-sec h2{font-family:var(--display);font-size:1.55rem;margin:2rem 0 .8rem;line-height:1.25;letter-spacing:-.01em}
+.article-sec h3{font-size:1.15rem;margin:1.5rem 0 .6rem}
+.article-sec p,.article-sec li{margin-bottom:.85rem;color:var(--ink)}
+.article-sec ul,.article-sec ol{padding-left:1.4rem;margin-bottom:1rem}
+.article-sec table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.95rem}
+.article-sec th,.article-sec td{border:1px solid var(--line);padding:.55rem .7rem;text-align:left}
+.article-sec th{background:var(--surface);font-weight:700}
+/* faq */
+.faq-sec{padding:1rem 0 3rem;max-width:46rem;margin:0 auto}
+.faq-sec h2{font-family:var(--display);font-size:1.55rem;margin-bottom:1.2rem}
+.faq-sec details{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:.7rem;overflow:hidden}
+.faq-sec summary{padding:1rem 1.2rem;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:44px}
+.faq-sec summary::-webkit-details-marker{display:none}
+.faq-sec summary::after{content:'+';font-size:1.4rem;color:var(--accent);flex-shrink:0}
+.faq-sec details[open] summary::after{content:'\2013'}
+.faq-sec details p{padding:0 1.2rem 1.1rem;color:var(--muted)}
+/* footer */
+.fx-footer{background:var(--surface);border-top:1px solid var(--line);padding:2.2rem 0;margin-top:1rem}
+.fx-footer .fx-brand{font-size:1.2rem}
+.fx-footer p{color:var(--muted);font-size:.95rem;max-width:44rem;margin:.5rem 0}
+.fx-footer nav{display:flex;gap:1.2rem;margin:1rem 0;flex-wrap:wrap}
+.fx-footer nav a{color:var(--accent);font-weight:600;text-decoration:none}
+.fx-footer nav a:hover{text-decoration:underline}
+.fx-credit{font-size:.9rem;color:var(--muted)}
+.fx-credit a{color:var(--accent);font-weight:700;text-decoration:none}
+@media(max-width:640px){.fx-brand{font-size:1.2rem}.tool-sec{padding:1.4rem 0 .6rem}}
+@media print{.no-print{display:none!important}}
+
+
+.tool-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:1.5rem;box-shadow:0 10px 28px rgba(0,0,0,.07)}
+.tool-card h1{font-family:var(--display);font-size:1.75rem;line-height:1.2;margin-bottom:.45rem}
+.tool-card .sub{color:var(--muted);margin-bottom:1.1rem}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:.85rem;margin-bottom:.85rem}
+.fld label{display:block;font-weight:600;margin-bottom:.3rem}
+.fld input,.fld select{width:100%;padding:.65rem .8rem;border:1.5px solid var(--line);border-radius:12px;font-size:1rem;background:var(--surface);color:var(--ink);min-height:44px}
+.presets{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.presets button{padding:.5rem 1rem;border-radius:999px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);font-weight:600;cursor:pointer;min-height:40px}
+.btn{background:var(--accent);color:var(--accent-ink);border:none;border-radius:999px;padding:.85rem 1.7rem;font-size:1rem;font-weight:700;cursor:pointer;min-height:48px}
+.btn2{background:transparent;color:var(--accent);border:1.5px solid var(--accent);border-radius:999px;padding:.6rem 1.2rem;font-weight:600;cursor:pointer;min-height:44px}
+.result{margin-top:1.1rem;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:1rem;font-size:1.05rem}
+.result b{font-size:1.25rem}
+.hist{margin-top:.8rem;color:var(--muted);font-size:.9rem}
+@media (max-width:640px){.row{grid-template-columns:1fr}.tool-card{padding:1rem}.tool-card h1{font-size:1.4rem}}
+
+</style>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tuition Loan Repayment Calculator: Monthly Payment and Total">
+<meta name="twitter:description" content="Work out the monthly payment, total repayment, and interest on a tuition loan from the amount, rate, and term.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fixoraa", "item": "https://fixoraa.tech/"}, {"@type": "ListItem", "position": 2, "name": "Finance tools", "item": "https://finance.fixoraa.tech/"}, {"@type": "ListItem", "position": 3, "name": "Tuition Loan Repayment Calculator: Monthly Payment and Total", "item": "https://finance.fixoraa.tech/tuitionloan/"}]}</script>
+<meta property="og:image" content="https://finance.fixoraa.tech/og.png"><meta name="twitter:image" content="https://finance.fixoraa.tech/og.png">
+</head>
+<body>
+<header class="fx-header">
+  <div class="fx-container fx-header-in">
+    <a class="fx-logo" href="https://fixoraa.tech" aria-label="TuitionLoan home">
+      <span class="fx-logo-tile" aria-hidden="true">💰</span>
+      <span class="fx-brand">TuitionLoan</span>
+    </a>
+    <nav class="fx-nav" aria-label="Site">
+      <a class="fx-btn" href="https://fixoraa.tech">Home</a>
+      <a class="fx-btn solid" href="https://fixoraa.tech">More Tools</a>
+      <span class="fx-badge" aria-label="Free forever">&#8734; Unlimited Free Usage</span>
+    </nav>
+  </div>
+</header>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 pt-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:728px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.44] sm:scale-100 shrink-0">
+        <script>
+          atOptions = { 'key' : '4e68ac77881c17fe128a46565d9a4e8c', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+        </script>
+        <script src="https://www.highrevenueformat.com/4e68ac77881c17fe128a46565d9a4e8c/invoke.js"></script>
+      </div>
+    </div>
+  </div>
+</div>
+<main class="fx-container">
+  <section class="tool-sec tpl-tuitionloan-card" aria-label="TuitionLoan tool">
+<div class="tool-card"><h1>Tuition Loan Repayment Calculator</h1><p class="sub">Enter the loan amount, annual interest rate, and repayment term to see your monthly payment and total interest.</p>
+<div class="presets"><button type="button" data-preset="principal:20000,rate:5,years:10">$20,000 at 5% over 10 years</button><button type="button" data-preset="principal:30000,rate:6.5,years:15">$30,000 at 6.5% over 15 years</button><button type="button" data-preset="principal:10000,rate:4,years:5">$10,000 at 4% over 5 years</button></div>
+<div class="row"><div class="fld"><label for="principal">Loan amount ($)</label><input id="principal" type="number" value="20000" min="100" max="500000" step="100"></div>
+<div class="fld"><label for="rate">Annual interest rate (%)</label><input id="rate" type="number" value="5" min="0.1" max="25" step="0.1"></div></div>
+<div class="row"><div class="fld"><label for="years">Repayment term (years)</label><input id="years" type="number" value="10" min="1" max="30" step="1"></div>
+<div class="fld"><label>&nbsp;</label><button class="btn" id="calcBtn" type="button">Calculate repayment</button></div></div>
+<div class="result" id="res" aria-live="polite">Enter the loan details to see your monthly payment.</div>
+<p><button class="btn2" id="copyBtn" type="button">Copy result</button></p><p class="hist" id="hist"></p></div>
+  </section>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 py-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:468px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.72] sm:scale-100 shrink-0">
+<script>
+  atOptions = {
+    'key' : 'a16c0fcd26ca339248720236d7830743',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/a16c0fcd26ca339248720236d7830743"></script>
+      </div>
+    </div>
+  </div>
+</div>
+  <article class="article-sec" aria-label="Guide">
+<h2>What a tuition loan really costs</h2>
+<p>A tuition loan is easy to accept and hard to understand, because the number that matters most, the monthly payment, is rarely shown when the loan is offered. Students see the amount borrowed, the interest rate, and the term, but the combination of those three numbers into a monthly payment and a total repayment is not obvious. The calculator on this page does that combination: a $20,000 loan at 5 percent over ten years costs $212.13 a month, $25,455.72 in total, and $5,455.72 in interest. A $30,000 loan at 6.5 percent over fifteen years costs $261.33 a month and $17,039.80 in interest. Seeing those figures before borrowing, or before choosing a repayment plan, is the difference between a manageable debt and a decade of strain.</p>
+<p>The key insight is that interest is not a small addition. Over a long term, interest can add a third or more to the amount borrowed, and a longer term, while it lowers the monthly payment, increases the total interest substantially. Extending a loan from ten years to twenty years might halve the monthly payment, but it can nearly double the interest paid. That trade-off is sometimes necessary, especially early in a career when income is low, but it should be chosen knowingly, not by default. The calculator lets you compare terms side by side: run the same loan at ten, fifteen, and twenty years, and the cost of a lower monthly payment becomes concrete.</p>
+<h2>How monthly payments are calculated</h2>
+<p>Monthly payments on a standard amortising loan are calculated so that the same payment each month covers the interest due and gradually repays the principal, with the loan reaching exactly zero at the end of the term. Early payments are mostly interest, because the balance is high; later payments are mostly principal, because the balance has fallen. The formula uses the monthly interest rate, which is the annual rate divided by twelve, and the number of monthly payments, which is years multiplied by twelve. That is why small changes in rate matter so much: a one percentage point increase on a large loan over a long term can add thousands in interest and tens of dollars to the monthly payment.</p>
+<p>Fixed and variable rates change the picture. A fixed rate stays the same for the life of the loan, so the monthly payment is predictable, which helps budgeting. A variable rate moves with a benchmark, so payments can rise or fall, and a borrower who can afford today's payment may struggle if rates rise. Some tuition loans offer a fixed rate for an initial period and then switch to variable, which deserves careful reading of the terms. When comparing loans, compare the annual percentage rate, the fees, and the repayment terms together, not just the headline interest rate, because fees and capitalisation can change the effective cost significantly.</p>
+<h2>Borrowing less: the cheapest repayment strategy</h2>
+<p>The cheapest way to repay a tuition loan is to borrow less in the first place, which sounds obvious but is often overlooked in the excitement of admission. Every dollar not borrowed is a dollar plus interest not repaid. Scholarships, grants, part-time work, family contributions, and choosing a less expensive institution or programme all reduce borrowing, and their value compounds over the repayment term. A $5,000 scholarship is worth more than $5,000 in avoided interest over ten years, because it also avoids the interest that $5,000 would have generated. Before signing a loan, students should exhaust grant and scholarship options and consider whether a cheaper path to the same qualification exists.</p>
+<p>While studying, interest behaviour matters. Some loans charge interest from disbursement, and unpaid interest may be capitalised, added to the principal, so that you later pay interest on interest. Making small interest payments while studying, even $25 a month, can prevent capitalisation and save hundreds over the loan's life. Other loans are subsidised while studying, meaning the government or institution pays the interest during study, which is a valuable benefit worth understanding. Read the loan terms for when interest starts, whether it capitalises, and what happens during grace periods after graduation, because those details determine the balance you actually start repaying.</p>
+<h2>Choosing a repayment term</h2>
+<p>Term choice is a balance between monthly affordability and total cost. A short term, such as five years, has higher monthly payments but much lower total interest, and it frees you from debt sooner. A long term, such as twenty or twenty-five years, has lower monthly payments but much higher total interest, and it keeps debt in your life for decades, affecting mortgages, savings, and career choices. The right term depends on expected income, other debts, and life plans. A graduate entering a high-paying field may manage a short term comfortably, while a graduate entering a lower-paying field may need a longer term to keep payments affordable, with a plan to overpay when income rises.</p>
+<p>Overpayment is a powerful tool when it is allowed without penalty. Paying even $50 extra a month, directed to principal, can shorten a loan by years and save thousands in interest, because early principal reductions compound. Some borrowers round their payment up to the nearest $50 or $100, others direct bonuses, tax refunds, or salary increases to the loan. Before overpaying, check for prepayment penalties and confirm that extra payments reduce principal rather than merely prepaying future interest. Also consider competing priorities: high-interest debts, such as credit cards, should usually be repaid before low-interest student loans, and an emergency fund should not be emptied to overpay a loan.</p>
+<h2>Income-driven repayment and forgiveness</h2>
+<p>Many government student loan systems offer income-driven repayment, where monthly payments are set as a percentage of discretionary income rather than by the standard formula, and remaining balances may be forgiven after twenty or twenty-five years of payments. These plans can make payments affordable during low-income years, but they often extend the term and increase total interest, and forgiven balances may be taxable depending on jurisdiction and current law. They are valuable safety nets, but they should not be chosen by default without comparing the total cost with standard repayment. Private tuition loans rarely offer the same protections, which is one reason government loans are usually preferable when available.</p>
+<p>Forgiveness programmes for specific careers, such as teaching, public service, or healthcare in underserved areas, can cancel part or all of a loan after a qualifying period of service. These programmes have detailed eligibility rules, documentation requirements, and service commitments, and missing a requirement can disqualify a borrower. Students considering such a career should research the programme before borrowing, keep meticulous records, and confirm eligibility regularly. Forgiveness is real, but it is not automatic, and it should not be assumed in a repayment plan until eligibility is confirmed in writing.</p>
+<h2>Budgeting for repayment after graduation</h2>
+<p>Repayment begins, usually after a grace period of six months, at a time when graduates are also paying rent, bills, and living costs on an entry-level salary. Budgeting for the loan payment as a fixed, non-negotiable expense, like rent, prevents missed payments, which damage credit scores and can trigger fees and penalties. A graduate budget should list take-home pay, rent, utilities, food, transport, loan payments, and a small savings amount, and it should leave a buffer for unexpected costs. If the loan payment does not fit, that is a signal to seek a different repayment plan, a longer term, or income-driven repayment, before missing payments, not after.</p>
+<p>Credit scores deserve attention because they affect future borrowing for cars, homes, and businesses. On-time loan payments build a positive credit history, while missed payments harm it for years. Setting up automatic payments, with a buffer in the account, is the simplest way to protect a credit score, and many lenders offer a small interest rate discount for autopay. Graduates should also monitor their loan servicer communications, because servicers change, payment addresses change, and a missed letter can become a missed payment. Treat loan administration as part of the job of being a graduate, not as paperwork to ignore.</p>
+<h2>When to seek help with a loan</h2>
+<p>If payments become unaffordable, help exists, but it must be sought early. Options include temporary forbearance or deferment, which pause payments but usually allow interest to accrue; income-driven repayment, which lowers payments based on income; and, in some systems, consolidation or refinancing, which combine loans or change the rate and term. Refinancing a government loan into a private loan can lower the rate but forfeits government protections, so it should be considered carefully. Free, non-profit financial counselling is available in many countries, and it is worth using before taking on more debt to pay a loan, which rarely solves the underlying problem.</p>
+<p>Borrowing for tuition is an investment, and like any investment it should be judged by its return: the increased earnings, opportunities, and satisfaction the qualification provides, compared with its total cost including interest. That return varies enormously by field, institution, and individual circumstances, and it is worth estimating honestly before borrowing heavily. A loan that enables a career you love and can afford to repay is a good tool. A loan that burdens you for decades for a qualification with low earnings may not be. The calculator cannot make that judgement for you, but it can give you the numbers to make it with, and that is where sound borrowing decisions begin.</p>
+<table><tr><th>Loan</th><th>Rate and term</th><th>Monthly payment</th><th>Total interest</th></tr>
+<tr><td>$20,000</td><td>5% over 10 years</td><td>$212.13</td><td>$5,455.72</td></tr>
+<tr><td>$30,000</td><td>6.5% over 15 years</td><td>$261.33</td><td>$17,039.80</td></tr>
+<tr><td>$10,000</td><td>4% over 5 years</td><td>$184.17</td><td>$1,049.91</td></tr></table>
+<ul><li>Compare terms side by side; a lower payment usually means more total interest.</li><li>Borrow less where possible; avoided borrowing also avoids its interest.</li><li>Pay interest while studying if your loan capitalises unpaid interest.</li><li>Overpay toward principal when you can, if no penalty applies.</li><li>Seek help early if payments become unaffordable; do not miss payments silently.</li></ul>
+<p>Enter your loan amount, rate, and term above, and see the monthly payment and total cost before you commit. A loan understood in numbers is a loan you can plan for, repay, and eventually leave behind.</p>
+  </article>
+  <section class="faq-sec" aria-label="Frequently asked questions">
+    <h2>Frequently asked questions</h2>
+<details><summary>How is a tuition loan monthly payment calculated?</summary><p>Using the loan amount, the monthly interest rate, and the number of payments. The same payment each month covers interest and gradually repays principal until the balance reaches zero.</p></details>
+<details><summary>Does a longer loan term save money?</summary><p>No, it lowers the monthly payment but increases total interest, often substantially. Compare total cost, not just the monthly figure.</p></details>
+<details><summary>Should I overpay my tuition loan?</summary><p>If there is no prepayment penalty, extra payments toward principal shorten the loan and save interest. Check that extras reduce principal first.</p></details>
+<details><summary>What is loan capitalisation?</summary><p>When unpaid interest is added to the principal, so you later pay interest on interest. Paying interest while studying can prevent it.</p></details>
+<details><summary>Are government student loans better than private loans?</summary><p>Usually, because government loans often offer income-driven repayment, forgiveness options, and borrower protections that private loans rarely match.</p></details>
+<details><summary>What should I do if I cannot afford my loan payment?</summary><p>Contact your servicer early about forbearance, deferment, or income-driven repayment, and seek free non-profit financial counselling before missing payments.</p></details>
+  </section>
+</main>
+<section data-seo-related="1" aria-label="Related free tools" style="max-width:72rem;margin:2.5rem auto;padding:0 1.5rem"><h2 style="font-size:1.35rem;margin:0 0 1rem">Related free tools</h2><ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.65rem 1.5rem;list-style:none;padding:0;margin:0"><li style="margin:0"><a href="https://finance.fixoraa.tech/carloan/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Car Loan Calculator</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/autofenix/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Car &amp; Bike Loan EMI Calculator 2026</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/goldloan/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">GoldLoan</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/billdue/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Monthly Bills Calculator</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/cardpayoff/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Credit Card Payoff Calculator: Time and Total Cost to Clear Your Card</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/carlease/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Car Lease Payment Calculator: Monthly Lease Cost by Money Factor</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/emi-compare/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Credit Card EMI vs Full Payment Calculator</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/emi-vault/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Home Loan EMI Calculator with Prepayment 2026</a></li></ul></section>
+<footer class="fx-footer">
+  <div class="fx-container">
+    <div class="fx-brand">TuitionLoan</div>
+    <p>TuitionLoan turns a loan amount, interest rate, and term into a monthly payment and total cost.</p>
+    <nav aria-label="Footer">
+      <a href="https://fixoraa.tech">Home</a>
+      <a href="https://fixoraa.tech">More Tools</a>
+    </nav>
+    <p class="fx-credit">Made by <a href="https://fixoraa.tech">Fixoraa</a> &middot; Free forever, no signup.</p>
+  </div>
+</footer>
+<script>
+function calcLoan(principal, rate, years) {
+  var r = rate / 1200;
+  var n = years * 12;
+  var m = principal * r / (1 - Math.pow(1 + r, -n));
+  var monthly = Math.round(m * 100) / 100;
+  var total = Math.round(m * n * 100) / 100;
+  var interest = Math.round((m * n - principal) * 100) / 100;
+  return { monthly: monthly, total: total, interest: interest };
+}
+
+if (typeof document !== 'undefined') {
+  function showHist() { try { var h = JSON.parse(localStorage.getItem('fxhist') || '[]'); var el = document.getElementById('hist'); if (el && h.length) { el.textContent = 'Recent: ' + h.slice(-3).join('  |  '); } } catch (e) {} }
+  function saveHist(s) { try { var h = JSON.parse(localStorage.getItem('fxhist') || '[]'); h.push(s); if (h.length > 5) { h.shift(); } localStorage.setItem('fxhist', JSON.stringify(h)); } catch (e) {} }
+  var btn = document.getElementById('calcBtn');
+  if (btn) { btn.onclick = function () {
+var principal = parseFloat(document.getElementById('principal').value) || 0;
+var rate = parseFloat(document.getElementById('rate').value) || 0;
+var years = parseFloat(document.getElementById('years').value) || 0;
+var bad = false; var vals = [principal, rate, years]; for (var k = 0; k < vals.length; k++) { if (!(vals[k] > 0)) { bad = true; } }
+        if (bad) { document.getElementById('res').textContent = 'Please enter a positive number in every field, then try again.'; return; }
+        var r = calcLoan(principal, rate, years);
+        var out = '<b>$' + r.monthly.toFixed(2) + ' per month</b>, $' + r.total.toFixed(2) + ' in total, including $' + r.interest.toFixed(2) + ' interest over ' + years + ' years.';
+        document.getElementById('res').innerHTML = out;
+        saveHist(out.replace(/<[^>]*>/g, '').slice(0, 80));
+        showHist();
+  }; }
+  var cp = document.getElementById('copyBtn');
+  if (cp) { cp.onclick = function () { try { if (navigator.clipboard) { navigator.clipboard.writeText(document.getElementById('res').textContent || ''); } } catch (e) {} }; }
+  var ps = document.querySelectorAll('[data-preset]');
+  for (var i = 0; i < ps.length; i++) { (function (b) { b.onclick = function () { var v = b.getAttribute('data-preset'); var parts = v.split(','); for (var j = 0; j < parts.length; j++) { var kv = parts[j].split(':'); var inp = document.getElementById(kv[0]); if (inp) { inp.value = kv[1]; } } if (btn) { btn.click(); } }; })(ps[i]); }
+  showHist();
+}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Overtime Calculator – Time and a Half Pay | OverCalc</title>
+<meta name="description" content="Free overtime calculator: enter hourly rate, regular and overtime hours to see time-and-a-half or double-time pay weekly, biweekly, monthly and yearly.">
+<link rel="canonical" href="https://finance.fixoraa.tech/overtimecalculator/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Overtime Calculator – Time and a Half Pay | OverCalc">
+<meta property="og:description" content="Calculate overtime pay at 1.5x, 2x or a custom rate, compare two scenarios, and project weekly to annual earnings instantly.">
+<meta property="og:url" content="https://finance.fixoraa.tech/overtimecalculator/">
+<link rel="preconnect" href="https://www.highrevenueformat.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script defer src="https://t.fixoraa.tech/track.js"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"OverCalc Overtime Calculator","url":"https://finance.fixoraa.tech/overtimecalculator/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free overtime pay calculator for time-and-a-half, double time and custom multipliers with weekly, biweekly, monthly and annual projections."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How is overtime pay calculated?","acceptedAnswer":{"@type":"Answer","text":"Multiply your regular hourly rate by the overtime multiplier to get the overtime rate, then multiply that by your overtime hours. At time and a half, a $20 hourly rate becomes $30 per overtime hour, so 10 overtime hours pay $300 on top of regular pay."}},
+{"@type":"Question","name":"What is time and a half?","acceptedAnswer":{"@type":"Answer","text":"Time and a half means overtime hours are paid at 1.5 times your normal hourly rate. It is the most common overtime rate and the legal minimum for covered hourly workers in the United States once they pass 40 hours in a workweek."}},
+{"@type":"Question","name":"What is double time?","acceptedAnswer":{"@type":"Answer","text":"Double time pays overtime hours at twice the normal hourly rate. Some employers, unions and regions use it for hours beyond a higher threshold, such as after 12 hours in a day, or for work on holidays and seventh consecutive days."}},
+{"@type":"Question","name":"Does the calculator include taxes or deductions?","acceptedAnswer":{"@type":"Answer","text":"No. OverCalc shows gross pay before taxes, insurance, retirement contributions and other deductions, because those vary widely by country, state and employer. Use the gross figures to check your payslip, then apply your own deduction rates."}},
+{"@type":"Question","name":"How are monthly and annual projections worked out?","acceptedAnswer":{"@type":"Answer","text":"The weekly total is multiplied by 52 for the annual projection and divided by 12 for the monthly figure, which assumes the same hours every week. If your overtime varies, treat the projections as a steady-week estimate rather than a guarantee."}},
+{"@type":"Question","name":"Is OverCalc free to use?","acceptedAnswer":{"@type":"Answer","text":"Yes. OverCalc is completely free with unlimited usage, no signup and no watermark. All calculations run in your browser, so your pay details are never uploaded or stored."}}
+]}
+</script>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Inter',system-ui,sans-serif;background:#EDF8F2;color:#0B2E25;line-height:1.6;overflow-x:hidden}
+h1,h2,h3,.brand{font-family:'Outfit',sans-serif}
+a{color:#065F46}
+header.site{background:#064E3B;color:#ECFDF5}
+.header-in{max-width:1120px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:#ECFDF5;margin-right:auto}
+.logo-tile{width:46px;height:46px;border-radius:12px;background:#A7F3D0;color:#064E3B;display:grid;place-items:center;font-family:'Outfit';font-weight:800;font-size:19px}
+.brand{font-size:26px;font-weight:800;line-height:1}
+.brand span{color:#6EE7B7}
+.tagline{font-size:12px;font-weight:600;color:#A7F3D0}
+.navbtn{display:inline-block;padding:9px 18px;border-radius:10px;font-weight:700;text-decoration:none;font-size:15px;border:2px solid #6EE7B7}
+.navbtn.home{background:transparent;color:#ECFDF5}
+.navbtn.more{background:#6EE7B7;color:#064E3B}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.hero{padding:34px 0 6px}
+.badge{display:inline-block;background:#064E3B;color:#ECFDF5;font-weight:700;font-size:13px;padding:6px 15px;border-radius:999px;letter-spacing:.04em}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.14;margin:15px 0 10px;max-width:760px}
+h1 .hl{color:#047857}
+.lede{max-width:700px;font-size:18px;color:#1E463A;margin:0}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin:26px 0 8px;align-items:start}
+.card{min-width:0;overflow:hidden;background:#fff;border:1px solid #BFE8D4;border-radius:18px;padding:24px;box-shadow:0 10px 28px rgba(6,78,59,.09)}
+.card h2{margin:0 0 16px;font-size:22px}
+.field{margin-bottom:16px}
+label{display:block;font-weight:700;font-size:14.5px;margin-bottom:6px;color:#0B2E25}
+.input-row{display:flex;gap:10px}
+input[type=number],select{width:100%;min-width:0;padding:12px 14px;border:2px solid #A9DCC2;border-radius:11px;font-family:'Inter';font-size:17px;color:#0B2E25;background:#FBFEFC}
+input:focus,select:focus{outline:3px solid #A7F3D0;border-color:#047857}
+select.cur{width:118px;flex-shrink:0}
+.presets{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:16px}
+.preset{border:2px solid #A9DCC2;background:#EDF8F2;color:#065F46;font-weight:700;padding:9px 15px;border-radius:999px;cursor:pointer;font-family:'Inter';font-size:14.5px}
+.preset.active{background:#047857;border-color:#047857;color:#fff}
+.hintline{font-size:13.5px;color:#2F5D4E;margin-top:5px}
+.big-total{font-family:'Outfit';font-size:clamp(34px,5vw,46px);font-weight:800;color:#064E3B;line-height:1.1}
+.big-label{font-weight:700;color:#2F5D4E;font-size:14px;text-transform:uppercase;letter-spacing:.07em}
+.bar{display:flex;height:26px;border-radius:999px;overflow:hidden;background:#D9F2E4;margin:18px 0 8px;border:1px solid #BFE8D4}
+.bar .reg{background:#34D399}
+.bar .ot{background:#047857}
+.bar-legend{display:flex;gap:20px;flex-wrap:wrap;font-size:14px;font-weight:600;color:#1E463A}
+.dot{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:15.5px}
+th,td{padding:10px 8px;text-align:right;border-bottom:1px solid #D9F2E4}
+th:first-child,td:first-child{text-align:left}
+thead th{color:#065F46;font-family:'Outfit'}
+tbody tr:last-child td{font-weight:800;color:#064E3B;border-bottom:none}
+.rate-line{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed #BFE8D4;font-size:15.5px}
+.rate-line b{color:#064E3B}
+.compare{margin:22px 0 8px}
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.scen-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.scen-tag{font-family:'Outfit';font-weight:800;background:#064E3B;color:#fff;width:34px;height:34px;border-radius:10px;display:grid;place-items:center}
+.scen-tag.b{background:#047857}
+.scen-total{font-family:'Outfit';font-size:28px;font-weight:800;color:#064E3B;margin-top:10px}
+.diff{margin-top:18px;background:#064E3B;color:#ECFDF5;border-radius:14px;padding:16px 20px;font-size:16.5px;font-weight:600;text-align:center}
+.diff b{color:#6EE7B7}
+.copybtn{background:#047857;color:#fff;border:none;font-family:'Inter';font-weight:700;font-size:15px;padding:11px 20px;border-radius:11px;cursor:pointer;margin-top:16px}
+.copybtn.done{background:#166534}
+.error{background:#FEF2F2;border:1px solid #FECACA;color:#7F1D1D;border-radius:11px;padding:11px 14px;font-weight:600;font-size:14.5px;display:none;margin-bottom:14px}
+article{background:#fff;border:1px solid #BFE8D4;border-radius:18px;padding:32px clamp(20px,5vw,46px);margin:30px 0 22px}
+article h2{font-size:28px;margin:30px 0 10px;line-height:1.25}
+article h2:first-child{margin-top:0}
+article h3{font-size:20px;margin:22px 0 6px;color:#065F46}
+article p,article li{color:#1E3A32;font-size:16.5px}
+.faq{background:#fff;border:1px solid #BFE8D4;border-radius:18px;padding:26px clamp(20px,5vw,46px);margin:0 0 36px}
+.faq h2{font-size:28px;margin:0 0 12px}
+.faq details{border-top:1px solid #D9F2E4;padding:14px 2px}
+.faq summary{font-family:'Outfit';font-weight:700;font-size:18px;cursor:pointer}
+.faq p{color:#1E3A32;margin:8px 0 2px}
+footer.site{background:#064E3B;color:#D1FAE5}
+.footer-in{max-width:1120px;margin:0 auto;padding:34px 20px;text-align:center}
+footer.site .brand{color:#fff}
+footer.site a{color:#6EE7B7;font-weight:700}
+.footer-links{display:flex;gap:22px;justify-content:center;margin:14px 0;flex-wrap:wrap}
+@media(max-width:820px){.split,.compare-grid{grid-template-columns:1fr}}
+@media(max-width:480px){.wrap{padding:0 12px}table{display:block;overflow-x:auto}.card{padding:18px}th,td{padding:9px 4px;font-size:14.5px}.header-in{justify-content:center}.logo{margin-right:0}}
+</style>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Overtime Calculator – Time and a Half Pay | OverCalc">
+<meta name="twitter:description" content="Free overtime calculator: enter hourly rate, regular and overtime hours to see time-and-a-half or double-time pay weekly, biweekly, monthly and yearly.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fixoraa", "item": "https://fixoraa.tech/"}, {"@type": "ListItem", "position": 2, "name": "Finance tools", "item": "https://finance.fixoraa.tech/"}, {"@type": "ListItem", "position": 3, "name": "Overtime Calculator", "item": "https://finance.fixoraa.tech/overtimecalculator/"}]}</script>
+<meta property="og:image" content="https://finance.fixoraa.tech/og.png"><meta name="twitter:image" content="https://finance.fixoraa.tech/og.png">
+</head>
+<body>
+<header class="site">
+  <div class="header-in">
+    <a class="logo" href="https://finance.fixoraa.tech/overtimecalculator/" aria-label="OverCalc home">
+      <span class="logo-tile">×1.5</span>
+      <span><span class="brand">Over<span>Calc</span></span><br><span class="tagline">overtime pay, worked out</span></span>
+    </a>
+    <a class="navbtn home" href="https://fixoraa.tech">Home</a>
+    <a class="navbtn more" href="https://fixoraa.tech">More Tools</a>
+  </div>
+</header>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 pt-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:728px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.44] sm:scale-100 shrink-0">
+        <script>
+          atOptions = { 'key' : '4e68ac77881c17fe128a46565d9a4e8c', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+        </script>
+        <script src="https://www.highrevenueformat.com/4e68ac77881c17fe128a46565d9a4e8c/invoke.js"></script>
+      </div>
+    </div>
+  </div>
+</div>
+<main class="wrap">
+  <section class="hero">
+    <span class="badge">✓ Unlimited Free Usage — No Signup</span>
+    <h1>Overtime Calculator — <span class="hl">Time and a Half</span> &amp; Double Time Pay</h1>
+    <p class="lede">Enter your hourly rate and hours to see exactly what your overtime is worth — this week, every two weeks, monthly and across a full year.</p>
+  </section>
+
+  <div class="split">
+    <section class="card" aria-label="Overtime inputs">
+      <h2>Your hours &amp; rate</h2>
+      <div class="error" id="errorBox" role="alert"></div>
+      <div class="field">
+        <label for="rate">Hourly rate</label>
+        <div class="input-row">
+          <select class="cur" id="currency" aria-label="Currency">
+            <option value="$" selected>USD $</option>
+            <option value="₹">INR ₹</option>
+            <option value="€">EUR €</option>
+            <option value="£">GBP £</option>
+          </select>
+          <input type="number" id="rate" value="20" min="0" step="0.01" inputmode="decimal">
+        </div>
+      </div>
+      <div class="field">
+        <label for="regularHours">Regular hours per week</label>
+        <input type="number" id="regularHours" value="40" min="0" max="168" step="0.25" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label for="otHours">Overtime hours per week</label>
+        <input type="number" id="otHours" value="10" min="0" max="168" step="0.25" inputmode="decimal">
+      </div>
+      <label>Overtime multiplier</label>
+      <div class="presets" role="group" aria-label="Overtime multiplier presets">
+        <button class="preset active" type="button" data-mult="1.5">1.5× Time and a half</button>
+        <button class="preset" type="button" data-mult="2">2× Double time</button>
+        <button class="preset" type="button" data-mult="custom">Custom</button>
+      </div>
+      <div class="field" id="customWrap" style="display:none">
+        <label for="customMult">Custom multiplier</label>
+        <input type="number" id="customMult" value="1.75" min="0" step="0.05" inputmode="decimal">
+        <p class="hintline">For example, 1.25 for time-and-a-quarter or 2.5 for holiday premium rates.</p>
+      </div>
+      <button class="copybtn" id="copySummary" type="button">Copy pay summary</button>
+    </section>
+
+    <section class="card" aria-label="Pay breakdown" aria-live="polite">
+      <div class="big-label">Total weekly pay (gross)</div>
+      <div class="big-total" id="weeklyTotal">$1,100.00</div>
+      <div class="bar" aria-hidden="true"><div class="reg" id="barReg" style="width:72.7%"></div><div class="ot" id="barOt" style="width:27.3%"></div></div>
+      <div class="bar-legend">
+        <span><span class="dot" style="background:#34D399"></span>Regular <b id="legendReg">$800.00</b></span>
+        <span><span class="dot" style="background:#047857"></span>Overtime <b id="legendOt">$300.00</b></span>
+      </div>
+      <div style="margin-top:14px">
+        <div class="rate-line"><span>Overtime hourly rate</span><b id="otRate">$30.00</b></div>
+        <div class="rate-line"><span>Extra earned from overtime premium</span><b id="premium">$100.00</b></div>
+        <div class="rate-line"><span>Effective hourly rate (all hours)</span><b id="effective">$22.00</b></div>
+      </div>
+      <table aria-label="Pay projections">
+        <thead><tr><th>Period</th><th>Regular</th><th>Overtime</th><th>Total</th></tr></thead>
+        <tbody id="projBody"></tbody>
+      </table>
+      <p class="hintline">Monthly = weekly × 52 ÷ 12. Annual = weekly × 52. Gross pay before tax and deductions.</p>
+    </section>
+  </div>
+
+  <section class="compare" aria-label="Compare two scenarios">
+    <div class="card">
+      <h2>Compare two scenarios</h2>
+      <p style="margin-top:-8px;color:#1E463A">Thinking about picking up extra shifts, or weighing a raise against more overtime? Set up both options and see the difference instantly. Scenario A starts as a copy of your inputs above.</p>
+      <div class="compare-grid">
+        <div>
+          <div class="scen-head"><span class="scen-tag">A</span><strong>Scenario A</strong></div>
+          <div class="field"><label for="aRate">Hourly rate</label><input type="number" id="aRate" value="20" min="0" step="0.01" inputmode="decimal"></div>
+          <div class="field"><label for="aReg">Regular hours / week</label><input type="number" id="aReg" value="40" min="0" step="0.25" inputmode="decimal"></div>
+          <div class="field"><label for="aOt">Overtime hours / week</label><input type="number" id="aOt" value="10" min="0" step="0.25" inputmode="decimal"></div>
+          <div class="field"><label for="aMult">Multiplier</label>
+            <select id="aMult"><option value="1.5" selected>1.5× Time and a half</option><option value="2">2× Double time</option><option value="1.25">1.25× Time and a quarter</option><option value="2.5">2.5× Holiday premium</option></select></div>
+          <div class="scen-total" id="aTotal">$1,100.00<span style="font-size:15px;color:#2F5D4E"> / week</span></div>
+          <div class="hintline" id="aAnnual"></div>
+        </div>
+        <div>
+          <div class="scen-head"><span class="scen-tag b">B</span><strong>Scenario B</strong></div>
+          <div class="field"><label for="bRate">Hourly rate</label><input type="number" id="bRate" value="22" min="0" step="0.01" inputmode="decimal"></div>
+          <div class="field"><label for="bReg">Regular hours / week</label><input type="number" id="bReg" value="40" min="0" step="0.25" inputmode="decimal"></div>
+          <div class="field"><label for="bOt">Overtime hours / week</label><input type="number" id="bOt" value="5" min="0" step="0.25" inputmode="decimal"></div>
+          <div class="field"><label for="bMult">Multiplier</label>
+            <select id="bMult"><option value="1.5" selected>1.5× Time and a half</option><option value="2">2× Double time</option><option value="1.25">1.25× Time and a quarter</option><option value="2.5">2.5× Holiday premium</option></select></div>
+          <div class="scen-total" id="bTotal">$1,045.00<span style="font-size:15px;color:#2F5D4E"> / week</span></div>
+          <div class="hintline" id="bAnnual"></div>
+        </div>
+      </div>
+      <div class="diff" id="diffBox"></div>
+    </div>
+  </section>
+</main>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 py-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:468px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.72] sm:scale-100 shrink-0">
+<script>
+  atOptions = {
+    'key' : 'a16c0fcd26ca339248720236d7830743',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/a16c0fcd26ca339248720236d7830743"></script>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="wrap">
+<article id="article">
+<h2>How Overtime Pay Is Calculated</h2>
+<p>An overtime calculator answers a deceptively simple question: what are those extra hours actually worth? The maths has three steps. First, multiply your regular hourly rate by the overtime multiplier to find your overtime hourly rate. Second, multiply that rate by the number of overtime hours you worked. Third, add the result to your regular pay — your normal rate times your regular hours. At the classic time-and-a-half rate, a worker earning $20 an hour who works 40 regular hours and 10 overtime hours takes home $800 of regular pay plus $300 of overtime pay, a weekly gross of $1,100. OverCalc performs this calculation live as you type, and then projects the same week across biweekly, monthly and annual periods so you can budget with real numbers instead of guesses.</p>
+<p>The reason a dedicated overtime pay calculator matters is that overtime is where payslips most often go wrong. Hours get rounded, multipliers get applied to the wrong base rate, or a busy week is averaged away across a pay period. When you can reproduce the correct figure in seconds, you can check your payslip with confidence and query mistakes while they are still fresh. The breakdown panel separates regular pay from overtime pay visually, shows the premium you earned above your normal rate, and works out your effective hourly rate across all hours — often the most eye-opening number of all, because it shows what your time truly averaged.</p>
+
+<h2>Time and a Half, Double Time and Custom Multipliers</h2>
+<h3>Time and a half calculator basics</h3>
+<p>Time and a half — 1.5 times the regular rate — is the most common overtime arrangement in the world. In the United States, federal law generally requires covered hourly employees to receive at least time and a half for hours beyond 40 in a single workweek. Many other countries and employers use the same 1.5 multiplier by contract or custom. A time and a half calculator is therefore the default mode here: enter your rate and hours, and the premium is applied automatically. Notice that half of the overtime payment is the premium itself; at $20 an hour, each overtime hour pays $30, of which $10 is the extra reward for working beyond your normal week.</p>
+<h3>Double time calculator mode</h3>
+<p>Double time pays twice the regular rate and usually applies to the most demanding hours: beyond twelve hours in a day in some jurisdictions, the seventh consecutive day of work, or shifts on public holidays. Union agreements in healthcare, construction, transport and emergency services frequently include double-time clauses. Switching OverCalc to the 2× preset shows how dramatically those hours change a payslip — the same ten overtime hours at $20 an hour jump from $300 to $400, and across a year of steady weeks that difference compounds into thousands.</p>
+<h3>Custom and in-between rates</h3>
+<p>Not every workplace uses 1.5 or 2. Some pay time-and-a-quarter (1.25×) for the first few extra hours, others pay 1.75× for weekend work or 2.5× for major holidays. The custom multiplier field accepts any value, so the calculator adapts to your contract rather than forcing your contract into its presets. If your employer pays different multipliers at different thresholds — say 1.5× after 40 hours and 2× after 48 — run the calculator twice, once for each band, and add the overtime portions together.</p>
+
+<h2>Weekly, Biweekly, Monthly and Annual Projections</h2>
+<p>One week of overtime is easy to understand; its long-term value is not. Ten overtime hours a week at time and a half on a $20 rate adds $300 weekly, $600 every two weeks, roughly $1,300 a month and $15,600 across a 52-week year. Seeing the annual figure reframes decisions: a modest weekly habit of extra shifts can equal a substantial pay rise, fund a deposit, or clear a debt far sooner than expected. OverCalc derives monthly pay as weekly pay multiplied by 52 and divided by 12, which is more accurate than simply multiplying by four, because most months contain slightly more than four weeks.</p>
+<p>Treat projections as a steady-week estimate. Real overtime fluctuates with holidays, sick days, seasonal demand and rota changes, and annual leave usually pays at the regular rate without overtime. If your overtime is irregular, calculate a typical busy week and a typical quiet week, then average the two for a realistic planning figure. The compare-two-scenarios tool below the main calculator is built for exactly this kind of what-if thinking.</p>
+
+<h2>Comparing Two Scenarios Side by Side</h2>
+<p>Money decisions rarely happen in isolation. Should you accept a higher hourly rate with fewer overtime opportunities, or stay where the extra shifts are plentiful? Is a promotion to a salaried role actually a pay cut once lost overtime is counted? Scenario comparison turns these gut feelings into arithmetic. Enter your current arrangement as Scenario A and the alternative as Scenario B, and OverCalc shows the weekly and annual difference. Workers are often surprised: a $2-an-hour raise with half the overtime can pay less than the current job, while a small rate increase combined with double-time weekends can be worth far more than it first appears.</p>
+<p>The same comparison helps with lifestyle trade-offs. Five fewer overtime hours a week might cost a certain amount per year — knowing the exact figure lets you decide whether the recovered evenings are worth it. There is no universally right answer, but there is a right number, and decisions made with the number in front of you tend to be decisions you do not regret.</p>
+
+<h2>Gross Pay, Taxes and What Actually Lands in Your Account</h2>
+<p>OverCalc shows gross pay: earnings before income tax, social contributions, pension deductions, union dues and other withholdings. That is deliberate. Deduction rates vary enormously by country, state, tax code and personal circumstance, and a calculator pretending to know yours would produce false precision. Gross figures are also what payslips itemise first, so they are the right numbers for checking that your employer paid the correct hours at the correct multiplier. Once the gross figure is confirmed, apply your usual effective deduction percentage to estimate take-home pay. Be aware that a large overtime week can push part of your income into a higher tax band in progressive systems, so the extra take-home amount may be proportionally smaller than the extra gross amount — another reason to look at annual projections rather than a single bumper week.</p>
+
+<h2>Common Overtime Mistakes to Watch For</h2>
+<p>The most frequent error is averaging hours across a two-week pay period: 35 hours one week and 45 the next is not the same as 40 and 40, because the five overtime hours in the second week should still attract the premium in many jurisdictions. Another is excluding regular bonuses, shift differentials or non-discretionary payments from the base rate before applying the multiplier, which understates the overtime rate. Rounding is a quieter leak — if your time is rounded down to the nearest quarter hour every day, those minutes accumulate. Finally, check that the multiplier itself matches your contract, especially after a role change or a new collective agreement. Running your hours through an overtime pay calculator hourly, week by week, makes each of these discrepancies visible immediately.</p>
+
+<h2>Using OverCalc Well</h2>
+<p>Start with your contractual hourly rate, your normal weekly hours and the overtime you actually worked — not the hours you were scheduled for, if the two differ. Choose the multiplier your employer applies, or enter a custom one. Read the weekly total, glance at the regular-versus-overtime bar to see how dependent your income is on extra hours, then check the monthly and annual projections for budgeting. Copy the summary into a note or message if you need to discuss it with a manager or payroll team. Switch the currency selector between dollars, rupees, euros and pounds as needed; the maths is identical, only the symbol changes. Everything runs in your browser, free and unlimited, with no signup — your pay details never leave your device.</p>
+</article>
+
+<section class="faq" aria-label="Frequently asked questions">
+<h2>Frequently Asked Questions</h2>
+<details><summary>How is overtime pay calculated?</summary><p>Multiply your regular hourly rate by the overtime multiplier to get the overtime rate, then multiply that by your overtime hours. At time and a half, a $20 hourly rate becomes $30 per overtime hour, so 10 overtime hours pay $300 on top of regular pay.</p></details>
+<details><summary>What is time and a half?</summary><p>Time and a half means overtime hours are paid at 1.5 times your normal hourly rate. It is the most common overtime rate and the legal minimum for covered hourly workers in the United States once they pass 40 hours in a workweek.</p></details>
+<details><summary>What is double time?</summary><p>Double time pays overtime hours at twice the normal hourly rate. Some employers, unions and regions use it for hours beyond a higher threshold, such as after 12 hours in a day, or for work on holidays and seventh consecutive days.</p></details>
+<details><summary>Does the calculator include taxes or deductions?</summary><p>No. OverCalc shows gross pay before taxes, insurance, retirement contributions and other deductions, because those vary widely by country, state and employer. Use the gross figures to check your payslip, then apply your own deduction rates.</p></details>
+<details><summary>How are monthly and annual projections worked out?</summary><p>The weekly total is multiplied by 52 for the annual projection and divided by 12 for the monthly figure, which assumes the same hours every week. If your overtime varies, treat the projections as a steady-week estimate rather than a guarantee.</p></details>
+<details><summary>Is OverCalc free to use?</summary><p>Yes. OverCalc is completely free with unlimited usage, no signup and no watermark. All calculations run in your browser, so your pay details are never uploaded or stored.</p></details>
+</section>
+</div>
+
+<section data-seo-related="1" aria-label="Related free tools" style="max-width:72rem;margin:2.5rem auto;padding:0 1.5rem"><h2 style="font-size:1.35rem;margin:0 0 1rem">Related free tools</h2><ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.65rem 1.5rem;list-style:none;padding:0;margin:0"><li style="margin:0"><a href="https://finance.fixoraa.tech/overpay/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">OverPay</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/cardpayoff/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Credit Card Payoff Calculator: Time and Total Cost to Clear Your Card</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/takehome/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">In</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/budgetbloom/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">BudgetBloom</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/gaintax/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">GainTax</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/marginmark/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">MarginMark</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/goldloan/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">GoldLoan</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/doublemoney/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Rule of 72 Calculator: Doubling Time Chart</a></li></ul></section>
+<footer class="site">
+  <div class="footer-in">
+    <div class="brand">Over<span>Calc</span></div>
+    <p>Work out time-and-a-half, double-time and custom overtime pay in seconds — weekly to annual, free and unlimited.</p>
+    <div class="footer-links">
+      <a href="https://fixoraa.tech">Home</a>
+      <a href="https://fixoraa.tech">More Tools</a>
+    </div>
+    <p>Made by <a href="https://fixoraa.tech">Fixoraa</a></p>
+  </div>
+</footer>
+
+<script id="tool-logic">
+function calcOvertime(input){
+  var rate = Number(input.rate) || 0;
+  var regularHours = Number(input.regularHours) || 0;
+  var otHours = Number(input.otHours) || 0;
+  var multiplier = Number(input.multiplier);
+  if(!isFinite(multiplier) || multiplier < 0) multiplier = 0;
+  var otRate = rate * multiplier;
+  var regularPay = rate * regularHours;
+  var otPay = otRate * otHours;
+  var weekly = regularPay + otPay;
+  var totalHours = regularHours + otHours;
+  return {
+    rate: rate, regularHours: regularHours, otHours: otHours, multiplier: multiplier,
+    otRate: otRate,
+    regularPay: regularPay,
+    otPay: otPay,
+    weekly: weekly,
+    biweekly: weekly * 2,
+    monthly: weekly * 52 / 12,
+    annual: weekly * 52,
+    premium: (otRate - rate) * otHours,
+    effectiveRate: totalHours > 0 ? weekly / totalHours : 0,
+    totalHours: totalHours
+  };
+}
+function formatMoney(amount, symbol){
+  var sign = amount < 0 ? '-' : '';
+  var abs = Math.abs(amount);
+  var parts = abs.toFixed(2).split('.');
+  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return sign + symbol + parts.join('.');
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {calcOvertime, formatMoney};
+}
+</script>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var currentMult = 1.5;
+  var presets = document.querySelectorAll('.preset');
+  presets.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      presets.forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      if(btn.dataset.mult === 'custom'){
+        $('customWrap').style.display = 'block';
+        currentMult = parseFloat($('customMult').value) || 0;
+      } else {
+        $('customWrap').style.display = 'none';
+        currentMult = parseFloat(btn.dataset.mult);
+      }
+      render();
+    });
+  });
+  function symbol(){ return $('currency').value; }
+  function readMain(){
+    return calcOvertime({
+      rate: parseFloat($('rate').value),
+      regularHours: parseFloat($('regularHours').value),
+      otHours: parseFloat($('otHours').value),
+      multiplier: currentMult
+    });
+  }
+  function render(){
+    var err = $('errorBox');
+    var vals = [$('rate').value, $('regularHours').value, $('otHours').value];
+    var bad = vals.some(function(v){ return v === '' || isNaN(parseFloat(v)) || parseFloat(v) < 0; }) ||
+              (parseFloat($('regularHours').value) + parseFloat($('otHours').value) > 168);
+    if(bad){
+      err.style.display = 'block';
+      err.textContent = 'Please enter non-negative numbers, with total weekly hours of 168 or less.';
+    } else {
+      err.style.display = 'none';
+    }
+    var r = readMain();
+    var s = symbol();
+    $('weeklyTotal').textContent = formatMoney(r.weekly, s);
+    $('legendReg').textContent = formatMoney(r.regularPay, s);
+    $('legendOt').textContent = formatMoney(r.otPay, s);
+    var regPct = r.weekly > 0 ? (r.regularPay / r.weekly * 100) : 100;
+    $('barReg').style.width = regPct + '%';
+    $('barOt').style.width = (100 - regPct) + '%';
+    $('otRate').textContent = formatMoney(r.otRate, s) + ' / hr';
+    $('premium').textContent = formatMoney(r.premium, s) + ' / week';
+    $('effective').textContent = formatMoney(r.effectiveRate, s) + ' / hr';
+    var periods = [
+      ['Weekly', 1], ['Biweekly', 2], ['Monthly', 52/12], ['Annual', 52]
+    ];
+    $('projBody').innerHTML = periods.map(function(p){
+      return '<tr><td>' + p[0] + '</td><td>' + formatMoney(r.regularPay * p[1], s) +
+             '</td><td>' + formatMoney(r.otPay * p[1], s) +
+             '</td><td>' + formatMoney(r.weekly * p[1], s) + '</td></tr>';
+    }).join('');
+    renderCompare();
+  }
+  function scenario(prefix){
+    return calcOvertime({
+      rate: parseFloat($(prefix + 'Rate').value),
+      regularHours: parseFloat($(prefix + 'Reg').value),
+      otHours: parseFloat($(prefix + 'Ot').value),
+      multiplier: parseFloat($(prefix + 'Mult').value)
+    });
+  }
+  function renderCompare(){
+    var s = symbol();
+    var a = scenario('a'), b = scenario('b');
+    $('aTotal').innerHTML = formatMoney(a.weekly, s) + '<span style="font-size:15px;color:#2F5D4E"> / week</span>';
+    $('bTotal').innerHTML = formatMoney(b.weekly, s) + '<span style="font-size:15px;color:#2F5D4E"> / week</span>';
+    $('aAnnual').textContent = formatMoney(a.annual, s) + ' per year if every week looked like this';
+    $('bAnnual').textContent = formatMoney(b.annual, s) + ' per year if every week looked like this';
+    var diff = b.weekly - a.weekly;
+    if(Math.abs(diff) < 0.005){
+      $('diffBox').innerHTML = 'Both scenarios pay exactly the same: <b>' + formatMoney(a.weekly, s) + ' per week</b>.';
+    } else {
+      var winner = diff > 0 ? 'Scenario B' : 'Scenario A';
+      $('diffBox').innerHTML = '<b>' + winner + '</b> pays <b>' + formatMoney(Math.abs(diff), s) +
+        ' more per week</b> — that is <b>' + formatMoney(Math.abs(diff) * 52, s) + ' more per year</b>.';
+    }
+  }
+  ['rate','regularHours','otHours','customMult','currency','aRate','aReg','aOt','aMult','bRate','bReg','bOt','bMult']
+    .forEach(function(id){
+      $(id).addEventListener('input', function(){
+        if(id === 'customMult') currentMult = parseFloat($('customMult').value) || 0;
+        render();
+      });
+      $(id).addEventListener('change', render);
+    });
+  $('copySummary').addEventListener('click', function(){
+    var r = readMain(); var s = symbol(); var btn = this;
+    var text = 'Overtime pay summary\n' +
+      'Hourly rate: ' + formatMoney(r.rate, s) + ' | Regular: ' + r.regularHours + 'h = ' + formatMoney(r.regularPay, s) + '\n' +
+      'Overtime: ' + r.otHours + 'h at ' + r.multiplier + 'x (' + formatMoney(r.otRate, s) + '/hr) = ' + formatMoney(r.otPay, s) + '\n' +
+      'Weekly total: ' + formatMoney(r.weekly, s) + ' | Biweekly: ' + formatMoney(r.biweekly, s) +
+      ' | Monthly: ' + formatMoney(r.monthly, s) + ' | Annual: ' + formatMoney(r.annual, s);
+    function done(){
+      var old = btn.textContent;
+      btn.textContent = 'Copied ✓'; btn.classList.add('done');
+      setTimeout(function(){ btn.textContent = old; btn.classList.remove('done'); }, 1600);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){});
+    }
+  });
+  render();
+})();
+</script>
+</body>
+</html>

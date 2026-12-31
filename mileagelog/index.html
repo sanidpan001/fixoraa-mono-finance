@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="preconnect" href="https://www.highrevenueformat.com">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mileage Log Calculator: Business Miles and Reimbursement</title>
+<meta name="description" content="Calculate business mileage and reimbursement from odometer readings and your per-mile rate, with logging tips for tax and expenses.">
+<link rel="canonical" href="https://finance.fixoraa.tech/mileagelog/">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Mileage Log Calculator: Business Miles and Reimbursement">
+<meta property="og:description" content="Calculate business mileage and reimbursement from odometer readings and your per-mile rate, with logging tips for tax and expenses.">
+<meta property="og:url" content="https://finance.fixoraa.tech/mileagelog/">
+<meta property="og:type" content="website">
+<script defer src="https://t.fixoraa.tech/track.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "MileageLog",
+      "url": "https://finance.fixoraa.tech/mileagelog/",
+      "applicationCategory": "Travel",
+      "operatingSystem": "Web",
+      "description": "Calculate business mileage and reimbursement from odometer readings and your per-mile rate, with logging tips for tax and expenses.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I calculate business mileage?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Subtract the start odometer reading from the end reading to get the distance, then multiply by your reimbursement rate per mile or kilometre."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is commuting deductible?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually not. Regular travel between home and a permanent workplace is normally personal, while travel to clients or temporary workplaces often qualifies. Check your local rules."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What details should a mileage log include?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Date, start and destination, business purpose, distance, and ideally start and end odometer readings. Keep it recorded close to the time of each trip."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What rate should I use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use your employer's rate or your tax authority's standard rate. Rates cover fuel, wear and depreciation, not just fuel, and they change over time."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I estimate mileage at year end?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tax authorities expect contemporaneous records. Reconstructing from memory months later is risky and often disallowed in an audit."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need odometer readings for every trip?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They are the strongest evidence, but a mapped route distance with a noted method is also acceptable in many systems. Be consistent."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if a trip is partly personal?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Log only the business portion and note the split. Claiming the whole trip when part was personal can invalidate the claim."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I total a month of trips?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Calculate each trip separately, then add the distances and amounts. Keep the trip list with the total, so the claim can be checked trip by trip."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+
+:root{
+  --bg:#F2F7EE; --surface:#FFFFFF; --accent:#2F5D1E; --accent-ink:#FFFFFF;
+  --ink:#1E2A18; --muted:#43573B; --line:#CBDCC2;
+  --display:'Space Grotesk',serif; --body:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+.fx-container{max-width:72rem;margin:0 auto;padding-left:1rem;padding-right:1rem}
+@media(min-width:640px){.fx-container{padding-left:1.5rem;padding-right:1.5rem}}
+/* ad utilities (for the verbatim ad snippets) */
+.no-print{}
+.mx-auto{margin-left:auto;margin-right:auto}.max-w-6xl{max-width:72rem}
+.px-4{padding-left:1rem;padding-right:1rem}.pt-4{padding-top:1rem}.pb-4{padding-bottom:1rem}
+@media(min-width:640px){.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:scale-100{transform:scale(1)}}
+.text-center{text-align:center}.block{display:block}
+.text-\[10px\]{font-size:10px}.tracking-\[0\.18em\]{letter-spacing:.18em}.uppercase{text-transform:uppercase}
+.text-slate-400{color:#94a3b8}.mb-1\.5{margin-bottom:.375rem}
+.flex{display:flex}.justify-center{justify-content:center}.overflow-hidden{overflow:hidden}
+.origin-top{transform-origin:top}.scale-\[0\.44\]{transform:scale(.44)}.shrink-0{flex-shrink:0}
+/* header */
+.fx-header{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.fx-header-in{display:flex;align-items:center;gap:.9rem;padding:.8rem 0;flex-wrap:wrap}
+.fx-logo{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--ink)}
+.fx-logo-tile{width:44px;height:44px;border-radius:14px;background:var(--accent);color:var(--accent-ink);
+  display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;flex-shrink:0;
+  box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.fx-brand{font-family:var(--display);font-size:1.45rem;font-weight:700;letter-spacing:-.01em;line-height:1.1}
+.fx-nav{margin-left:auto;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.fx-btn{display:inline-block;padding:.55rem 1.1rem;border-radius:999px;text-decoration:none;font-weight:600;font-size:.92rem;
+  border:2px solid var(--accent);color:var(--accent);background:transparent;transition:all .18s ease;min-height:44px;line-height:1.5}
+.fx-btn:hover{background:var(--accent);color:var(--accent-ink)}
+.fx-btn.solid{background:var(--accent);color:var(--accent-ink)}
+.fx-btn.solid:hover{filter:brightness(.94)}
+.fx-badge{display:inline-flex;align-items:center;gap:.35rem;font-size:.78rem;font-weight:700;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--accent);border:1.5px dashed var(--accent);border-radius:999px;padding:.3rem .8rem;white-space:nowrap}
+/* tool section */
+.tool-sec{padding:2.2rem 0 1rem}
+/* article */
+.article-sec{padding:2.5rem 0;max-width:46rem;margin:0 auto}
+.article-sec h2{font-family:var(--display);font-size:1.55rem;margin:2rem 0 .8rem;line-height:1.25;letter-spacing:-.01em}
+.article-sec h3{font-size:1.15rem;margin:1.5rem 0 .6rem}
+.article-sec p,.article-sec li{margin-bottom:.85rem;color:var(--ink)}
+.article-sec ul,.article-sec ol{padding-left:1.4rem;margin-bottom:1rem}
+.article-sec table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.95rem}
+.article-sec th,.article-sec td{border:1px solid var(--line);padding:.55rem .7rem;text-align:left}
+.article-sec th{background:var(--surface);font-weight:700}
+/* faq */
+.faq-sec{padding:1rem 0 3rem;max-width:46rem;margin:0 auto}
+.faq-sec h2{font-family:var(--display);font-size:1.55rem;margin-bottom:1.2rem}
+.faq-sec details{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:.7rem;overflow:hidden}
+.faq-sec summary{padding:1rem 1.2rem;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:44px}
+.faq-sec summary::-webkit-details-marker{display:none}
+.faq-sec summary::after{content:'+';font-size:1.4rem;color:var(--accent);flex-shrink:0}
+.faq-sec details[open] summary::after{content:'\2013'}
+.faq-sec details p{padding:0 1.2rem 1.1rem;color:var(--muted)}
+/* footer */
+.fx-footer{background:var(--surface);border-top:1px solid var(--line);padding:2.2rem 0;margin-top:1rem}
+.fx-footer .fx-brand{font-size:1.2rem}
+.fx-footer p{color:var(--muted);font-size:.95rem;max-width:44rem;margin:.5rem 0}
+.fx-footer nav{display:flex;gap:1.2rem;margin:1rem 0;flex-wrap:wrap}
+.fx-footer nav a{color:var(--accent);font-weight:600;text-decoration:none}
+.fx-footer nav a:hover{text-decoration:underline}
+.fx-credit{font-size:.9rem;color:var(--muted)}
+.fx-credit a{color:var(--accent);font-weight:700;text-decoration:none}
+@media(max-width:640px){.fx-brand{font-size:1.2rem}.tool-sec{padding:1.4rem 0 .6rem}}
+@media print{.no-print{display:none!important}}
+
+
+.tool-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:1.5rem;box-shadow:0 10px 28px rgba(0,0,0,.06)}
+.tool-card h1{font-family:var(--display);font-size:1.75rem;line-height:1.2;margin-bottom:.4rem}
+.tool-card .sub{color:var(--muted);margin-bottom:1.1rem}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:.8rem}
+.fld label{display:block;font-weight:600;margin-bottom:.3rem}
+.fld input,.fld select{width:100%;padding:.65rem .8rem;border:1.5px solid var(--line);border-radius:10px;font-size:1rem;background:var(--surface);color:var(--ink);min-height:44px}
+.presets{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.presets button{padding:.5rem 1rem;border-radius:999px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);font-weight:600;cursor:pointer;min-height:40px}
+.btn{background:var(--accent);color:var(--accent-ink);border:none;border-radius:999px;padding:.8rem 1.6rem;font-size:1rem;font-weight:700;cursor:pointer;min-height:48px}
+.btn2{background:transparent;color:var(--accent);border:1.5px solid var(--accent);border-radius:999px;padding:.6rem 1.2rem;font-weight:600;cursor:pointer;min-height:44px}
+.result{margin-top:1.1rem;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:1rem;font-size:1.05rem}
+.result b{font-size:1.25rem}
+.hist{margin-top:.8rem;color:var(--muted);font-size:.9rem}
+@media (max-width:640px){.row{grid-template-columns:1fr}.tool-card{padding:1rem}.tool-card h1{font-size:1.4rem}}
+
+</style>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mileage Log Calculator: Business Miles and Reimbursement">
+<meta name="twitter:description" content="Calculate business mileage and reimbursement from odometer readings and your per-mile rate, with logging tips for tax and expenses.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fixoraa", "item": "https://fixoraa.tech/"}, {"@type": "ListItem", "position": 2, "name": "Finance tools", "item": "https://finance.fixoraa.tech/"}, {"@type": "ListItem", "position": 3, "name": "Mileage Log Calculator: Business Miles and Reimbursement", "item": "https://finance.fixoraa.tech/mileagelog/"}]}</script>
+<meta property="og:image" content="https://finance.fixoraa.tech/og.png"><meta name="twitter:image" content="https://finance.fixoraa.tech/og.png">
+</head>
+<body>
+<header class="fx-header">
+  <div class="fx-container fx-header-in">
+    <a class="fx-logo" href="https://fixoraa.tech" aria-label="MileageLog home">
+      <span class="fx-logo-tile" aria-hidden="true">🛣️</span>
+      <span class="fx-brand">MileageLog</span>
+    </a>
+    <nav class="fx-nav" aria-label="Site">
+      <a class="fx-btn" href="https://fixoraa.tech">Home</a>
+      <a class="fx-btn solid" href="https://fixoraa.tech">More Tools</a>
+      <span class="fx-badge" aria-label="Free forever">&#8734; Unlimited Free Usage</span>
+    </nav>
+  </div>
+</header>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 pt-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:728px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.44] sm:scale-100 shrink-0">
+        <script>
+          atOptions = { 'key' : '4e68ac77881c17fe128a46565d9a4e8c', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+        </script>
+        <script src="https://www.highrevenueformat.com/4e68ac77881c17fe128a46565d9a4e8c/invoke.js"></script>
+      </div>
+    </div>
+  </div>
+</div>
+<main class="fx-container">
+  <section class="tool-sec tpl-mileage-road" aria-label="MileageLog tool">
+<div class="tool-card"><h1>Mileage Log Calculator</h1><p class="sub">Enter odometer readings and your rate to calculate a trip claim.</p>
+<div class="presets"><button type="button" data-preset="start:10000,end:10250,rate:0.67">250-mile client trip</button><button type="button" data-preset="start:5000,end:5040,rate:0.45">40-mile site visit</button><button type="button" data-preset="start:20000,end:20300,rate:0.67">300-mile round trip</button></div>
+<div class="row"><div class="fld"><label for="start">Start odometer</label><input id="start" type="number" value="10000" min="0" max="9999999"></div><div class="fld"><label for="end">End odometer</label><input id="end" type="number" value="10250" min="0" max="9999999"></div></div><div class="row"><div class="fld"><label for="rate">Rate per mile ($)</label><input id="rate" type="number" value="0.67" min="0" max="10" step="0.01"></div><div class="fld"><label>&nbsp;</label><span style="color:var(--muted)">Distance = end − start; amount = distance × rate.</span></div></div>
+<div><button class="btn" id="calcBtn" type="button">Calculate mileage claim</button> </div>
+<div class="result" id="res" aria-live="polite">Fill in the fields and press the button to see your result.</div>
+<p><button class="btn2" id="copyBtn" type="button">Copy result</button></p><p class="hist" id="hist"></p></div>
+  </section>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 py-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:468px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.72] sm:scale-100 shrink-0">
+<script>
+  atOptions = {
+    'key' : 'a16c0fcd26ca339248720236d7830743',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/a16c0fcd26ca339248720236d7830743"></script>
+      </div>
+    </div>
+  </div>
+</div>
+  <article class="article-sec" aria-label="Guide">
+<h2>Why keep a mileage log at all?</h2><p>A mileage log is a simple record of business journeys: where you went, why, and how far you drove. It sounds bureaucratic, but it is the document that turns thousands of miles of driving into a legitimate tax deduction or a fair reimbursement claim. Tax authorities and employers do not accept estimates from memory at the end of the year; they expect a contemporaneous record, made close to the time of each trip, with dates, destinations, purposes and distances. A good log protects you in an audit, speeds up expense claims, and often reveals that you drove far more for work than you realised.</p>
+<p>Commuting is the important exception in most tax systems: the regular journey between home and a permanent workplace is usually personal, not deductible, while travel from your office to a client, between client sites, or to a temporary workplace often is. Rules differ by country and by employment status, and self-employed people, employees claiming expenses, and company directors face different tests. This calculator does the arithmetic, but it cannot give tax advice: check your local rules or ask an accountant before you claim, especially if you mix personal and business use of the same vehicle.</p>
+<p>Even without tax, a log is useful management information. It shows which clients cost the most travel time, whether a distant meeting was worth the drive, and when it would be cheaper to meet online or stay overnight. Fleet managers use logs to schedule servicing by mileage, to check fuel economy, and to spot inefficient routing. For anyone who drives for work, the log is the difference between guessing and knowing.</p><h2>How this calculator works</h2><p>Enter your starting and ending odometer readings and your reimbursement rate per mile or kilometre. The calculator subtracts the start from the end to get the distance, then multiplies by the rate to get the amount claimable. For example, starting at 10,000 and ending at 10,250 at a rate of 0.67 per mile gives 250 miles and 167.50 claimable. Use the same unit for readings and rate: if your odometer is in miles, use a per-mile rate, and if it is in kilometres, use a per-kilometre rate.</p>
+<p>For a full log, repeat this for each business trip and keep the details together: date, start location, destination, business purpose, and start and end readings. A single trip calculation is useful, but a complete log is a list of such trips over a month, quarter or year. Add the trip amounts to get your total claim, and keep supporting evidence such as client meeting notes, invoices or calendar entries, because they corroborate the purpose of each journey.</p><h2>Rates, records and common mistakes</h2><p>Reimbursement rates vary: some employers pay a standard rate set by a tax authority, others pay actual fuel cost, and some use a tiered rate that drops after a threshold. Standard rates are designed to cover fuel, wear, insurance and depreciation, not just petrol, so they are usually higher than fuel cost alone. If your employer reimburses less than the standard rate, you may be able to claim the difference in some tax systems; if they reimburse more, the excess may be taxable. Record the rate you used for each trip, because rates change over time and a log that mixes rates without noting them is hard to audit.</p>
+<p>The most common mistakes are rounding distances generously, logging personal trips as business, and reconstructing a log months later from vague memory. All three create problems in an audit and can lead to disallowed claims or penalties. Log each trip on the day, photograph the odometer if that helps, and be conservative with ambiguous trips: if a journey was partly personal, log only the business portion and note the split. A clean, honest log for slightly fewer miles is worth far more than an inflated log that cannot be defended.</p><h2>Making logging painless</h2><p>Keep logging as close to driving as possible. A notebook in the car, a phone note, or a simple spreadsheet all work, provided you use the same one every time. Note the odometer before you set off and when you arrive, or record the route and check the distance afterwards with a mapping tool, noting which method you used. At the end of each week, spend five minutes tidying the week's trips while they are still fresh; at the end of the month, total them and file the claim. That weekly habit prevents the dreaded year-end reconstruction that produces errors and stress.</p>
+<p>Technology can help, but it does not replace the record. GPS apps and mileage trackers can auto-record trips, but you still need to label each trip's business purpose and delete personal trips. Automatic tracking also raises privacy questions if an employer can see all your movements, so understand what data is collected and who can access it. Whatever method you choose, the principle is the same: accurate distance, clear purpose, recorded promptly. Do that, and your mileage log becomes an asset rather than a chore.</p><h2>Digital tools, audits and keeping records for years</h2><p>Digital mileage apps can record routes automatically, classify trips, and export monthly summaries, which removes much of the manual work. Choose an app that lets you edit and label trips, export data in a common format, and store records for as long as your tax authority requires, which is often several years. Test the app for a week alongside a manual note, and compare the distances: GPS routes sometimes differ from odometer readings because of route choices, detours, or signal gaps, and you should know which figure your system accepts. Keep the app's exports backed up outside the app itself, because accounts close, subscriptions lapse, and phones are lost.</p><p>If your records are ever checked, an auditor will look for consistency, completeness and contemporaneous detail, not for perfection in every single mile. A log with regular entries, plausible routes, matching calendar events and consistent rates is convincing, while a log created in one sitting at year end, with round numbers and no supporting evidence, invites questions. Keep supporting documents together with the log: meeting invitations, client invoices, fuel receipts where relevant, and any employer expense policy that sets your rate. Store records for the full retention period required in your country, and keep a simple annual summary showing total business miles and total claimed, so you can answer questions years later without reconstructing the whole year.</p><p>Quick checklist for each trip: date, start location, destination, business purpose, start and end odometer readings, and the rate applied. Log the trip on the day, keep supporting evidence such as meeting invitations or invoices, and total trips weekly so month-end claims are simple. Separate personal miles from business miles, note any split journeys, and store records for the full retention period required in your country. A consistent, honest log takes minutes a week and turns mileage from a year-end headache into a straightforward, defensible claim.</p><p>One last habit makes all of this stick: write down what actually happened, compare it with what you planned, and adjust next time. If a journey took longer than expected, a bill was higher than estimated, a tank emptied early, a trip log was incomplete, a notice date was misunderstood, a letter needed rewriting, a quote missed a cost, a puzzle clue was misread, or a shopping list missed an item, note the reason while it is fresh. Small, honest corrections compound quickly, and within a few uses your plans become accurate, your costs become predictable, and the tool becomes a trusted part of your routine rather than a one-off calculation.</p>
+  </article>
+  <section class="faq-sec" aria-label="Frequently asked questions">
+    <h2>Frequently asked questions</h2>
+<details><summary>How do I calculate business mileage?</summary><p>Subtract the start odometer reading from the end reading to get the distance, then multiply by your reimbursement rate per mile or kilometre.</p></details>
+<details><summary>Is commuting deductible?</summary><p>Usually not. Regular travel between home and a permanent workplace is normally personal, while travel to clients or temporary workplaces often qualifies. Check your local rules.</p></details>
+<details><summary>What details should a mileage log include?</summary><p>Date, start and destination, business purpose, distance, and ideally start and end odometer readings. Keep it recorded close to the time of each trip.</p></details>
+<details><summary>What rate should I use?</summary><p>Use your employer's rate or your tax authority's standard rate. Rates cover fuel, wear and depreciation, not just fuel, and they change over time.</p></details>
+<details><summary>Can I estimate mileage at year end?</summary><p>Tax authorities expect contemporaneous records. Reconstructing from memory months later is risky and often disallowed in an audit.</p></details>
+<details><summary>Do I need odometer readings for every trip?</summary><p>They are the strongest evidence, but a mapped route distance with a noted method is also acceptable in many systems. Be consistent.</p></details>
+<details><summary>What if a trip is partly personal?</summary><p>Log only the business portion and note the split. Claiming the whole trip when part was personal can invalidate the claim.</p></details>
+<details><summary>How do I total a month of trips?</summary><p>Calculate each trip separately, then add the distances and amounts. Keep the trip list with the total, so the claim can be checked trip by trip.</p></details>
+  </section>
+</main>
+<section data-seo-related="1" aria-label="Related free tools" style="max-width:72rem;margin:2.5rem auto;padding:0 1.5rem"><h2 style="font-size:1.35rem;margin:0 0 1rem">Related free tools</h2><ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.65rem 1.5rem;list-style:none;padding:0;margin:0"><li style="margin:0"><a href="https://finance.fixoraa.tech/gaintax/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">GainTax</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/overpay/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">OverPay</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/marginmark/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">MarginMark</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/goldloan/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">GoldLoan</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/milesvalue/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">MilesValue</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/cardpayoff/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Credit Card Payoff Calculator: Time and Total Cost to Clear Your Card</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/dockfee/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Docking Fee Calculator: Nights and Nightly Rate</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/freelancequote/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Freelance Quote Calculator: Price Projects With Taxes and Fees</a></li></ul></section>
+<footer class="fx-footer">
+  <div class="fx-container">
+    <div class="fx-brand">MileageLog</div>
+    <p>MileageLog turns odometer readings and a reimbursement rate into a clean business mileage claim.</p>
+    <nav aria-label="Footer">
+      <a href="https://fixoraa.tech">Home</a>
+      <a href="https://fixoraa.tech">More Tools</a>
+    </nav>
+    <p class="fx-credit">Made by <a href="https://fixoraa.tech">Fixoraa</a> &middot; Free forever, no signup.</p>
+  </div>
+</footer>
+<script>
+function calcMileage(startOdo, endOdo, rate) { var miles = endOdo - startOdo; var amount = Math.round(miles * rate * 100) / 100; return { miles: miles, amount: amount }; }
+
+if (typeof document !== 'undefined') {
+  function showHist() { try { var h = JSON.parse(localStorage.getItem('fxhist_calcBtn') || '[]'); var el = document.getElementById('hist'); if (el && h.length) { el.textContent = 'Recent: ' + h.slice(-3).join('  |  '); } } catch (e) {} }
+  function saveHist(s) { try { var h = JSON.parse(localStorage.getItem('fxhist_calcBtn') || '[]'); h.push(s); if (h.length > 5) { h.shift(); } localStorage.setItem('fxhist_calcBtn', JSON.stringify(h)); } catch (e) {} }
+  var btn = document.getElementById('calcBtn');
+  if (btn) { btn.onclick = function () { var s = parseFloat(document.getElementById('start').value) || 0; var e = parseFloat(document.getElementById('end').value) || 0; var r = parseFloat(document.getElementById('rate').value) || 0; if (e < s || r < 0) { document.getElementById('res').textContent = 'End reading must be at least the start reading, and the rate must not be negative.'; return; } var o = calcMileage(s, e, r); document.getElementById('res').innerHTML = '<b>' + o.miles + ' miles &mdash; $' + o.amount.toFixed(2) + ' claimable</b> at $' + r.toFixed(2) + ' per mile.'; saveHist(o.miles + ' miles, $' + o.amount.toFixed(2)); showHist(); }; }
+  var cp = document.getElementById('copyBtn'); if (cp) { cp.onclick = function () { var el = document.getElementById('res'); if (!el) return; try { if (navigator.clipboard) navigator.clipboard.writeText(el.textContent || ''); } catch (e) {} }; }
+  var ps = document.querySelectorAll('[data-preset]');
+  for (var i = 0; i < ps.length; i++) { (function (b) { b.onclick = function () { var v = b.getAttribute('data-preset'); var parts = v.split(','); for (var j = 0; j < parts.length; j++) { var kv = parts[j].split(':'); var inp = document.getElementById(kv[0]); if (inp) inp.value = kv[1]; } if (btn) btn.click(); }; })(ps[i]); }
+  showHist();
+}
+
+</script>
+</body>
+</html>

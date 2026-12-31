@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Partnership Deed Generator</title>
+<meta name="description" content="Free partnership deed generator. Draft a partnership firm deed in the standard partnership deed format — partners, capital, profit-sharing ratio, bank operation,…">
+<link rel="canonical" href="https://finance.fixoraa.tech/partnershipdeed/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Partnership Deed Generator — Draft a Partnership Firm Deed Format Online | DeedMate">
+<meta property="og:description" content="Draft a partnership firm deed online free: 2–5 partners, capital and profit-ratio validation, clause library, printable deed. No signup.">
+<meta property="og:url" content="https://finance.fixoraa.tech/partnershipdeed/">
+<link rel="preconnect" href="https://www.highrevenueformat.com">
+<script defer src="https://t.fixoraa.tech/track.js"></script>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{ --ivory:#FDF8EE; --ink:#1C2A24; --forest:#14532D; --forest-dark:#0E3B20; --seal:#8B2635; --muted:#3A4F43; --gold:#B7791F; }
+  body{ font-family:'Inter',system-ui,sans-serif; background:var(--ivory); color:var(--ink); }
+  .font-display{ font-family:'Fraunces',Georgia,serif; }
+  .deed-serif{ font-family:Georgia,'Times New Roman',serif; }
+  .seal-medallion{ width:84px;height:84px;border-radius:9999px;background:radial-gradient(circle at 35% 30%, #A63A4C, #8B2635 55%, #6E1D2B); color:#FFF7E6; display:flex;align-items:center;justify-content:center; box-shadow:0 10px 24px rgba(139,38,53,.35), inset 0 0 0 3px rgba(255,247,230,.35), inset 0 0 0 7px rgba(139,38,53,.9); font-family:'Fraunces',serif; }
+  .parchment{ background:#FFFDF6; background-image:radial-gradient(ellipse at top left, rgba(183,121,31,.07), transparent 55%), radial-gradient(ellipse at bottom right, rgba(20,83,45,.05), transparent 55%); border:1px solid #E7DCC3; box-shadow:0 18px 40px rgba(60,45,10,.10); }
+  .parchment-inner{ border:1.5px solid #CBB87E; outline:1px solid #E7DCC3; outline-offset:5px; }
+  .step-dot{ width:34px;height:34px;border-radius:9999px; }
+  .field{ width:100%; border:1.5px solid #D8CFB4; border-radius:10px; padding:.6rem .8rem; background:#fff; color:var(--ink); font-size:.95rem; }
+  .field:focus{ outline:3px solid rgba(20,83,45,.35); border-color:var(--forest); }
+  .lbl{ display:block; font-size:.78rem; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:var(--forest-dark); margin-bottom:.35rem; }
+  .toggle-card{ border:1.5px solid #D8CFB4; border-radius:14px; background:#fff; }
+  .toggle-card.on{ border-color:var(--forest); background:#F2F8F0; }
+  input[type="checkbox"].deed-toggle{ width:22px;height:22px; accent-color:#14532D; flex:none; margin-top:2px; }
+  .btn-primary{ background:var(--forest); color:#fff; font-weight:600; border-radius:12px; padding:.8rem 1.6rem; }
+  .btn-primary:hover{ background:var(--forest-dark); }
+  .btn-ghost{ background:#fff; color:var(--forest-dark); border:1.5px solid var(--forest); font-weight:600; border-radius:12px; padding:.8rem 1.4rem; }
+  .ratio-ok{ background:#14532D; color:#fff; }
+  .ratio-bad{ background:#92400E; color:#fff; }
+  @media print{
+    body{ background:#fff; }
+    .no-print{ display:none !important; }
+    #deedSheet{ box-shadow:none; border:none; }
+    .parchment-inner{ outline:none; }
+  }
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"DeedMate — Partnership Deed Generator","url":"https://finance.fixoraa.tech/partnershipdeed/","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"description":"Free online partnership deed generator that drafts a partnership firm deed in the standard format with partner capital, profit-sharing ratios and key clauses, ready to print."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is a partnership deed generated online legally valid?","acceptedAnswer":{"@type":"Answer","text":"The draft becomes legally effective when it is printed on the correct value of stamp paper for your state, signed by all partners and witnesses, and — for full protection — registered with the Registrar of Firms. This tool creates the draft text; execution on stamp paper and review by a chartered accountant or advocate are what give it legal force."}},
+{"@type":"Question","name":"Does a partnership firm have to be registered in India?","acceptedAnswer":{"@type":"Answer","text":"Registration of a partnership firm is optional under the Indian Partnership Act, 1932, but an unregistered firm faces serious limits — it generally cannot sue third parties to enforce contract rights. Most advisors recommend registering the firm with the state Registrar of Firms soon after executing the deed."}},
+{"@type":"Question","name":"What stamp paper value is needed for a partnership deed?","acceptedAnswer":{"@type":"Answer","text":"Stamp duty on a partnership deed varies by state and is often linked to the total capital contributed. Many states prescribe a fixed duty or a percentage of capital with a cap. Check your state's stamp schedule or confirm with a local advocate or document writer before buying the stamp paper."}},
+{"@type":"Question","name":"Can the profit-sharing ratio be different from the capital ratio?","acceptedAnswer":{"@type":"Answer","text":"Yes. Partners are free to agree any profit and loss sharing ratio, regardless of how much capital each one contributes. That is why this generator shows both figures side by side: the capital share derived from contributions, and the profit ratio you actually agree in the deed."}},
+{"@type":"Question","name":"How many partners can a partnership firm have?","acceptedAnswer":{"@type":"Answer","text":"A partnership needs at least 2 partners. Indian law allows up to 50 partners in a firm. This generator supports drafting for 2 to 5 partners, which covers the vast majority of small firms; larger firms should have the deed drafted by an advocate."}},
+{"@type":"Question","name":"Can a partnership deed be changed after it is signed?","acceptedAnswer":{"@type":"Answer","text":"Yes. Partners can amend the deed at any time by mutual consent, usually through a supplementary deed or an amendment agreement executed on stamp paper. Changes to partners, capital or profit ratios should always be recorded in writing and, for a registered firm, intimated to the Registrar of Firms."}}
+]}
+</script>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Partnership Deed Generator">
+<meta name="twitter:description" content="Free partnership deed generator. Draft a partnership firm deed in the standard partnership deed format — partners, capital, profit-sharing ratio, bank operation,…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fixoraa", "item": "https://fixoraa.tech/"}, {"@type": "ListItem", "position": 2, "name": "Finance tools", "item": "https://finance.fixoraa.tech/"}, {"@type": "ListItem", "position": 3, "name": "Partnership Deed Generator", "item": "https://finance.fixoraa.tech/partnershipdeed/"}]}</script>
+<meta property="og:image" content="https://finance.fixoraa.tech/og.png"><meta name="twitter:image" content="https://finance.fixoraa.tech/og.png">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="no-print sticky top-0 z-40 bg-[#FDF8EE]/95 backdrop-blur border-b-2 border-[#E7DCC3]">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 py-3 flex items-center gap-3 flex-wrap">
+    <a href="https://finance.fixoraa.tech/partnershipdeed/" class="flex items-center gap-3">
+      <span class="w-11 h-11 rounded-full flex items-center justify-center text-[#FFF7E6] font-display font-bold text-xl" style="background:radial-gradient(circle at 35% 30%, #A63A4C, #8B2635 60%, #6E1D2B); box-shadow: inset 0 0 0 2px rgba(255,247,230,.4)">D</span>
+      <span class="font-display font-bold text-2xl tracking-tight text-[#0E3B20]">DeedMate</span>
+    </a>
+    <span class="ml-1 inline-flex items-center rounded-full bg-[#14532D] text-white text-xs font-semibold px-3 py-1.5">Unlimited Free Usage</span>
+    <nav class="ml-auto flex items-center gap-2">
+      <a href="https://fixoraa.tech" class="rounded-lg border-[1.5px] border-[#14532D] text-[#0E3B20] font-semibold text-sm px-4 py-2 bg-white hover:bg-[#F2F8F0]">Home</a>
+      <a href="https://fixoraa.tech" class="rounded-lg bg-[#14532D] text-white font-semibold text-sm px-4 py-2 hover:bg-[#0E3B20]">More Tools</a>
+    </nav>
+  </div>
+</header>
+
+<!-- TOP AD -->
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 pt-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:728px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.44] sm:scale-100 shrink-0">
+        <script>
+          atOptions = { 'key' : '4e68ac77881c17fe128a46565d9a4e8c', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+        </script>
+        <script src="https://www.highrevenueformat.com/4e68ac77881c17fe128a46565d9a4e8c/invoke.js"></script>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="mx-auto max-w-6xl px-4 sm:px-6">
+
+  <!-- HERO: centred seal over a manuscript column -->
+  <section class="no-print pt-10 pb-6 text-center">
+    <div class="flex justify-center mb-4"><div class="seal-medallion text-3xl font-bold" aria-hidden="true">§</div></div>
+    <h1 class="font-display font-bold text-3xl sm:text-5xl leading-tight text-[#0E3B20] max-w-3xl mx-auto">Partnership Deed Generator — Draft Your Firm&rsquo;s Deed in Minutes</h1>
+    <p class="mt-4 text-base sm:text-lg text-[#3A4F43] max-w-2xl mx-auto">Fill in your firm and partner details, pick the clauses you want, and DeedMate assembles a clean, numbered partnership deed draft in the standard <strong>partnership deed format</strong> — with profit ratios checked to 100% as you type. Free, printable, no signup.</p>
+  </section>
+
+  <!-- HONEST LEGAL NOTE -->
+  <section class="no-print mb-8 rounded-2xl border-[1.5px] border-[#92400E] bg-[#FFF7E6] px-5 py-4" role="note">
+    <p class="text-sm sm:text-[15px] leading-relaxed text-[#451A03]"><strong>Please read:</strong> this tool prepares a <strong>draft</strong> partnership deed. A deed takes legal effect when it is executed on stamp paper of the correct value for your state, signed by all partners and witnesses, reviewed by a chartered accountant or advocate, and registered with the Registrar of Firms where applicable. Do not rely on any draft alone for a real firm.</p>
+  </section>
+
+  <!-- STEP RIBBON -->
+  <nav class="no-print flex items-center justify-center gap-2 sm:gap-4 mb-10 flex-wrap" aria-label="Steps">
+    <span class="flex items-center gap-2"><span class="step-dot bg-[#14532D] text-white flex items-center justify-center font-bold text-sm">1</span><span class="font-semibold text-sm text-[#0E3B20]">The Firm</span></span>
+    <span class="w-8 h-0.5 bg-[#CBB87E]" aria-hidden="true"></span>
+    <span class="flex items-center gap-2"><span class="step-dot bg-[#14532D] text-white flex items-center justify-center font-bold text-sm">2</span><span class="font-semibold text-sm text-[#0E3B20]">The Partners</span></span>
+    <span class="w-8 h-0.5 bg-[#CBB87E]" aria-hidden="true"></span>
+    <span class="flex items-center gap-2"><span class="step-dot bg-[#14532D] text-white flex items-center justify-center font-bold text-sm">3</span><span class="font-semibold text-sm text-[#0E3B20]">The Clauses</span></span>
+    <span class="w-8 h-0.5 bg-[#CBB87E]" aria-hidden="true"></span>
+    <span class="flex items-center gap-2"><span class="step-dot flex items-center justify-center font-bold text-sm text-white" style="background:#8B2635">4</span><span class="font-semibold text-sm text-[#0E3B20]">Your Deed</span></span>
+  </nav>
+
+  <!-- STEP 1: FIRM -->
+  <section class="no-print rounded-3xl bg-white border border-[#E7DCC3] shadow-sm p-5 sm:p-8 mb-8" aria-labelledby="firm-h">
+    <h2 id="firm-h" class="font-display font-semibold text-2xl text-[#0E3B20] mb-1">Step 1 — The Firm</h2>
+    <p class="text-sm text-[#3A4F43] mb-6">These details open the deed and define what the firm is and where it works from.</p>
+    <div class="grid sm:grid-cols-2 gap-5">
+      <div><label class="lbl" for="firmName">Firm name *</label><input class="field" id="firmName" type="text" placeholder="e.g. Sharma &amp; Verma Traders" value="Sharma &amp; Verma Traders"></div>
+      <div><label class="lbl" for="businessNature">Nature of business *</label><input class="field" id="businessNature" type="text" placeholder="e.g. trading in consumer electronics" value="trading in consumer electronics and accessories"></div>
+      <div><label class="lbl" for="firmPlace">Principal place of business *</label><input class="field" id="firmPlace" type="text" placeholder="e.g. 14, Market Road, Jaipur, Rajasthan" value="14, Market Road, Jaipur, Rajasthan"></div>
+      <div><label class="lbl" for="startDate">Date of commencement *</label><input class="field" id="startDate" type="date" value="2026-11-13"></div>
+      <div>
+        <label class="lbl" for="durationType">Duration of the firm</label>
+        <select class="field" id="durationType">
+          <option value="atwill" selected>Partnership at will (no fixed term)</option>
+          <option value="fixed">Fixed term (specify years)</option>
+        </select>
+      </div>
+      <div id="durationYearsWrap" class="hidden"><label class="lbl" for="durationYears">Fixed term (years)</label><input class="field" id="durationYears" type="number" min="1" max="99" value="10"></div>
+    </div>
+  </section>
+
+  <!-- STEP 2: PARTNERS -->
+  <section class="no-print rounded-3xl bg-white border border-[#E7DCC3] shadow-sm p-5 sm:p-8 mb-8" aria-labelledby="partners-h">
+    <h2 id="partners-h" class="font-display font-semibold text-2xl text-[#0E3B20] mb-1">Step 2 — The Partners</h2>
+    <p class="text-sm text-[#3A4F43] mb-6">Add 2 to 5 partners. Profit shares must total exactly 100%. The capital share beside each row is worked out automatically from the money each partner puts in — it does not have to match the profit ratio.</p>
+    <div id="partnerRows" class="space-y-5"></div>
+    <div class="mt-6 flex flex-wrap items-center gap-3">
+      <button type="button" id="addPartner" class="btn-ghost text-sm">+ Add partner</button>
+      <span id="partnerCountNote" class="text-sm text-[#3A4F43]"></span>
+    </div>
+    <div class="mt-6 grid sm:grid-cols-3 gap-4">
+      <div class="rounded-2xl bg-[#FDF8EE] border border-[#E7DCC3] px-4 py-3">
+        <p class="text-xs font-semibold uppercase tracking-wide text-[#0E3B20]">Total capital</p>
+        <p class="font-display font-bold text-2xl text-[#0E3B20]" id="totalCapitalOut">₹0</p>
+      </div>
+      <div class="rounded-2xl px-4 py-3 border" id="ratioBox">
+        <p class="text-xs font-semibold uppercase tracking-wide">Profit-share total</p>
+        <p class="font-display font-bold text-2xl" id="ratioTotalOut">0%</p>
+        <p class="text-xs mt-1" id="ratioMsg"></p>
+      </div>
+      <div class="rounded-2xl bg-[#FDF8EE] border border-[#E7DCC3] px-4 py-3">
+        <p class="text-xs font-semibold uppercase tracking-wide text-[#0E3B20]">Rule of thumb</p>
+        <p class="text-sm text-[#3A4F43]">Equal work, unequal money? Many firms split profits equally and let capital earn interest instead.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3: CLAUSES -->
+  <section class="no-print rounded-3xl bg-white border border-[#E7DCC3] shadow-sm p-5 sm:p-8 mb-10" aria-labelledby="clauses-h">
+    <h2 id="clauses-h" class="font-display font-semibold text-2xl text-[#0E3B20] mb-1">Step 3 — The Clauses</h2>
+    <p class="text-sm text-[#3A4F43] mb-6">Switch a clause on and its paragraph appears in the deed below, numbered automatically. Switch it off and it disappears. Core clauses — name, place, business, capital, profit ratio, duties, books and dissolution — are always included.</p>
+    <div class="grid md:grid-cols-2 gap-4">
+      <label class="toggle-card on flex gap-3 p-4 cursor-pointer">
+        <input type="checkbox" class="deed-toggle" id="clInterest" checked>
+        <span><span class="font-semibold text-[#0E3B20] block">Interest on capital</span>
+        <span class="text-sm text-[#3A4F43] block mb-2">Partners earn interest on the capital they contribute, before profits are split.</span>
+        <span class="flex items-center gap-2 text-sm"><span class="text-[#0E3B20] font-medium">Rate (% per year)</span><input type="number" id="interestRate" class="field !w-24 !py-1.5" min="0" max="30" step="0.5" value="12"></span></span>
+      </label>
+      <label class="toggle-card flex gap-3 p-4 cursor-pointer">
+        <input type="checkbox" class="deed-toggle" id="clSalary">
+        <span><span class="font-semibold text-[#0E3B20] block">Partner salary / remuneration</span>
+        <span class="text-sm text-[#3A4F43] block mb-2">Working partners receive a monthly salary for running the business day to day.</span>
+        <span class="flex items-center gap-2 text-sm"><span class="text-[#0E3B20] font-medium">₹ per month (each working partner)</span><input type="number" id="salaryAmount" class="field !w-28 !py-1.5" min="0" step="500" value="25000"></span></span>
+      </label>
+      <label class="toggle-card on flex gap-3 p-4 cursor-pointer">
+        <input type="checkbox" class="deed-toggle" id="clNoInterestDrawings" checked>
+        <span><span class="font-semibold text-[#0E3B20] block">No interest on drawings</span>
+        <span class="text-sm text-[#3A4F43] block">Money a partner withdraws for personal use carries no interest charge.</span></span>
+      </label>
+      <label class="toggle-card on flex gap-3 p-4 cursor-pointer">
+        <input type="checkbox" class="deed-toggle" id="clArbitration" checked>
+        <span><span class="font-semibold text-[#0E3B20] block">Arbitration &amp; dispute resolution</span>
+        <span class="text-sm text-[#3A4F43] block">Disputes go to a sole arbitrator first, instead of straight to court.</span></span>
+      </label>
+      <label class="toggle-card on flex gap-3 p-4 cursor-pointer">
+        <input type="checkbox" class="deed-toggle" id="clDeath" checked>
+        <span><span class="font-semibold text-[#0E3B20] block">Dissolution on death — opt out</span>
+        <span class="text-sm text-[#3A4F43] block">The firm does <em>not</em> dissolve if a partner dies; remaining partners may continue and settle the deceased partner&rsquo;s share with legal heirs.</span></span>
+      </label>
+      <div class="toggle-card on p-4">
+        <span class="font-semibold text-[#0E3B20] block mb-1">Bank account operation</span>
+        <span class="text-sm text-[#3A4F43] block mb-3">Who may sign cheques and operate the firm&rsquo;s bank account.</span>
+        <select id="bankMode" class="field">
+          <option value="any" selected>Any one partner singly</option>
+          <option value="anytwo">Any two partners jointly</option>
+          <option value="all">All partners jointly</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 4: THE DEED -->
+  <section aria-labelledby="deed-h">
+    <h2 id="deed-h" class="no-print font-display font-semibold text-2xl text-[#0E3B20] mb-4 text-center">Step 4 — Your Deed Draft</h2>
+    <div class="no-print flex flex-wrap justify-center gap-3 mb-6">
+      <button type="button" id="copyBtn" class="btn-primary">Copy deed text</button>
+      <button type="button" id="printBtn" class="btn-ghost">Print / Save as PDF</button>
+      <span id="copyMsg" class="self-center text-sm font-medium text-[#14532D]" role="status"></span>
+    </div>
+    <article id="deedSheet" class="parchment rounded-[4px] p-4 sm:p-8 mb-4">
+      <div class="parchment-inner rounded-[2px] px-4 py-8 sm:px-10 sm:py-10">
+        <div class="flex justify-center mb-3"><div class="seal-medallion text-2xl font-bold" aria-hidden="true">§</div></div>
+        <div id="deedPreview" class="deed-serif text-[15px] sm:text-base leading-[1.85] text-[#232323]"></div>
+      </div>
+    </article>
+    <p class="no-print text-center text-sm text-[#3A4F43] mb-12">Preview updates live as you type. When it reads right, print it, take it to your CA or advocate, and execute it on stamp paper.</p>
+  </section>
+</main>
+
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 py-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:468px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.72] sm:scale-100 shrink-0">
+<script>
+  atOptions = {
+    'key' : 'a16c0fcd26ca339248720236d7830743',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/a16c0fcd26ca339248720236d7830743"></script>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SEO ARTICLE -->
+<section class="no-print mx-auto max-w-4xl px-4 sm:px-6 pb-4" id="article">
+  <h2 class="font-display font-semibold text-3xl text-[#0E3B20] mb-4">Partnership Deed Format: A Complete Guide to Drafting Your Firm&rsquo;s Deed</h2>
+  <p class="mb-4 leading-relaxed">A partnership deed is the written agreement that creates and governs a partnership firm. When two or more people decide to run a business together and share its profits, the understanding between them — who brings what money, who does what work, how profits and losses are divided, and what happens when someone wants to leave — is recorded in this single document. Lawyers and chartered accountants often call it the Articles of Partnership. Whatever name it goes by, the standard partnership deed format used across India follows a predictable structure, and understanding that structure is the difference between a firm that runs smoothly for decades and one that lands in disputes within a year. This guide walks through the format clause by clause, explains the choices hidden inside each clause, and shows how to draft a deed that reflects what you and your partners actually intend.</p>
+
+  <h3 class="font-display font-semibold text-2xl text-[#0E3B20] mt-8 mb-3">Why a written deed matters at all</h3>
+  <p class="mb-4 leading-relaxed">Indian law does not force partners to write their agreement down. A partnership can legally exist on a verbal understanding. In practice, though, a verbal partnership is an invitation to trouble. Memories differ, circumstances change, and the questions that feel too awkward to discuss at the start — what if one partner works full-time and another only invested money, what if someone wants out, what if a partner dies — are exactly the questions that destroy firms and friendships when there is no written answer. A written deed also has practical value from day one: banks ask for it before opening the firm&rsquo;s current account, the Registrar of Firms needs it for registration, tax authorities use it to assess the firm and to allow partner salary and interest deductions, and suppliers or landlords may ask to see it before extending credit. Drafting the deed carefully is not paperwork for its own sake; it is the cheapest insurance a small business can buy.</p>
+
+  <h3 class="font-display font-semibold text-2xl text-[#0E3B20] mt-8 mb-3">The standard partnership deed format, clause by clause</h3>
+  <p class="mb-4 leading-relaxed">Almost every deed opens with the same preamble: the words &ldquo;This Deed of Partnership&rdquo;, the date and place of execution, and the full identification of each partner — name, parent&rsquo;s name, age and residential address. This opening matters because it fixes exactly who is bound by the agreement. After the preamble come the numbered clauses. The first clauses name the firm and state its principal place of business, together with a line allowing branches elsewhere with mutual consent. Next comes the nature of business: a description of what the firm will actually do. Keep this description honest but not needlessly narrow, because a firm that later wants to add a related line of work should not have to re-paper the entire deed for a small expansion.</p>
+  <p class="mb-4 leading-relaxed">The commencement and duration clauses follow. Some firms are formed for a fixed project or a fixed term of years; most small firms are a &ldquo;partnership at will&rdquo;, which continues until a partner gives notice of dissolution. The capital clause then records how much money each partner contributes. Capital can be equal or wildly unequal, and it can be contributed in cash or, less commonly, in assets valued and recorded in the deed. The profit and loss sharing clause is the heart of the deed: it states the exact percentage or ratio in which net profits will be divided and losses borne. Around these core clauses sit the optional but valuable ones — interest on capital, partner salary, interest on drawings, bank operation, duties of partners, maintenance of books, retirement and death provisions, arbitration, and the mechanics of dissolution and winding up. A good generator or draftsman includes the core clauses always and lets you decide on the rest.</p>
+
+  <h3 class="font-display font-semibold text-2xl text-[#0E3B20] mt-8 mb-3">Profit ratio versus capital share: the choice most founders get wrong</h3>
+  <p class="mb-4 leading-relaxed">New partners often assume that if one person puts in seventy percent of the money, that person must take seventy percent of the profit. The law does not say that. In fact, if a deed is silent on the point, the default rule under the Indian Partnership Act, 1932 is that profits are shared <em>equally</em>, regardless of capital contributed. Partners are free to agree almost any ratio they like, and there are sensible reasons to separate the two numbers. Capital is a loan-like contribution to the firm: it can be recognised through interest on capital, typically up to twelve percent per year, which is also the rate the Income Tax Act generally allows as a deduction for the firm. Profit, by contrast, rewards risk, work, contacts and responsibility. A sleeping partner who funds the business and a working partner who runs it twelve hours a day may reasonably split profits equally while their capital shares are eighty-twenty. This generator shows both figures side by side — the capital share derived automatically from contributions, and the profit ratio you type in — precisely so you can see the difference and choose deliberately rather than by accident. Whatever you choose, the profit shares must add up to exactly one hundred percent; the live check above turns green only when they do.</p>
+
+  <h3 class="font-display font-semibold text-2xl text-[#0E3B20] mt-8 mb-3">The optional clauses, and when to use them</h3>
+  <p class="mb-4 leading-relaxed">Interest on capital compensates partners who have locked more money into the firm, and it is paid only out of profits — if there are no profits, there is no interest. The salary clause lets working partners draw a fixed monthly remuneration before the remaining profit is split, which keeps a partner who manages the shop or the practice from feeling short-changed when profits are divided equally. Interest on drawings works in the opposite direction: it discourages partners from pulling personal money out of the firm mid-year. Many small firms prefer the simpler rule used in this tool&rsquo;s clause library — no interest on drawings at all — but the important thing is that the deed says one thing or the other, clearly. The bank operation clause decides who can sign on the firm&rsquo;s account: any one partner is convenient but riskier, all partners jointly is safest but slow, and any two jointly is the common middle path. The arbitration clause routes future disputes to a private arbitrator instead of open court, which is usually faster, cheaper and far less damaging to the relationship. Finally, the death and retirement provisions answer the hardest question in advance: without a clause, the firm technically dissolves when a partner dies. A well-drafted deed lets the surviving partners continue the business and settle the deceased partner&rsquo;s share with their legal heirs at a value worked out from the books.</p>
+
+  <h3 class="font-display font-semibold text-2xl text-[#0E3B20] mt-8 mb-3">Stamp paper, signing and registration</h3>
+  <p class="mb-4 leading-relaxed">A draft on plain paper is only a draft. To execute the deed, print the final text on stamp paper of the value prescribed by your state — stamp duty for partnership deeds differs from state to state and in several states it is calculated on the total capital of the firm, subject to a ceiling. All partners must sign every page, ideally in the presence of two witnesses who also sign with their names and addresses; the witness blocks at the end of the generated deed exist for exactly this purpose. Registration of the firm itself with the Registrar of Firms is technically optional, but an unregistered firm suffers a serious disability: it generally cannot file a suit to enforce its rights under a contract. Because registration is inexpensive and permanent, most chartered accountants advise registering soon after execution, and filing any later change — a new partner, a changed ratio, a new address — with the Registrar as well. Treat the online draft as the starting point of that process, not the end of it: have a CA or advocate in your state read the final deed before you buy the stamp paper, because state duty values, registration forms and local practice vary.</p>
+
+  <h3 class="font-display font-semibold text-2xl text-[#0E3B20] mt-8 mb-3">Common mistakes to avoid</h3>
+  <p class="mb-4 leading-relaxed">The most common mistake is copying a deed format from the internet — or from another firm — without changing the numbers that matter, so the deed ends up describing somebody else&rsquo;s business. The second is leaving the profit ratio vague with phrases like &ldquo;as mutually agreed&rdquo;, which guarantees an argument later. The third is forgetting the exit: deeds happily describe how partners join and share profits, then say nothing about retirement notice periods, how a departing partner&rsquo;s share is valued, or how long the firm has to pay it. The fourth is a mismatch between the deed and reality — if partners actually operate the bank account differently, or pay salaries the deed never mentions, the written deed loses credibility in a dispute. Review the deed once a year, and whenever something material changes, record the change in a short supplementary deed executed the same way as the original.</p>
+
+  <h3 class="font-display font-semibold text-2xl text-[#0E3B20] mt-8 mb-3">How to use this generator</h3>
+  <p class="mb-4 leading-relaxed">Start with the firm&rsquo;s name, business activity, principal place and commencement date, and choose between a partnership at will and a fixed term. Then add each partner — the tool supports two to five — with capital contributions and profit shares, watching the running total until it reaches exactly one hundred percent and the capital shares settle beside them. Work through the clause library and switch on only what your firm genuinely needs: interest on capital, a working-partner salary, the drawings rule, arbitration, the death provision, and the bank signing rule that matches how you actually operate. Read the assembled deed in the preview from top to bottom — out loud, if you can — because hearing the clauses catches awkward wording that silent reading misses. Then copy or print the draft, take it to your chartered accountant or advocate for a state-specific review, execute it on stamp paper with two witnesses, and register the firm. Ten careful minutes at the drafting stage can save ten months of dispute later.</p>
+</section>
+
+<!-- FAQ -->
+<section class="no-print mx-auto max-w-4xl px-4 sm:px-6 pb-12" id="faq">
+  <h2 class="font-display font-semibold text-3xl text-[#0E3B20] mb-6">Frequently Asked Questions</h2>
+  <div class="space-y-4">
+    <details class="rounded-2xl bg-white border border-[#E7DCC3] p-5"><summary class="font-semibold text-[#0E3B20] cursor-pointer">Is a partnership deed generated online legally valid?</summary><p class="mt-3 leading-relaxed text-[#3A4F43]">The draft becomes legally effective when it is printed on the correct value of stamp paper for your state, signed by all partners and witnesses, and — for full protection — registered with the Registrar of Firms. This tool creates the draft text; execution on stamp paper and review by a chartered accountant or advocate are what give it legal force.</p></details>
+    <details class="rounded-2xl bg-white border border-[#E7DCC3] p-5"><summary class="font-semibold text-[#0E3B20] cursor-pointer">Does a partnership firm have to be registered in India?</summary><p class="mt-3 leading-relaxed text-[#3A4F43]">Registration of a partnership firm is optional under the Indian Partnership Act, 1932, but an unregistered firm faces serious limits — it generally cannot sue third parties to enforce contract rights. Most advisors recommend registering the firm with the state Registrar of Firms soon after executing the deed.</p></details>
+    <details class="rounded-2xl bg-white border border-[#E7DCC3] p-5"><summary class="font-semibold text-[#0E3B20] cursor-pointer">What stamp paper value is needed for a partnership deed?</summary><p class="mt-3 leading-relaxed text-[#3A4F43]">Stamp duty on a partnership deed varies by state and is often linked to the total capital contributed. Many states prescribe a fixed duty or a percentage of capital with a cap. Check your state&rsquo;s stamp schedule or confirm with a local advocate or document writer before buying the stamp paper.</p></details>
+    <details class="rounded-2xl bg-white border border-[#E7DCC3] p-5"><summary class="font-semibold text-[#0E3B20] cursor-pointer">Can the profit-sharing ratio be different from the capital ratio?</summary><p class="mt-3 leading-relaxed text-[#3A4F43]">Yes. Partners are free to agree any profit and loss sharing ratio, regardless of how much capital each one contributes. That is why this generator shows both figures side by side: the capital share derived from contributions, and the profit ratio you actually agree in the deed.</p></details>
+    <details class="rounded-2xl bg-white border border-[#E7DCC3] p-5"><summary class="font-semibold text-[#0E3B20] cursor-pointer">How many partners can a partnership firm have?</summary><p class="mt-3 leading-relaxed text-[#3A4F43]">A partnership needs at least 2 partners. Indian law allows up to 50 partners in a firm. This generator supports drafting for 2 to 5 partners, which covers the vast majority of small firms; larger firms should have the deed drafted by an advocate.</p></details>
+    <details class="rounded-2xl bg-white border border-[#E7DCC3] p-5"><summary class="font-semibold text-[#0E3B20] cursor-pointer">Can a partnership deed be changed after it is signed?</summary><p class="mt-3 leading-relaxed text-[#3A4F43]">Yes. Partners can amend the deed at any time by mutual consent, usually through a supplementary deed or an amendment agreement executed on stamp paper. Changes to partners, capital or profit ratios should always be recorded in writing and, for a registered firm, intimated to the Registrar of Firms.</p></details>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<section data-seo-related="1" aria-label="Related free tools" style="max-width:72rem;margin:2.5rem auto;padding:0 1.5rem"><h2 style="font-size:1.35rem;margin:0 0 1rem">Related free tools</h2><ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.65rem 1.5rem;list-style:none;padding:0;margin:0"><li style="margin:0"><a href="https://finance.fixoraa.tech/invoicecraft/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Free Invoice &amp; Receipt Generator</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/quoteforge/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">QuoteForge</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/proposalgen/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">ProposalGen</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/rentreceipt/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Rent Receipt Generator: Printable Rent Receipt Format</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/payslipgen/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Payslip Generator</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/rentagreement/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Rent Agreement Generator</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/deliverychallan/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Delivery Challan Generator</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/proformainvoice/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Proforma Invoice Generator</a></li></ul></section>
+<footer class="no-print bg-[#123528] text-[#FDF8EE]">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 py-10">
+    <div class="flex items-center gap-3 mb-3">
+      <span class="w-10 h-10 rounded-full flex items-center justify-center text-[#FFF7E6] font-display font-bold text-lg" style="background:radial-gradient(circle at 35% 30%, #A63A4C, #8B2635 60%, #6E1D2B)">D</span>
+      <span class="font-display font-bold text-xl">DeedMate</span>
+    </div>
+    <p class="text-sm text-[#D9E8DC] max-w-xl leading-relaxed">DeedMate drafts partnership firm deeds online for free — partner capital, profit-sharing ratios and the clauses that matter, in a clean printable format.</p>
+    <nav class="mt-5 flex gap-3">
+      <a href="https://fixoraa.tech" class="rounded-lg border border-[#FDF8EE] text-[#FDF8EE] font-semibold text-sm px-4 py-2">Home</a>
+      <a href="https://fixoraa.tech" class="rounded-lg bg-[#FDF8EE] text-[#123528] font-semibold text-sm px-4 py-2">More Tools</a>
+    </nav>
+    <p class="mt-8 pt-5 border-t border-[#2A5A43] text-sm text-[#D9E8DC]">Made by <a href="https://fixoraa.tech" class="font-semibold text-white underline underline-offset-2">Fixoraa</a> · DeedMate drafts are templates, not legal advice — execute on stamp paper and have a CA or advocate review before use.</p>
+  </div>
+</footer>
+
+<script id="deed-core">
+/* ===== DeedMate core logic (pure functions — unit-tested in Node) ===== */
+var MIN_PARTNERS = 2, MAX_PARTNERS = 5;
+function num(v){ var n = parseFloat(v); return isNaN(n) ? 0 : n; }
+function totalCapital(partners){ return partners.reduce(function(s,p){ return s + num(p.capital); }, 0); }
+function totalRatio(partners){ return partners.reduce(function(s,p){ return s + num(p.ratio); }, 0); }
+function ratioStatus(partners){ var t = totalRatio(partners); return { total: t, valid: Math.abs(t - 100) < 0.001 }; }
+function capitalSharePct(capital, total){ if(!total || total <= 0) return 0; return Math.round((num(capital) / total) * 10000) / 100; }
+function canAddPartner(count){ return count < MAX_PARTNERS; }
+function canRemovePartner(count){ return count > MIN_PARTNERS; }
+function fmtINR(n){ return '₹' + Math.round(num(n)).toLocaleString('en-IN'); }
+function buildClauses(state){
+  var clauses = [];
+  var firm = state.firm, partners = state.partners;
+  clauses.push({ t:'Name of the Firm', b:'The name of the firm shall be "' + firm.name + '" and the partners shall carry on the business under that name and style.' });
+  clauses.push({ t:'Principal Place of Business', b:'The principal place of business of the firm shall be at ' + firm.place + '. The firm may open branches at such other place or places as the partners may mutually agree in writing.' });
+  clauses.push({ t:'Nature of Business', b:'The business of the firm shall be ' + firm.business + ', together with such allied or related activities as the partners may mutually decide to undertake.' });
+  clauses.push({ t:'Commencement and Duration', b: state.durationType === 'fixed'
+    ? 'The partnership shall commence on ' + firm.startDateText + ' and shall continue for a fixed term of ' + firm.durationYears + ' years from the date of commencement, unless dissolved earlier in accordance with this deed.'
+    : 'The partnership shall commence on ' + firm.startDateText + ' and shall be a partnership at will, continuing until dissolved by mutual consent or by notice in accordance with this deed and applicable law.' });
+  var capLines = partners.map(function(p,i){ return (i+1) + '. ' + p.name + ' — ' + fmtINR(p.capital) + ' (' + capitalSharePct(p.capital, totalCapital(partners)).toFixed(2) + '% of total capital)'; }).join('\n');
+  clauses.push({ t:'Capital of the Firm', b:'The capital of the firm shall be contributed by the partners as under:\n' + capLines + '\nThe total capital of the firm shall be ' + fmtINR(totalCapital(partners)) + '. Additional capital, if required, shall be contributed by the partners in their profit-sharing ratio or as mutually agreed in writing.' });
+  var ratioLines = partners.map(function(p,i){ return (i+1) + '. ' + p.name + ' — ' + num(p.ratio) + '%'; }).join('\n');
+  clauses.push({ t:'Profit and Loss Sharing Ratio', b:'The net profits and losses of the firm shall be divided between and borne by the partners in the following ratio:\n' + ratioLines });
+  if(state.clauses.interest){
+    clauses.push({ t:'Interest on Capital', b:'Each partner shall be entitled to interest on the capital contributed by them at the rate of ' + num(state.interestRate) + '% per annum, payable only out of the profits of the firm as permitted under the Income-tax Act, 1961.' });
+  }
+  if(state.clauses.salary){
+    clauses.push({ t:'Salary to Working Partners', b:'In consideration of the time and effort devoted to the business, each working partner shall be entitled to a salary of ' + fmtINR(state.salaryAmount) + ' per month, payable as remuneration as permitted under the Income-tax Act, 1961, and charged to the accounts of the firm before division of profits.' });
+  }
+  clauses.push({ t:'Duties and Management', b:'Every partner shall be just and faithful to the others, shall attend diligently to the business of the firm, shall render true accounts and full information of all things affecting the firm, and shall not engage in any competing business or use the firm\'s assets for personal purposes without the written consent of all other partners.' });
+  clauses.push({ t:'Bank Account Operation', b: state.bankMode === 'all'
+    ? 'The firm shall open and maintain a bank account in its own name. The account shall be operated jointly by all the partners, and all cheques and instruments shall bear the signatures of all partners.'
+    : state.bankMode === 'anytwo'
+    ? 'The firm shall open and maintain a bank account in its own name. The account shall be operated jointly by any two partners, and all cheques and instruments shall bear the signatures of any two partners.'
+    : 'The firm shall open and maintain a bank account in its own name. The account may be operated by any one partner singly, whose signature shall be sufficient for cheques and instruments of the firm.' });
+  clauses.push({ t:'Books of Account', b:'Proper books of account shall be maintained at the principal place of business and shall be open to inspection by every partner or their authorised representative during business hours. Annual accounts shall be drawn up as on 31st March of every year and signed by all partners.' });
+  if(state.clauses.noInterestDrawings){
+    clauses.push({ t:'Drawings', b:'A partner may draw such sums for personal use against their anticipated share of profits as may be mutually agreed. No interest shall be charged on drawings made by any partner.' });
+  }
+  if(state.clauses.death){
+    clauses.push({ t:'Death or Retirement of a Partner', b:'The firm shall not be dissolved on the death or retirement of a partner. The remaining partners may continue the business, and the share of the deceased or retiring partner in the capital, profits and goodwill of the firm shall be valued from the books of account and paid to the partner or their legal heirs within a reasonable period as mutually settled.' });
+  }
+  if(state.clauses.arbitration){
+    clauses.push({ t:'Arbitration and Dispute Resolution', b:'All disputes and differences arising between the partners in connection with this deed or the business of the firm shall first be settled by mutual discussion, and failing settlement, shall be referred to a sole arbitrator appointed by mutual consent under the Arbitration and Conciliation Act, 1996, whose award shall be final and binding on all partners.' });
+  }
+  clauses.push({ t:'Dissolution and Winding Up', b:'The firm may be dissolved by mutual consent of all partners or in accordance with the Indian Partnership Act, 1932. On dissolution, the assets of the firm shall first be applied in paying its debts and liabilities, then in repaying advances and capital, and the residue, if any, shall be divided between the partners in their profit-sharing ratio.' });
+  clauses.push({ t:'General', b:'No amendment to this deed shall be valid unless made in writing and signed by all the partners. Matters not covered by this deed shall be governed by the Indian Partnership Act, 1932.' });
+  return clauses;
+}
+function buildDeedText(state){
+  var firm = state.firm, partners = state.partners;
+  var out = [];
+  out.push('THIS DEED OF PARTNERSHIP is made and entered into on this ' + firm.startDateText + ' at ' + firm.place + ',');
+  out.push('BETWEEN:');
+  partners.forEach(function(p, i){
+    var line = (i+1) + '. ' + (p.name || ('Partner ' + (i+1)));
+    if(p.father) line += ', son/daughter of ' + p.father;
+    if(p.age) line += ', aged about ' + p.age + ' years';
+    if(p.address) line += ', residing at ' + p.address;
+    out.push(line + ' (hereinafter referred to as "Partner ' + (i+1) + '")');
+  });
+  out.push('(the above persons being hereinafter collectively referred to as "the Partners")');
+  out.push('WHEREAS the Partners have agreed to carry on the business of ' + firm.business + ' in partnership under the name and style of "' + firm.name + '" on the terms and conditions set out below.');
+  out.push('NOW THIS DEED WITNESSETH AS FOLLOWS:');
+  buildClauses(state).forEach(function(c, i){ out.push((i+1) + '. ' + c.t.toUpperCase() + '\n' + c.b); });
+  out.push('IN WITNESS WHEREOF the Partners have signed this Deed of Partnership on the day, month and year first written above.');
+  partners.forEach(function(p, i){ out.push('Signed by Partner ' + (i+1) + ': ' + (p.name || '') + '\nSignature: ______________________'); });
+  out.push('WITNESSES:\n1. Name: ______________________  Address: ______________________  Signature: ______________________\n2. Name: ______________________  Address: ______________________  Signature: ______________________');
+  return out.join('\n\n');
+}
+/* ===== DOM wiring (browser only) ===== */
+if (typeof document !== 'undefined') {
+  var defaultPartners = [
+    { name:'Aarav Sharma', father:'Rajesh Sharma', address:'22, Civil Lines, Jaipur, Rajasthan', age:'34', capital:'200000', ratio:'50' },
+    { name:'Meera Verma', father:'Anil Verma', address:'9, Lake View Colony, Jaipur, Rajasthan', age:'31', capital:'100000', ratio:'50' }
+  ];
+  var rowsEl = document.getElementById('partnerRows');
+  function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
+  function collectPartners(){
+    return Array.prototype.map.call(rowsEl.querySelectorAll('[data-partner]'), function(row){
+      function v(sel){ var el = row.querySelector(sel); return el ? el.value.trim() : ''; }
+      return { name: v('[data-f="name"]'), father: v('[data-f="father"]'), address: v('[data-f="address"]'), age: v('[data-f="age"]'), capital: v('[data-f="capital"]'), ratio: v('[data-f="ratio"]') };
+    });
+  }
+  function renderRows(data){
+    rowsEl.innerHTML = data.map(function(p, i){
+      var total = totalCapital(data); var share = capitalSharePct(p.capital, total).toFixed(2);
+      return '<div data-partner class="rounded-2xl border-[1.5px] border-[#E7DCC3] bg-[#FFFDF6] p-4 sm:p-5">'
+        + '<div class="flex items-center justify-between mb-3"><span class="font-display font-semibold text-lg text-[#0E3B20]">Partner ' + (i+1) + '</span>'
+        + '<button type="button" data-remove="' + i + '" class="text-sm font-semibold text-[#8B2635] underline underline-offset-2 ' + (canRemovePartner(data.length) ? '' : 'opacity-40 pointer-events-none') + '">Remove</button></div>'
+        + '<div class="grid sm:grid-cols-2 gap-4">'
+        + '<div><label class="lbl">Full name *</label><input class="field" data-f="name" type="text" value="' + esc(p.name) + '" placeholder="Full legal name"></div>'
+        + '<div><label class="lbl">Father&rsquo;s name (optional)</label><input class="field" data-f="father" type="text" value="' + esc(p.father) + '" placeholder="Son/daughter of"></div>'
+        + '<div class="sm:col-span-2"><label class="lbl">Residential address</label><input class="field" data-f="address" type="text" value="' + esc(p.address) + '" placeholder="Full residential address"></div>'
+        + '<div><label class="lbl">Age (optional)</label><input class="field" data-f="age" type="number" min="18" max="110" value="' + esc(p.age) + '" placeholder="e.g. 34"></div>'
+        + '<div><label class="lbl">Capital contributed (₹) *</label><input class="field" data-f="capital" type="number" min="0" step="1000" value="' + esc(p.capital) + '"></div>'
+        + '<div><label class="lbl">Profit-share ratio (%) *</label><input class="field" data-f="ratio" type="number" min="0" max="100" step="0.01" value="' + esc(p.ratio) + '"></div>'
+        + '<div class="flex items-end pb-1"><p class="text-sm text-[#3A4F43]">Capital share (auto): <strong class="text-[#0E3B20]" data-capshare>' + share + '%</strong> of total capital</p></div>'
+        + '</div></div>';
+    }).join('');
+    rowsEl.querySelectorAll('input').forEach(function(el){ el.addEventListener('input', refresh); });
+    rowsEl.querySelectorAll('[data-remove]').forEach(function(btn){ btn.addEventListener('click', function(){
+      var data = collectPartners(); data.splice(parseInt(btn.getAttribute('data-remove'), 10), 1); renderRows(data); refresh();
+    }); });
+    document.getElementById('addPartner').classList.toggle('opacity-40', !canAddPartner(data.length));
+    document.getElementById('addPartner').classList.toggle('pointer-events-none', !canAddPartner(data.length));
+    document.getElementById('partnerCountNote').textContent = data.length + ' of ' + MAX_PARTNERS + ' partners (minimum ' + MIN_PARTNERS + ')';
+  }
+  function dateText(iso){
+    if(!iso) return '____________';
+    var d = new Date(iso + 'T00:00:00');
+    if(isNaN(d)) return iso;
+    var months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    return d.getDate() + ' day of ' + months[d.getMonth()] + ' ' + d.getFullYear();
+  }
+  function getState(){
+    var durType = document.getElementById('durationType').value;
+    return {
+      firm: {
+        name: document.getElementById('firmName').value.trim() || '____________',
+        business: document.getElementById('businessNature').value.trim() || '____________',
+        place: document.getElementById('firmPlace').value.trim() || '____________',
+        startDateText: dateText(document.getElementById('startDate').value),
+        durationYears: document.getElementById('durationYears').value || '10'
+      },
+      durationType: durType,
+      partners: collectPartners(),
+      clauses: {
+        interest: document.getElementById('clInterest').checked,
+        salary: document.getElementById('clSalary').checked,
+        noInterestDrawings: document.getElementById('clNoInterestDrawings').checked,
+        arbitration: document.getElementById('clArbitration').checked,
+        death: document.getElementById('clDeath').checked
+      },
+      interestRate: document.getElementById('interestRate').value,
+      salaryAmount: document.getElementById('salaryAmount').value,
+      bankMode: document.getElementById('bankMode').value
+    };
+  }
+  function refresh(){
+    var partners = collectPartners();
+    var total = totalCapital(partners);
+    partners.forEach(function(p, i){
+      var row = rowsEl.querySelectorAll('[data-partner]')[i]; if(!row) return;
+      var cs = row.querySelector('[data-capshare]'); if(cs) cs.textContent = capitalSharePct(p.capital, total).toFixed(2) + '%';
+    });
+    document.getElementById('totalCapitalOut').textContent = fmtINR(total);
+    var st = ratioStatus(partners);
+    var box = document.getElementById('ratioBox'), out = document.getElementById('ratioTotalOut'), msg = document.getElementById('ratioMsg');
+    out.textContent = (Math.round(st.total * 100) / 100) + '%';
+    box.className = 'rounded-2xl px-4 py-3 border ' + (st.valid ? 'ratio-ok border-[#14532D]' : 'ratio-bad border-[#92400E]');
+    msg.textContent = st.valid ? 'Perfect — shares total exactly 100%.' : ('Shares must total exactly 100% — currently ' + (100 - Math.round(st.total * 100) / 100 > 0 ? 'short by ' + (Math.round((100 - st.total) * 100) / 100) + '%' : 'over by ' + (Math.round((st.total - 100) * 100) / 100) + '%') + '.');
+    var state = getState();
+    var html = '<p class="text-center font-bold tracking-wide text-lg mb-1">DEED OF PARTNERSHIP</p>'
+      + '<p class="text-center text-sm mb-6">This draft is for review purposes — execute on stamp paper after professional advice.</p>';
+    var lines = buildDeedText(state).split('\n');
+    var body = lines.map(function(l){ return esc(l); }).join('<br>');
+    html += '<div style="white-space:normal">' + body + '</div>';
+    document.getElementById('deedPreview').innerHTML = html;
+    document.getElementById('durationYearsWrap').classList.toggle('hidden', document.getElementById('durationType').value !== 'fixed');
+    document.querySelectorAll('.deed-toggle').forEach(function(t){
+      var card = t.closest('.toggle-card'); if(card) card.classList.toggle('on', t.checked);
+    });
+  }
+  ['firmName','businessNature','firmPlace','startDate','durationType','durationYears','interestRate','salaryAmount','bankMode','clInterest','clSalary','clNoInterestDrawings','clArbitration','clDeath'].forEach(function(id){
+    var el = document.getElementById(id); if(el){ el.addEventListener('input', refresh); el.addEventListener('change', refresh); }
+  });
+  document.getElementById('addPartner').addEventListener('click', function(){
+    var data = collectPartners(); if(!canAddPartner(data.length)) return;
+    data.push({ name:'', father:'', address:'', age:'', capital:'', ratio:'' }); renderRows(data); refresh();
+  });
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var text = buildDeedText(getState());
+    function done(){ document.getElementById('copyMsg').textContent = 'Deed text copied ✓'; setTimeout(function(){ document.getElementById('copyMsg').textContent = ''; }, 2500); }
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done, done); } else {
+      var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch(e){} document.body.removeChild(ta); done();
+    }
+  });
+  document.getElementById('printBtn').addEventListener('click', function(){ window.print(); });
+  renderRows(defaultPartners);
+  refresh();
+}
+</script>
+</body>
+</html>

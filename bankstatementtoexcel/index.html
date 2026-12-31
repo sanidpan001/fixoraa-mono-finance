@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bank Statement PDF to Excel Converter — Free &amp; Private</title>
+<meta name="description" content="Convert bank statement PDF to Excel CSV free in your browser. No upload, editable table, debit and credit totals for Indian bank statements.">
+<link rel="canonical" href="https://finance.fixoraa.tech/bankstatementtoexcel/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website"><meta property="og:title" content="Bank Statement PDF to Excel Converter — Free &amp; Private">
+<meta property="og:description" content="Convert bank statement PDF to Excel CSV free in your browser. No upload, editable table, debit and credit totals for Indian bank statements."><meta property="og:url" content="https://finance.fixoraa.tech/bankstatementtoexcel/">
+<meta property="og:image" content="https://fixoraa.tech/og-image.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Bank Statement PDF to Excel Converter — Free &amp; Private">
+<meta name="twitter:description" content="Convert bank statement PDF to Excel CSV free in your browser. No upload, editable table, debit and credit totals for Indian bank statements."><meta name="twitter:image" content="https://fixoraa.tech/og-image.png">
+<link rel="preconnect" href="https://www.highrevenueformat.com">
+<script defer src="https://t.fixoraa.tech/track.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Bank Statement PDF to Excel","url":"https://finance.fixoraa.tech/bankstatementtoexcel/","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"description":"Convert bank statement PDF to Excel CSV free in your browser. No upload, editable table, debit and credit totals for Indian bank statements."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Fixoraa","item":"https://fixoraa.tech"},{"@type":"ListItem","position":2,"name":"Finance","item":"https://finance.fixoraa.tech/"},{"@type":"ListItem","position":3,"name":"Bank Statement PDF to Excel","item":"https://finance.fixoraa.tech/bankstatementtoexcel/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is my bank statement uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. StatementSheet reads the PDF with pdf.js inside your own browser tab. The file never leaves your device, and nothing is sent to us or stored anywhere. You can even disconnect from the internet after the page loads and the conversion still works."}},{"@type":"Question","name":"Will this work with a scanned bank statement PDF?","acceptedAnswer":{"@type":"Answer","text":"No. This tool reads the text layer inside a PDF. A scanned or photographed statement is only a picture, so there is no text to extract and no rows will appear. Download the e-statement PDF directly from your bank's net banking or mobile app instead; those files almost always contain a real text layer."}},{"@type":"Question","name":"What should I do if my statement PDF is password protected?","acceptedAnswer":{"@type":"Answer","text":"Password-protected PDFs will not parse here. Open the statement in your bank's app or a PDF reader, enter the password, and use Print to PDF or Save As to create an unlocked copy on your own device, then convert that copy. Never share your statement password with any website, including this one."}},{"@type":"Question","name":"Why is the download a CSV file instead of XLSX?","acceptedAnswer":{"@type":"Answer","text":"CSV is the honest, universal spreadsheet format: Excel, Google Sheets and LibreOffice all open it directly, and it keeps numbers as real numbers you can sum and sort. The file includes a UTF-8 marker so Excel shows rupee text and Indian names correctly. If you need XLSX features like formatted sheets, open the CSV in Excel and use Save As to create an .xlsx copy."}},{"@type":"Question","name":"How accurate is the debit and credit detection?","acceptedAnswer":{"@type":"Answer","text":"The parser uses several signals together: Dr and Cr markers, narration keywords such as UPI/DR, ATM, salary and refund, and the change in running balance between rows, which is the most reliable signal. Even so, bank layouts vary and heuristics can misread a row, so always verify the total debit, total credit and closing balance against the statement before using the data for tax or accounting."}},{"@type":"Question","name":"Which Indian banks and statement formats are supported?","acceptedAnswer":{"@type":"Answer","text":"Any e-statement PDF with a text layer can be tried, including statements from SBI, HDFC Bank, ICICI Bank, Axis Bank, Kotak, PNB, Bank of Baroda and other Indian banks. Dates such as 01/04/2026, 01-04-26, 01 Apr 2026 and 2026-04-01 are recognised, along with Indian number formatting like 1,00,000.00 and Dr/Cr suffixes. If the PDF route fails, copy the statement text and use the paste-text option, which runs the same parser."}}]}</script>
+<style>
+*{box-sizing:border-box;min-width:0}html,body{margin:0;padding:0;overflow-x:hidden}h1,h2,h3,p,span,a,summary,td,th{overflow-wrap:anywhere}input,textarea,button{max-width:100%}img,svg{max-width:100%}
+.no-print{margin:0 auto;max-width:72rem;padding:1rem}.no-print .mx-auto{margin:0 auto;text-align:center}
+.no-print span{display:block;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#52657a;margin-bottom:6px}
+.no-print .flex{display:flex;justify-content:center;overflow:hidden}
+@media(max-width:640px){.no-print .origin-top{transform:scale(.44);transform-origin:top center;height:44px}}
+body{font-family:Georgia,"Times New Roman",serif;color:#292524;background:#faf7f0}
+.masthead{border-bottom:3px double #292524;padding:18px 5vw;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.brand{display:flex;align-items:center;gap:12px}.logo-tile{width:46px;height:46px;background:#9a3412;color:#fff7ed;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;border:1.5px solid #292524;box-shadow:3px 3px 0 #292524}
+.logo{font-size:30px;font-weight:900;letter-spacing:-.5px;line-height:1}.dateline{font-family:system-ui,sans-serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#57534e;margin-top:4px}
+.nav-btns{display:flex;gap:10px;flex-wrap:wrap;font-family:system-ui,sans-serif}
+.nav-btns a{display:inline-block;padding:10px 18px;border:1.5px solid #292524;color:#292524;background:#fffdf8;text-decoration:none;font-weight:800;font-size:14px}
+.nav-btns a:hover{background:#292524;color:#faf7f0}
+.hero{max-width:900px;margin:0 auto;padding:44px 20px 8px}.kicker{font-family:system-ui,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:#9a3412;font-weight:800;font-size:13px}
+.hero h1{font-size:clamp(34px,6.5vw,60px);line-height:1.04;margin:12px 0}.hero p{font-size:19px;line-height:1.6;color:#44403c}
+.badge{display:inline-block;border:1.5px solid #9a3412;color:#9a3412;padding:4px 12px;border-radius:2px;font-family:system-ui,sans-serif;font-weight:800;font-size:13px;background:#fffdf8}
+.wrap{max-width:900px;margin:28px auto;padding:0 20px}
+.tool-card{background:#fffdf8;border:1.5px solid #292524;box-shadow:8px 8px 0 #e7e0cf;padding:28px}
+.tool-head{border-bottom:1px solid #d6d3d1;padding-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.tool-head h2{border:0;padding:0;margin:0;font-size:28px}
+.drop{border:2px dashed #9a3412;background:#fdf3e7;padding:26px 18px;text-align:center;margin:22px 0 14px;cursor:pointer}
+.drop.drag{background:#fde8d2}.drop strong{font-size:20px;display:block;margin-bottom:6px}.drop span{color:#44403c;font-family:system-ui,sans-serif;font-size:14px}
+.or{text-align:center;font-family:system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;font-size:12px;color:#57534e;margin:16px 0}
+label.flabel{display:block;font-family:system-ui,sans-serif;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
+textarea{width:100%;min-height:130px;padding:14px;border:1.5px solid #292524;background:#fff;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;line-height:1.55;color:#292524}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px;font-family:system-ui,sans-serif}
+.btn-primary{background:#9a3412;color:#fff7ed;border:1.5px solid #292524;padding:14px 26px;font-weight:800;font-size:16px;cursor:pointer}
+.btn-primary:hover{background:#7c2d12}.btn-dark{background:#292524;color:#faf7f0;border:1.5px solid #292524;padding:13px 22px;font-weight:800;font-size:15px;cursor:pointer}
+.btn-ghost{background:transparent;border:1.5px solid #292524;color:#292524;padding:12px 18px;font-weight:700;cursor:pointer;font-size:15px}
+.btn-ghost:hover{background:#f5efe2}
+.status{font-family:system-ui,sans-serif;font-size:15px;line-height:1.55;margin:16px 0 0;padding:12px 14px;border-left:4px solid #9a3412;background:#fdf3e7;display:none}
+.status.show{display:block}.status.err{border-left-color:#b91c1c;background:#fef2f2;color:#7f1d1d}
+.note-box{border:1.5px solid #292524;background:#faf7f0;padding:16px 18px;margin-top:20px;font-size:16px;line-height:1.65}
+.note-box strong{color:#9a3412}
+.totals{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1.5px solid #292524;margin:24px 0 0;background:#fff}
+.total-cell{padding:16px;border-right:1px solid #d6d3d1}.total-cell:last-child{border-right:0}
+.total-cell .t-label{font-family:system-ui,sans-serif;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:#57534e;font-weight:800}
+.total-cell .t-value{font-size:26px;font-weight:900;margin-top:4px;color:#292524}.total-cell .t-value.accent{color:#9a3412}
+.verify{font-family:system-ui,sans-serif;font-size:14.5px;line-height:1.6;color:#44403c;margin-top:14px}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1.5px solid #292524;margin-top:18px;background:#fff}
+table.tx{border-collapse:collapse;width:100%;min-width:680px;font-family:system-ui,sans-serif;font-size:14px}
+table.tx th{background:#292524;color:#faf7f0;text-align:left;padding:11px 10px;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+table.tx td{border-bottom:1px solid #e7e5e4;padding:6px 8px;vertical-align:top}
+table.tx input{width:100%;border:0;background:transparent;font:inherit;color:#292524;padding:6px 4px}
+table.tx input:focus{outline:2px solid #9a3412;background:#fdf3e7}
+table.tx td.num input{text-align:right;font-variant-numeric:tabular-nums}
+.del-btn{background:transparent;border:1px solid #b91c1c;color:#b91c1c;font-weight:800;cursor:pointer;padding:5px 10px;font-family:system-ui,sans-serif}
+.empty-row td{text-align:center;color:#57534e;padding:26px 10px;font-style:italic}
+.privacy{color:#44403c;font-style:italic;line-height:1.6}
+section{max-width:820px;margin:52px auto;padding:0 20px}h2{font-size:32px;border-bottom:1px solid #d6d3d1;padding-bottom:10px;line-height:1.2}
+h3{font-size:23px;line-height:1.3;margin:30px 0 8px}
+.feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:0}.feat{padding:20px;border-bottom:1px solid #e7e5e4}.feat-ic{font-size:24px}
+.steps{list-style:none;padding:0}.step{display:flex;gap:18px;padding:16px 0;border-bottom:1px solid #e7e5e4}
+.step-n{font-size:34px;font-weight:900;color:#9a3412;line-height:1}
+.article{line-height:1.85;font-size:18px;color:#292524}.article>p:first-of-type::first-letter{font-size:52px;float:left;line-height:.9;padding-right:10px;font-weight:900;color:#9a3412}
+.article table{border-collapse:collapse;width:100%;font-family:system-ui,sans-serif;font-size:15px;line-height:1.5;margin:18px 0}
+.article th{background:#292524;color:#faf7f0;text-align:left;padding:10px}.article td{border-bottom:1px solid #d6d3d1;padding:10px;vertical-align:top}
+.article .tbl-scroll{overflow-x:auto}
+.toc{border:1.5px solid #292524;background:#fffdf8;padding:20px 26px;font-family:system-ui,sans-serif;font-size:15.5px;line-height:1.9}
+.toc a{color:#9a3412;font-weight:700}
+.updated{font-family:system-ui,sans-serif;font-size:13.5px;letter-spacing:.08em;text-transform:uppercase;color:#57534e;font-weight:700}
+.faq{border-bottom:1px solid #d6d3d1;padding:16px 0}.faq summary{font-weight:800;font-size:19px;cursor:pointer}.faq p{line-height:1.7;color:#44403c}
+.rel-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-family:system-ui,sans-serif}
+.rel{color:#9a3412;font-weight:700;text-decoration:underline;text-underline-offset:4px;display:flex;justify-content:space-between;padding:8px 0}
+.footer{border-top:3px double #292524;text-align:center;padding:36px 16px;margin-top:60px;color:#44403c;line-height:1.7}.footer a{color:#9a3412;font-weight:900}
+.footer .foot-links a{margin:0 8px}
+@media(max-width:640px){.feat-grid,.rel-grid{grid-template-columns:1fr}.totals{grid-template-columns:1fr 1fr}.total-cell{border-bottom:1px solid #d6d3d1}.tool-card{padding:20px 16px}.logo{font-size:25px}}
+</style></head><body>
+<header class="masthead">
+<div class="brand"><div class="logo-tile" aria-hidden="true">₹</div><div><div class="logo">StatementSheet</div><div class="dateline">Bank statement to spreadsheet · Est. 2026</div></div></div>
+<nav class="nav-btns" aria-label="Main navigation"><a href="https://fixoraa.tech">Home</a><a href="https://fixoraa.tech">More Tools</a></nav>
+</header>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 pt-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:728px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.44] sm:scale-100 shrink-0">
+        <script>
+          atOptions = { 'key' : '4e68ac77881c17fe128a46565d9a4e8c', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+        </script>
+        <script src="https://www.highrevenueformat.com/4e68ac77881c17fe128a46565d9a4e8c/invoke.js"></script>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="hero"><div class="kicker">Finance · Free Tool</div>
+<h1>Bank Statement PDF to Excel, Without Uploading It</h1>
+<p>Drop your e-statement PDF and get clean, editable rows — date, narration, debit, credit and running balance — ready to download as an Excel-openable CSV. The file is read inside your browser and <strong>never leaves your device</strong>.</p>
+<span class="badge">Unlimited Free Usage</span></div>
+
+<main class="wrap" id="tool"><div class="tool-card">
+<div class="tool-head"><h2>Convert your statement</h2><span class="badge">Unlimited Free Usage</span></div>
+
+<div class="drop" id="dropZone" role="button" tabindex="0" aria-label="Choose a bank statement PDF file">
+<strong>📄 Drop your bank statement PDF here, or click to choose</strong>
+<span>Text-based e-statements from Indian banks work best · processed 100% in your browser · no upload</span>
+</div>
+<input type="file" id="fileInput" accept="application/pdf,.pdf" hidden>
+
+<div class="or">— or paste statement text —</div>
+<label class="flabel" for="pasteText">Paste copied statement lines</label>
+<textarea id="pasteText" placeholder="01/04/2026 UPI/DR/123456/GROCERY 500.00 24,500.00&#10;02/04/2026 SALARY CREDIT 50,000.00 74,500.00"></textarea>
+<div class="actions">
+<button class="btn-primary" id="parsePasteBtn" type="button">Parse pasted text</button>
+<button class="btn-ghost" id="sampleBtn" type="button">Load sample</button>
+<button class="btn-ghost" id="clearBtn" type="button">Clear all</button>
+</div>
+
+<p class="status" id="statusBox" role="status" aria-live="polite"></p>
+
+<div class="totals" aria-label="Totals">
+<div class="total-cell"><div class="t-label">Total debit (out)</div><div class="t-value" id="totDebit">₹0.00</div></div>
+<div class="total-cell"><div class="t-label">Total credit (in)</div><div class="t-value" id="totCredit">₹0.00</div></div>
+<div class="total-cell"><div class="t-label">Net change</div><div class="t-value accent" id="totNet">₹0.00</div></div>
+<div class="total-cell"><div class="t-label">Rows</div><div class="t-value" id="totRows">0</div></div>
+</div>
+<p class="verify" id="verifyNote">After conversion, this line checks the rows against the statement balance: implied opening balance, closing balance, and whether the two agree.</p>
+
+<div class="table-scroll"><table class="tx" aria-label="Parsed transactions, editable">
+<thead><tr><th style="width:118px">Date</th><th>Description / narration</th><th style="width:120px">Debit ₹</th><th style="width:120px">Credit ₹</th><th style="width:130px">Balance ₹</th><th style="width:64px">Row</th></tr></thead>
+<tbody id="txBody"><tr class="empty-row"><td colspan="6">No transactions yet. Drop a PDF above, paste statement text, or load the sample to see how it works.</td></tr></tbody>
+</table></div>
+
+<div class="actions">
+<button class="btn-dark" id="downloadBtn" type="button">⬇ Download CSV for Excel</button>
+<button class="btn-ghost" id="copyBtn" type="button">Copy table (paste into Excel)</button>
+<button class="btn-ghost" id="addRowBtn" type="button">+ Add row</button>
+</div>
+
+<div class="note-box"><strong>Please read before you rely on the output.</strong> Scanned or photographed statement PDFs have no text layer and will not parse — download the e-statement from net banking instead. Password-protected PDFs will not parse either; save an unlocked copy on your own device first. The parser uses heuristics (Dr/Cr markers, narration keywords and balance changes) and can occasionally misread a row, so <strong>always verify the totals against the original statement before using the data for tax, loan or accounting purposes</strong>. Every cell above is editable, so fixing a misread row takes seconds.</div>
+
+<p class="privacy">🔒 Private by design: your PDF is opened with pdf.js inside this browser tab. The file never leaves your device, nothing is uploaded, and no account or signup is needed.</p>
+</div></main>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 py-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:468px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.72] sm:scale-100 shrink-0">
+<script>
+  atOptions = {
+    'key' : 'a16c0fcd26ca339248720236d7830743',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/a16c0fcd26ca339248720236d7830743"></script>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<section class="features"><h2>Why use StatementSheet?</h2><div class="feat-grid">
+<div class="feat"><div class="feat-ic">🔒</div><h3>Your statement stays yours</h3><p>Most online converters ask you to upload a bank statement — one of the most sensitive documents you own — to a stranger's server. StatementSheet reads the PDF locally with pdf.js, so account numbers, salary credits and spending patterns never leave your device.</p></div>
+<div class="feat"><div class="feat-ic">🇮🇳</div><h3>Built for Indian statements</h3><p>Indian number grouping (1,00,000.00), Dr/Cr suffixes, UPI/NEFT/IMPS narrations, dd/mm/yyyy dates and running-balance columns are all understood, because the parser was designed around how SBI, HDFC, ICICI, Axis, Kotak and other Indian banks actually print statements.</p></div>
+<div class="feat"><div class="feat-ic">✏️</div><h3>Editable before you export</h3><p>Automatic parsing is never perfect, so every cell in the preview table can be edited, rows can be added or deleted, and totals update live as you type. You fix the one odd row here instead of hunting for it later inside Excel.</p></div>
+<div class="feat"><div class="feat-ic">🧮</div><h3>Totals and a balance check</h3><p>Total debit, total credit, net change and row count are calculated instantly, and a verification line compares the implied opening balance with the closing balance so you can spot a missed or misread row before exporting.</p></div>
+<div class="feat"><div class="feat-ic">📋</div><h3>CSV download or direct copy</h3><p>Download an Excel-ready CSV with a UTF-8 marker so Indian names display correctly, or copy the table as tab-separated text and paste it straight into an open Excel or Google Sheets window.</p></div>
+<div class="feat"><div class="feat-ic">♾️</div><h3>Free, unlimited, no signup</h3><p>No account, no page limit, no watermark and no "first three conversions free" trap. Convert a full financial year of statements if you like — the work happens on your device, so there is nothing to ration.</p></div>
+</div></section>
+
+<section class="how"><h2>How to use</h2><ol class="steps">
+<li class="step"><span class="step-n">1</span><div><h3>Download the e-statement PDF</h3><p>Log in to your bank's net banking or mobile app and download the statement PDF for the period you need. Use the original e-statement, not a scan or a photo, because the tool reads the text layer inside the file.</p></div></li>
+<li class="step"><span class="step-n">2</span><div><h3>Drop it on this page</h3><p>Drag the PDF onto the dashed box, or click the box and choose the file. You can also copy statement lines from anywhere and paste them into the text box, then press "Parse pasted text".</p></div></li>
+<li class="step"><span class="step-n">3</span><div><h3>Check the rows and totals</h3><p>Review the editable table, compare total debit and total credit with the summary printed on your statement, and read the balance verification line. Correct any misread cell directly in the table.</p></div></li>
+<li class="step"><span class="step-n">4</span><div><h3>Download or copy</h3><p>Press "Download CSV for Excel" to save the file, or copy the table and paste it into Excel, Google Sheets or LibreOffice. Then sort, filter, categorise and reconcile as you wish.</p></div></li>
+</ol></section>
+
+<section class="article" id="article">
+<h2>Bank statement PDF to Excel: the complete guide</h2>
+<p class="updated">Last updated: 29 December 2026</p>
+<p>A bank statement is the single most truthful financial document most of us own. It records every salary credit, every UPI payment at a tea stall, every EMI, every forgotten subscription and every bank charge, in order, with a running balance that must add up. The problem is the format. Banks hand us this goldmine as a PDF — a format designed for printing and archiving, not for analysis. You cannot sort a PDF. You cannot ask a PDF how much you spent on food delivery in June. You cannot hand a PDF to Tally and expect it to become ledger entries. That is why "bank statement PDF to Excel" is one of the most searched finance tasks in India, and why doing it well matters more than most converter pages admit.</p>
+<p>This guide explains exactly how StatementSheet converts a statement, what the CSV file you download really is, how Indian bank statements are structured, how to read narrations like UPI/DR and NEFT/CR, how to reconcile the converted rows against the original statement with a simple opening-and-closing formula, and how to use the result for income-tax filing, loan applications, accounting preparation and household budgeting. It also explains, honestly, where the method breaks: scanned PDFs, password-protected PDFs and merged narration lines. If you read nothing else, read the reconciliation section, because the two-minute check described there is what separates a spreadsheet you can trust from a spreadsheet that merely looks tidy.</p>
+<div class="toc"><strong>Contents</strong><br>
+<a href="#how-to-convert">1. How to convert a bank statement PDF to Excel, step by step</a><br>
+<a href="#csv-vs-xlsx">2. CSV versus XLSX: what you are actually downloading</a><br>
+<a href="#how-extraction-works">3. How text-layer extraction works inside your browser</a><br>
+<a href="#indian-formats">4. Indian bank statement formats and columns</a><br>
+<a href="#narrations">5. Reading narrations: UPI, NEFT, IMPS, RTGS, ATM and cheques</a><br>
+<a href="#debit-credit-balance">6. Debit, credit and balance, with real numbers</a><br>
+<a href="#reconciliation">7. Reconciliation: the opening-to-closing check</a><br>
+<a href="#use-cases">8. Use cases: ITR, loans, Tally and budgeting</a><br>
+<a href="#opening-in-excel">9. Opening the CSV in Excel without breaking it</a><br>
+<a href="#privacy">10. Privacy: why your statement should never be uploaded</a><br>
+<a href="#limitations">11. Limitations: scanned, locked and messy PDFs</a><br>
+<a href="#mistakes-tips">12. Common mistakes and practical tips</a><br>
+<a href="#comparison">13. Manual entry vs this tool vs OCR vs desktop software</a><br>
+<a href="#troubleshooting">14. Troubleshooting when rows look wrong</a>
+</div>
+
+<h2 id="how-to-convert">How to convert a bank statement PDF to Excel, step by step</h2>
+<p>Start with the right source file. The best input is the e-statement PDF downloaded directly from net banking or your bank's mobile app. That file was generated by the bank's computer, so every character in it — dates, narrations, amounts — exists as real, selectable text. A practical test: open the PDF and try to select a single amount with your mouse or finger. If the digits highlight individually, the text layer is present and this tool can read it. If the whole page highlights as one picture, or nothing highlights at all, you are holding a scan, and no text-based converter can help until the document is re-downloaded or run through OCR.</p>
+<p>Choose the period deliberately. For tax work you usually want a full financial year, 1 April to 31 March. For a loan application, banks typically ask for the last three to six months. For budgeting, one month at a time keeps the table manageable. Downloading one long statement and converting it once is better than stitching twelve monthly files together, because the running balance then flows continuously and the reconciliation check covers the whole period in one pass. If your bank caps the statement period at six months, convert each file separately and paste the rows into one spreadsheet in date order, checking that the closing balance of one file equals the opening balance of the next.</p>
+<p>Next, drop the PDF onto the tool above. Conversion happens immediately on your device; a typical three-month statement with a few hundred transactions parses in a second or two. You will see a table with five columns — date, description, debit, credit and balance — and four totals above it. Do not download yet. Spend one minute scanning the table: dates should run in order, salary credits should appear where you expect them, and the balance column should move smoothly rather than jumping wildly. Any cell can be clicked and corrected, and the totals recalculate as you type.</p>
+<p>Then verify, using the method in the reconciliation section below: the closing balance minus the net change should equal the opening balance printed on your statement. If it matches to the paisa, your conversion is almost certainly complete and correct. If it is off by a round amount, a row is probably missing or doubled; if it is off by exactly twice a transaction amount, a debit has likely been read as a credit or the reverse. Only after this check should you press the download button, because a verified CSV is an asset and an unverified one is a liability dressed as a spreadsheet.</p>
+<p>Finally, save the downloaded file somewhere sensible with a name you will understand in April, such as <em>hdfc-savings-2026-04-to-2027-03.csv</em>. Keep the original PDF beside it. The PDF remains your evidence; the CSV is your working copy. Accountants and loan officers may ask for the original statement, and having both files named consistently saves a surprising amount of hunting later.</p>
+
+<h2 id="csv-vs-xlsx">CSV versus XLSX: what you are actually downloading</h2>
+<p>Honesty first: the download from this page is a CSV file, not an .xlsx workbook, and that is a deliberate choice rather than a missing feature. CSV — comma-separated values — is the plain-text spreadsheet format that every tool on earth can open: Microsoft Excel, Google Sheets, LibreOffice Calc, Apple Numbers, Tally import utilities, Python, and even a humble text editor. When you double-click the file, Excel opens it as a grid of rows and columns, amounts arrive as real numbers you can sum and sort, and you can immediately save it as .xlsx from Excel's Save As menu if you want formatted sheets, frozen panes or multiple tabs.</p>
+<p>Why not generate XLSX directly in the browser? An XLSX file is actually a zip archive of XML documents, and building one reliably in a single web page means shipping a large library and trusting it with your data. CSV achieves the same analytical result with a format so simple you can inspect it yourself: open the file in Notepad and you will see exactly the rows you approved, nothing hidden. For statement data — which is fundamentally a flat table of dates, text and numbers — CSV loses nothing that matters. There are no formulas to preserve, no merged cells, no charts. What you need is clean rows, and clean rows are precisely what CSV carries.</p>
+<p>Two details of the file deserve mention. First, it begins with a UTF-8 byte-order mark, a small invisible marker that tells Excel "this file is Unicode". Without it, Excel on Windows often mangles Indian names, rupee symbols and accented characters into gibberish; with it, narration text displays correctly. Second, any description containing a comma — and Indian narrations contain plenty — is wrapped in double quotes, following the standard CSV quoting rules, so a narration like "UPI/DR/123456/SHARMA, RAMESH" stays in one cell instead of splitting into two columns and shifting every amount sideways. These two details are invisible when they work and infuriating when they are missing, which is exactly why they are built in.</p>
+<p>There is one more honest caveat. CSV carries values, not formatting or data types. Dates are written in ISO format, year-month-day, because that ordering sorts correctly as text and is interpreted unambiguously by Excel in every locale. Amounts are plain numbers with two decimals and no rupee symbol or thousands separators, because symbols and commas inside a number cell would stop Excel from treating it as a number. The presentation layer — currency formatting, column widths, colours — is yours to add in Excel, where it belongs, in about thirty seconds.</p>
+
+<h2 id="how-extraction-works">How text-layer extraction works inside your browser</h2>
+<p>Understanding the mechanism helps you predict when conversion will succeed and when it will struggle. A text-based PDF does not store a page the way a photograph does. Internally it stores drawing instructions: "place the characters 0, 1, /, 0, 4 at this position in this font", "draw a horizontal line here", and so on. The visual page you see is reconstructed from those instructions every time you open the file. A library called pdf.js — the same open-source engine Firefox uses to display PDFs — can read those instructions in your browser and hand back every text fragment together with its x and y coordinates on the page.</p>
+<p>StatementSheet then rebuilds lines from those fragments. Fragments whose vertical positions are within a couple of points of each other belong to the same printed line; within a line, fragments are ordered left to right by their horizontal position and joined with spaces. This sounds simple, and mostly it is, but banks complicate it: some statements print the narration in a narrow column so it wraps onto a second visual line, some right-align amounts so the debit and credit columns drift, and some stamp "Page 2 of 5" and the account holder's address into the middle of the flow. The line-grouping step must therefore be tolerant, and the parsing step after it must be sceptical.</p>
+<p>Parsing is where heuristics earn their keep. Each reconstructed line is examined for a date at its start — in any of the common Indian formats — and for money amounts, recognised by their decimal places, Indian comma grouping and optional Dr or Cr suffix. A line with a date and amounts becomes a transaction: the last amount is usually the running balance, the amount before it is the transaction value, and everything between the date and the amounts is the narration. A line with no date that follows a transaction is treated as a continuation of that narration, because wrapped narrations are exactly that. Lines that are clearly headers, footers, page markers or column titles are skipped. Deciding whether a transaction is money in or money out uses three signals in order of reliability: the change in running balance since the previous row, explicit Dr/Cr markers, and narration keywords such as UPI/DR, ATM, salary or refund.</p>
+<p>All of this runs in the tab you are looking at. The PDF bytes are read from your disk into browser memory, processed by JavaScript, and discarded when you close the page. No network request carries your statement anywhere; the only downloads involved are the page itself and the pdf.js library. That architecture is not just a privacy feature — it is also why the tool is free and unlimited. There is no server bill for processing your file, because your own device does the work.</p>
+
+<h2 id="indian-formats">Indian bank statement formats and columns</h2>
+<p>Indian bank statements look different from bank to bank, yet they are built from the same handful of columns. The first is the transaction date, sometimes paired with a value date — the date from which interest is calculated, which can differ by a day for cheques and outstation credits. The second is the narration or description, occasionally split into a short "particulars" line plus a reference number. Then come the money columns: either separate debit and credit columns, or a single amount column with Dr/Cr markers. Finally, almost every Indian statement prints a running balance after each transaction, and that column is the converter's best friend, because it lets the parser verify the direction and size of every single row.</p>
+<p>Date formats vary more than you would expect. SBI statements commonly use dd/mm/yyyy or dd-Mon-yyyy. HDFC and ICICI typically print dd/mm/yy or dd/mm/yyyy. Some co-operative and regional rural banks still print dd-mm-yy with two-digit years, and a few newer digital-first banks use ISO yyyy-mm-dd. StatementSheet recognises all four families — 01/04/2026, 01-04-26, 01 Apr 2026 and 2026-04-01 — and normalises them to ISO format in the output so sorting and filtering behave. Two-digit years are interpreted as 20xx, which is correct for any statement you would convert today; a statement from 1999 is a museum piece, not a spreadsheet task.</p>
+<p>Number formatting is the other Indian peculiarity. India groups digits in the lakh-crore system: one lakh rupees is written 1,00,000.00, ten lakh is 10,00,000.00, and one crore is 1,00,00,000.00. A parser written for Western grouping (100,000.00) can choke on these, either truncating the amount at the second comma or reading 1,00,000 as 1.00. This tool strips commas and reads the full digit sequence, so both Indian and Western grouping parse correctly, and amounts are exported as plain numbers that Excel can format however you like. Watch for amounts with no decimal part in some older statements, and for negative balances shown with a trailing Dr, which indicates an overdrawn account rather than a debit transaction.</p>
+<p>Column order also shifts. Most statements run date, narration, debit, credit, balance. A few run date, narration, cheque number, debit, credit, balance, inserting a reference column that is mostly empty. Some credit-card statements — a different beast — show a single amount column where purchases are positive and payments are marked CR. The parser does not depend on fixed column positions, because PDF text extraction does not reliably preserve columns anyway; instead it reasons from the amounts present on each line and the balance movement. That position-independence is why the same tool can handle many banks, and also why the editable preview and verification check exist: reasoning from amounts is powerful but not infallible.</p>
+<p>Headers and footers deserve a mention because they are the most common source of junk rows in naive converters. Every page repeats the bank's name, the account holder's name and address, the account number, IFSC, branch, statement period, column titles and a page number, and many add disclaimers about computer-generated statements not requiring a signature. A good parser must recognise and discard all of that, including the "brought forward" and "carried forward" balance lines at page boundaries, which look deceptively like transactions. StatementSheet skips these patterns explicitly; if an unusual footer from your bank slips through, delete that row in the preview table — the totals will correct themselves instantly.</p>
+
+<h2 id="narrations">Reading narrations: UPI, NEFT, IMPS, RTGS, ATM and cheques</h2>
+<p>The narration column is a compressed diary of your financial life, written in bank shorthand. Learning to read it makes categorisation in Excel dramatically faster. UPI transactions dominate modern statements and usually appear as UPI/DR followed by a reference number and the payee's name or VPA for money going out, and UPI/CR for money coming in. The DR and CR markers are gold for a parser, and for you: filtering the description column for "UPI/DR" instantly lists every UPI payment, and the payee names let you group spending by merchant, landlord, or the friend who always borrows money before salary day.</p>
+<p>NEFT, IMPS and RTGS are the older rails for bank-to-bank transfers. NEFT narrations often include the beneficiary's bank and account reference; IMPS entries, being instant, frequently carry a mobile number or MMID; RTGS appears for large-value transfers, typically above two lakh rupees, and its narration may include the full beneficiary name. Salary credits often arrive via NEFT or a direct bulk credit with narrations like "SALARY", "SAL CR" or your employer's name followed by a month reference. Interest credits from the bank itself are usually labelled "INT.PD", "INTEREST CREDIT" or similar, and they matter at tax time because savings-account interest is taxable income, with a deduction available under section 80TTA for most individuals.</p>
+<p>Cash and card activity have their own signatures. ATM withdrawals show the ATM location or ID, sometimes with "ATM WDL" or "CASH WDL" wording, and the occasional ATM charge appears as a separate small debit a day or two later — a pairing that confuses people reconciling by eye. Debit-card purchases appear as POS or "PURCHASE" entries with the merchant name, while online card payments may show the payment gateway instead of the actual store. Cheques, still common for rent, school fees and business payments, appear as "CHQ PAID" with the cheque number for money out and "CHQ DEP" or clearing references for money in; a bounced cheque produces a return entry plus a charge, two debits that must both survive conversion for the balance to reconcile.</p>
+<p>Then there is the long tail of bank-generated entries: SMS charges, annual debit-card fees, minimum-balance penalties, ECS and NACH mandates for insurance premiums, loan EMIs and mutual-fund SIPs, auto-debit failures and their charges, GST on bank charges shown as a separate tiny line, and refunds that arrive days after a cancelled order with narrations referencing the original transaction. None of these are large, but together they explain why a converted statement's total debit never quite matches the sum of purchases you remember making. In Excel, a pivot table over a category column you add yourself — UPI, ATM, EMI, charges, salary, interest — turns this shorthand into a clear monthly picture within minutes.</p>
+
+<h2 id="debit-credit-balance">Debit, credit and balance, with real numbers</h2>
+<p>Debit and credit confuse almost everyone, because banks use the words from their own point of view, not yours. When money leaves your account, the bank debits your account — your balance falls. When money arrives, the bank credits your account — your balance rises. So in a statement, the debit column is money out and the credit column is money in, which is the opposite of what the words suggest in everyday speech, where a "credit" sounds like something you owe. StatementSheet follows the statement convention: debit means out, credit means in, and the totals are labelled that way so there is no ambiguity when you check them.</p>
+<p>Consider a small worked example. Suppose your account opens on 1 April with ₹25,000. You pay a grocery store ₹500 by UPI; the statement line reads "01/04/2026 UPI/DR/123456/GROCERY 500.00 24,500.00" — a ₹500 debit and a new balance of ₹24,500. The next day your salary of ₹50,000 arrives: "02/04/2026 SALARY CREDIT 50,000.00 74,500.00" — a credit, and the balance jumps to ₹74,500. A rent payment of ₹15,000 by NEFT on 3 April brings the balance to ₹59,500. An ATM withdrawal of ₹2,000 on 5 April leaves ₹57,500. Interest of ₹412 credited on 30 April takes it to ₹57,912. Total credits for the month are ₹50,412, total debits are ₹17,500, and the net change is +₹32,912, which added to the ₹25,000 opening gives exactly the ₹57,912 closing balance. That identity — opening plus credits minus debits equals closing — is the backbone of every reconciliation you will ever do.</p>
+<p>Notice how the running balance verifies each row individually. If the grocery line had been misread as a credit, the balance would imply ₹25,500 rather than the printed ₹24,500, and the mismatch would be visible immediately. This is why the parser trusts balance movement above keywords: keywords can lie (a "refund" of a charge, a "salary" recovery debit), but arithmetic cannot. When the balance rises by exactly the transaction amount, the row is a credit; when it falls by exactly the amount, the row is a debit; and when it moves by some other amount, something — a merged line, a missed row, a misread digit — deserves your attention in the preview table.</p>
+<p>One more subtlety: some statements print the balance with a Dr or Cr suffix, where Cr means the account is in credit (the normal state for a savings account, money in your favour) and Dr means overdrawn. A balance of "5,000.00 Dr" is effectively minus ₹5,000. If you operate an overdraft or cash-credit account for a business, expect balances to flip sign, and check converted rows around the flip with extra care, because sign changes are where both humans and parsers make their most expensive mistakes.</p>
+
+<h2 id="reconciliation">Reconciliation: the opening-to-closing check</h2>
+<p>Reconciliation is simply proving that your spreadsheet and the bank's record describe the same money. The formula fits on one line: opening balance, plus total credits, minus total debits, equals closing balance. Every statement prints an opening and closing balance (or lets you derive the opening from the first transaction and its balance), and the tool totals the credits and debits for you, so the check takes under a minute. StatementSheet even does the arithmetic in its verification line, showing the implied opening balance — closing minus net change — so you can compare it directly with the opening balance printed on the first page of your statement.</p>
+<p>When the numbers agree to the paisa, you have strong evidence that every row was captured once, with the right amount and the right direction. It is not absolute proof — two errors could theoretically cancel — but combined with a quick visual scan for familiar salary dates and large transactions, it is the standard of care that accountants themselves apply to imported bank data. When the numbers disagree, the size of the difference is diagnostic. A difference equal to a single transaction suggests a missing or duplicated row. A difference equal to twice a transaction suggests a direction flip, debit read as credit. A small odd difference, like ₹17.70, often points to a bank charge plus GST that merged into a neighbouring narration. A difference that is a power of ten suggests a digit dropped from a large amount, such as 1,00,000 read as 10,000.</p>
+<p>A disciplined workflow looks like this. Convert the statement. Compare the tool's total debit and total credit with any summary totals your bank prints — many statements include them, and matching both is the strongest quick check available. Read the verification line and compare the implied opening balance with the printed opening balance. Sort or scan for the five largest debits and credits and confirm each against the PDF. Check that salary or other expected monthly credits appear the right number of times — twelve salary credits in a financial year, not eleven or thirteen. Only then download, and file the CSV next to the PDF.</p>
+<p>For business accounts, reconciliation goes one step further: matching statement rows against your own books to find unrecorded entries, outstanding cheques and bank charges you had not entered. The converted spreadsheet makes this practical, because you can add a "matched" column, filter for unmatched rows, and investigate only the exceptions. What used to be an afternoon with a printed statement and a pencil becomes a focused half-hour, and the audit trail — original PDF, converted CSV, matched workbook — is cleaner than either document alone.</p>
+
+<h2 id="use-cases">Use cases: ITR, loans, Tally and budgeting</h2>
+<h3>Income-tax return preparation</h3>
+<p>At ITR time, a converted statement answers the questions that otherwise require squinting at PDFs: How much savings interest did I earn across all accounts? What salary actually hit the account, month by month, and does it match Form 16? Which large credits need explaining — a property sale, a gift from parents, a loan disbursement — and do I have documents for each? Freelancers and professionals use the same rows to total client receipts and reconcile them with invoices and TDS credits in Form 26AS and the Annual Information Statement. A spreadsheet does not file your return, but it turns a shoebox of PDFs into numbers you and your CA can both interrogate, and it dramatically reduces the chance of forgetting an interest credit or a capital receipt.</p>
+<h3>Loan and credit-card applications</h3>
+<p>Lenders ask for three to six months of statements to judge income stability, existing EMIs and cheque-bounce history. Converting your own statement first lets you see what the bank's analyst will see: salary regularity, EMI burden as a share of income, average monthly balance, and any bounced auto-debits that might need explaining before they become a rejection reason. It also helps you assemble a clean application pack — statements in order, salary credits highlighted in your working copy, and a one-page summary of income versus obligations — which presents you as an organised borrower rather than a hopeful one.</p>
+<h3>Tally and accounting preparation</h3>
+<p>Small businesses live or die by how quickly bank transactions become ledger entries. A converted CSV is the raw material for that process: rows can be categorised, GST-relevant payments flagged, and the file reshaped into the import format your accounting software expects, or simply used as a checklist while entering vouchers in Tally. The crucial discipline is the same as everywhere else in this guide — reconcile first, import second — because importing an unreconciled file multiplies errors into the books, where they are far harder to unwind. Keep the original PDF as the voucher evidence for bank charges and interest entries.</p>
+<h3>Household budgeting and spending analysis</h3>
+<p>For personal finance, the converted statement is often the first honest budget a household ever sees. Group UPI debits by payee and the food-delivery total stops being a guess. Filter ATM withdrawals and cash spending becomes visible. List every ECS and NACH debit and forgotten subscriptions surface. Compare total credits with total debits month by month and the savings rate is a fact rather than a feeling. None of this requires a budgeting app with access to your accounts; a spreadsheet you control, built from a statement you already have, does the job with zero new permissions granted to anyone.</p>
+
+<h2 id="opening-in-excel">Opening the CSV in Excel without breaking it</h2>
+<p>Double-clicking the CSV usually just works, but three classic traps await the unwary. The first is leading zeros: account references, cheque numbers and phone numbers inside narrations are text, and if Excel decides a cell is a number it will strip leading zeros without asking. Because narrations are exported as text within the description column, they are safe; the trap bites only if you later split the narration into columns and let Excel reinterpret the pieces. If you do split columns, use Excel's Text to Columns wizard and explicitly set reference-number columns to Text format before finishing.</p>
+<p>The second trap is date locale. A date like 01/04/2026 means 1 April in India and 4 January in the United States, and Excel's interpretation depends on your system settings, which is why this tool exports ISO dates, 2026-04-01, that mean the same thing everywhere and sort chronologically even as text. Once the file is open you can format the date column to display as dd-mmm-yyyy or any style you prefer; the underlying value stays correct. If you ever receive a statement CSV from another source with ambiguous slash dates, import it through Data, From Text/CSV, and specify the date format explicitly rather than letting Excel guess.</p>
+<p>The third trap is numbers stored as text. If amounts arrive with rupee symbols, spaces or thousands separators baked in, Excel treats them as text and SUM silently ignores them, producing totals that look plausible and are wrong. StatementSheet exports bare numbers precisely to avoid this. After opening, click any amount cell and confirm the status bar shows a sum when you select the column; then format the debit, credit and balance columns as currency or accounting format for readability. Freeze the top row, turn on filters, widen the description column, and save as .xlsx — your working workbook is ready, and the CSV remains as the untouched import record.</p>
+<p>Google Sheets users get an easier ride: File, Import, upload the CSV, and choose "Replace spreadsheet" or "Insert new sheet". Sheets is generally better than Excel at guessing UTF-8 and ISO dates, but the same verification habit applies — check the column sums against the tool's totals before you build anything on top. LibreOffice Calc opens an import dialog where you should confirm the character set is UTF-8 and the separator is comma; after that, everything behaves as in Excel.</p>
+
+<h2 id="privacy">Privacy: why your statement should never be uploaded</h2>
+<p>A bank statement is a biography. It reveals your employer and salary, your landlord and rent, your medical payments, your donations, your debts, your habits and your whereabouts, timestamped. Uploading that document to a random converter website — often operated by an unknown party, in an unknown jurisdiction, with a privacy policy nobody reads — is a risk wildly out of proportion to the convenience. Even honest services become breach targets precisely because they accumulate sensitive files, and dishonest ones need no breach at all.</p>
+<p>StatementSheet is built on the opposite principle: the conversion code comes to your data, not the other way round. The pdf.js library and the parser run in your browser tab; the PDF is read from your disk into memory; the resulting table exists only on your screen until you download or copy it. There is no account to create, no file stored on a server, and nothing to delete later because nothing was ever sent. If you want to verify the claim, load the page, switch your device to airplane mode, and convert a statement — it works exactly the same, which no upload-based converter can say.</p>
+<p>Good hygiene still applies on your side of the screen. Download statements only from your bank's official app or website, never from links in SMS or email. Keep statement PDFs and converted CSVs in a folder with sensible device-level protection, and be thoughtful about sharing: a CA legitimately needs your statements, a stranger on a messaging app offering a loan does not. When a lender asks for statements, use the bank's official sharing channels where available. The tool removes the converter from the list of parties you must trust; the remaining list should stay short.</p>
+
+<h2 id="limitations">Limitations: scanned, locked and messy PDFs</h2>
+<p>Three limitations matter, and pretending otherwise would be dishonest. First, scanned and photographed statements contain no text layer, only pixels. This tool will report that little or no text was found, and no rows will appear. Your options are to download the proper e-statement from the bank — always the best fix — or to use OCR software, accepting that OCR misreads digits often enough that every amount needs checking. Second, password-protected PDFs will not open here at all. Many banks protect statements with your date of birth or customer ID as the password; open the file in a PDF reader with that password and save or print an unlocked copy on your own device, then convert the copy. Never type a statement password into a website.</p>
+<p>Third, some statements are simply messy. Narrations wrap across lines and occasionally merge with the next transaction's reference. A few banks print amounts in a way that extraction reorders, so the balance appears before the transaction amount. Multi-column layouts from older core-banking systems can interleave text from adjacent columns. The parser's heuristics — balance-delta direction detection, continuation-line joining, header skipping — handle the common cases, and the editable table plus reconciliation check catch most of the rest, but a small residue of rows may need manual correction on any given statement. Budget two minutes of checking per statement and the tool will repay it many times over; skip the check and you are trusting heuristics with your tax return, which no honest tool should ask you to do.</p>
+<p>It is also worth stating what conversion does not do. It does not categorise spending automatically, detect fraud, compute tax, or certify anything. It transforms a document you already possess into a table you can work with, and it shows its working through totals and a balance check. Judgement — which credit is income, which debit is a business expense, which entry needs a document — remains yours, assisted by your CA where appropriate. Tools that promise more than transformation usually deliver less, with your data as the price.</p>
+
+<h2 id="mistakes-tips">Common mistakes and practical tips</h2>
+<p>The most common mistake is converting the wrong file: a scanned statement received on WhatsApp, a screenshot collage saved as PDF, or a password-protected original dropped straight onto the page. The fix is always the same — go back to net banking and download the e-statement for the exact period. The second most common mistake is trusting the output without the one-minute reconciliation, then discovering the error weeks later inside a tax computation or a loan application, where it is expensive. The third is editing the CSV in a text editor and breaking the quoting around narrations that contain commas; edit in the preview table or in Excel instead, where structure is protected.</p>
+<p>A subtler mistake is double-counting across overlapping statements. If you download January-to-June and then April-to-September and merge them naively, April to June appears twice and every total inflates. Keep a simple log of periods converted per account, and when merging files, check the seam: the closing balance of the earlier file should equal the opening balance of the later one, with no date overlap. Similarly, watch for the same account appearing under two customer IDs after a bank merger — a real phenomenon in Indian banking in recent years — which can produce duplicate statement sets for identical periods.</p>
+<p>Now the tips that experienced users swear by. Convert the full financial year in one go for tax work, because interest totals and salary counts are then single-filter operations. Add your own category column in Excel immediately after import, while narrations are fresh in your mind, and use filters to categorise in batches — all UPI/DR to one merchant at once, all ATM withdrawals together. Keep a separate "notes" column for large or unusual entries with document references, so future-you knows why a ₹2,00,000 credit arrived. Save the workbook as .xlsx for analysis but never overwrite the original CSV; if you suspect you have mangled something, the CSV is your clean restart point.</p>
+<p>For recurring monthly budgeting, build a small template workbook with your categories and a pivot table, then paste each month's converted rows into it. The paste-table button exists for exactly this: copy from the tool, paste into the template, refresh the pivot, done. Over a year, that template becomes a genuinely insightful record of household cash flow, built entirely from documents you already receive, without handing account access to a budgeting app. And once a quarter, glance at the charges: SMS fees, card annual fees, penalty debits and failed-mandate charges are small individually but signal fixable problems — a mandate on the wrong account, a balance dipping below the minimum, a subscription you meant to cancel.</p>
+
+<h2 id="comparison">Manual entry vs this tool vs OCR vs desktop software</h2>
+<p>There are four realistic ways to get statement data into a spreadsheet, and each has a place. Manual entry — typing rows from the PDF into Excel — is perfectly accurate for a dozen transactions and quietly error-prone for hundreds, because human transcription of long digit strings fails at a steady rate and the failures are hard to spot. It remains the right choice for a handful of rows or for correcting individual entries. This tool, text-layer extraction in the browser, is the fastest safe option for standard e-statements: seconds to convert, minutes to verify, no upload, no cost. Its boundary is the text layer itself — no text, no conversion.</p>
+<p>OCR-based converters photograph the page, in effect, and guess the characters. They can handle scans, which text extraction cannot, but they guess digits wrong often enough that verification becomes row-by-row work, and the popular ones require uploading your statement to their servers. Desktop accounting software and dedicated statement converters, installed on your computer, can be excellent for businesses processing many statements monthly, with bank-specific templates and direct Tally integration, at the cost of licences, installation and learning curve. For an individual converting a few statements a year for tax, loans or budgeting, that machinery is usually more than the job needs.</p>
+<div class="tbl-scroll"><table>
+<thead><tr><th>Method</th><th>Speed for 300 rows</th><th>Accuracy</th><th>Privacy</th><th>Cost</th><th>Best for</th></tr></thead>
+<tbody>
+<tr><td>Manual entry</td><td>Hours</td><td>High for few rows, drifts at volume</td><td>Perfect — nothing leaves your desk</td><td>Your time</td><td>A handful of transactions, corrections</td></tr>
+<tr><td>StatementSheet (in-browser extraction)</td><td>Seconds, plus a minute to verify</td><td>High on e-statements; check totals</td><td>File never leaves your device</td><td>Free, unlimited</td><td>ITR, loans, budgeting, accounting prep</td></tr>
+<tr><td>Upload-based OCR converters</td><td>Minutes, plus row-by-row checking</td><td>Variable; digit errors common</td><td>Statement sent to a third-party server</td><td>Often freemium with page limits</td><td>Scanned statements when no e-statement exists</td></tr>
+<tr><td>Desktop converter software</td><td>Fast once configured</td><td>High with bank templates</td><td>Local, if installed software is trustworthy</td><td>Licence fees</td><td>Businesses converting many statements monthly</td></tr>
+</tbody></table></div>
+<p>The honest summary is that method follows document. If you have a proper e-statement PDF — and almost everyone with net banking does — in-browser extraction gives you the best combination of speed, accuracy and privacy available. If all you have is a scan, first try to get the e-statement; OCR is the fallback, not the first resort. And whichever method you use, the reconciliation identity does not care how the rows were produced: opening plus credits minus debits must equal closing, or the spreadsheet is not finished.</p>
+
+<h2 id="troubleshooting">Troubleshooting when rows look wrong</h2>
+<p>If no rows appear at all, the PDF almost certainly lacks a text layer or is password protected. Confirm by trying to select text in the PDF, and check whether opening it asks for a password. Re-download the e-statement, or save an unlocked copy locally, and try again. If the paste-text route is your fallback, copy from the PDF in a reader that preserves line breaks; pasting from some mobile viewers collapses the whole statement into one paragraph, which no line-based parser can untangle.</p>
+<p>If rows appear but amounts land in the wrong column, check a few against the balance movement. A single flipped row is usually a keyword misleading the parser — a "salary recovery" debit, a "charge refund" credit — and balance-delta detection normally prevents this, so a flip suggests the balance column itself was misread on that line, perhaps because the narration contained a number that looked like an amount. Correct the row in the preview table; totals and the verification line update immediately. If many rows are flipped, your bank may print a single amount column with Dr/Cr markers in an unusual position, and pasting the text instead of using the PDF sometimes parses more cleanly because the markers stay attached to their amounts.</p>
+<p>If descriptions look truncated or merged, the narration column in your statement is probably narrow and wrapping aggressively. Continuation lines are appended automatically, but when a wrapped narration's second line begins with something that looks like a date — a reference number, for instance — it can be mistaken for a new transaction. Delete the phantom row and paste its text into the previous description. Conversely, if two transactions merged into one row, the balance check will usually flag it, because the balance will move by the sum of both; split the row manually using the add-row button.</p>
+<p>If totals disagree with the statement summary by a small amount, hunt for bank charges. Charge entries are short, easy to merge into neighbouring lines, and often paired with a separate GST line of a few rupees. Search the PDF text for "CHG", "CHARGE", "FEE" and "GST" and confirm each appears in your table. If the difference equals a large round sum, look for a duplicated page — some banks repeat the last page of a statement — or an overlapping period if you merged files. In every case, the difference itself is the clue; reconciliation is not just a pass-fail test, it is a diagnostic instrument.</p>
+<p>Finally, remember the standing rule that sits above every troubleshooting step: verify before you rely. Heuristics can misread, layouts change without notice, and a spreadsheet that feeds a tax return or a loan application deserves the same scepticism as any other financial document. Two minutes of checking, guided by the totals and balance verification on this page, converts a fast conversion into a trustworthy one — and that, in the end, is the whole point of putting your statement into Excel in the first place.</p>
+</section>
+
+<section class="faqs"><h2>Frequently asked questions</h2>
+<details class="faq"><summary>Is my bank statement uploaded to a server?</summary><p>No. StatementSheet reads the PDF with pdf.js inside your own browser tab. The file never leaves your device, and nothing is sent to us or stored anywhere. You can even disconnect from the internet after the page loads and the conversion still works.</p></details>
+<details class="faq"><summary>Will this work with a scanned bank statement PDF?</summary><p>No. This tool reads the text layer inside a PDF. A scanned or photographed statement is only a picture, so there is no text to extract and no rows will appear. Download the e-statement PDF directly from your bank's net banking or mobile app instead; those files almost always contain a real text layer.</p></details>
+<details class="faq"><summary>What should I do if my statement PDF is password protected?</summary><p>Password-protected PDFs will not parse here. Open the statement in your bank's app or a PDF reader, enter the password, and use Print to PDF or Save As to create an unlocked copy on your own device, then convert that copy. Never share your statement password with any website, including this one.</p></details>
+<details class="faq"><summary>Why is the download a CSV file instead of XLSX?</summary><p>CSV is the honest, universal spreadsheet format: Excel, Google Sheets and LibreOffice all open it directly, and it keeps numbers as real numbers you can sum and sort. The file includes a UTF-8 marker so Excel shows rupee text and Indian names correctly. If you need XLSX features like formatted sheets, open the CSV in Excel and use Save As to create an .xlsx copy.</p></details>
+<details class="faq"><summary>How accurate is the debit and credit detection?</summary><p>The parser uses several signals together: Dr and Cr markers, narration keywords such as UPI/DR, ATM, salary and refund, and the change in running balance between rows, which is the most reliable signal. Even so, bank layouts vary and heuristics can misread a row, so always verify the total debit, total credit and closing balance against the statement before using the data for tax or accounting.</p></details>
+<details class="faq"><summary>Which Indian banks and statement formats are supported?</summary><p>Any e-statement PDF with a text layer can be tried, including statements from SBI, HDFC Bank, ICICI Bank, Axis Bank, Kotak, PNB, Bank of Baroda and other Indian banks. Dates such as 01/04/2026, 01-04-26, 01 Apr 2026 and 2026-04-01 are recognised, along with Indian number formatting like 1,00,000.00 and Dr/Cr suffixes. If the PDF route fails, copy the statement text and use the paste-text option, which runs the same parser.</p></details>
+</section>
+
+<section class="related"><h2>Related free tools</h2><div class="rel-grid">
+<a class="rel" href="https://fixoraa.tech">All Free Tools<span>→</span></a>
+<a class="rel" href="https://pdf.fixoraa.tech/extractpdfpages/">Extract PDF Pages<span>→</span></a>
+<a class="rel" href="https://pdf.fixoraa.tech/deletepdfpages/">Delete PDF Pages<span>→</span></a>
+<a class="rel" href="https://video.fixoraa.tech/mergevideo/">Merge Video<span>→</span></a>
+</div></section>
+
+<footer class="footer"><div class="foot-in"><strong>StatementSheet</strong>
+<p>Convert bank statement PDFs to editable spreadsheet rows — privately, in your browser, free and unlimited.</p>
+<p class="foot-links"><a href="https://fixoraa.tech">Home</a> · <a href="https://fixoraa.tech">More Tools</a></p>
+<p>Made by <a href="https://fixoraa.tech">Fixoraa</a> · 2,200+ free online tools</p></div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+'use strict';
+//PURE-START
+var MONTHS={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,sept:9,oct:10,nov:11,dec:12};
+function pad2(n){return (n<10?'0':'')+n;}
+function normalizeDate(raw){
+  raw=String(raw).trim();
+  var m=raw.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+  if(m) return m[1]+'-'+pad2(+m[2])+'-'+pad2(+m[3]);
+  m=raw.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})$/);
+  if(m){var y=+m[3]; if(y<100)y+=2000; return y+'-'+pad2(+m[2])+'-'+pad2(+m[1]);}
+  m=raw.match(/^(\d{1,2})[\s\-]+([A-Za-z]{3,9})[\s\-]+(\d{2,4})$/);
+  if(m){var mo=MONTHS[m[2].slice(0,4).toLowerCase()]||MONTHS[m[2].slice(0,3).toLowerCase()]; if(!mo)return null;
+    var yy=+m[3]; if(yy<100)yy+=2000; return yy+'-'+pad2(mo)+'-'+pad2(+m[1]);}
+  return null;
+}
+var DATE_RE='(?:\\d{4}-\\d{1,2}-\\d{1,2}|\\d{1,2}[\\/\\-]\\d{1,2}[\\/\\-]\\d{2,4}|\\d{1,2}[\\s\\-]+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*[\\s\\-]+\\d{2,4})';
+var DATE_AT_START=new RegExp('^(?:\\d{1,4}\\s+)?('+DATE_RE+')\\b[\\s,|:-]*','i');
+var SECOND_DATE=new RegExp('^('+DATE_RE+')\\b[\\s,|:-]*','i');
+// Amounts: Indian or Western grouping, 2 decimals (or .5), optional Dr/Cr, optional parens/₹
+var AMOUNT_RE=/(?:₹|Rs\.?|INR)?\s*\(?\s*(-?\d{1,3}(?:,\d{2,3})+(?:\.\d{1,2})|-?\d+\.\d{2}|-?\d{1,3}(?:,\d{2,3})+)\s*\)?\s*(Dr|Cr|DR|CR)?(?![\dA-Za-z])/g;
+function parseAmountValue(s){return parseFloat(String(s).replace(/,/g,''));}
+function extractAmounts(text){
+  var out=[],m; AMOUNT_RE.lastIndex=0;
+  while((m=AMOUNT_RE.exec(text))!==null){
+    var v=parseAmountValue(m[1]);
+    if(!isFinite(v)) continue;
+    out.push({value:Math.abs(v),negative:v<0,suffix:m[2]?m[2].toLowerCase():null,index:m.index,raw:m[0]});
+  }
+  return out;
+}
+function isHeaderFooterLine(line){
+  var s=line.trim();
+  if(!s) return true;
+  if(/^[-=_.*\s]+$/.test(s)) return true;
+  var low=s.toLowerCase();
+  var pats=[
+    /statement of account/,/account statement/,/e-?statement/,/^page\s+\d+/,/\bpage\s+\d+\s+of\s+\d+/,
+    /account\s*(no\.?|number)\s*[:\-]/,/customer\s*(id|name)\s*[:\-]/,/\bifsc\b/,/branch\s*[:\-]/,
+    /opening balance/,/closing balance/,/brought forward/,/carried forward/,/balance brought/,/balance carried/,
+    /total debits?/,/total credits?/,/this is a computer generated/,/does not require (a )?signature/,
+    /generated on/,/statement period/,/from\s+\d{1,2}[\/\-].*to\s+\d{1,2}[\/\-]/,
+    /^(date|txn date|transaction date|value date)\b.*(description|narration|particulars|debit|credit|balance)/,
+    /^(description|narration|particulars)\b.*(debit|credit|balance)/,
+    /^(debit|credit|balance|amount|withdrawal|deposit)(\s+(debit|credit|balance|amount|withdrawal|deposit))*$/,
+    /registered office/,/please (inform|notify|examine)/,/disclaimer/,/nominee/,/joint holder/,
+    /^(mr|mrs|ms|m\/s)\.?\s+[a-z ]+$/,/savings account/,/current account statement/
+  ];
+  for(var i=0;i<pats.length;i++){ if(pats[i].test(low)) return true; }
+  return false;
+}
+var DEBIT_HINTS=[/upi\/dr/i,/\/dr\//i,/\bdr\b/i,/neft\/dr/i,/imps\/dr/i,/rtgs\/dr/i,/\batm\b/i,/cash wdl/i,/withdrawal/i,/\bpos\b/i,/purchase/i,/\bemi\b/i,/charges?\b/i,/\bfee\b/i,/penalt/i,/cheque paid/i,/chq paid/i,/debit/i,/payment to/i,/\bto\s+[a-z]/i,/ecs\/dr/i,/nach\/dr/i,/auto.?debit/i,/sms chg/i,/annual fee/i];
+var CREDIT_HINTS=[/upi\/cr/i,/\/cr\//i,/\bcr\b/i,/neft\/cr/i,/imps\/cr/i,/salary/i,/sal cr/i,/interest/i,/int\.?\s*pd/i,/refund/i,/cashback/i,/deposit/i,/credit/i,/reversal/i,/cheque dep/i,/chq dep/i,/by\s+transfer/i,/by\s+[a-z]/i,/dividend/i,/bonus/i];
+function keywordDirection(desc){
+  var d=0,c=0,i;
+  for(i=0;i<DEBIT_HINTS.length;i++) if(DEBIT_HINTS[i].test(desc)) d++;
+  for(i=0;i<CREDIT_HINTS.length;i++) if(CREDIT_HINTS[i].test(desc)) c++;
+  if(d>c) return 'debit'; if(c>d) return 'credit'; return null;
+}
+function cleanDescription(s){
+  return s.replace(/\s+/g,' ').replace(/^[\s|:\-]+/,'').replace(/[\s|:\-]+$/,'').trim();
+}
+function parseStatementLines(lines){
+  var rows=[],prevBalance=null;
+  for(var li=0;li<lines.length;li++){
+    var line=String(lines[li]==null?'':lines[li]).replace(/\s+/g,' ').trim();
+    if(!line) continue;
+    if(isHeaderFooterLine(line)) continue;
+    var dm=line.match(DATE_AT_START);
+    if(!dm){
+      // Continuation of previous narration (wrapped line), unless it is only amounts.
+      if(rows.length){
+        var contAmounts=extractAmounts(line);
+        var contText=cleanDescription(line.replace(AMOUNT_RE,' '));
+        AMOUNT_RE.lastIndex=0;
+        var prev=rows[rows.length-1];
+        if(contAmounts.length && prev.debit===null && prev.credit===null && prev.balance===null){
+          // Amounts wrapped onto the line after a date+narration line.
+          var aAmt=contAmounts.length>=2?contAmounts[contAmounts.length-2]:contAmounts[0];
+          var bAmt2=contAmounts.length>=2?contAmounts[contAmounts.length-1]:null;
+          var dir2=null;
+          if(bAmt2 && prevBalance!==null){
+            var dlt=Math.round((bAmt2.value-prevBalance)*100)/100;
+            if(Math.abs(dlt-aAmt.value)<0.015) dir2='credit';
+            else if(Math.abs(dlt+aAmt.value)<0.015) dir2='debit';
+          }
+          if(!dir2 && aAmt.suffix==='dr') dir2='debit';
+          if(!dir2 && aAmt.suffix==='cr') dir2='credit';
+          if(!dir2) dir2=keywordDirection(prev.description)||'debit';
+          if(dir2==='debit') prev.debit=aAmt.value; else prev.credit=aAmt.value;
+          if(bAmt2){prev.balance=bAmt2.suffix==='dr'?-bAmt2.value:bAmt2.value; prevBalance=prev.balance;}
+        }
+        if(contText && contText.length>1){
+          if(prev.description.indexOf(contText)===-1) prev.description=cleanDescription(prev.description+' '+contText);
+        }
+      }
+      continue;
+    }
+    var date=normalizeDate(dm[1]);
+    if(!date) continue;
+    var rest=line.slice(dm[0].length);
+    // Optional second (value) date right after the first.
+    var dm2=rest.match(SECOND_DATE);
+    if(dm2) rest=rest.slice(dm2[0].length);
+    var amounts=extractAmounts(rest);
+    if(!amounts.length){
+      // Date but no money on this line: amounts may be on a wrapped next line.
+      // Keep it as its own pending row so narration/amounts attach to it, not the previous row.
+      var onlyText=cleanDescription(rest);
+      if(onlyText) rows.push({date:date,description:onlyText,debit:null,credit:null,balance:null});
+      continue;
+    }
+    // Description = text before the first trailing amount cluster; strip amount tokens.
+    var desc=rest;
+    amounts.forEach(function(a){ desc=desc.split(a.raw).join(' '); });
+    desc=cleanDescription(desc.replace(/\b(Dr|Cr|DR|CR)\b\s*$/,''));
+    var debit=null,credit=null,balance=null,amount=null,suffix=null;
+    if(amounts.length>=3){
+      // debit, credit, balance columns all populated (one is often 0.00)
+      var dAmt=amounts[amounts.length-3],cAmt=amounts[amounts.length-2],bAmt=amounts[amounts.length-1];
+      balance=bAmt.value; if(bAmt.suffix==='dr') balance=-balance;
+      if(dAmt.value>0 && cAmt.value===0){debit=dAmt.value;amount=debit;}
+      else if(cAmt.value>0 && dAmt.value===0){credit=cAmt.value;amount=credit;}
+      else if(dAmt.value>0 && cAmt.value>0){debit=dAmt.value;credit=cAmt.value;amount=null;}
+      else {amount=0;}
+      suffix=dAmt.suffix||cAmt.suffix;
+    }else if(amounts.length===2){
+      amount=amounts[0].value; suffix=amounts[0].suffix;
+      balance=amounts[1].value; if(amounts[1].suffix==='dr') balance=-balance;
+      if(amounts[0].negative) suffix='dr';
+    }else{
+      amount=amounts[0].value; suffix=amounts[0].suffix;
+      if(amounts[0].negative) suffix='dr';
+    }
+    if(amount!==null && amount!==undefined && debit===null && credit===null){
+      var dir=null;
+      // 1) Balance-delta: most reliable.
+      if(balance!==null && prevBalance!==null && amount>0){
+        var delta=Math.round((balance-prevBalance)*100)/100;
+        if(Math.abs(delta-amount)<0.015) dir='credit';
+        else if(Math.abs(delta+amount)<0.015) dir='debit';
+      }
+      // 2) Explicit Dr/Cr suffix on the amount.
+      if(!dir && suffix==='dr') dir='debit';
+      if(!dir && suffix==='cr') dir='credit';
+      // 3) Narration keywords.
+      if(!dir) dir=keywordDirection(desc);
+      // 4) Default: money out is the common case.
+      if(!dir) dir='debit';
+      if(dir==='debit') debit=amount; else credit=amount;
+    }
+    if(balance===null && prevBalance!==null && (debit!==null||credit!==null)){
+      balance=Math.round((prevBalance-(debit||0)+(credit||0))*100)/100;
+    }
+    if(balance!==null) prevBalance=balance;
+    rows.push({date:date,description:desc,debit:debit,credit:credit,balance:balance});
+  }
+  return rows;
+}
+function parseStatementText(text){
+  return parseStatementLines(String(text||'').split(/\r?\n/));
+}
+function computeTotals(rows){
+  var td=0,tc=0;
+  rows.forEach(function(r){ td+=Number(r.debit)||0; tc+=Number(r.credit)||0; });
+  td=Math.round(td*100)/100; tc=Math.round(tc*100)/100;
+  var closing=null,opening=null,firstImplied=null;
+  for(var i=rows.length-1;i>=0;i--){ if(rows[i].balance!==null&&rows[i].balance!==undefined&&rows[i].balance!==''){closing=Number(rows[i].balance);break;} }
+  if(closing!==null) opening=Math.round((closing-(tc-td))*100)/100;
+  for(var j=0;j<rows.length;j++){
+    var r=rows[j];
+    if(r.balance!==null&&r.balance!==undefined&&r.balance!==''){
+      firstImplied=Math.round((Number(r.balance)-((Number(r.credit)||0)-(Number(r.debit)||0)))*100)/100;
+      break;
+    }
+  }
+  return {totalDebit:td,totalCredit:tc,net:Math.round((tc-td)*100)/100,count:rows.length,
+    closingBalance:closing,impliedOpening:opening,firstImpliedOpening:firstImplied};
+}
+function csvField(v){
+  var s=(v===null||v===undefined)?'':String(v);
+  if(/[",\n\r]/.test(s)) return '"'+s.replace(/"/g,'""')+'"';
+  return s;
+}
+function fmtNum(v){
+  if(v===null||v===undefined||v===''||isNaN(Number(v))) return '';
+  return Number(v).toFixed(2);
+}
+function rowsToCSV(rows){
+  var lines=['Date,Description,Debit,Credit,Balance'];
+  rows.forEach(function(r){
+    lines.push([csvField(r.date),csvField(r.description),fmtNum(r.debit),fmtNum(r.credit),fmtNum(r.balance)].join(','));
+  });
+  return lines.join('\r\n');
+}
+function rowsToTSV(rows){
+  var lines=['Date\tDescription\tDebit\tCredit\tBalance'];
+  rows.forEach(function(r){
+    lines.push([r.date||'',String(r.description||'').replace(/[\t\r\n]+/g,' '),fmtNum(r.debit),fmtNum(r.credit),fmtNum(r.balance)].join('\t'));
+  });
+  return lines.join('\n');
+}
+//PURE-END
+
+// ---------- DOM layer ----------
+var $=function(id){return document.getElementById(id);};
+var currentRows=[];
+function fmtINR(v){
+  var neg=v<0; var s=Math.abs(v).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+  return (neg?'−₹':'₹')+s;
+}
+function setStatus(msg,isErr){
+  var b=$('statusBox'); b.textContent=msg; b.className='status show'+(isErr?' err':'');
+}
+function renderRows(){
+  var tbody=$('txBody'); tbody.innerHTML='';
+  if(!currentRows.length){
+    tbody.innerHTML='<tr class="empty-row"><td colspan="6">No transactions yet. Drop a PDF above, paste statement text, or load the sample to see how it works.</td></tr>';
+  }
+  currentRows.forEach(function(r,idx){
+    var tr=document.createElement('tr');
+    function cell(val,field,type,cls){
+      var td=document.createElement('td'); if(cls)td.className=cls;
+      var inp=document.createElement('input');
+      inp.type=type||'text'; inp.value=(val===null||val===undefined)?'':val;
+      if(type==='number'){inp.step='0.01';inp.inputMode='decimal';}
+      inp.setAttribute('aria-label',field+' row '+(idx+1));
+      inp.addEventListener('input',function(){
+        if(field==='date'||field==='description') currentRows[idx][field]=inp.value;
+        else currentRows[idx][field]=(inp.value===''||isNaN(parseFloat(inp.value)))?null:parseFloat(inp.value);
+        updateTotals();
+      });
+      td.appendChild(inp); return td;
+    }
+    tr.appendChild(cell(r.date,'date','text'));
+    tr.appendChild(cell(r.description,'description','text'));
+    tr.appendChild(cell(r.debit,'debit','number','num'));
+    tr.appendChild(cell(r.credit,'credit','number','num'));
+    tr.appendChild(cell(r.balance,'balance','number','num'));
+    var tdDel=document.createElement('td');
+    var btn=document.createElement('button'); btn.type='button'; btn.className='del-btn'; btn.textContent='✕';
+    btn.title='Delete row'; btn.setAttribute('aria-label','Delete row '+(idx+1));
+    btn.addEventListener('click',function(){currentRows.splice(idx,1);renderRows();});
+    tdDel.appendChild(btn); tr.appendChild(tdDel);
+    tbody.appendChild(tr);
+  });
+  updateTotals();
+}
+function updateTotals(){
+  var t=computeTotals(currentRows);
+  $('totDebit').textContent=fmtINR(t.totalDebit);
+  $('totCredit').textContent=fmtINR(t.totalCredit);
+  $('totNet').textContent=(t.net>0?'+':'')+fmtINR(t.net);
+  $('totRows').textContent=t.count;
+  var note=$('verifyNote');
+  if(!t.count){note.textContent='After conversion, this line checks the rows against the statement balance: implied opening balance, closing balance, and whether the two agree.';return;}
+  if(t.closingBalance===null){
+    note.textContent='⚠ No running balance was found in these rows, so the balance check cannot run. Compare total debit ('+fmtINR(t.totalDebit)+') and total credit ('+fmtINR(t.totalCredit)+') with the summary printed on your statement.';
+    return;
+  }
+  var msg='Balance check: closing balance '+fmtINR(t.closingBalance)+' − net change '+fmtINR(t.net)+' = implied opening balance '+fmtINR(t.impliedOpening)+'. ';
+  if(t.firstImpliedOpening!==null){
+    var diff=Math.round((t.impliedOpening-t.firstImpliedOpening)*100)/100;
+    if(Math.abs(diff)<0.015) msg+='✓ This matches the opening implied by the first row, so the rows are internally consistent. Still compare the opening balance with the figure printed on your statement.';
+    else msg+='⚠ This differs by '+fmtINR(Math.abs(diff))+' from the opening implied by the first row ('+fmtINR(t.firstImpliedOpening)+'), which suggests a missing, duplicated or misread row. Please check before exporting.';
+  }
+  note.textContent=msg;
+}
+function showParsed(rows,sourceLabel){
+  currentRows=rows; renderRows();
+  if(rows.length){
+    var t=computeTotals(rows);
+    setStatus('✓ Parsed '+rows.length+' transaction'+(rows.length===1?'':'s')+' from '+sourceLabel+'. Total debit '+fmtINR(t.totalDebit)+', total credit '+fmtINR(t.totalCredit)+'. Please verify against the statement, edit any misread cell, then download.',false);
+  }else{
+    setStatus('No transactions could be recognised in '+sourceLabel+'. If this was a PDF, it may be scanned (no text layer) or password protected. Try the e-statement from net banking, or paste the statement text instead.',true);
+  }
+}
+// PDF extraction with pdf.js: group text items into lines by y-position.
+function extractLinesFromPdf(arrayBuffer){
+  if(typeof pdfjsLib==='undefined') return Promise.reject(new Error('pdf.js failed to load. Check your connection and reload the page.'));
+  pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  return pdfjsLib.getDocument({data:arrayBuffer}).promise.then(function(pdf){
+    var allLines=[],totalChars=0,chain=Promise.resolve();
+    var pageNums=[]; for(var p=1;p<=pdf.numPages;p++) pageNums.push(p);
+    pageNums.forEach(function(pn){
+      chain=chain.then(function(){return pdf.getPage(pn);}).then(function(page){
+        return page.getTextContent();
+      }).then(function(tc){
+        var items=tc.items.filter(function(it){return it.str&&it.str.trim();}).map(function(it){
+          return {str:it.str,x:it.transform[4],y:it.transform[5]};
+        });
+        items.forEach(function(it){totalChars+=it.str.length;});
+        items.sort(function(a,b){return (b.y-a.y)||(a.x-b.x);});
+        var lines=[];
+        items.forEach(function(it){
+          var found=null;
+          for(var i=0;i<lines.length;i++){ if(Math.abs(lines[i].y-it.y)<=2.5){found=lines[i];break;} }
+          if(!found){found={y:it.y,parts:[]};lines.push(found);}
+          found.parts.push(it);
+        });
+        lines.sort(function(a,b){return b.y-a.y;});
+        lines.forEach(function(l){
+          l.parts.sort(function(a,b){return a.x-b.x;});
+          allLines.push(l.parts.map(function(x){return x.str;}).join(' '));
+        });
+      });
+    });
+    return chain.then(function(){return {lines:allLines,totalChars:totalChars,pages:pdf.numPages};});
+  });
+}
+function handleFile(file){
+  if(!file) return;
+  if(!/\.pdf$/i.test(file.name)&&file.type!=='application/pdf'){
+    setStatus('That does not look like a PDF file. Please choose your bank statement PDF, or paste the statement text below.',true);return;
+  }
+  setStatus('Reading "'+file.name+'" in your browser…',false);
+  file.arrayBuffer().then(function(buf){
+    return extractLinesFromPdf(buf);
+  }).then(function(res){
+    if(res.totalChars<50){
+      currentRows=[];renderRows();
+      setStatus('Almost no text was found in this PDF ('+res.totalChars+' characters across '+res.pages+' page(s)). It is probably a scanned or photographed statement with no text layer, which this tool cannot parse. Download the e-statement PDF from net banking instead.',true);
+      return;
+    }
+    var rows=parseStatementLines(res.lines);
+    showParsed(rows,'"'+file.name+'" ('+res.pages+' page'+(res.pages===1?'':'s')+')');
+  }).catch(function(err){
+    var msg=(err&&err.message)?err.message:String(err);
+    if(err&&(err.name==='PasswordException'||/password/i.test(msg))){
+      setStatus('This PDF is password protected, so it cannot be parsed here. Open it with the password in your bank app or a PDF reader, save an unlocked copy on your own device, then convert that copy. Never share your statement password with any website.',true);
+    }else{
+      setStatus('Could not read that PDF: '+msg+' Try downloading a fresh e-statement from net banking, or paste the statement text below.',true);
+    }
+  });
+}
+var drop=$('dropZone'),fileInput=$('fileInput');
+drop.addEventListener('click',function(){fileInput.click();});
+drop.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();fileInput.click();}});
+['dragenter','dragover'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('drag');});});
+['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('drag');});});
+drop.addEventListener('drop',function(e){
+  var f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];
+  handleFile(f);
+});
+fileInput.addEventListener('change',function(){handleFile(fileInput.files[0]);fileInput.value='';});
+$('parsePasteBtn').addEventListener('click',function(){
+  var text=$('pasteText').value;
+  if(!text.trim()){setStatus('Paste some statement lines first — one transaction per line works best.',true);return;}
+  showParsed(parseStatementText(text),'the pasted text');
+});
+$('sampleBtn').addEventListener('click',function(){
+  var sample=[
+    'Statement of Account','Account Number: 50100XXXXXXX','Page 1 of 1',
+    'Date Narration Debit Credit Balance',
+    '01/04/2026 Opening Balance 25,000.00',
+    '01/04/2026 UPI/DR/123456/GROCERY STORE 500.00 24,500.00',
+    '02/04/2026 SALARY CREDIT APRIL 50,000.00 74,500.00',
+    '03/04/2026 NEFT/DR/RENT PAYMENT TO LANDLORD 15,000.00 59,500.00',
+    '05/04/2026 ATM WDL MG ROAD 2,000.00 57,500.00',
+    '07/04/2026 UPI/CR/987654/REFUND FROM STORE 1,299.00 58,799.00',
+    '10/04/2026 ECS/DR/MUTUAL FUND SIP 10,000.00 48,799.00',
+    '30/04/2026 INTEREST CREDIT 412.00 49,211.00',
+    'Closing Balance 49,211.00'
+  ].join('\n');
+  $('pasteText').value=sample;
+  showParsed(parseStatementText(sample),'the sample statement');
+});
+$('clearBtn').addEventListener('click',function(){
+  currentRows=[];$('pasteText').value='';renderRows();
+  setStatus('Cleared. Drop a PDF or paste statement text to start again.',false);
+});
+$('addRowBtn').addEventListener('click',function(){
+  currentRows.push({date:'',description:'',debit:null,credit:null,balance:null});
+  renderRows();
+});
+$('downloadBtn').addEventListener('click',function(){
+  if(!currentRows.length){setStatus('Nothing to download yet — convert a statement first.',true);return;}
+  var csv='\uFEFF'+rowsToCSV(currentRows);
+  var blob=new Blob([csv],{type:'text/csv;charset=utf-8'});
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='bank-statement.csv';
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+  setStatus('✓ Downloaded bank-statement.csv ('+currentRows.length+' rows). Open it in Excel, Google Sheets or LibreOffice, and save as .xlsx if you need workbook features.',false);
+});
+$('copyBtn').addEventListener('click',function(){
+  if(!currentRows.length){setStatus('Nothing to copy yet — convert a statement first.',true);return;}
+  var tsv=rowsToTSV(currentRows);
+  var btn=$('copyBtn');
+  function done(){btn.textContent='Copied ✓';setTimeout(function(){btn.textContent='Copy table (paste into Excel)';},1800);
+    setStatus('✓ Table copied. Paste it into Excel or Google Sheets — rows and columns will land in separate cells.',false);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(tsv).then(done).catch(function(){fallbackCopy(tsv);done();});
+  }else{fallbackCopy(tsv);done();}
+});
+function fallbackCopy(text){
+  var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');}catch(e){}
+  ta.remove();
+}
+renderRows();
+</script>
+</body></html>

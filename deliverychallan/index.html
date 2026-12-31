@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Delivery Challan Generator</title>
+<meta name="description" content="Free delivery challan generator: create a printable delivery challan (DC) in the classic DC book format for job work, samples, branch transfer, exhibition and…">
+<meta name="keywords" content="delivery challan format, delivery challan generator, delivery challan online, DC challan format, job work challan, delivery note format">
+<link rel="canonical" href="https://finance.fixoraa.tech/deliverychallan/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Delivery Challan Generator — Create a Delivery Challan (DC) Online Free | ChallanCraft">
+<meta property="og:description" content="Create a printable delivery challan for goods dispatched without a sale — job work, samples, branch transfer, exhibition or approval. No signup, no watermark.">
+<meta property="og:url" content="https://finance.fixoraa.tech/deliverychallan/">
+<link rel="preconnect" href="https://www.highrevenueformat.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script defer src="https://t.fixoraa.tech/track.js"></script>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"ChallanCraft — Delivery Challan Generator","url":"https://finance.fixoraa.tech/deliverychallan/","applicationCategory":"BusinessApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"description":"Free online delivery challan generator for goods dispatched without a sale invoice — job work, samples, branch transfer, exhibition and sale on approval, with GSTIN fields, transport details and printable duplicate and triplicate copies."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is a delivery challan and when is it used?","acceptedAnswer":{"@type":"Answer","text":"A delivery challan (DC) is a dispatch document that travels with goods when they are sent without a sale — for example for job work, as free samples, as a branch or godown transfer, for an exhibition, or on a sale-or-return approval basis. It records what was sent, in what quantity, to whom, by which vehicle, and why, so the movement can be proved at checkposts and reconciled later."}},
+{"@type":"Question","name":"What is the difference between a delivery challan and a tax invoice?","acceptedAnswer":{"@type":"Answer","text":"A tax invoice is issued when goods are sold: it charges GST and creates a tax liability and a payment obligation. A delivery challan is issued when goods move without a sale: no tax is charged on it, the receiver does not owe payment against the challan itself, and if a sale happens later it is billed with a separate tax invoice. Using an invoice for a non-sale dispatch, or a challan for a sale, both create compliance problems."}},
+{"@type":"Question","name":"Is GST charged on a delivery challan?","acceptedAnswer":{"@type":"Answer","text":"No. A delivery challan carries no GST amount because no sale takes place at dispatch. Where a value is shown, it is an approximate value declared for transport, insurance and e-way bill purposes only. GST becomes payable later, when and if a tax invoice is raised for an actual sale or for job-work charges as applicable."}},
+{"@type":"Question","name":"What details must a delivery challan contain?","acceptedAnswer":{"@type":"Answer","text":"A complete delivery challan shows the consignor and consignee names and addresses with GSTINs and states, a serial challan number and date, the reason for dispatch, an item table with description, HSN code, quantity and unit, total quantity, transport details such as vehicle number, transporter name and LR number, an optional e-way bill number, and a receiver signature block confirming the goods were received in order."}},
+{"@type":"Question","name":"What are Original, Duplicate and Triplicate copies of a delivery challan?","acceptedAnswer":{"@type":"Answer","text":"Delivery challans are traditionally prepared in three copies from a DC book. The Original for Consignee travels to and stays with the receiver, the Duplicate for Transporter travels with the driver and vehicle, and the Triplicate for Consignor is retained by the sender for their records. ChallanCraft lets you pick which copy label is printed at the top of the challan."}},
+{"@type":"Question","name":"Do I need an e-way bill with a delivery challan?","acceptedAnswer":{"@type":"Answer","text":"An e-way bill may be required for the movement itself when the consignment value crosses the applicable threshold, even though the movement is not a sale — job work and branch transfers are common examples. The challan includes an optional e-way bill number field so the number can be printed on the DC and cross-checked by the transporter. Always verify the current threshold and rules for your state and goods before dispatch."}}
+]}
+</script>
+<style>
+  body{font-family:'Inter',system-ui,sans-serif;background:#FDF8EE;color:#292524;}
+  .font-display{font-family:'Fraunces',serif;}
+  .font-mono2{font-family:'IBM Plex Mono',monospace;}
+  .perf{background-image:radial-gradient(circle at 8px 8px, #FDF8EE 5px, transparent 5.5px);background-size:22px 22px;background-position:0 -8px;height:16px;}
+  .stub{border:2px dashed #115E59;}
+  input,select,textarea{outline:none;}
+  input:focus,select:focus,textarea:focus{border-color:#115E59 !important;box-shadow:0 0 0 3px rgba(17,94,89,.18);}
+  .field{background:#fff;border:1.5px solid #D6CDB8;border-radius:10px;padding:.55rem .7rem;width:100%;font-size:.9rem;color:#292524;}
+  .lbl{display:block;font-size:.68rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#115E59;margin-bottom:.3rem;}
+  @media print{
+    .no-print{display:none !important;}
+    body{background:#fff;}
+    #dcSheet{box-shadow:none !important;border:1.5px solid #292524 !important;margin:0 !important;}
+    #previewWrap{padding:0 !important;}
+  }
+</style>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Delivery Challan Generator">
+<meta name="twitter:description" content="Free delivery challan generator: create a printable delivery challan (DC) in the classic DC book format for job work, samples, branch transfer, exhibition and…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fixoraa", "item": "https://fixoraa.tech/"}, {"@type": "ListItem", "position": 2, "name": "Finance tools", "item": "https://finance.fixoraa.tech/"}, {"@type": "ListItem", "position": 3, "name": "Delivery Challan Generator", "item": "https://finance.fixoraa.tech/deliverychallan/"}]}</script>
+<meta property="og:image" content="https://finance.fixoraa.tech/og.png"><meta name="twitter:image" content="https://finance.fixoraa.tech/og.png">
+</head>
+<body>
+<!-- ===== HEADER ===== -->
+<header class="no-print sticky top-0 z-40 bg-white/95 backdrop-blur border-b-2 border-[#115E59]">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3 flex-wrap">
+    <a href="https://finance.fixoraa.tech/deliverychallan/" class="flex items-center gap-3">
+      <span class="w-11 h-11 rounded-xl bg-[#115E59] text-white grid place-items-center font-display font-black text-xl shadow" aria-hidden="true">C<span class="text-[#FBBF24] -ml-1">.</span></span>
+      <span class="leading-tight">
+        <span class="block font-display font-bold text-xl text-[#292524]">ChallanCraft</span>
+        <span class="block text-[11px] font-semibold tracking-wide text-[#B45309] uppercase">Delivery Challan Generator</span>
+      </span>
+    </a>
+    <div class="flex items-center gap-2 flex-wrap">
+      <span class="text-[11px] font-bold bg-[#E6F4F1] text-[#115E59] border border-[#115E59] rounded-full px-3 py-1.5">✓ Unlimited Free Usage</span>
+      <a href="https://fixoraa.tech" class="text-sm font-semibold bg-white border-2 border-[#115E59] text-[#115E59] rounded-full px-4 py-1.5 hover:bg-[#E6F4F1]">Home</a>
+      <a href="https://fixoraa.tech" class="text-sm font-semibold bg-[#115E59] text-white rounded-full px-4 py-1.5 hover:bg-[#0B4F4A]">More Tools</a>
+    </div>
+  </div>
+</header>
+
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 pt-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:728px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.44] sm:scale-100 shrink-0">
+        <script>
+          atOptions = { 'key' : '4e68ac77881c17fe128a46565d9a4e8c', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+        </script>
+        <script src="https://www.highrevenueformat.com/4e68ac77881c17fe128a46565d9a4e8c/invoke.js"></script>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="max-w-6xl mx-auto px-4 sm:px-6">
+  <!-- ===== HERO ===== -->
+  <section class="no-print pt-8 pb-2 text-center max-w-3xl mx-auto">
+    <p class="text-xs font-bold tracking-[0.2em] uppercase text-[#B45309] mb-2">Goods moving out? Sale or no sale, the paper matters.</p>
+    <h1 class="font-display font-black text-3xl sm:text-[2.6rem] leading-tight text-[#292524]">Delivery Challan Generator — Create a Delivery Challan (DC) Online, Free</h1>
+    <p class="mt-3 text-[15px] leading-relaxed text-[#44403C]">Build a proper <strong>delivery challan format</strong> in the classic DC book style for goods dispatched <strong>without a sale invoice</strong> — job work, free samples, branch transfers, exhibitions and goods sent on approval. Add your items, pick the reason, choose Original, Duplicate or Triplicate, and print. No signup, no watermark, nothing leaves your browser.</p>
+    <div class="mt-4 flex justify-center gap-2 flex-wrap text-[12px] font-semibold">
+      <span class="bg-white border border-[#D6CDB8] rounded-full px-3 py-1">🚚 Not an invoice — no tax charged</span>
+      <span class="bg-white border border-[#D6CDB8] rounded-full px-3 py-1">🧾 GSTIN + HSN fields</span>
+      <span class="bg-white border border-[#D6CDB8] rounded-full px-3 py-1">🖨️ Print / Save as PDF</span>
+    </div>
+  </section>
+
+  <!-- ===== TOOL: DOCKET RAIL + STACKED FORM ===== -->
+  <section id="tool" class="no-print mt-6 grid lg:grid-cols-[64px_1fr] gap-5 items-start">
+    <!-- vertical dispatch rail -->
+    <div class="hidden lg:flex flex-col items-center gap-0 pt-2" aria-hidden="true">
+      <div class="w-10 h-10 rounded-full bg-[#115E59] text-white grid place-items-center font-bold">1</div>
+      <div class="w-0.5 h-40 bg-[#115E59]/40"></div>
+      <div class="w-10 h-10 rounded-full bg-[#115E59] text-white grid place-items-center font-bold">2</div>
+      <div class="w-0.5 h-64 bg-[#115E59]/40"></div>
+      <div class="w-10 h-10 rounded-full bg-[#B45309] text-white grid place-items-center font-bold">3</div>
+      <div class="w-0.5 h-40 bg-[#B45309]/40"></div>
+      <div class="w-10 h-10 rounded-full bg-[#292524] text-white grid place-items-center font-bold">4</div>
+    </div>
+
+    <div class="space-y-5 min-w-0">
+      <!-- Step 1: parties -->
+      <div class="bg-white rounded-2xl border border-[#E7DFC9] shadow-sm p-5 sm:p-6">
+        <h2 class="font-display font-bold text-lg text-[#292524] mb-1">Step 1 · Who is sending, who is receiving?</h2>
+        <p class="text-[13px] text-[#57534E] mb-4">The consignor dispatches the goods; the consignee receives them. Neither side is billed on this document.</p>
+        <div class="grid md:grid-cols-2 gap-5">
+          <fieldset class="border-2 border-dashed border-[#115E59]/50 rounded-xl p-4">
+            <legend class="px-2 text-sm font-bold text-[#115E59]">Dispatch From (Consignor)</legend>
+            <label class="lbl" for="fromName">Business name</label>
+            <input id="fromName" class="field mb-3" type="text" value="Shree Ganesh Textiles" oninput="render()">
+            <label class="lbl" for="fromAddr">Address</label>
+            <textarea id="fromAddr" class="field mb-3" rows="2" oninput="render()">14, Mill Compound, Surat, Gujarat — 395002</textarea>
+            <div class="grid grid-cols-2 gap-3">
+              <div><label class="lbl" for="fromGstin">GSTIN</label><input id="fromGstin" class="field font-mono2" type="text" value="24AAKCS1234F1Z5" oninput="render()"></div>
+              <div><label class="lbl" for="fromState">State</label><input id="fromState" class="field" type="text" value="Gujarat (24)" oninput="render()"></div>
+            </div>
+            <label class="lbl mt-3" for="fromPhone">Phone (optional)</label>
+            <input id="fromPhone" class="field" type="text" value="+91 98765 43210" oninput="render()">
+          </fieldset>
+          <fieldset class="border-2 border-dashed border-[#B45309]/60 rounded-xl p-4">
+            <legend class="px-2 text-sm font-bold text-[#B45309]">Deliver To (Consignee)</legend>
+            <label class="lbl" for="toName">Receiver name</label>
+            <input id="toName" class="field mb-3" type="text" value="Mehta Dyeing Works" oninput="render()">
+            <label class="lbl" for="toAddr">Delivery address</label>
+            <textarea id="toAddr" class="field mb-3" rows="2" oninput="render()">Plot 88, GIDC Industrial Estate, Ankleshwar, Gujarat — 393002</textarea>
+            <div class="grid grid-cols-2 gap-3">
+              <div><label class="lbl" for="toGstin">GSTIN</label><input id="toGstin" class="field font-mono2" type="text" value="24AAECM5678P1Z2" oninput="render()"></div>
+              <div><label class="lbl" for="toState">State</label><input id="toState" class="field" type="text" value="Gujarat (24)" oninput="render()"></div>
+            </div>
+            <label class="lbl mt-3" for="toPhone">Phone (optional)</label>
+            <input id="toPhone" class="field" type="text" value="+91 91234 56780" oninput="render()">
+          </fieldset>
+        </div>
+        <div class="grid sm:grid-cols-3 gap-4 mt-5">
+          <div><label class="lbl" for="challanNo">Challan No.</label><input id="challanNo" class="field font-mono2 font-semibold" type="text" value="DC-2026-001" oninput="render()"></div>
+          <div><label class="lbl" for="challanDate">Challan Date</label><input id="challanDate" class="field" type="date" oninput="render()"></div>
+          <div>
+            <label class="lbl" for="reason">Reason for Dispatch</label>
+            <select id="reason" class="field font-semibold" onchange="render()">
+              <option value="job-work">Job work / processing</option>
+              <option value="sample">Free samples</option>
+              <option value="branch-transfer">Branch / godown transfer</option>
+              <option value="exhibition">Exhibition / display</option>
+              <option value="sale-approval">Sale on approval (sale or return)</option>
+              <option value="other">Other — non-sale dispatch</option>
+            </select>
+          </div>
+        </div>
+        <p class="mt-3 text-[13px] bg-[#E6F4F1] text-[#44403C] rounded-lg px-3 py-2"><strong class="text-[#115E59]">Purpose line on the challan:</strong> <span id="purposeEcho">—</span></p>
+      </div>
+
+      <!-- Step 2: items -->
+      <div class="bg-white rounded-2xl border border-[#E7DFC9] shadow-sm p-5 sm:p-6">
+        <div class="flex items-start justify-between gap-3 flex-wrap">
+          <div>
+            <h2 class="font-display font-bold text-lg text-[#292524]">Step 2 · What is inside the vehicle?</h2>
+            <p class="text-[13px] text-[#57534E]">One row per item. Total quantity adds itself up as you type.</p>
+          </div>
+          <label class="flex items-center gap-2 bg-[#FDF8EE] border border-[#D6CDB8] rounded-full px-3 py-2 cursor-pointer">
+            <input id="showAmount" type="checkbox" checked onchange="render()" class="accent-[#115E59] w-4 h-4">
+            <span class="text-[13px] font-semibold text-[#292524]">Show approximate value for transport</span>
+          </label>
+        </div>
+        <p class="text-[12px] text-[#57534E] mt-1">Challans for job work often hide prices entirely, or carry a value only so the transporter and insurer know what is at risk. Turn the value off and no rate or amount appears anywhere on the printed challan.</p>
+        <div class="overflow-x-auto mt-4">
+          <table class="w-full text-sm min-w-[640px]">
+            <thead><tr class="text-left text-[11px] uppercase tracking-wider text-[#115E59] border-b-2 border-[#115E59]">
+              <th class="py-2 pr-2">Item description</th><th class="py-2 pr-2 w-24">HSN</th><th class="py-2 pr-2 w-20">Qty</th><th class="py-2 pr-2 w-24">Unit</th><th class="py-2 pr-2 w-28 amt-col">Rate (₹)</th><th class="py-2 pr-2 w-28 amt-col">Amount (₹)</th><th class="py-2 w-8"></th>
+            </tr></thead>
+            <tbody id="itemRows"></tbody>
+          </table>
+        </div>
+        <div class="flex items-center justify-between flex-wrap gap-3 mt-4">
+          <button type="button" onclick="addRow()" class="bg-[#115E59] text-white font-semibold text-sm rounded-full px-5 py-2.5 hover:bg-[#0B4F4A]">+ Add item row</button>
+          <p class="font-mono2 text-sm font-semibold text-[#292524]">Total Qty: <span id="totalQtyEcho">0</span> <span id="totalAmtWrap">· Approx. Value: ₹<span id="totalAmtEcho">0</span></span></p>
+        </div>
+      </div>
+
+      <!-- Step 3: transport -->
+      <div class="bg-white rounded-2xl border border-[#E7DFC9] shadow-sm p-5 sm:p-6">
+        <h2 class="font-display font-bold text-lg text-[#292524] mb-1">Step 3 · How is it travelling?</h2>
+        <p class="text-[13px] text-[#57534E] mb-4">Transport details are what a checkpost officer or gate guard actually verifies against the vehicle standing in front of them.</p>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div><label class="lbl" for="vehicleNo">Vehicle No.</label><input id="vehicleNo" class="field font-mono2" type="text" value="GJ-05-AB-4821" oninput="render()"></div>
+          <div><label class="lbl" for="transporter">Transporter</label><input id="transporter" class="field" type="text" value="Patel Roadways" oninput="render()"></div>
+          <div><label class="lbl" for="lrNo">LR / Bilty No.</label><input id="lrNo" class="field font-mono2" type="text" value="LR-88412" oninput="render()"></div>
+          <div><label class="lbl" for="ewayNo">E-way Bill No. (optional)</label><input id="ewayNo" class="field font-mono2" type="text" value="" placeholder="e.g. 1810 0455 2210" oninput="render()"></div>
+        </div>
+        <label class="lbl mt-4" for="remarks">Remarks (optional)</label>
+        <input id="remarks" class="field" type="text" value="Goods to be returned after dyeing, within 30 days." oninput="render()">
+      </div>
+
+      <!-- Step 4: copies + actions -->
+      <div class="bg-[#292524] rounded-2xl p-5 sm:p-6 text-white">
+        <h2 class="font-display font-bold text-lg mb-1">Step 4 · Which copy are you printing?</h2>
+        <p class="text-[13px] text-[#E7E5E4] mb-4">A DC book has three leaves. Pick the leaf, then print it or copy a plain-text summary for WhatsApp or email.</p>
+        <div class="grid sm:grid-cols-3 gap-3" role="radiogroup" aria-label="Print copy">
+          <button type="button" data-copy="original" onclick="setCopy('original')" class="copy-btn text-left bg-white text-[#292524] rounded-xl p-3 border-4 border-[#FBBF24]"><span class="block font-bold text-sm">Original</span><span class="block text-[12px] text-[#57534E]">For Consignee — stays with the receiver</span></button>
+          <button type="button" data-copy="duplicate" onclick="setCopy('duplicate')" class="copy-btn text-left bg-white text-[#292524] rounded-xl p-3 border-4 border-transparent"><span class="block font-bold text-sm">Duplicate</span><span class="block text-[12px] text-[#57534E]">For Transporter — travels with the driver</span></button>
+          <button type="button" data-copy="triplicate" onclick="setCopy('triplicate')" class="copy-btn text-left bg-white text-[#292524] rounded-xl p-3 border-4 border-transparent"><span class="block font-bold text-sm">Triplicate</span><span class="block text-[12px] text-[#57534E]">For Consignor — your office record</span></button>
+        </div>
+        <div class="flex gap-3 flex-wrap mt-5">
+          <button type="button" onclick="window.print()" class="bg-[#FBBF24] text-[#292524] font-bold text-sm rounded-full px-6 py-3 hover:bg-[#F59E0B]">🖨️ Print / Save as PDF</button>
+          <button type="button" onclick="copySummary()" class="bg-white text-[#292524] font-bold text-sm rounded-full px-6 py-3 hover:bg-[#E6F4F1]">📋 Copy challan summary</button>
+          <span id="copyMsg" class="self-center text-sm font-semibold text-[#FBBF24]"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LIVE PREVIEW: THE DC SHEET ===== -->
+  <section id="previewWrap" class="mt-8 pb-4">
+    <p class="no-print text-center text-xs font-bold tracking-[0.2em] uppercase text-[#B45309] mb-2">— Live preview · exactly what prints —</p>
+    <div id="dcSheet" class="bg-white rounded-lg shadow-xl border border-[#D6CDB8] max-w-4xl mx-auto overflow-hidden">
+      <div class="perf" aria-hidden="true"></div>
+      <div class="p-5 sm:p-8" id="dcBody"><!-- rendered by JS --></div>
+    </div>
+  </section>
+</main>
+
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 py-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:468px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.72] sm:scale-100 shrink-0">
+<script>
+  atOptions = {
+    'key' : 'a16c0fcd26ca339248720236d7830743',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/a16c0fcd26ca339248720236d7830743"></script>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SEO ARTICLE ===== -->
+<article class="no-print max-w-4xl mx-auto px-4 sm:px-6 py-10">
+  <h2 class="font-display font-bold text-2xl sm:text-3xl text-[#292524] mb-4">Delivery Challan Format: The Complete Guide to Creating a DC That Actually Holds Up</h2>
+  <p class="mb-4 leading-relaxed text-[#44403C]">Every day, trucks leave factories, warehouses, workshops and studios carrying goods that have not been sold. Fabric goes out for dyeing. Machinery goes out for repair. Samples travel to a buyer who may or may not place an order. Finished stock moves from a head office godown to a branch in another city. Display pieces go to an exhibition hall and are expected back on Monday. In every one of these cases, money has not changed hands for the goods themselves — yet the goods are on the road, passing checkposts, entering someone else's premises, and sitting in someone else's custody. The document that makes that movement legitimate, traceable and provable is the <strong>delivery challan</strong>, often called a DC. This guide explains the delivery challan format in full: what it is, when the law and good practice expect you to use one, what a complete challan must contain, how it differs from a tax invoice, and how to create one in under two minutes with the free generator above.</p>
+
+  <h3 class="font-display font-bold text-xl text-[#115E59] mt-8 mb-3">What a delivery challan is — and what it is not</h3>
+  <p class="mb-4 leading-relaxed text-[#44403C]">A delivery challan is a dispatch document. It records that specified goods, in specified quantities, were handed over by a consignor to a consignee (or to a transporter acting for them) on a specified date, for a specified reason that is not a sale. It is evidence of movement and custody, not evidence of a transaction. That single distinction drives everything else about the delivery challan format. Because no sale takes place when the challan is issued, no price is demanded against it, no GST is charged on it, and the receiver who signs it is acknowledging receipt of goods — not agreeing to pay for them. If the goods are later sold, that sale is documented separately, with a proper tax invoice, at the time of the sale.</p>
+  <p class="mb-4 leading-relaxed text-[#44403C]">Confusing the two documents is one of the most common paperwork mistakes in small and mid-sized businesses. Sending an invoice when goods go out for job work incorrectly suggests a sale happened, which can trigger a tax demand on goods you never sold. Sending only a challan when goods are actually sold is worse: a sale without an invoice understates your turnover and can be treated as an unrecorded sale. The rule of thumb is simple. Ask one question at the gate: <em>is ownership of these goods passing to the receiver for a price right now?</em> If yes, raise a tax invoice. If no — the goods are going for processing, display, testing, approval, safekeeping or internal transfer — raise a delivery challan.</p>
+
+  <h3 class="font-display font-bold text-xl text-[#115E59] mt-8 mb-3">The five situations where a delivery challan is the right document</h3>
+  <p class="mb-4 leading-relaxed text-[#44403C]"><strong>1. Job work.</strong> This is the most frequent use of a delivery challan in manufacturing clusters. A principal sends raw material or semi-finished goods to a job worker — a dyer, printer, embroiderer, polisher, assembler or machinist — who performs a process and returns the goods. The principal retains ownership throughout. The challan lists the material sent, its quantity and HSN code, and the process expected, and it becomes the base document against which the returned, processed goods are reconciled. On the generator above, choosing “Job work / processing” prints exactly this purpose line on the challan.</p>
+  <p class="mb-4 leading-relaxed text-[#44403C]"><strong>2. Free samples and testing.</strong> Samples sent to prospective buyers, laboratories, certification agencies or influencers involve no consideration. A challan records what left your premises so samples do not quietly become unexplained stock shortages at audit time. Because samples carry no price, many businesses use the amount-hidden mode described below for this reason.</p>
+  <p class="mb-4 leading-relaxed text-[#44403C]"><strong>3. Branch and godown transfer.</strong> Moving your own stock from one of your premises to another — head office to branch, factory to warehouse, one godown to another — is a transfer, not a sale, even when the two premises sit in different states and hold different GST registrations. The delivery challan (supported, where required, by the applicable transfer documentation) proves the goods in the truck are your own stock in transit, not an undocumented sale.</p>
+  <p class="mb-4 leading-relaxed text-[#44403C]"><strong>4. Exhibitions, demos and events.</strong> Goods sent to a trade fair, showroom display, roadshow or customer-site demonstration are expected back. A challan with the exhibition purpose line, the event-period remark, and a receiver's signature at the venue gives you a clean paper trail for goods that spend days outside your control in a public place.</p>
+  <p class="mb-4 leading-relaxed text-[#44403C]"><strong>5. Sale on approval (sale or return).</strong> Jewellers, publishers, equipment dealers and many distributors send goods that the receiver may keep and buy, or return unsold. At dispatch, no sale exists yet — so a delivery challan goes out, and a tax invoice follows only for the portion the receiver confirms and keeps. The challan's quantities become the checklist against which returns are verified.</p>
+
+  <h3 class="font-display font-bold text-xl text-[#115E59] mt-8 mb-3">Anatomy of the delivery challan format, field by field</h3>
+  <p class="mb-4 leading-relaxed text-[#44403C]">A complete DC follows the layout used in a traditional printed challan book, and the preview above reproduces it faithfully. At the top sits the document title — “Delivery Challan” — with the copy label (Original for Consignee, Duplicate for Transporter, or Triplicate for Consignor) printed prominently, because at a busy gate the first thing anyone checks is which leaf of the book they are holding. Below it, the consignor block carries the sender's business name, full address, GSTIN, state and phone. The consignee block mirrors it for the receiver, including the exact delivery address, which may differ from the receiver's registered office. GSTINs matter even though no tax is charged: they identify both parties unambiguously and let either side match the movement in their records.</p>
+  <p class="mb-4 leading-relaxed text-[#44403C]">Every challan needs a <strong>serial number and a date</strong>. Challan numbers should run in an unbroken sequence from a series you control — the generator starts you at a DC-series number you can edit — because gaps and duplicates in the sequence are exactly what an auditor or an assessing officer will ask about. The <strong>reason for dispatch</strong> follows, stated as a purpose line in plain words: goods sent for job work, goods sent as free samples, stock transferred to a branch, and so on. Never leave this vague. “As per discussion” explains nothing to the officer who stops the vehicle at midnight; a specific purpose line, matching the actual transaction, is the challan's legal spine.</p>
+  <p class="mb-4 leading-relaxed text-[#44403C]">The <strong>item table</strong> is the heart of the document: a clear description of each item, its HSN code, the quantity, and the unit — pieces, metres, kilograms, cartons, sets. Descriptions should be specific enough that a stranger could match the physical goods to the paper: “grey cotton fabric, 120 GSM” reconciles; “material” does not. The table closes with a <strong>total quantity</strong>, which the generator sums automatically, because a hand-added total that disagrees with the rows is a classic reason challans get disputed. The <strong>transport block</strong> then records the vehicle number, transporter name, LR or bilty number, and — where the movement requires one — the e-way bill number, so the document, the vehicle and the electronic record can be cross-checked in seconds. Finally, the <strong>signature blocks</strong>: an authorised signatory for the consignor at dispatch, and a receiver's signature with name and date at delivery, confirming the goods arrived in the stated quantity and condition.</p>
+
+  <h3 class="font-display font-bold text-xl text-[#115E59] mt-8 mb-3">Should a delivery challan show a value? The transport-value question</h3>
+  <p class="mb-4 leading-relaxed text-[#44403C]">Users ask this more than any other question, and the honest answer is: it depends on why the goods are moving. A challan is not a price document, so nothing obliges you to print rates. Many job-work challans deliberately omit value altogether — the job worker needs quantities, not your costing. But a declared value is genuinely useful, sometimes necessary, in three situations: the transporter or insurer needs to know the value at risk in the vehicle; an e-way bill, where required for the movement, is generated against a consignment value; and high-value goods crossing a state border are far easier to explain with a declared approximate value than with a blank. ChallanCraft handles both practices honestly: with the toggle on, the rate and amount columns print under the explicit heading of <em>approximate value for transport</em> — never as a payable total — and with the toggle off, no rate, amount or value appears anywhere in the challan data or the printed sheet. Choose per dispatch, not by habit.</p>
+
+  <h3 class="font-display font-bold text-xl text-[#115E59] mt-8 mb-3">Delivery challan vs tax invoice: the differences that matter</h3>
+  <p class="mb-4 leading-relaxed text-[#44403C]">Set side by side, the two documents differ in purpose, tax and consequence. A tax invoice is raised on a sale; it states the taxable value, charges GST at the applicable rate, creates output tax liability for the seller and input tax credit for the buyer, and obliges the buyer to pay. A delivery challan is raised on a non-sale dispatch; it charges no GST, creates no tax liability and no credit, and obliges the receiver only to account for the goods — to process them, display them, hold them, return them, or confirm purchase later. A challan also cannot be used to claim payment, and a receiver should never pay against one. Where a dispatch begins as a challan and ends as a sale — the approval-basis case — both documents exist in sequence, and keeping the pair linked by number is what makes the story auditable. The generator states this distinction on the face of the challan itself, with a printed note that the document is not a tax invoice and no tax is charged on it, so nobody downstream can mistake it for a bill.</p>
+
+  <h3 class="font-display font-bold text-xl text-[#115E59] mt-8 mb-3">Copies, the DC book tradition, and good dispatch discipline</h3>
+  <p class="mb-4 leading-relaxed text-[#44403C]">Printed challan books traditionally carry three leaves per number, and the practice survives because it solves a real problem: three different people need the same facts at three different places. The <strong>Original for Consignee</strong> stays with the receiver as their inward record. The <strong>Duplicate for Transporter</strong> rides with the driver as the vehicle's travelling proof. The <strong>Triplicate for Consignor</strong> remains in your book as the dispatch record you reconcile against when goods return or convert to a sale. ChallanCraft's copy selector prints the matching label at the head of the sheet, so you can print the same challan three times with three correct labels. Whichever copy system you use, keep three habits: never dispatch without a numbered challan, always collect the receiver's signature on at least one copy, and reconcile open challans — goods out on job work, approval or exhibition — on a fixed weekly or monthly cycle, chasing anything overdue. Most “lost stock” in small businesses is not stolen; it is sitting, undocumented and unchased, against an open challan nobody reviewed.</p>
+  <p class="mb-4 leading-relaxed text-[#44403C]">Finally, a practical note on records and privacy. Challans are business records and should be retained for the period your tax law and contracts require, filed by serial number so any single DC can be produced on demand. The generator above is built for exactly this kind of everyday paperwork without the usual friction: it runs entirely in your browser, asks for no signup, stores nothing on a server, and prints a clean, watermark-free challan in the classic format your transporter, your receiver and your accountant already recognise. Fill the four steps, check the preview, print your copies — and let the goods roll.</p>
+</article>
+
+<!-- ===== FAQ ===== -->
+<section class="no-print max-w-4xl mx-auto px-4 sm:px-6 pb-12">
+  <h2 class="font-display font-bold text-2xl text-[#292524] mb-6 text-center">Frequently Asked Questions</h2>
+  <div class="space-y-4">
+    <details class="bg-white rounded-xl border border-[#E7DFC9] p-5"><summary class="font-bold text-[#292524] cursor-pointer">What is a delivery challan and when is it used?</summary><p class="mt-2 text-[15px] leading-relaxed text-[#44403C]">A delivery challan (DC) is a dispatch document that travels with goods sent without a sale — for job work, as free samples, as a branch or godown transfer, for an exhibition, or on a sale-or-return approval basis. It records what was sent, in what quantity, to whom, by which vehicle, and why, so the movement can be proved at checkposts and reconciled later.</p></details>
+    <details class="bg-white rounded-xl border border-[#E7DFC9] p-5"><summary class="font-bold text-[#292524] cursor-pointer">What is the difference between a delivery challan and a tax invoice?</summary><p class="mt-2 text-[15px] leading-relaxed text-[#44403C]">A tax invoice is issued when goods are sold: it charges GST and creates a tax liability and a payment obligation. A delivery challan is issued when goods move without a sale: no tax is charged on it, the receiver does not owe payment against the challan itself, and if a sale happens later it is billed with a separate tax invoice.</p></details>
+    <details class="bg-white rounded-xl border border-[#E7DFC9] p-5"><summary class="font-bold text-[#292524] cursor-pointer">Is GST charged on a delivery challan?</summary><p class="mt-2 text-[15px] leading-relaxed text-[#44403C]">No. A delivery challan carries no GST amount because no sale takes place at dispatch. Where a value is shown, it is an approximate value declared for transport, insurance and e-way bill purposes only. GST becomes payable later, when and if a tax invoice is raised for an actual sale or for job-work charges as applicable.</p></details>
+    <details class="bg-white rounded-xl border border-[#E7DFC9] p-5"><summary class="font-bold text-[#292524] cursor-pointer">What details must a delivery challan contain?</summary><p class="mt-2 text-[15px] leading-relaxed text-[#44403C]">Consignor and consignee names and addresses with GSTINs and states, a serial challan number and date, the reason for dispatch, an item table with description, HSN code, quantity and unit, the total quantity, transport details such as vehicle number, transporter name and LR number, an optional e-way bill number, and a receiver signature block.</p></details>
+    <details class="bg-white rounded-xl border border-[#E7DFC9] p-5"><summary class="font-bold text-[#292524] cursor-pointer">What are Original, Duplicate and Triplicate copies of a delivery challan?</summary><p class="mt-2 text-[15px] leading-relaxed text-[#44403C]">Delivery challans are traditionally prepared in three copies. The Original for Consignee stays with the receiver, the Duplicate for Transporter travels with the driver and vehicle, and the Triplicate for Consignor is retained by the sender. Use the copy selector in Step 4 to print each labelled copy.</p></details>
+    <details class="bg-white rounded-xl border border-[#E7DFC9] p-5"><summary class="font-bold text-[#292524] cursor-pointer">Do I need an e-way bill with a delivery challan?</summary><p class="mt-2 text-[15px] leading-relaxed text-[#44403C]">An e-way bill may be required for the movement itself when the consignment value crosses the applicable threshold, even though the movement is not a sale — job work and branch transfers are common examples. The challan includes an optional e-way bill number field so it can be printed on the DC. Always verify the current threshold and rules for your state and goods before dispatch.</p></details>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<section data-seo-related="1" aria-label="Related free tools" style="max-width:72rem;margin:2.5rem auto;padding:0 1.5rem"><h2 style="font-size:1.35rem;margin:0 0 1rem">Related free tools</h2><ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.65rem 1.5rem;list-style:none;padding:0;margin:0"><li style="margin:0"><a href="https://finance.fixoraa.tech/invoicecraft/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Free Invoice &amp; Receipt Generator</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/quoteforge/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">QuoteForge</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/proposalgen/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">ProposalGen</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/rentreceipt/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Rent Receipt Generator: Printable Rent Receipt Format</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/payslipgen/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Payslip Generator</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/rentagreement/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Rent Agreement Generator</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/proformainvoice/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Proforma Invoice Generator</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/partnershipdeed/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Partnership Deed Generator</a></li></ul></section>
+<footer class="no-print bg-[#292524] text-white">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 grid sm:grid-cols-3 gap-8">
+    <div>
+      <p class="font-display font-bold text-lg">ChallanCraft</p>
+      <p class="text-sm text-[#E7E5E4] mt-2 leading-relaxed">A free delivery challan generator for goods on the move without a sale — job work, samples, transfers, exhibitions and approval dispatches, in the classic DC book format.</p>
+    </div>
+    <div>
+      <p class="font-bold text-sm uppercase tracking-wider text-[#FBBF24] mb-3">Quick links</p>
+      <ul class="space-y-2 text-sm">
+        <li><a href="https://fixoraa.tech" class="hover:underline">Home</a></li>
+        <li><a href="https://fixoraa.tech" class="hover:underline">More Tools</a></li>
+        <li><a href="https://finance.fixoraa.tech/deliverychallan/" class="hover:underline">Delivery Challan Generator</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="font-bold text-sm uppercase tracking-wider text-[#FBBF24] mb-3">Good to know</p>
+      <p class="text-sm text-[#E7E5E4] leading-relaxed">No signup. No watermark. Your challan data never leaves your browser — the document is generated and printed entirely on your device.</p>
+    </div>
+  </div>
+  <div class="border-t border-white/20">
+    <p class="max-w-6xl mx-auto px-4 sm:px-6 py-4 text-sm text-center text-[#E7E5E4]">Made by <a href="https://fixoraa.tech" class="font-bold text-white underline">Fixoraa</a> · ChallanCraft — free delivery challan generator</p>
+  </div>
+</footer>
+
+<script id="challan-core">
+"use strict";
+/* ChallanCraft core logic — pure functions, extracted and tested in Node. */
+var CHALLAN_REASONS = {
+  "job-work": "Goods sent for job work / processing only — not for sale. To be returned after processing.",
+  "sample": "Goods sent as free samples — not for sale, no consideration involved.",
+  "branch-transfer": "Stock transferred to own branch / godown — internal transfer, not a sale.",
+  "exhibition": "Goods sent for exhibition / display purposes only — to be returned after the event.",
+  "sale-approval": "Goods sent on sale or return / approval basis — a sale, if confirmed, will be invoiced separately.",
+  "other": "Goods dispatched without sale — not a tax invoice. See remarks for details."
+};
+var CHALLAN_COPIES = {
+  "original": "ORIGINAL FOR CONSIGNEE",
+  "duplicate": "DUPLICATE FOR TRANSPORTER",
+  "triplicate": "TRIPLICATE FOR CONSIGNOR"
+};
+function ccNum(v){ var n = parseFloat(String(v == null ? "" : v).replace(/,/g,"")); return isFinite(n) ? n : 0; }
+function ccPurpose(reason){ return CHALLAN_REASONS[reason] || CHALLAN_REASONS["other"]; }
+function ccCopyLabel(copy){ return CHALLAN_COPIES[copy] || CHALLAN_COPIES["original"]; }
+function ccCompute(items, showAmount){
+  var rows = [], totalQty = 0, totalAmount = 0;
+  (items || []).forEach(function(it){
+    var qty = ccNum(it.qty), rate = ccNum(it.rate), amount = qty * rate;
+    totalQty += qty; totalAmount += amount;
+    var row = { description: it.description || "", hsn: it.hsn || "", qty: qty, unit: it.unit || "" };
+    if (showAmount) { row.rate = rate; row.amount = amount; }
+    rows.push(row);
+  });
+  var out = { rows: rows, totalQty: totalQty };
+  if (showAmount) out.totalAmount = totalAmount;
+  return out;
+}
+function ccBuild(state){
+  var calc = ccCompute(state.items, state.showAmount);
+  var data = {
+    challanNo: state.challanNo || "", date: state.date || "",
+    fromName: state.fromName || "", fromAddr: state.fromAddr || "", fromGstin: state.fromGstin || "", fromState: state.fromState || "",
+    toName: state.toName || "", toAddr: state.toAddr || "", toGstin: state.toGstin || "", toState: state.toState || "",
+    reason: state.reason || "other", purpose: ccPurpose(state.reason),
+    copyType: state.copyType || "original", copyLabel: ccCopyLabel(state.copyType),
+    showAmount: !!state.showAmount,
+    rows: calc.rows, totalQty: calc.totalQty,
+    vehicleNo: state.vehicleNo || "", transporter: state.transporter || "", lrNo: state.lrNo || "", ewayNo: state.ewayNo || "",
+    remarks: state.remarks || "",
+    note: "This is a delivery challan, not a tax invoice. No tax is charged on this document and no payment is due against it."
+  };
+  if (state.showAmount) data.totalAmount = calc.totalAmount;
+  return data;
+}
+if (typeof module !== "undefined" && module.exports) { module.exports = { CHALLAN_REASONS: CHALLAN_REASONS, CHALLAN_COPIES: CHALLAN_COPIES, ccNum: ccNum, ccPurpose: ccPurpose, ccCopyLabel: ccCopyLabel, ccCompute: ccCompute, ccBuild: ccBuild }; }
+</script>
+
+<script>
+"use strict";
+var copyType = "original";
+function esc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function fmt(n){ return Number(n || 0).toLocaleString("en-IN",{maximumFractionDigits:2}); }
+function val(id){ var el = document.getElementById(id); return el ? el.value.trim() : ""; }
+function readItems(){
+  var items = [];
+  document.querySelectorAll("#itemRows tr").forEach(function(tr){
+    items.push({
+      description: tr.querySelector(".f-desc").value,
+      hsn: tr.querySelector(".f-hsn").value,
+      qty: tr.querySelector(".f-qty").value,
+      unit: tr.querySelector(".f-unit").value,
+      rate: tr.querySelector(".f-rate").value
+    });
+  });
+  return items;
+}
+function addRow(desc, hsn, qty, unit, rate){
+  var tr = document.createElement("tr");
+  tr.className = "border-b border-[#EDE6D2]";
+  tr.innerHTML =
+    '<td class="py-2 pr-2"><input class="field f-desc" type="text" placeholder="e.g. Grey cotton fabric, 120 GSM" value="' + esc(desc || "") + '" oninput="render()"></td>' +
+    '<td class="py-2 pr-2"><input class="field f-hsn font-mono2" type="text" placeholder="5208" value="' + esc(hsn || "") + '" oninput="render()"></td>' +
+    '<td class="py-2 pr-2"><input class="field f-qty" type="number" min="0" step="any" placeholder="0" value="' + esc(qty == null ? "" : qty) + '" oninput="render()"></td>' +
+    '<td class="py-2 pr-2"><input class="field f-unit" type="text" placeholder="pcs / m / kg" value="' + esc(unit || "") + '" oninput="render()"></td>' +
+    '<td class="py-2 pr-2 amt-col"><input class="field f-rate" type="number" min="0" step="any" placeholder="0" value="' + esc(rate == null ? "" : rate) + '" oninput="render()"></td>' +
+    '<td class="py-2 pr-2 amt-col font-mono2 font-semibold f-amt text-[#292524]">₹0</td>' +
+    '<td class="py-2"><button type="button" title="Remove row" onclick="this.closest(\'tr\').remove();render()" class="text-[#B45309] font-black text-lg leading-none px-1">×</button></td>';
+  document.getElementById("itemRows").appendChild(tr);
+}
+function setCopy(c){
+  copyType = c;
+  document.querySelectorAll(".copy-btn").forEach(function(b){
+    b.style.borderColor = (b.getAttribute("data-copy") === c) ? "#FBBF24" : "transparent";
+  });
+  render();
+}
+function gather(){
+  return {
+    challanNo: val("challanNo"), date: val("challanDate"),
+    fromName: val("fromName"), fromAddr: val("fromAddr"), fromGstin: val("fromGstin"), fromState: val("fromState"),
+    toName: val("toName"), toAddr: val("toAddr"), toGstin: val("toGstin"), toState: val("toState"),
+    reason: val("reason") || "other", copyType: copyType,
+    showAmount: document.getElementById("showAmount").checked,
+    items: readItems(),
+    vehicleNo: val("vehicleNo"), transporter: val("transporter"), lrNo: val("lrNo"), ewayNo: val("ewayNo"),
+    remarks: val("remarks")
+  };
+}
+function render(){
+  var d = ccBuild(gather());
+  document.getElementById("purposeEcho").textContent = d.purpose;
+  document.getElementById("totalQtyEcho").textContent = fmt(d.totalQty);
+  document.getElementById("totalAmtWrap").style.display = d.showAmount ? "" : "none";
+  if (d.showAmount) document.getElementById("totalAmtEcho").textContent = fmt(d.totalAmount);
+  document.querySelectorAll(".amt-col").forEach(function(el){ el.style.display = d.showAmount ? "" : "none"; });
+  document.querySelectorAll("#itemRows tr").forEach(function(tr, i){
+    var cell = tr.querySelector(".f-amt");
+    if (cell && d.rows[i] && d.showAmount) cell.textContent = "₹" + fmt(d.rows[i].amount);
+  });
+  var rowsHtml = d.rows.map(function(r, i){
+    return "<tr>" +
+      '<td style="padding:7px 8px;border:1px solid #A8A29E;text-align:center;">' + (i + 1) + "</td>" +
+      '<td style="padding:7px 8px;border:1px solid #A8A29E;">' + esc(r.description || "—") + "</td>" +
+      '<td style="padding:7px 8px;border:1px solid #A8A29E;text-align:center;" class="font-mono2">' + esc(r.hsn || "—") + "</td>" +
+      '<td style="padding:7px 8px;border:1px solid #A8A29E;text-align:right;">' + fmt(r.qty) + "</td>" +
+      '<td style="padding:7px 8px;border:1px solid #A8A29E;text-align:center;">' + esc(r.unit || "—") + "</td>" +
+      (d.showAmount ? '<td style="padding:7px 8px;border:1px solid #A8A29E;text-align:right;">' + fmt(r.rate) + "</td>" + '<td style="padding:7px 8px;border:1px solid #A8A29E;text-align:right;">' + fmt(r.amount) + "</td>" : "") +
+      "</tr>";
+  }).join("");
+  var dateTxt = d.date ? new Date(d.date + "T00:00:00").toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"}) : "—";
+  document.getElementById("dcBody").innerHTML =
+    '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">' +
+      '<div><p style="font-family:Fraunces,serif;font-weight:900;font-size:22px;line-height:1.1;">' + esc(d.fromName || "Your Business") + '</p>' +
+      '<p style="font-size:12px;color:#44403C;max-width:340px;">' + esc(d.fromAddr) + (d.fromState ? " · " + esc(d.fromState) : "") + (d.fromGstin ? '<br>GSTIN: <span class="font-mono2">' + esc(d.fromGstin) + "</span>" : "") + "</p></div>" +
+      '<div style="text-align:right;"><span style="display:inline-block;background:#115E59;color:#fff;font-size:11px;font-weight:800;letter-spacing:.12em;padding:5px 10px;border-radius:999px;">' + esc(d.copyLabel) + "</span>" +
+      '<p style="font-family:Fraunces,serif;font-weight:900;font-size:26px;margin-top:6px;">DELIVERY CHALLAN</p>' +
+      '<p style="font-size:13px;">Challan No: <strong class="font-mono2">' + esc(d.challanNo || "—") + "</strong> &nbsp;·&nbsp; Date: <strong>" + esc(dateTxt) + "</strong></p></div>" +
+    "</div>" +
+    '<p style="margin-top:12px;background:#E6F4F1;border:1px solid #115E59;border-radius:8px;padding:8px 12px;font-size:13px;"><strong style="color:#115E59;">Purpose of dispatch:</strong> ' + esc(d.purpose) + "</p>" +
+    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px;">' +
+      '<div style="border:1.5px dashed #115E59;border-radius:10px;padding:12px;"><p style="font-size:11px;font-weight:800;letter-spacing:.1em;color:#115E59;">DELIVER TO (CONSIGNEE)</p>' +
+      '<p style="font-weight:700;margin-top:4px;">' + esc(d.toName || "—") + '</p><p style="font-size:12.5px;color:#44403C;">' + esc(d.toAddr) + (d.toState ? " · " + esc(d.toState) : "") + (d.toGstin ? '<br>GSTIN: <span class="font-mono2">' + esc(d.toGstin) + "</span>" : "") + "</p></div>" +
+      '<div style="border:1.5px solid #A8A29E;border-radius:10px;padding:12px;"><p style="font-size:11px;font-weight:800;letter-spacing:.1em;color:#B45309;">TRANSPORT DETAILS</p>' +
+      '<p style="font-size:12.5px;margin-top:4px;line-height:1.7;">Vehicle No: <strong class="font-mono2">' + esc(d.vehicleNo || "—") + "</strong><br>Transporter: <strong>" + esc(d.transporter || "—") + "</strong><br>LR / Bilty No: <strong class=\"font-mono2\">" + esc(d.lrNo || "—") + "</strong>" + (d.ewayNo ? '<br>E-way Bill No: <strong class="font-mono2">' + esc(d.ewayNo) + "</strong>" : "") + "</p></div>" +
+    "</div>" +
+    '<table style="width:100%;border-collapse:collapse;margin-top:16px;font-size:13px;"><thead><tr style="background:#FDF8EE;">' +
+      '<th style="padding:7px 8px;border:1px solid #A8A29E;width:36px;">#</th><th style="padding:7px 8px;border:1px solid #A8A29E;text-align:left;">Description of Goods</th><th style="padding:7px 8px;border:1px solid #A8A29E;width:80px;">HSN</th><th style="padding:7px 8px;border:1px solid #A8A29E;width:80px;text-align:right;">Qty</th><th style="padding:7px 8px;border:1px solid #A8A29E;width:70px;">Unit</th>' +
+      (d.showAmount ? '<th style="padding:7px 8px;border:1px solid #A8A29E;width:90px;text-align:right;">Rate (₹)</th><th style="padding:7px 8px;border:1px solid #A8A29E;width:100px;text-align:right;">Amount (₹)</th>' : "") +
+      "</tr></thead><tbody>" + rowsHtml + "</tbody>" +
+      '<tfoot><tr style="background:#E6F4F1;font-weight:700;"><td colspan="3" style="padding:7px 8px;border:1px solid #A8A29E;">TOTAL</td><td style="padding:7px 8px;border:1px solid #A8A29E;text-align:right;">' + fmt(d.totalQty) + '</td><td style="padding:7px 8px;border:1px solid #A8A29E;"></td>' +
+      (d.showAmount ? '<td style="padding:7px 8px;border:1px solid #A8A29E;"></td><td style="padding:7px 8px;border:1px solid #A8A29E;text-align:right;">' + fmt(d.totalAmount) + "</td>" : "") +
+      "</tr></tfoot></table>" +
+    (d.showAmount ? '<p style="font-size:12px;color:#57534E;margin-top:6px;">Value shown is an <strong>approximate value for transport only</strong> — it is not a sale price and no payment is due against this challan.</p>' : "") +
+    (d.remarks ? '<p style="font-size:12.5px;margin-top:8px;"><strong>Remarks:</strong> ' + esc(d.remarks) + "</p>" : "") +
+    '<p style="font-size:12px;font-style:italic;color:#57534E;margin-top:10px;border-top:1px dashed #A8A29E;padding-top:8px;">' + esc(d.note) + "</p>" +
+    '<div style="display:flex;justify-content:space-between;gap:16px;margin-top:28px;flex-wrap:wrap;">' +
+      '<div style="text-align:center;"><p style="border-top:1.5px solid #292524;padding-top:5px;font-size:12px;font-weight:700;min-width:180px;">Receiver\'s Signature &amp; Stamp<br><span style="font-weight:400;color:#57534E;">Goods received in good order</span></p></div>' +
+      '<div style="text-align:center;"><p style="border-top:1.5px solid #292524;padding-top:5px;font-size:12px;font-weight:700;min-width:180px;">For ' + esc(d.fromName || "Consignor") + '<br><span style="font-weight:400;color:#57534E;">Authorised Signatory</span></p></div>' +
+    "</div>";
+}
+function copySummary(){
+  var d = ccBuild(gather());
+  var lines = ["DELIVERY CHALLAN — " + d.copyLabel, "Challan No: " + d.challanNo + " | Date: " + d.date,
+    "From: " + d.fromName + " (GSTIN: " + d.fromGstin + ")", "To: " + d.toName + " (GSTIN: " + d.toGstin + ")",
+    "Purpose: " + d.purpose, "Items:"];
+  d.rows.forEach(function(r, i){ lines.push((i + 1) + ". " + r.description + " — " + fmt(r.qty) + " " + r.unit + (d.showAmount ? " @ ₹" + fmt(r.rate) + " = ₹" + fmt(r.amount) : "")); });
+  lines.push("Total Qty: " + fmt(d.totalQty) + (d.showAmount ? " | Approx. value for transport: ₹" + fmt(d.totalAmount) : ""));
+  lines.push("Vehicle: " + d.vehicleNo + " | Transporter: " + d.transporter + " | LR: " + d.lrNo + (d.ewayNo ? " | E-way: " + d.ewayNo : ""));
+  lines.push("Note: " + d.note);
+  var txt = lines.join("\n");
+  function done(){ document.getElementById("copyMsg").textContent = "Copied ✓"; setTimeout(function(){ document.getElementById("copyMsg").textContent = ""; }, 2500); }
+  if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(done).catch(done); } else { done(); }
+}
+/* init */
+document.getElementById("challanDate").value = new Date().toISOString().slice(0, 10);
+addRow("Grey cotton fabric, 120 GSM", "5208", 500, "metres", 145);
+addRow("Reactive dye lot — returnable containers", "3204", 12, "drums", 0);
+render();
+</script>
+</body>
+</html>

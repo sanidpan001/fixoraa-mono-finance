@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kisan Vikas Patra Doubling Time &amp; Maturity | KVP Calculator</title>
+<meta name="description" content="Free KVP calculator for India's Kisan Vikas Patra: see exactly how long your deposit takes to double at 7.5%, its maturity value, a year-by-year growth table, a reverse target planner, and an honest KVP vs FD vs NSC comparison. No signup.">
+<link rel="canonical" href="https://finance.fixoraa.tech/kvpcalc/">
+<script defer src="https://t.fixoraa.tech/track.js"></script>
+<meta property="og:title" content="KVP Calculator — Kisan Vikas Patra Doubling Time &amp; Maturity Value | DoublePatra">
+<meta property="og:description" content="How long until your Kisan Vikas Patra deposit doubles? Doubling time, maturity value, year-by-year growth table and a reverse target planner — free, no signup.">
+<meta property="og:url" content="https://finance.fixoraa.tech/kvpcalc/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://www.highrevenueformat.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800;9..144,900&family=Public+Sans:wght@400;600;700;800&family=Spline+Sans+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FDF6E0; --card:#FFFDF6; --ink:#46330A; --muted:#6E5716;
+  --acc:#8A5A00; --gold:#E9A820; --goldsoft:#F7E7BC; --line:#EBD9A8;
+  --hf:'Fraunces',serif; --bf:'Public Sans',sans-serif; --mf:'Spline Sans Mono',monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--bf);line-height:1.65;
+  background-image:radial-gradient(#f3e3ae 1px, transparent 1.1px);background-size:26px 26px;}
+header.site{position:sticky;top:0;z-index:30;background:var(--card);border-bottom:3px double var(--acc);
+  padding:12px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;box-shadow:0 2px 16px rgba(70,51,10,.08)}
+.logo{width:46px;height:46px;border-radius:50%;background:var(--gold);color:var(--ink);
+  border:2px dashed var(--acc);outline:2px solid var(--gold);outline-offset:2px;
+  display:flex;align-items:center;justify-content:center;font-family:var(--mf);font-weight:700;font-size:17px;flex:none}
+.brandname{font-family:var(--hf);font-size:24px;font-weight:900;letter-spacing:-.01em;line-height:1.1}
+.brandsub{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.navbtns{margin-left:auto;display:flex;gap:9px;flex-wrap:wrap}
+.navbtns a{background:var(--acc);color:#fff;padding:10px 18px;border-radius:999px;text-decoration:none;font-weight:700;min-height:44px;display:inline-flex;align-items:center;transition:transform .18s ease,box-shadow .18s ease}
+.navbtns a.ghost{background:var(--goldsoft);color:var(--ink)}
+.navbtns a:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(70,51,10,.18)}
+.badge{display:inline-block;background:var(--goldsoft);color:var(--ink);padding:5px 13px;border-radius:999px;font-size:13px;font-weight:800;border:1px solid var(--line)}
+.hero{max-width:1060px;margin:auto;padding:38px 20px 6px;display:grid;grid-template-columns:1.25fr .85fr;gap:28px;align-items:center}
+h1{font-family:var(--hf);font-size:clamp(29px,4.6vw,44px);line-height:1.14;margin:12px 0 10px;font-weight:900}
+h1 .hl{background:linear-gradient(transparent 62%, var(--goldsoft) 62%);padding:0 2px}
+.hero p.lede{font-size:17px;color:var(--ink);max-width:56ch}
+.chiprow{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:6px 13px;font-size:13.5px;font-weight:700}
+.chip b{font-family:var(--mf);color:var(--acc)}
+/* hero certificate visual */
+.cert{background:var(--card);border:2px solid var(--acc);border-radius:14px;padding:20px 22px;position:relative;
+  box-shadow:0 14px 34px rgba(70,51,10,.13);transform:rotate(1.4deg)}
+.cert:before{content:"";position:absolute;inset:7px;border:1.5px solid var(--line);border-radius:9px;pointer-events:none}
+.cert .cert-kicker{font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);font-weight:800;text-align:center}
+.cert .cert-name{font-family:var(--hf);font-weight:900;font-size:21px;text-align:center;margin:3px 0 2px}
+.cert .cert-rule{display:flex;align-items:center;gap:10px;margin:10px 0;color:var(--muted);font-size:11px;letter-spacing:.18em}
+.cert .cert-rule:before,.cert .cert-rule:after{content:"";flex:1;border-top:1.5px dotted var(--acc)}
+.cert .cert-amt{font-family:var(--mf);font-weight:700;font-size:clamp(22px,3vw,28px);text-align:center}
+.cert .cert-arrow{text-align:center;font-size:19px;color:var(--acc);line-height:1.2}
+.cert .cert-amt2{font-family:var(--mf);font-weight:700;font-size:clamp(26px,3.6vw,34px);text-align:center;color:var(--acc)}
+.cert .cert-when{text-align:center;font-weight:700;margin-top:6px;font-size:15px}
+.seal{position:absolute;right:-14px;top:-16px;width:74px;height:74px;border-radius:50%;background:var(--gold);
+  border:2.5px dashed var(--acc);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-family:var(--mf);font-weight:700;transform:rotate(10deg);box-shadow:0 6px 16px rgba(70,51,10,.2)}
+.seal .s1{font-size:19px;line-height:1}.seal .s2{font-size:8.5px;letter-spacing:.12em;font-weight:700}
+/* tool */
+.wrap{max-width:1060px;margin:22px auto;padding:0 20px}
+.tool{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:30px;box-shadow:0 10px 34px rgba(70,51,10,.09)}
+.tool h2{font-family:var(--hf);font-weight:800;font-size:24px;margin:0 0 4px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 6px}
+.tab{border:2px solid var(--acc);background:transparent;color:var(--acc);font:inherit;font-weight:800;
+  padding:10px 18px;border-radius:999px;cursor:pointer;min-height:44px}
+.tab[aria-selected="true"]{background:var(--acc);color:#fff}
+.ledger{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:14px}
+.fld{display:block;margin:13px 0}
+.fld span{display:block;font-weight:700;margin-bottom:5px;font-size:14.5px}
+.fld .hint{font-weight:400;font-size:12.5px;color:var(--muted)}
+.fld input{width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:#FFFDF6;color:var(--ink);font:inherit;font-size:16.5px}
+.fld input:focus{border-color:var(--acc);outline:3px solid var(--goldsoft);outline-offset:1px}
+.money{position:relative}
+.money:before{content:"₹";position:absolute;left:13px;top:50%;transform:translateY(-50%);font-weight:800;color:var(--acc)}
+.money input{padding-left:30px;font-family:var(--mf);font-weight:500}
+.quickchips{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px}
+.qchip{border:1.5px solid var(--line);background:var(--goldsoft);color:var(--ink);border-radius:999px;
+  padding:6px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;min-height:36px}
+.qchip:hover{border-color:var(--acc)}
+.btn{background:var(--acc);color:#fff;border:0;padding:13px 24px;border-radius:999px;font:inherit;font-weight:800;cursor:pointer;min-height:48px;width:100%;margin-top:8px;transition:transform .18s ease,box-shadow .18s ease}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(70,51,10,.2)}
+.btn2{background:var(--goldsoft);color:var(--ink);border:1.5px solid var(--line);padding:9px 16px;border-radius:10px;font:inherit;font-weight:700;cursor:pointer;min-height:42px}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.warn{display:none;background:#FDECEC;border:1.5px solid #C0392B;color:#7B1D12;border-radius:10px;padding:9px 13px;font-size:13.5px;font-weight:600;margin-top:10px}
+.minwarn{display:none;background:#FFF4D6;border:1.5px solid var(--gold);border-radius:10px;padding:9px 13px;font-size:13.5px;font-weight:600;margin-top:10px}
+/* result certificate panel with perforation */
+.respanel{position:relative;background:var(--bg);border:2px solid var(--acc);border-radius:16px;padding:22px 22px 18px;overflow:hidden}
+.respanel:before{content:"";position:absolute;left:0;top:0;bottom:0;width:14px;
+  background-image:radial-gradient(circle at 7px 10px, var(--card) 4.2px, transparent 4.6px);background-size:14px 20px;background-repeat:repeat-y}
+.respanel .rk{font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);font-weight:800;text-align:center}
+.respanel .rname{font-family:var(--hf);font-weight:900;text-align:center;font-size:19px;margin:2px 0 8px}
+.bigtime{font-family:var(--hf);font-weight:900;font-size:clamp(30px,4.4vw,42px);text-align:center;line-height:1.1;color:var(--acc)}
+.bigtime small{display:block;font-family:var(--bf);font-size:14.5px;font-weight:700;color:var(--ink);margin-top:4px}
+.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.stat{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:11px 13px}
+.stat .k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:800}
+.stat .v{font-family:var(--mf);font-weight:700;font-size:18.5px;margin-top:2px}
+.stat .v.acc{color:var(--acc)}
+/* growth table as ledger */
+.ledgerwrap{margin-top:30px}
+table.ledger-t{width:100%;border-collapse:collapse;background:var(--card);border:2px solid var(--line);border-radius:14px;overflow:hidden;font-size:15px}
+table.ledger-t th{background:var(--goldsoft);text-align:left;padding:11px 14px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;border-bottom:2px solid var(--acc)}
+table.ledger-t td{padding:9px 14px;border-bottom:1px dotted var(--line);font-family:var(--mf)}
+table.ledger-t td:first-child{font-family:var(--bf);font-weight:700}
+table.ledger-t tr.double-row td{background:var(--goldsoft);font-weight:700;border-top:2px solid var(--acc);border-bottom:2px solid var(--acc)}
+table.ledger-t tr:last-child td{border-bottom:0}
+.pill{display:inline-block;background:var(--acc);color:#fff;font-family:var(--bf);font-size:11px;font-weight:800;border-radius:999px;padding:2px 9px;margin-left:8px;vertical-align:middle;letter-spacing:.06em}
+.tablescroll{overflow-x:auto;border-radius:14px}
+/* comparison strip */
+.compare{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.cmp{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:20px;position:relative}
+.cmp.kvp{border-color:var(--acc);box-shadow:0 10px 26px rgba(70,51,10,.1)}
+.cmp h3{font-family:var(--hf);font-weight:800;font-size:19px;margin:0 0 2px}
+.cmp .tag{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:800}
+.cmp .dtime{font-family:var(--hf);font-weight:900;font-size:27px;color:var(--acc);margin:10px 0 2px}
+.cmp dl{margin:10px 0 0;font-size:14px}
+.cmp dt{font-weight:800;margin-top:8px}
+.cmp dd{margin:0;color:var(--ink)}
+.cmp .ratein{display:flex;align-items:center;gap:6px;margin-top:6px}
+.cmp .ratein input{width:84px;padding:8px 10px;border:2px solid var(--line);border-radius:9px;font:inherit;font-family:var(--mf)}
+.stamp{position:absolute;top:12px;right:12px;border:2px solid var(--acc);color:var(--acc);border-radius:6px;
+  font-size:10px;font-weight:800;letter-spacing:.14em;padding:3px 8px;transform:rotate(6deg);text-transform:uppercase}
+/* article + faq */
+article.seo{max-width:840px;margin:auto;padding:16px 20px 8px;line-height:1.78}
+article.seo h2{font-family:var(--hf);font-weight:800;font-size:26px;margin:36px 0 10px;border-bottom:3px solid var(--goldsoft);padding-bottom:5px}
+article.seo h3{font-family:var(--hf);font-weight:700;font-size:20px;margin:24px 0 6px}
+article.seo ul{padding-left:22px}
+article.seo li{margin:5px 0}
+article.seo .formula{background:var(--card);border:1.5px dashed var(--acc);border-radius:12px;padding:14px 18px;font-family:var(--mf);font-size:15.5px;text-align:center;margin:14px 0}
+.faqsec{max-width:840px;margin:auto;padding:6px 20px 26px}
+.faqsec h2{font-family:var(--hf);font-weight:800;font-size:26px}
+.faq{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:8px 18px;margin:11px 0}
+.faq summary{font-weight:800;cursor:pointer;padding:9px 0;font-size:16.5px}
+.faq p{margin:4px 0 12px}
+footer.site{background:var(--ink);color:var(--bg);padding:34px 20px;text-align:center;margin-top:34px}
+footer.site .fbrand{font-family:var(--hf);font-weight:900;font-size:22px}
+footer.site a{color:var(--gold);font-weight:700}
+footer.site .flinks{margin:10px 0}
+footer.site .flinks a{margin:0 10px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media(max-width:820px){
+  .hero{grid-template-columns:1fr;padding-top:26px}
+  .cert{transform:none;max-width:440px}
+  .ledger{grid-template-columns:1fr}
+  .compare{grid-template-columns:1fr}
+  .tool{padding:22px 18px}
+  .respanel{padding-left:28px}
+}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"DoublePatra KVP Calculator","url":"https://finance.fixoraa.tech/kvpcalc/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"description":"Free KVP calculator for Kisan Vikas Patra: doubling time and maturity value at the current 7.5% rate, year-by-year growth table, reverse target planner and KVP vs FD vs NSC comparison."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How long does KVP take to double my money?","acceptedAnswer":{"@type":"Answer","text":"It depends on the interest rate in force on the day you buy the certificate. At the current 7.5% per annum, compounded annually, a Kisan Vikas Patra deposit doubles in about 115 months — roughly 9 years and 7 months. The doubling period is not fixed forever: it follows the rate locked in at purchase, so a certificate bought when the rate was different doubles on a different schedule."}},
+{"@type":"Question","name":"What is the current KVP interest rate?","acceptedAnswer":{"@type":"Answer","text":"Kisan Vikas Patra currently earns 7.5% per annum, compounded annually. The rate is set by the Government of India and revised every quarter along with the other small savings schemes, so always confirm the rate in force when you buy — the calculator on this page lets you change the rate to match."}},
+{"@type":"Question","name":"What is the minimum and maximum amount I can invest in KVP?","acceptedAnswer":{"@type":"Answer","text":"The minimum investment is ₹1,000, and certificates are issued in multiples of ₹100 above that. There is no maximum limit — you can invest any amount, and you can hold any number of certificates, singly or jointly."}},
+{"@type":"Question","name":"Is KVP interest taxable? Do I get Section 80C benefits?","acceptedAnswer":{"@type":"Answer","text":"The amount you invest in KVP qualifies for a deduction under Section 80C, within the overall ₹1.5 lakh yearly limit. The interest is taxable at your income-tax slab rate. Because the interest is deemed to be reinvested each year, the accrued interest also qualifies for the 80C deduction in the year it accrues (except in the final year, when it is paid out), again within the overall 80C limit."}},
+{"@type":"Question","name":"Can I close my KVP certificate before maturity?","acceptedAnswer":{"@type":"Answer","text":"KVP has a lock-in of 30 months (2½ years) from the date of issue. Before that, premature closure is allowed only in specific situations such as the death of the holder, a court order, or forfeiture by a pledgee. After the lock-in, you can close the certificate early, but you receive a reduced value based on the official premature-encashment table rather than the full compounded amount."}},
+{"@type":"Question","name":"Who can buy KVP, and where?","acceptedAnswer":{"@type":"Answer","text":"Any resident Indian adult can buy Kisan Vikas Patra at any post office, singly or jointly with up to two other adults. A parent or guardian can buy it on behalf of a minor, and a person of unsound mind can be invested for through a guardian. Certificates can also be bought through the India Post / IPPB digital channels where available."}}
+]}
+</script>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kisan Vikas Patra Doubling Time &amp; Maturity | KVP Calculator">
+<meta name="twitter:description" content="Free KVP calculator for India">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fixoraa", "item": "https://fixoraa.tech/"}, {"@type": "ListItem", "position": 2, "name": "Finance tools", "item": "https://finance.fixoraa.tech/"}, {"@type": "ListItem", "position": 3, "name": "KVP Calculator", "item": "https://finance.fixoraa.tech/kvpcalc/"}]}</script>
+<meta property="og:image" content="https://finance.fixoraa.tech/og.png"><meta name="twitter:image" content="https://finance.fixoraa.tech/og.png">
+</head>
+<body>
+<header class="site">
+  <div class="logo" aria-hidden="true">2×</div>
+  <div>
+    <div class="brandname">DoublePatra</div>
+    <div class="brandsub">KVP Calculator</div>
+  </div>
+  <span class="badge">Unlimited Free Usage</span>
+  <nav class="navbtns">
+    <a href="https://fixoraa.tech">Home</a>
+    <a class="ghost" href="https://fixoraa.tech">More Tools</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div>
+    <span class="badge">🇮🇳 Post Office Small Savings · No signup</span>
+    <h1>KVP Calculator — When Does Your <span class="hl">Kisan Vikas Patra</span> Double?</h1>
+    <p class="lede">Kisan Vikas Patra is the post-office certificate famous for one promise: your money doubles. This free KVP calculator works out your exact doubling time at today's 7.5% rate, what your deposit is worth in any year, and — in reverse — how much you need to deposit today to reach a target.</p>
+    <div class="chiprow">
+      <span class="chip">Rate today <b>7.5% p.a.</b></span>
+      <span class="chip">Doubles in <b>≈115 months</b></span>
+      <span class="chip">Minimum deposit <b>₹1,000</b></span>
+      <span class="chip">Maximum <b>No limit</b></span>
+    </div>
+  </div>
+  <div class="cert" aria-hidden="true">
+    <div class="seal"><span class="s1">2×</span><span class="s2">DOUBLES</span></div>
+    <div class="cert-kicker">Government of India · Small Savings</div>
+    <div class="cert-name">Kisan Vikas Patra</div>
+    <div class="cert-rule">CERTIFICATE OF DEPOSIT</div>
+    <div class="cert-amt" id="certFrom">₹1,00,000</div>
+    <div class="cert-arrow">grows to ↓</div>
+    <div class="cert-amt2" id="certTo">₹2,00,000</div>
+    <div class="cert-when" id="certWhen">in 9 years 7 months · 115 months at 7.5%</div>
+  </div>
+</section>
+
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 pt-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:728px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.44] sm:scale-100 shrink-0">
+        <script>
+          atOptions = { 'key' : '4e68ac77881c17fe128a46565d9a4e8c', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+        </script>
+        <script src="https://www.highrevenueformat.com/4e68ac77881c17fe128a46565d9a4e8c/invoke.js"></script>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section class="tool" aria-label="KVP calculator tool">
+    <h2>Calculate your KVP doubling time &amp; maturity value</h2>
+    <p class="note" style="margin-top:0">Every number below is computed live from the rate — nothing is hardcoded. If the government revises the KVP rate, just type the new one in.</p>
+
+    <div class="tabs" role="tablist" aria-label="Calculator mode">
+      <button class="tab" id="tabGrow" role="tab" aria-selected="true" type="button">Grow a deposit</button>
+      <button class="tab" id="tabTarget" role="tab" aria-selected="false" type="button">Reach a target (reverse)</button>
+    </div>
+
+    <!-- GROW MODE -->
+    <div id="modeGrow">
+      <div class="ledger">
+        <div>
+          <label class="fld"><span>Deposit amount <span class="hint">(min ₹1,000 · no maximum)</span></span>
+            <span class="money"><input id="inDeposit" type="number" min="0" step="100" value="100000" inputmode="numeric"></span>
+          </label>
+          <div class="quickchips" aria-label="Quick deposit amounts">
+            <button class="qchip" type="button" data-amt="10000">₹10,000</button>
+            <button class="qchip" type="button" data-amt="50000">₹50,000</button>
+            <button class="qchip" type="button" data-amt="100000">₹1,00,000</button>
+            <button class="qchip" type="button" data-amt="500000">₹5,00,000</button>
+            <button class="qchip" type="button" data-amt="1000000">₹10,00,000</button>
+          </div>
+          <label class="fld"><span>Interest rate (% per year) <span class="hint">— current KVP rate; revised quarterly by the government</span></span>
+            <input id="inRate" type="number" min="0.1" max="30" step="0.1" value="7.5" inputmode="decimal">
+          </label>
+          <label class="fld"><span>“What is it worth in year…” <span class="hint">— pick any year to see the value then</span></span>
+            <input id="inYear" type="number" min="1" max="40" step="1" value="5" inputmode="numeric">
+          </label>
+          <button class="btn" id="btnCalc" type="button">Calculate my doubling time</button>
+          <div class="minwarn" id="minWarn">Heads-up: the official KVP minimum deposit is ₹1,000. Amounts below that are shown for illustration only — a real certificate starts at ₹1,000.</div>
+          <div class="warn" id="errGrow">Please enter a deposit above ₹0 and a rate between 0.1% and 30%.</div>
+          <p class="note">Interest on KVP compounds once a year. The doubling period that applies to you is the one set by the rate in force on the day you buy — later rate changes do not alter a certificate you already hold.</p>
+        </div>
+        <div class="respanel" aria-live="polite">
+          <div class="rk">Kisan Vikas Patra</div>
+          <div class="rname">Doubling Certificate</div>
+          <div class="bigtime"><span id="outYears">9 years 7 months</span><small id="outMonths">115 months to double at 7.5%</small></div>
+          <div class="statgrid">
+            <div class="stat"><div class="k">You deposit</div><div class="v" id="outDeposit">₹1,00,000</div></div>
+            <div class="stat"><div class="k">Maturity value (2×)</div><div class="v acc" id="outMaturity">₹2,00,000</div></div>
+            <div class="stat"><div class="k">Interest earned</div><div class="v" id="outInterest">₹1,00,000</div></div>
+            <div class="stat"><div class="k" id="outYearLabel">Value in year 5</div><div class="v" id="outYearValue">₹1,43,563</div></div>
+          </div>
+          <p class="note" style="text-align:center;margin-bottom:0">Maturity value is exactly double your deposit — that is the design of the scheme. The only question KVP ever asks is <b>how long</b> the doubling takes.</p>
+        </div>
+      </div>
+
+      <div class="ledgerwrap">
+        <h2 style="font-size:21px">Year-by-year growth table</h2>
+        <p class="note" style="margin-top:0">Your deposit, compounded annually, up to doubling — and a few years beyond, so you can see what patience adds.</p>
+        <div class="tablescroll">
+          <table class="ledger-t" id="growthTable">
+            <thead><tr><th>Year</th><th>Value at year end</th><th>Interest earned so far</th><th>Multiple of deposit</th></tr></thead>
+            <tbody id="growthBody"></tbody>
+          </table>
+        </div>
+        <button class="btn2" id="btnCsv" type="button" style="margin-top:12px">Download this table (CSV)</button>
+      </div>
+    </div>
+
+    <!-- REVERSE MODE -->
+    <div id="modeTarget" hidden>
+      <div class="ledger">
+        <div>
+          <label class="fld"><span>Target amount <span class="hint">— what do you want to end up with?</span></span>
+            <span class="money"><input id="inTarget" type="number" min="0" step="100" value="50000" inputmode="numeric"></span>
+          </label>
+          <label class="fld"><span>Interest rate (% per year)</span>
+            <input id="inRate2" type="number" min="0.1" max="30" step="0.1" value="7.5" inputmode="decimal">
+          </label>
+          <label class="fld"><span>Years to reach it <span class="hint">— leave at the doubling period, or set your own horizon</span></span>
+            <input id="inYears2" type="number" min="0.5" max="40" step="0.5" value="9.58" inputmode="decimal">
+          </label>
+          <button class="btn" id="btnCalc2" type="button">Find my deposit</button>
+          <div class="warn" id="errTarget">Please enter a target above ₹0, a rate between 0.1% and 30%, and at least half a year.</div>
+          <p class="note">Shortcut worth remembering: if your horizon is exactly the doubling period, the deposit you need is always <b>half your target</b> — a ₹50,000 target needs a ₹25,000 deposit at 7.5%.</p>
+        </div>
+        <div class="respanel" aria-live="polite">
+          <div class="rk">Reverse Planner</div>
+          <div class="rname">Deposit Needed Today</div>
+          <div class="bigtime"><span id="outNeed">₹25,000</span><small id="outNeedSub">grows to ₹50,000 in 9.58 years at 7.5%</small></div>
+          <div class="statgrid">
+            <div class="stat"><div class="k">Your target</div><div class="v" id="outTargetEcho">₹50,000</div></div>
+            <div class="stat"><div class="k">Interest does the rest</div><div class="v acc" id="outGap">₹25,000</div></div>
+          </div>
+          <p class="note" style="text-align:center;margin-bottom:0">Certificates are issued in multiples of ₹100 above the ₹1,000 minimum, so round your deposit up to the next hundred when you buy.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tool" style="margin-top:24px" aria-label="KVP versus FD versus NSC comparison">
+    <h2>KVP vs FD vs NSC — the honest comparison</h2>
+    <p class="note" style="margin-top:0">Same question for all three: how fast does the money double at today's rates? Edit any rate to test your own bank's FD offer. Rates change — KVP and NSC rates are reset by the government every quarter.</p>
+    <div class="compare">
+      <div class="cmp kvp">
+        <span class="stamp">Post Office</span>
+        <div class="tag">Kisan Vikas Patra</div>
+        <h3>KVP</h3>
+        <div class="ratein"><label for="cmpKvpRate" style="font-weight:700;font-size:14px">Rate %</label><input id="cmpKvpRate" type="number" min="0.1" max="30" step="0.1" value="7.5"></div>
+        <div class="dtime" id="cmpKvpTime">≈115 months</div>
+        <div style="font-size:13.5px;color:var(--muted);font-weight:700">to double your money</div>
+        <dl>
+          <dt>Tenure / lock-in</dt><dd>Matures at doubling; lock-in of 30 months, then early closure at a reduced value.</dd>
+          <dt>Tax</dt><dd>Deposit qualifies for 80C. Interest taxable yearly at your slab; accrued interest deemed reinvested also gets 80C (except final year).</dd>
+          <dt>Limit</dt><dd>Min ₹1,000 · no maximum.</dd>
+        </dl>
+      </div>
+      <div class="cmp">
+        <span class="stamp">Bank</span>
+        <div class="tag">Fixed Deposit</div>
+        <h3>Bank FD</h3>
+        <div class="ratein"><label for="cmpFdRate" style="font-weight:700;font-size:14px">Rate %</label><input id="cmpFdRate" type="number" min="0.1" max="30" step="0.1" value="7.0"></div>
+        <div class="dtime" id="cmpFdTime">≈126 months</div>
+        <div style="font-size:13.5px;color:var(--muted);font-weight:700">to double your money</div>
+        <dl>
+          <dt>Tenure / lock-in</dt><dd>You choose the tenure, but no single FD runs the full doubling period — you must renew, at whatever rate prevails then.</dd>
+          <dt>Tax</dt><dd>Interest fully taxable at your slab every year; TDS applies above the threshold. Only 5-year tax-saver FDs get 80C.</dd>
+          <dt>Limit</dt><dd>Varies by bank · DICGC insurance up to ₹5 lakh per bank.</dd>
+        </dl>
+      </div>
+      <div class="cmp">
+        <span class="stamp">Post Office</span>
+        <div class="tag">National Savings Certificate</div>
+        <h3>NSC</h3>
+        <div class="ratein"><label for="cmpNscRate" style="font-weight:700;font-size:14px">Rate %</label><input id="cmpNscRate" type="number" min="0.1" max="30" step="0.1" value="7.7"></div>
+        <div class="dtime" id="cmpNscTime">≈112 months</div>
+        <div style="font-size:13.5px;color:var(--muted);font-weight:700">to double — on paper</div>
+        <dl>
+          <dt>Tenure / lock-in</dt><dd>Fixed 5-year maturity. The money cannot actually stay invested for the full doubling period — you would have to reinvest at maturity.</dd>
+          <dt>Tax</dt><dd>Deposit qualifies for 80C. Interest taxable yearly, but deemed-reinvested interest also qualifies for 80C (except in the final year).</dd>
+          <dt>Limit</dt><dd>Min ₹1,000 · no maximum.</dd>
+        </dl>
+      </div>
+    </div>
+    <p class="note">The fair conclusion: at today's rates the three are close on speed. KVP's real distinction is that the doubling is contractual and needs no renewal decisions for a decade; NSC pays slightly more but forces a reinvestment decision at year 5; an FD gives flexibility but its rate resets at every renewal.</p>
+  </section>
+</main>
+
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 py-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:468px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.72] sm:scale-100 shrink-0">
+<script>
+  atOptions = {
+    'key' : 'a16c0fcd26ca339248720236d7830743',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/a16c0fcd26ca339248720236d7830743"></script>
+      </div>
+    </div>
+  </div>
+</div>
+
+<article class="seo">
+  <h2>What is Kisan Vikas Patra?</h2>
+  <p>Kisan Vikas Patra — almost always shortened to KVP — is a savings certificate issued by the Government of India and sold through post offices across the country. It was launched in 1988, withdrawn in 2011, and relaunched in 2014, and through all those versions its identity has stayed the same: it is the scheme built around a single, memorable promise. Whatever you deposit, the certificate is designed so that your money <strong>doubles</strong> by the time it matures.</p>
+  <p>That design makes KVP unlike almost every other savings product. A fixed deposit tells you a rate and a tenure and leaves you to work out the rest. An NSC tells you a rate and a five-year term. KVP instead fixes the destination — exactly twice your deposit — and lets the maturity period float according to the interest rate in force when you buy. When rates are high, the doubling happens sooner; when rates fall, it takes longer. Everything on this page, including the calculator above, flows from that one idea.</p>
+  <p>Despite the name, you do not need to be a farmer (a <em>kisan</em>) to buy it. Any resident Indian adult can invest, singly or jointly, and a parent or guardian can buy a certificate for a minor. It is backed by the Government of India, which makes it a sovereign-guaranteed instrument — the risk of losing your deposit is, for practical purposes, the risk of the government itself defaulting.</p>
+
+  <h2>How the KVP doubling actually works</h2>
+  <p>KVP interest is compounded <strong>annually</strong>. If you deposit an amount P at a rate of r% per year, its value after t years is the standard compound-interest formula:</p>
+  <div class="formula">Value = P × (1 + r/100)<sup>t</sup> &nbsp;·&nbsp; Doubling time = ln(2) ÷ ln(1 + r/100)</div>
+  <p>Setting the value equal to 2P and solving for t gives the doubling time. At the current rate of 7.5% per annum, that works out to ln(2) ÷ ln(1.075) ≈ 9.58 years — about <strong>115 months</strong>, or 9 years and 7 months. This is the figure the government notifies for certificates sold at this rate, and it is exactly what the calculator above computes from the formula rather than copying from a table. Change the rate in the calculator and watch the doubling time move: at 7% it stretches to roughly 126 months, and at 8% it shortens to about 108 months.</p>
+  <p>Two honest clarifications matter here. First, your money does not sit untouched and then suddenly jump to double in the final month. It grows every single year through annual compounding — ₹1,00,000 becomes ₹1,07,500 after one year, ₹1,15,563 after two, and crosses ₹2,00,000 right at the doubling point. The year-by-year table above shows this progression for your own deposit. Second, the doubling period printed on your certificate is the one in force on your purchase date. If the government cuts the rate next quarter, new buyers get a longer doubling period, but a certificate you already hold keeps the schedule it was sold with. The doubling period follows the rate in force at purchase — always.</p>
+
+  <h2>How to use this KVP calculator</h2>
+  <p>The calculator has two modes. In <strong>Grow a deposit</strong> mode, enter the amount you plan to invest and the rate (7.5% is pre-filled, but you can change it to test older certificates or future rates). You instantly get the doubling time in years, months and total months, the maturity value — always exactly twice the deposit — the interest earned, and the value of your deposit in any year you choose, which is handy for questions like “what will my KVP be worth when my daughter turns 18?” The growth table below the result lists every year up to doubling and a few years beyond, and you can download it as a CSV file.</p>
+  <p>In <strong>Reach a target</strong> mode, the question is reversed: tell the calculator the amount you want to end up with, and it works out the deposit you need to make today. If your horizon is exactly the doubling period, the answer is always half the target — a useful rule of thumb. For shorter horizons the required deposit is larger, and the calculator handles that maths for you too.</p>
+
+  <h2>KVP rules: minimum, maximum, and who can buy</h2>
+  <ul>
+    <li><strong>Minimum investment:</strong> ₹1,000. Certificates are issued in multiples of ₹100 above the minimum.</li>
+    <li><strong>Maximum investment:</strong> there is no maximum limit. You can invest any amount and hold any number of certificates.</li>
+    <li><strong>Who can buy:</strong> any resident Indian adult, individually or jointly with up to two other adults (joint A — all holders; joint B — any one holder). A parent or legal guardian can buy on behalf of a minor or a person of unsound mind.</li>
+    <li><strong>Where:</strong> any post office in India, and through the India Post / IPPB digital channels where available. You receive an electronic certificate or a passbook entry rather than the printed certificates of the past.</li>
+    <li><strong>Nomination:</strong> available and strongly recommended — name a nominee at the time of purchase.</li>
+    <li><strong>Transfer:</strong> a certificate can be transferred from one person to another with the consent of the post office, and pledged as security for a loan.</li>
+  </ul>
+
+  <h2>The interest rate — and why the doubling period keeps changing</h2>
+  <p>KVP's interest rate is not set by a bank or by the post office. It is notified by the Ministry of Finance as part of the small savings schemes framework, and since 2016 these rates have been reviewed <strong>every quarter</strong>, loosely linked to yields on government securities of similar maturity. At the time of writing the KVP rate is <strong>7.5% per annum, compounded annually</strong>.</p>
+  <p>This quarterly review is why older articles quote different doubling periods — 118 months, 120 months, 124 months — and all of them were correct for the certificates sold in their period. A KVP bought when the rate was 6.9% doubles more slowly than one bought at 7.5%. When you read any doubling figure, always ask: at what rate, and for certificates bought when? Our calculator defaults to the current 7.5% but lets you enter any rate, so it stays correct even after the next quarterly revision.</p>
+
+  <h2>Tax treatment of KVP</h2>
+  <p>KVP's tax position is a mix of one benefit and one ongoing cost. The benefit: the amount you invest qualifies for a deduction under <strong>Section 80C</strong> of the Income Tax Act, within the overall ₹1.5 lakh annual limit shared with PPF, ELSS, life insurance premiums and similar instruments (this applies under the old tax regime).</p>
+  <p>The cost: the interest is <strong>taxable</strong>. It is taxed at your income-tax slab rate as “income from other sources”, on an accrual basis — meaning each year's interest is taxable in that year even though you receive nothing until maturity. There is, however, a softening feature: because the accrued interest is deemed to be reinvested in the scheme, that interest itself qualifies for the 80C deduction in the year it accrues, within the same ₹1.5 lakh overall limit — except in the final year, when the interest is actually paid out to you and no deduction applies. No TDS is deducted on KVP interest, so the responsibility for declaring it sits with you. If you are in a high tax slab, this annual tax drag is the strongest argument against KVP, and it is worth modelling honestly before investing a large sum.</p>
+
+  <h2>Lock-in and premature closure</h2>
+  <p>KVP is a long-horizon instrument, and its exit rules reflect that. There is a <strong>lock-in of 30 months</strong> (two and a half years) from the date of issue. Within that period, premature closure is possible only in narrow circumstances: the death of the holder (or of a joint holder), a court order, or forfeiture by a pledgee such as a bank that holds the certificate as security.</p>
+  <p>After the lock-in ends, you may close the certificate early — but you will not receive the full compounded value for the time elapsed. Instead, the post office pays according to an official premature-encashment table, which credits a lower amount than the annual-compounding curve would suggest. The practical lesson is simple: money you may need within the next two and a half years does not belong in KVP, and money you close out early in years three to five leaves a noticeable part of its growth behind.</p>
+
+  <h2>KVP vs FD vs NSC: which one suits you?</h2>
+  <p>The comparison strip above gives the numbers; here is the reasoning behind them. On pure rate, NSC currently edges ahead at 7.7%, KVP sits at 7.5%, and a typical bank FD for a long tenure is around 7% — though FD rates vary by bank and senior citizens usually get an extra 0.50%. On that basis NSC “doubles fastest on paper”, but the phrase <em>on paper</em> is doing real work: NSC matures in exactly five years, long before doubling, so you must reinvest the maturity proceeds at whatever rate prevails then to complete the doubling. KVP asks for no such decision — one purchase, one certificate, and the doubling completes itself in about 115 months. An FD sits at the other end: maximum flexibility of tenure and bank choice, but the rate resets at every renewal, interest is taxed every year with no reinvestment deduction, and deposit insurance covers only ₹5 lakh per bank, whereas both post-office schemes carry a sovereign guarantee on the full amount.</p>
+  <p>A reasonable way to choose: pick NSC if your goal is five years away and you want the 80C benefit with a slightly higher rate; pick KVP if your goal is nine to ten years away, you value a known doubling outcome, and you dislike renewal decisions; pick an FD if the money might be needed at an unpredictable time and liquidity matters more than the last fraction of return.</p>
+
+  <h2>Who should — and should not — buy KVP</h2>
+  <p>KVP suits savers who want a government-guaranteed, completely hands-off home for money earmarked for a distant, date-flexible goal: a child's higher education a decade away, a future home down payment, or simply the conservative slice of a family's savings. Its lack of a maximum limit also makes it one of the few small-savings schemes usable for large sums, unlike PPF's ₹1.5 lakh annual cap.</p>
+  <p>It is a poor fit if you are in the highest tax slab and have unused room in instruments whose returns are taxed more gently; if your goal has a fixed date under five years; or if beating inflation by a wide margin is essential — at 7.5%, KVP's job is to preserve and steadily grow purchasing power, roughly doubling nominal money in nine and a half years, not to multiply wealth the way equities can over the same period, with all the risk that involves. Used for the right job, though, the humble certificate does exactly what its name has promised since 1988: it doubles your patra — your deposit — with the full faith of the Government of India behind it.</p>
+
+  <h2>How to buy Kisan Vikas Patra</h2>
+  <p>Visit any post office with your Aadhaar and PAN, fill in the KVP application form, name a nominee, and pay by cash (for small amounts), cheque, or from your post-office savings account. Certificates are now issued in electronic form, recorded against your account, with a passbook or statement as proof. If you hold an IPPB account or use India Post's digital services, purchase and tracking may be available online depending on current facilities. Before you hand over the money, confirm the rate and doubling period printed for that quarter — that schedule is yours for the life of the certificate.</p>
+</article>
+
+<section class="faqsec">
+  <h2>KVP calculator — frequently asked questions</h2>
+
+  <details class="faq">
+    <summary>How long does KVP take to double my money?</summary>
+    <p>It depends on the interest rate in force on the day you buy the certificate. At the current 7.5% per annum, compounded annually, a Kisan Vikas Patra deposit doubles in about 115 months — roughly 9 years and 7 months. The doubling period is not fixed forever: it follows the rate locked in at purchase, so a certificate bought when the rate was different doubles on a different schedule.</p>
+  </details>
+
+  <details class="faq">
+    <summary>What is the current KVP interest rate?</summary>
+    <p>Kisan Vikas Patra currently earns 7.5% per annum, compounded annually. The rate is set by the Government of India and revised every quarter along with the other small savings schemes, so always confirm the rate in force when you buy — the calculator on this page lets you change the rate to match.</p>
+  </details>
+
+  <details class="faq">
+    <summary>What is the minimum and maximum amount I can invest in KVP?</summary>
+    <p>The minimum investment is ₹1,000, and certificates are issued in multiples of ₹100 above that. There is no maximum limit — you can invest any amount, and you can hold any number of certificates, singly or jointly.</p>
+  </details>
+
+  <details class="faq">
+    <summary>Is KVP interest taxable? Do I get Section 80C benefits?</summary>
+    <p>The amount you invest in KVP qualifies for a deduction under Section 80C, within the overall ₹1.5 lakh yearly limit. The interest is taxable at your income-tax slab rate. Because the interest is deemed to be reinvested each year, the accrued interest also qualifies for the 80C deduction in the year it accrues (except in the final year, when it is paid out), again within the overall 80C limit.</p>
+  </details>
+
+  <details class="faq">
+    <summary>Can I close my KVP certificate before maturity?</summary>
+    <p>KVP has a lock-in of 30 months (2½ years) from the date of issue. Before that, premature closure is allowed only in specific situations such as the death of the holder, a court order, or forfeiture by a pledgee. After the lock-in, you can close the certificate early, but you receive a reduced value based on the official premature-encashment table rather than the full compounded amount.</p>
+  </details>
+
+  <details class="faq">
+    <summary>Who can buy KVP, and where?</summary>
+    <p>Any resident Indian adult can buy Kisan Vikas Patra at any post office, singly or jointly with up to two other adults. A parent or guardian can buy it on behalf of a minor, and a person of unsound mind can be invested for through a guardian. Certificates can also be bought through the India Post / IPPB digital channels where available.</p>
+  </details>
+</section>
+
+<section data-seo-related="1" aria-label="Related free tools" style="max-width:72rem;margin:2.5rem auto;padding:0 1.5rem"><h2 style="font-size:1.35rem;margin:0 0 1rem">Related free tools</h2><ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.65rem 1.5rem;list-style:none;padding:0;margin:0"><li style="margin:0"><a href="https://finance.fixoraa.tech/doublemoney/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Rule of 72 Calculator: Doubling Time Chart</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/wealthmint/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">PPF Calculator</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/bondyield/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">BondYield</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/nsccalc/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">NSCCalc</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/overpay/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">OverPay</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/cardpayoff/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Credit Card Payoff Calculator: Time and Total Cost to Clear Your Card</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/overtimecalculator/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Overtime Calculator</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/rentorown/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">RentOrOwn</a></li></ul></section>
+<footer class="site">
+  <div class="fbrand">DoublePatra</div>
+  <p style="max-width:60ch;margin:8px auto">DoublePatra is a free KVP calculator for India's Kisan Vikas Patra — doubling time, maturity value, year-by-year growth and a reverse target planner, computed live from the rate you enter. Figures are estimates based on annual compounding; confirm the rate and rules in force at your post office before investing.</p>
+  <div class="flinks">
+    <a href="https://fixoraa.tech">Home</a>
+    <a href="https://fixoraa.tech">More Tools</a>
+  </div>
+  <p style="margin:6px 0 0">Made by <a href="https://fixoraa.tech">Fixoraa</a> · Free forever · No signup, no paywall, no watermark</p>
+</footer>
+
+<script id="kvp-core">
+/* DoublePatra core KVP maths — pure functions, verified by the build test gate. */
+function kvpDoublingYears(ratePct){ return Math.log(2) / Math.log(1 + ratePct / 100); }
+function kvpDoublingMonths(ratePct){ return Math.round(kvpDoublingYears(ratePct) * 12); }
+function kvpValueAt(principal, ratePct, years){ return principal * Math.pow(1 + ratePct / 100, years); }
+function kvpDepositForTarget(target, ratePct, years){ return target / Math.pow(1 + ratePct / 100, years); }
+</script>
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var fmt = function(n){ return "₹" + Math.round(n).toLocaleString("en-IN"); };
+  var fmtX = function(n){ return "×" + n.toFixed(2); };
+
+  function validRate(r){ return isFinite(r) && r > 0 && r <= 30; }
+
+  function splitMonths(totalMonths){
+    var y = Math.floor(totalMonths / 12), m = totalMonths % 12;
+    var parts = [];
+    if (y > 0) parts.push(y + (y === 1 ? " year" : " years"));
+    if (m > 0) parts.push(m + (m === 1 ? " month" : " months"));
+    return parts.length ? parts.join(" ") : "0 months";
+  }
+
+  var lastRows = [];
+
+  function calcGrow(){
+    var P = parseFloat($("inDeposit").value);
+    var r = parseFloat($("inRate").value);
+    var yr = parseFloat($("inYear").value);
+    var ok = isFinite(P) && P > 0 && validRate(r);
+    $("errGrow").style.display = ok ? "none" : "block";
+    $("minWarn").style.display = (ok && P < 1000) ? "block" : "none";
+    if (!ok) return;
+    if (!isFinite(yr) || yr < 1) yr = 1;
+    if (yr > 40) yr = 40;
+
+    var months = kvpDoublingMonths(r);
+    var maturity = P * 2;
+    $("outYears").textContent = splitMonths(months);
+    $("outMonths").textContent = months + " months to double at " + r + "%";
+    $("outDeposit").textContent = fmt(P);
+    $("outMaturity").textContent = fmt(maturity);
+    $("outInterest").textContent = fmt(maturity - P);
+    $("outYearLabel").textContent = "Value in year " + Math.round(yr);
+    $("outYearValue").textContent = fmt(kvpValueAt(P, r, yr));
+
+    /* hero certificate */
+    $("certFrom").textContent = fmt(P);
+    $("certTo").textContent = fmt(maturity);
+    $("certWhen").textContent = "in " + splitMonths(months) + " · " + months + " months at " + r + "%";
+
+    /* growth table: year 0 .. doubling + 3 years beyond */
+    var dYears = kvpDoublingYears(r);
+    var lastYear = Math.ceil(dYears) + 3;
+    var crossed = false;
+    lastRows = [["Year","Value at year end (INR)","Interest earned so far (INR)","Multiple of deposit"]];
+    var html = "";
+    for (var y = 0; y <= lastYear; y++){
+      var v = kvpValueAt(P, r, y);
+      var isCross = !crossed && y > 0 && v >= maturity;
+      if (isCross) crossed = true;
+      html += "<tr" + (isCross ? " class=\"double-row\"" : "") + "><td>" + (y === 0 ? "Today" : "Year " + y) +
+        (isCross ? "<span class=\"pill\">2× REACHED</span>" : "") + "</td><td>" + fmt(v) + "</td><td>" +
+        fmt(v - P) + "</td><td>" + fmtX(v / P) + "</td></tr>";
+      lastRows.push([y === 0 ? "Today" : "Year " + y, Math.round(v), Math.round(v - P), (v / P).toFixed(2)]);
+    }
+    $("growthBody").innerHTML = html;
+    syncCmpKvp(r);
+  }
+
+  function calcTarget(){
+    var T = parseFloat($("inTarget").value);
+    var r = parseFloat($("inRate2").value);
+    var yrs = parseFloat($("inYears2").value);
+    var ok = isFinite(T) && T > 0 && validRate(r) && isFinite(yrs) && yrs >= 0.5;
+    $("errTarget").style.display = ok ? "none" : "block";
+    if (!ok) return;
+    var need = kvpDepositForTarget(T, r, yrs);
+    $("outNeed").textContent = fmt(need);
+    $("outNeedSub").textContent = "grows to " + fmt(T) + " in " + yrs + " years at " + r + "%";
+    $("outTargetEcho").textContent = fmt(T);
+    $("outGap").textContent = fmt(T - need);
+  }
+
+  function doublingLabel(ratePct){
+    if (!validRate(ratePct)) return "—";
+    return "≈" + kvpDoublingMonths(ratePct) + " months";
+  }
+  function syncCmpKvp(r){
+    if (document.activeElement !== $("cmpKvpRate")) $("cmpKvpRate").value = r;
+    $("cmpKvpTime").textContent = doublingLabel(r);
+  }
+  function calcCompare(){
+    $("cmpKvpTime").textContent = doublingLabel(parseFloat($("cmpKvpRate").value));
+    $("cmpFdTime").textContent = doublingLabel(parseFloat($("cmpFdRate").value));
+    $("cmpNscTime").textContent = doublingLabel(parseFloat($("cmpNscRate").value));
+  }
+
+  /* mode tabs */
+  function setMode(target){
+    $("modeGrow").hidden = target;
+    $("modeTarget").hidden = !target;
+    $("tabGrow").setAttribute("aria-selected", String(!target));
+    $("tabTarget").setAttribute("aria-selected", String(target));
+    if (target){
+      var r = parseFloat($("inRate").value);
+      if (validRate(r)) $("inYears2").value = kvpDoublingYears(r).toFixed(2);
+      calcTarget();
+    } else { calcGrow(); }
+  }
+  $("tabGrow").addEventListener("click", function(){ setMode(false); });
+  $("tabTarget").addEventListener("click", function(){ setMode(true); });
+
+  /* wiring */
+  ["inDeposit","inRate","inYear"].forEach(function(id){ $(id).addEventListener("input", calcGrow); });
+  ["inTarget","inRate2","inYears2"].forEach(function(id){ $(id).addEventListener("input", calcTarget); });
+  ["cmpKvpRate","cmpFdRate","cmpNscRate"].forEach(function(id){ $(id).addEventListener("input", calcCompare); });
+  $("btnCalc").addEventListener("click", calcGrow);
+  $("btnCalc2").addEventListener("click", calcTarget);
+  document.querySelectorAll(".qchip").forEach(function(ch){
+    ch.addEventListener("click", function(){ $("inDeposit").value = ch.getAttribute("data-amt"); calcGrow(); });
+  });
+  $("btnCsv").addEventListener("click", function(){
+    var csv = lastRows.map(function(row){ return row.join(","); }).join("\n");
+    var blob = new Blob([csv], { type: "text/csv" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "kvp-growth-table.csv";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+  });
+
+  calcGrow();
+  calcTarget();
+  calcCompare();
+})();
+</script>
+</body>
+</html>

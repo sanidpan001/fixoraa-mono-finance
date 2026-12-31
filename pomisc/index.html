@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Post Office Monthly Income Scheme Interest | POMIS Calculator</title>
+<meta name="description" content="Free POMIS calculator for the Post Office Monthly Income Scheme: enter your deposit and the current 7.4% rate to see your exact monthly payout, total interest…">
+<link rel="canonical" href="https://finance.fixoraa.tech/pomisc/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="POMIS Calculator — Post Office Monthly Income Scheme Interest &amp; Payout | MonthlyMint">
+<meta property="og:description" content="Work out your monthly income from a Post Office Monthly Income Scheme (POMIS) deposit in seconds — monthly payout, 5-year interest, maturity and early-closure estimate.">
+<meta property="og:url" content="https://finance.fixoraa.tech/pomisc/">
+<script defer src="https://t.fixoraa.tech/track.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://www.highrevenueformat.com">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800;9..144,900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FFF9EE; --ink:#2E1F16; --muted:#5C4633; --brick:#8C2D1B; --brick-dark:#6E2113;
+    --postgreen:#175E4C; --slip:#FFF1D6; --gold:#8A5E0B; --line:#EBD9B8; --card:#FFFFFF;
+  }
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;}
+  .font-display{font-family:'Fraunces',Georgia,serif;}
+  /* postmark stamp */
+  .postmark{width:118px;height:118px;border:3px dashed var(--brick);border-radius:9999px;display:flex;align-items:center;justify-content:center;text-align:center;transform:rotate(10deg);color:var(--brick);background:rgba(255,255,255,.55)}
+  .postmark-inner{border:1.5px solid var(--brick);border-radius:9999px;width:96px;height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
+  /* envelope flap on the calculator card */
+  .envelope{position:relative;background:var(--card);border:1.5px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 18px 44px -22px rgba(46,31,22,.28)}
+  .flap{height:54px;background:linear-gradient(135deg,#F7E3BC 0%,#FBEFD2 55%,#F3DCA6 100%);clip-path:polygon(0 0,100% 0,50% 100%);border-bottom:1.5px dashed var(--line)}
+  /* money-order slip perforation */
+  .perf{background-image:radial-gradient(circle at 6px 50%, var(--bg) 5px, transparent 5.5px);background-size:22px 100%;background-repeat:repeat-x;background-position:center;}
+  .slip{background:var(--slip);border:1.5px solid var(--line);border-radius:18px;}
+  .stampbox{width:74px;height:88px;border:2px dashed var(--brick);border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--brick);background:#FFFDF6;transform:rotate(3deg)}
+  input[type=number],input[type=month],select{outline:none}
+  input:focus,select:focus{border-color:var(--brick)!important;box-shadow:0 0 0 3px rgba(140,45,27,.16)}
+  .seg button{transition:all .15s ease}
+  .seg button[aria-pressed="true"]{background:var(--brick);color:#fff;border-color:var(--brick)}
+  .chip{transition:all .15s ease}
+  .chip:hover{border-color:var(--brick);color:var(--brick)}
+  table.ledger td, table.ledger th{border-bottom:1px dashed var(--line)}
+  details.faq{border:1.5px solid var(--line);border-radius:16px;background:#fff}
+  details.faq summary{cursor:pointer;list-style:none}
+  details.faq summary::-webkit-details-marker{display:none}
+  details.faq[open ] summary .plus{transform:rotate(45deg)}
+  .plus{transition:transform .2s ease}
+  @media (max-width:400px){ .postmark{width:96px;height:96px} .postmark-inner{width:78px;height:78px} }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "POMIS Calculator — MonthlyMint",
+  "url": "https://finance.fixoraa.tech/pomisc/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+  "description": "Free unofficial Post Office Monthly Income Scheme (POMIS) calculator: monthly payout, total interest over 5 years, maturity value, year-wise summary and early-closure estimate."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "What is the current POMIS interest rate?", "acceptedAnswer": { "@type": "Answer", "text": "The widely notified Post Office Monthly Income Scheme rate is 7.4% per annum, payable monthly. Small savings rates are reviewed by the government every quarter and can change, so this calculator keeps the rate editable — check the latest notified rate at your post office and update the field if it differs." } },
+    { "@type": "Question", "name": "How is the POMIS monthly income calculated?", "acceptedAnswer": { "@type": "Answer", "text": "Monthly payout = deposit × annual rate ÷ 1200. For example, ₹9,00,000 at 7.4% gives ₹9,00,000 × 7.4 ÷ 1200 = ₹5,550 every month. This calculator rounds the monthly payout to the nearest whole rupee and builds the yearly and 5-year totals from that rounded figure." } },
+    { "@type": "Question", "name": "Is POMIS interest compounded like a fixed deposit?", "acceptedAnswer": { "@type": "Answer", "text": "No. POMIS pays simple interest out every month — the interest leaves the account as income instead of being reinvested, so there is no compounding. Your principal stays intact and is returned in full at the end of the 5-year tenure." } },
+    { "@type": "Question", "name": "What are the POMIS deposit limits for single and joint accounts?", "acceptedAnswer": { "@type": "Answer", "text": "As widely published, a single account can hold up to ₹9 lakh and a joint account up to ₹15 lakh, with deposits made in multiples of ₹1,000 and a minimum of ₹1,000. This calculator keeps the amount field free but warns you if your deposit crosses the cap for the account type you selected." } },
+    { "@type": "Question", "name": "Can I close a POMIS account before 5 years?", "acceptedAnswer": { "@type": "Answer", "text": "Generally, premature closure is allowed after 1 year. As per the widely published rules, closing between 1 and 3 years deducts 2% of the principal as a penalty, and closing between 3 and 5 years deducts 1%. Closure before 1 year generally gives no benefit except in special circumstances. Use the early-closure estimator on this page for an informational figure and confirm the exact treatment at your post office." } },
+    { "@type": "Question", "name": "Is POMIS monthly interest taxable?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, the monthly interest is taxable as income in the year you receive it, and POMIS deposits do not qualify for a Section 80C deduction. Tax rules change and personal situations differ, so treat this as general information and consult a tax professional for advice on your own return." } }
+  ]
+}
+</script>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Post Office Monthly Income Scheme Interest | POMIS Calculator">
+<meta name="twitter:description" content="Free POMIS calculator for the Post Office Monthly Income Scheme: enter your deposit and the current 7.4% rate to see your exact monthly payout, total interest…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fixoraa", "item": "https://fixoraa.tech/"}, {"@type": "ListItem", "position": 2, "name": "Finance tools", "item": "https://finance.fixoraa.tech/"}, {"@type": "ListItem", "position": 3, "name": "POMIS Calculator", "item": "https://finance.fixoraa.tech/pomisc/"}]}</script>
+<meta property="og:image" content="https://finance.fixoraa.tech/og.png"><meta name="twitter:image" content="https://finance.fixoraa.tech/og.png">
+</head>
+<body class="antialiased">
+
+<!-- ===== HEADER ===== -->
+<header class="sticky top-0 z-40 no-print" style="background:rgba(255,249,238,.94);backdrop-filter:blur(8px);border-bottom:1.5px solid var(--line)">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 py-3 flex items-center gap-3 flex-wrap">
+    <a href="https://finance.fixoraa.tech/pomisc/" class="flex items-center gap-2.5 mr-auto">
+      <span class="flex items-center justify-center w-10 h-10 rounded-xl text-white font-display" style="background:var(--brick);font-weight:900;font-size:19px" aria-hidden="true">M✉</span>
+      <span class="font-display" style="font-weight:900;font-size:21px;letter-spacing:-.01em">Monthly<span style="color:var(--brick)">Mint</span></span>
+    </a>
+    <span class="hidden sm:inline-flex items-center gap-1.5 text-[12px] font-bold px-3 py-1.5 rounded-full" style="background:#EAF4EF;color:var(--postgreen);border:1.5px solid #BFE0D2">✓ Unlimited Free Usage</span>
+    <nav class="flex items-center gap-2">
+      <a href="https://fixoraa.tech" class="text-sm font-bold px-4 py-2 rounded-full border-[1.5px]" style="border-color:var(--ink)">Home</a>
+      <a href="https://fixoraa.tech" class="text-sm font-bold px-4 py-2 rounded-full text-white" style="background:var(--ink)">More Tools</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== TOP AD (Adsterra) ===== -->
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 pt-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:728px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.44] sm:scale-100 shrink-0">
+        <script>
+          atOptions = { 'key' : '4e68ac77881c17fe128a46565d9a4e8c', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+        </script>
+        <script src="https://www.highrevenueformat.com/4e68ac77881c17fe128a46565d9a4e8c/invoke.js"></script>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="mx-auto max-w-6xl px-4 sm:px-6">
+
+  <!-- ===== HERO ===== -->
+  <section class="pt-8 sm:pt-12 pb-6">
+    <div class="flex items-start gap-6">
+      <div class="flex-1 min-w-[240px]">
+        <p class="text-[12px] font-black tracking-[0.22em] uppercase" style="color:var(--gold)">Post Office Monthly Income Scheme · India Post Small Savings</p>
+        <h1 class="font-display" style="font-size:clamp(32px,5.2vw,50px);font-weight:900;line-height:1.1;margin:10px 0 12px">POMIS Calculator — Your Exact Monthly Payout, Before You Deposit</h1>
+        <p class="text-[16px] sm:text-[17px] leading-relaxed max-w-2xl" style="color:var(--muted)">Type in your deposit and see the money-order math instantly: monthly payout, interest year by year, total interest over 5 years and the principal you get back at maturity — plus an early-closure estimate if life changes the plan.</p>
+        <div class="flex flex-wrap gap-2 mt-5">
+          <span class="text-[13px] font-bold px-3 py-1.5 rounded-full bg-white" style="border:1.5px solid var(--line)">Rate 7.4% p.a. (editable)</span>
+          <span class="text-[13px] font-bold px-3 py-1.5 rounded-full bg-white" style="border:1.5px solid var(--line)">Tenure 5 years</span>
+          <span class="text-[13px] font-bold px-3 py-1.5 rounded-full bg-white" style="border:1.5px solid var(--line)">Single ₹9L · Joint ₹15L caps</span>
+          <span class="text-[13px] font-bold px-3 py-1.5 rounded-full bg-white" style="border:1.5px solid var(--line)">No signup · No watermark</span>
+        </div>
+        <p class="mt-4 text-[13px] font-semibold inline-flex px-3 py-2 rounded-xl" style="background:#FDF0E7;color:var(--brick-dark);border:1.5px dashed var(--brick)">ℹ Unofficial calculator — MonthlyMint is not a post office or government website. Always confirm the current rate and rules at your post office.</p>
+      </div>
+      <div class="hidden md:flex flex-col items-center gap-3 shrink-0 pt-2" aria-hidden="true">
+        <div class="postmark"><div class="postmark-inner"><span style="font-size:10px;font-weight:900;letter-spacing:.14em">MONTHLY</span><span class="font-display" style="font-size:19px;font-weight:900">INCOME</span><span style="font-size:10px;font-weight:900;letter-spacing:.14em">PAID ★ 5 YRS</span></div></div>
+        <div class="stampbox"><span style="font-size:22px">✉</span><span style="font-size:10px;font-weight:900;letter-spacing:.1em">₹ MONTHLY</span><span style="font-size:10px;font-weight:700">EST. 7.4%</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TOOL : ENVELOPE CARD ===== -->
+  <section aria-label="POMIS calculator" class="pb-4">
+    <div class="envelope">
+      <div class="flap" aria-hidden="true"></div>
+      <div class="p-5 sm:p-8 pt-4 grid lg:grid-cols-[1fr_400px] gap-8">
+
+        <!-- Inputs -->
+        <div>
+          <h2 class="font-display" style="font-size:23px;font-weight:900">Your deposit envelope</h2>
+          <p class="text-sm mt-1" style="color:var(--muted)">Fill three fields — the money-order slip on the right updates live.</p>
+
+          <label for="acctType" class="block text-sm font-black mt-6 mb-2">Account type</label>
+          <div class="seg grid grid-cols-2 gap-2" role="group" aria-label="Account type">
+            <button type="button" id="btnSingle" aria-pressed="true" class="py-3 rounded-xl border-[1.5px] font-bold text-sm" style="border-color:var(--line);background:#fff">Single account<br><span class="text-[12px] font-semibold opacity-80">cap ₹9,00,000</span></button>
+            <button type="button" id="btnJoint" aria-pressed="false" class="py-3 rounded-xl border-[1.5px] font-bold text-sm" style="border-color:var(--line);background:#fff">Joint account<br><span class="text-[12px] font-semibold opacity-80">cap ₹15,00,000</span></button>
+          </div>
+
+          <label for="deposit" class="block text-sm font-black mt-6 mb-2">Deposit amount (₹)</label>
+          <input id="deposit" type="number" inputmode="numeric" min="0" step="1000" value="900000" class="w-full text-xl font-black px-4 py-3.5 rounded-xl border-[1.5px] bg-white" style="border-color:var(--line)" aria-describedby="capNote multNote">
+          <div class="flex flex-wrap gap-2 mt-3">
+            <button type="button" class="chip preset text-[13px] font-bold px-3 py-1.5 rounded-full bg-white" data-amt="100000" style="border:1.5px solid var(--line)">₹1 lakh</button>
+            <button type="button" class="chip preset text-[13px] font-bold px-3 py-1.5 rounded-full bg-white" data-amt="300000" style="border:1.5px solid var(--line)">₹3 lakh</button>
+            <button type="button" class="chip preset text-[13px] font-bold px-3 py-1.5 rounded-full bg-white" data-amt="500000" style="border:1.5px solid var(--line)">₹5 lakh</button>
+            <button type="button" class="chip preset text-[13px] font-bold px-3 py-1.5 rounded-full bg-white" data-amt="900000" style="border:1.5px solid var(--line)">₹9 lakh</button>
+            <button type="button" class="chip preset text-[13px] font-bold px-3 py-1.5 rounded-full bg-white" data-amt="1500000" style="border:1.5px solid var(--line)">₹15 lakh</button>
+          </div>
+          <p id="capNote" class="text-[13px] mt-3 font-semibold" style="color:var(--postgreen)">Guidance: a single account can hold up to ₹9,00,000 (widely published cap). The amount field stays free so you can plan freely.</p>
+          <p id="capWarn" class="hidden text-[13px] mt-2 font-bold px-3 py-2.5 rounded-xl" style="background:#FDECEA;color:var(--brick-dark);border:1.5px solid #F3B7AC" role="alert"></p>
+          <p id="multNote" class="hidden text-[13px] mt-2 font-semibold px-3 py-2.5 rounded-xl" style="background:#FFF6E0;color:var(--gold);border:1.5px solid var(--line)">Note: POMIS deposits are made in multiples of ₹1,000 — round your planned deposit to the nearest ₹1,000.</p>
+
+          <div class="grid sm:grid-cols-2 gap-4 mt-6">
+            <div>
+              <label for="rate" class="block text-sm font-black mb-2">Interest rate (% per year)</label>
+              <input id="rate" type="number" inputmode="decimal" min="0" max="30" step="0.1" value="7.4" class="w-full text-lg font-black px-4 py-3 rounded-xl border-[1.5px] bg-white" style="border-color:var(--line)">
+              <p class="text-[12.5px] mt-2 font-semibold" style="color:var(--muted)">Current notified rate — change if it differs. Rates are reviewed quarterly.</p>
+            </div>
+            <div>
+              <label for="depMonth" class="block text-sm font-black mb-2">Deposit month (for payout calendar)</label>
+              <input id="depMonth" type="month" value="2026-11" class="w-full text-lg font-black px-4 py-3 rounded-xl border-[1.5px] bg-white" style="border-color:var(--line)">
+              <p class="text-[12.5px] mt-2 font-semibold" style="color:var(--muted)">Tenure is fixed at 5 years (60 monthly payouts).</p>
+            </div>
+          </div>
+
+          <button id="calcBtn" type="button" class="w-full mt-7 py-4 rounded-2xl text-white font-black text-[17px]" style="background:var(--brick)">Calculate my monthly income →</button>
+          <p class="text-[12.5px] mt-3 text-center font-semibold" style="color:var(--muted)">Formula: monthly payout = deposit × rate ÷ 1200, rounded to the nearest whole rupee. Interest is paid monthly — it is <strong>not compounded</strong>.</p>
+        </div>
+
+        <!-- Money-order slip results -->
+        <div>
+          <div class="slip p-5 sm:p-6">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <p class="text-[11px] font-black tracking-[0.2em] uppercase" style="color:var(--gold)">Money order · Monthly payout</p>
+                <p id="rMonthly" class="font-display" style="font-size:44px;font-weight:900;line-height:1.05;color:var(--postgreen)">₹5,550</p>
+                <p class="text-[13px] font-semibold" style="color:var(--muted)">every month, for 60 months</p>
+              </div>
+              <div class="stampbox shrink-0" aria-hidden="true"><span style="font-size:20px">✉</span><span style="font-size:9px;font-weight:900;letter-spacing:.08em">POMIS</span><span style="font-size:9px;font-weight:700">5 YEAR</span></div>
+            </div>
+            <div class="perf my-4" style="height:14px" aria-hidden="true"></div>
+            <dl class="grid grid-cols-2 gap-x-4 gap-y-3 text-[14px]">
+              <div><dt class="font-semibold" style="color:var(--muted)">Interest per year</dt><dd id="rYearly" class="font-black text-[17px]">₹66,600</dd></div>
+              <div><dt class="font-semibold" style="color:var(--muted)">Total interest (5 yrs)</dt><dd id="rTotalInt" class="font-black text-[17px]">₹3,33,000</dd></div>
+              <div><dt class="font-semibold" style="color:var(--muted)">Principal back at maturity</dt><dd id="rMaturity" class="font-black text-[17px]">₹9,00,000</dd></div>
+              <div><dt class="font-semibold" style="color:var(--muted)">Total you receive</dt><dd id="rTotalRecv" class="font-black text-[17px]">₹12,33,000</dd></div>
+            </dl>
+            <p class="mt-4 text-[13.5px] font-bold px-3 py-2.5 rounded-xl bg-white" style="border:1.5px dashed var(--brick);color:var(--brick-dark)">Effective total return over 5 years: <span id="rEffReturn">37.0%</span> of your deposit — paid out monthly, not compounded.</p>
+            <button id="copyBtn" type="button" class="w-full mt-4 py-3 rounded-xl font-black text-sm text-white" style="background:var(--postgreen)">Copy result summary</button>
+            <p id="copyMsg" class="hidden text-center text-[13px] font-bold mt-2" style="color:var(--postgreen)">Copied ✓</p>
+          </div>
+
+          <!-- Payout calendar -->
+          <div class="mt-5 bg-white rounded-[18px] p-5" style="border:1.5px solid var(--line)">
+            <h3 class="font-display" style="font-size:18px;font-weight:900">📅 Payout calendar</h3>
+            <p class="text-[13px] mt-1 font-semibold" style="color:var(--muted)">Simple assumption: payouts begin one month after you deposit and repeat monthly on roughly the same date.</p>
+            <ul class="mt-3 space-y-2 text-[14px] font-semibold">
+              <li class="flex justify-between gap-3"><span style="color:var(--muted)">You deposit</span><strong id="calDeposit">November 2026</strong></li>
+              <li class="flex justify-between gap-3"><span style="color:var(--muted)">First payout</span><strong id="calFirst">December 2026</strong></li>
+              <li class="flex justify-between gap-3"><span style="color:var(--muted)">60th (last) payout</span><strong id="calLast">November 2031</strong></li>
+              <li class="flex justify-between gap-3"><span style="color:var(--muted)">Principal returned</span><strong id="calMaturity">November 2031</strong></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Year-wise ledger -->
+      <div class="px-5 sm:px-8 pb-7">
+        <h3 class="font-display" style="font-size:20px;font-weight:900">Year-wise summary — the ledger view</h3>
+        <p class="text-sm font-semibold mt-1" style="color:var(--muted)">Your principal stays untouched all five years; only interest leaves, month after month.</p>
+        <div class="overflow-x-auto mt-4 rounded-2xl bg-white" style="border:1.5px solid var(--line)">
+          <table class="ledger w-full text-[14px] min-w-[560px]">
+            <thead><tr class="text-left" style="color:var(--muted)"><th class="px-4 py-3 font-black">Year</th><th class="px-4 py-3 font-black">Monthly payout</th><th class="px-4 py-3 font-black">Payouts</th><th class="px-4 py-3 font-black">Interest in year</th><th class="px-4 py-3 font-black">Cumulative interest</th><th class="px-4 py-3 font-black">Principal</th></tr></thead>
+            <tbody id="yearBody"></tbody>
+          </table>
+        </div>
+
+        <!-- Early closure estimator -->
+        <div class="grid md:grid-cols-[1fr_1fr] gap-5 mt-6">
+          <div class="rounded-[18px] p-5 sm:p-6" style="background:#FDF3E3;border:1.5px solid var(--line)">
+            <h3 class="font-display" style="font-size:19px;font-weight:900">What if I close early?</h3>
+            <p class="text-[13.5px] font-semibold mt-1.5 leading-relaxed" style="color:var(--muted)">General published rules, for information only: closure is generally allowed after 1 year. Closing after 1 year but before 3 years deducts <strong>2% of principal</strong>; after 3 years but before 5 years deducts <strong>1%</strong>. Before 1 year there is generally no benefit, except in special cases such as the depositor's death.</p>
+            <label for="closeAfter" class="block text-sm font-black mt-4 mb-2">If I close after…</label>
+            <select id="closeAfter" class="w-full text-base font-bold px-4 py-3 rounded-xl border-[1.5px] bg-white" style="border-color:var(--line)">
+              <option value="1">1 year (penalty zone: 2%)</option>
+              <option value="2">2 years (penalty zone: 2%)</option>
+              <option value="3" selected>3 years (penalty zone: 1%)</option>
+              <option value="4">4 years (penalty zone: 1%)</option>
+            </select>
+          </div>
+          <div class="rounded-[18px] p-5 sm:p-6 bg-white flex flex-col justify-center" style="border:1.5px solid var(--line)" aria-live="polite">
+            <p class="text-[12px] font-black tracking-[0.18em] uppercase" style="color:var(--gold)">Early-closure estimate · informational</p>
+            <p class="mt-2 text-[15px] font-semibold" style="color:var(--muted)">Penalty (<span id="ecPct">1%</span> of principal): <strong id="ecPenalty" style="color:var(--brick-dark)">₹9,000</strong></p>
+            <p class="font-display mt-1" style="font-size:30px;font-weight:900;color:var(--postgreen)">You get back ≈ <span id="ecReturned">₹8,91,000</span></p>
+            <p class="text-[13px] font-semibold mt-1.5" style="color:var(--muted)">Plus the monthly interest you already received by then (<span id="ecInterestPaid">₹1,99,800</span> over <span id="ecMonths">36</span> payouts). Confirm the exact closure treatment at your post office before deciding.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 py-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:468px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.72] sm:scale-100 shrink-0">
+<script>
+  atOptions = {
+    'key' : 'a16c0fcd26ca339248720236d7830743',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/a16c0fcd26ca339248720236d7830743"></script>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="mx-auto max-w-6xl px-4 sm:px-6">
+  <!-- ===== SEO ARTICLE ===== -->
+  <article class="pb-4 max-w-3xl" style="line-height:1.75">
+    <h2 class="font-display" style="font-size:28px;font-weight:900;line-height:1.25">Post Office Monthly Income Scheme Calculator: How POMIS Turns One Deposit Into 60 Monthly Payouts</h2>
+    <p class="mt-4">The Post Office Monthly Income Scheme — almost always shortened to POMIS, and sometimes just called the MIS account — is built for one simple job: turning a lump sum into a predictable monthly income. You deposit money once at a post office, and for the next five years the scheme pays you interest every single month. Your original deposit is not touched during the tenure and is returned to you in full when the account matures. For retirees topping up a pension, parents supporting household expenses, or anyone who wants a calm, government-backed income line that arrives like clockwork, POMIS has been a household name in India for decades. This POMIS calculator exists so you can see the exact numbers for your deposit before you visit the post office — no guesswork, no agent, no signup.</p>
+
+    <h3 class="font-display" style="font-size:22px;font-weight:900;margin-top:28px">How the POMIS monthly payout is calculated</h3>
+    <p class="mt-3">The maths behind the scheme is refreshingly plain. POMIS pays <strong>simple interest</strong>, and the monthly payout follows one formula:</p>
+    <p class="mt-3 font-bold px-4 py-3 rounded-xl bg-white" style="border:1.5px dashed var(--brick)">Monthly payout = Deposit × Annual interest rate ÷ 1200</p>
+    <p class="mt-3">The divisor 1200 simply converts an annual percentage into a monthly fraction (100 × 12). This calculator rounds the monthly payout to the nearest whole rupee and then builds every other figure from that rounded payout, so the numbers on the slip always add up: interest per year is the monthly payout × 12, total interest over the tenure is the monthly payout × 60, and what you receive in total is your principal back plus those 60 payouts. Small savings interest rates are notified by the government and reviewed every quarter. The rate widely published for POMIS at the time of writing is <strong>7.4% per annum</strong>, which is why the calculator defaults to 7.4% — but the field is fully editable and clearly labelled, because the rate that matters is the one notified when you open your account. Importantly, the rate you start with is the rate your account keeps for its full five years, even if notified rates change later.</p>
+
+    <h3 class="font-display" style="font-size:22px;font-weight:900;margin-top:28px">A worked example: ₹9 lakh in a single account</h3>
+    <p class="mt-3">Suppose you deposit ₹9,00,000 — the maximum widely published limit for a single account — at 7.4%. The formula gives ₹9,00,000 × 7.4 ÷ 1200 = <strong>₹5,550 per month</strong>. That is ₹66,600 of interest every year, and ₹3,33,000 of total interest across the five-year tenure. At maturity you also receive your full ₹9,00,000 principal back, so the total money the scheme hands you over its life is ₹12,33,000 — an effective total return of 37% of your deposit, delivered in 60 equal monthly slices plus the final principal repayment. Scale the deposit down and the story scales in proportion: ₹5 lakh pays ₹3,083 a month, ₹3 lakh pays ₹1,850 a month, and even the minimum ₹1,000 deposit earns a small but real monthly credit. Try each figure in the calculator above and watch the year-wise ledger rebuild itself — that table is exactly what your five years will look like, assuming the rate stays as entered.</p>
+
+    <h3 class="font-display" style="font-size:22px;font-weight:900;margin-top:28px">Single vs joint accounts, and why the caps matter</h3>
+    <p class="mt-3">As widely published, a <strong>single POMIS account can hold up to ₹9 lakh</strong>, while a <strong>joint account — held by up to three adults — can hold up to ₹15 lakh</strong>, with each holder's share counted against their own individual limit across accounts. Deposits are made in multiples of ₹1,000, starting from a minimum of ₹1,000, and one person can hold interests in multiple accounts as long as the combined balance stays within their personal ceiling. These caps are the reason the calculator asks for your account type before judging your deposit: ₹12 lakh is perfectly valid inside a joint account but crosses the line in a single one. The amount field itself is deliberately left free — planning, comparing and splitting money across family members are all legitimate reasons to type a bigger number — but the moment your deposit crosses the cap for the account type you selected, the calculator raises a clear warning so a planning figure is never mistaken for a depositable one. A common household strategy is for each spouse to hold a single account up to ₹9 lakh and, where needed, add a joint account, spreading the family's POMIS income across several monthly credits.</p>
+
+    <h3 class="font-display" style="font-size:22px;font-weight:900;margin-top:28px">Monthly payout is not compounding — and why that is the point</h3>
+    <p class="mt-3">New savers often compare POMIS with a bank fixed deposit and ask why the interest here does not "grow on itself". The answer is that compounding and monthly income are opposite designs. In a cumulative FD, interest is reinvested and the balance snowballs, but you see no money until maturity. In POMIS, interest is deliberately <em>paid out</em> every month instead of being reinvested — the scheme is an income instrument, not a growth instrument. That also means unclaimed interest earns nothing extra: if your monthly payouts sit idle in a low-interest savings account, the scheme itself adds no interest on them, so it pays to actually use, sweep or deliberately reinvest each credit. Judge POMIS on the yardstick it was built for — a sovereign-backed, fixed monthly cash flow with your capital returned intact — and compare its headline rate honestly against payout-style deposits, not against compounding products whose effective income is lower than their banner rate suggests.</p>
+
+    <h3 class="font-display" style="font-size:22px;font-weight:900;margin-top:28px">Premature closure: the penalty rules in plain words</h3>
+    <p class="mt-3">Life does not always respect a five-year plan, so POMIS allows premature closure — with a price. As per the widely published rules, an account generally cannot be closed for a benefit before one year, except in special circumstances such as the death of the depositor. Closing after one year but before three years deducts <strong>2% of the principal</strong> as a penalty; closing after three years but before five years deducts <strong>1%</strong>. On a ₹9 lakh deposit, that is ₹18,000 lost in the 2% zone or ₹9,000 in the 1% zone — real money, which is why the early-closure estimator sits directly under the calculator. It shows the penalty, the estimated principal you would get back, and the interest you will already have collected by then, so you can weigh the full picture instead of just the penalty line. Treat those figures as general information for planning: the post office applies the rules to your specific account, dates and circumstances, and its calculation is the final one.</p>
+
+    <h3 class="font-display" style="font-size:22px;font-weight:900;margin-top:28px">Tax, safety and the practical details</h3>
+    <p class="mt-3">Three practical points complete the picture. First, <strong>tax</strong>: POMIS interest is taxable as income in the year you receive it, and deposits do not earn a Section 80C deduction — this page gives general information only, so check your own position or ask a tax professional. Second, <strong>safety</strong>: POMIS is a Government of India small savings scheme operated through post offices, which is precisely why cautious savers accept a modest rate in exchange for sovereign backing. Third, <strong>operations</strong>: interest is typically credited monthly to your linked post office savings account, from where auto-transfer and withdrawal arrangements can be set up; accounts can generally be opened by resident adults, guardians for minors, and jointly as described above, with nomination strongly recommended. When your account matures at five years, you can withdraw the principal or open a fresh account at the rate then in force — rates for a new account are whatever is notified at that future date, which is another reason to make today's calculator rate editable rather than carved in stone.</p>
+
+    <h3 class="font-display" style="font-size:22px;font-weight:900;margin-top:28px">How to use this calculator well</h3>
+    <p class="mt-3">Start with the deposit you genuinely have, not the maximum you envy. Pick single or joint honestly, because the cap guidance and warning depend on it. Leave the rate at 7.4% unless you have a fresher notified figure in front of you, then read the money-order slip top to bottom: monthly payout first, because that is the number your household budget will actually feel; total interest second, because that is the scheme's full contribution; and the payout calendar third, because knowing that deposits made this month produce a first credit next month — and a sixtieth credit five years on — turns an abstract tenure into a real timeline. Finally, stress-test the plan with the early-closure panel. A deposit you could only afford by ignoring the penalty rules is a deposit sized too large. Used this way, this post office monthly income scheme calculator does in ten seconds what a queue, a leaflet and a pocket calculator used to do in an afternoon — and it does it before you commit a single rupee.</p>
+    <p class="mt-4 text-[13.5px] font-semibold px-4 py-3 rounded-xl" style="background:#FDF0E7;color:var(--brick-dark);border:1.5px dashed var(--brick)">Disclaimer: MonthlyMint is an unofficial, independent calculator. It is not affiliated with India Post, the Department of Posts or the Government of India. Rates, caps and closure rules shown are widely published general information and can change; verify every figure against the current notification at your post office or the official India Post website before depositing.</p>
+  </article>
+
+  <!-- ===== FAQ ===== -->
+  <section class="pb-10 max-w-3xl" aria-label="Frequently asked questions">
+    <h2 class="font-display" style="font-size:26px;font-weight:900">Frequently asked questions</h2>
+    <div class="space-y-3 mt-5">
+      <details class="faq p-5"><summary class="flex items-center justify-between gap-3 font-black text-[16px]">What is the current POMIS interest rate?<span class="plus font-display" style="color:var(--brick);font-size:22px">+</span></summary><p class="mt-3 text-[15px]" style="color:var(--muted);line-height:1.7">The widely notified Post Office Monthly Income Scheme rate is 7.4% per annum, payable monthly. Small savings rates are reviewed by the government every quarter and can change, so this calculator keeps the rate editable — check the latest notified rate at your post office and update the field if it differs.</p></details>
+      <details class="faq p-5"><summary class="flex items-center justify-between gap-3 font-black text-[16px]">How is the POMIS monthly income calculated?<span class="plus font-display" style="color:var(--brick);font-size:22px">+</span></summary><p class="mt-3 text-[15px]" style="color:var(--muted);line-height:1.7">Monthly payout = deposit × annual rate ÷ 1200. For example, ₹9,00,000 at 7.4% gives ₹9,00,000 × 7.4 ÷ 1200 = ₹5,550 every month. This calculator rounds the monthly payout to the nearest whole rupee and builds the yearly and 5-year totals from that rounded figure.</p></details>
+      <details class="faq p-5"><summary class="flex items-center justify-between gap-3 font-black text-[16px]">Is POMIS interest compounded like a fixed deposit?<span class="plus font-display" style="color:var(--brick);font-size:22px">+</span></summary><p class="mt-3 text-[15px]" style="color:var(--muted);line-height:1.7">No. POMIS pays simple interest out every month — the interest leaves the account as income instead of being reinvested, so there is no compounding. Your principal stays intact and is returned in full at the end of the 5-year tenure.</p></details>
+      <details class="faq p-5"><summary class="flex items-center justify-between gap-3 font-black text-[16px]">What are the POMIS deposit limits for single and joint accounts?<span class="plus font-display" style="color:var(--brick);font-size:22px">+</span></summary><p class="mt-3 text-[15px]" style="color:var(--muted);line-height:1.7">As widely published, a single account can hold up to ₹9 lakh and a joint account up to ₹15 lakh, with deposits made in multiples of ₹1,000 and a minimum of ₹1,000. This calculator keeps the amount field free but warns you if your deposit crosses the cap for the account type you selected.</p></details>
+      <details class="faq p-5"><summary class="flex items-center justify-between gap-3 font-black text-[16px]">Can I close a POMIS account before 5 years?<span class="plus font-display" style="color:var(--brick);font-size:22px">+</span></summary><p class="mt-3 text-[15px]" style="color:var(--muted);line-height:1.7">Generally, premature closure is allowed after 1 year. As per the widely published rules, closing between 1 and 3 years deducts 2% of the principal as a penalty, and closing between 3 and 5 years deducts 1%. Closure before 1 year generally gives no benefit except in special circumstances. Use the early-closure estimator on this page for an informational figure and confirm the exact treatment at your post office.</p></details>
+      <details class="faq p-5"><summary class="flex items-center justify-between gap-3 font-black text-[16px]">Is POMIS monthly interest taxable?<span class="plus font-display" style="color:var(--brick);font-size:22px">+</span></summary><p class="mt-3 text-[15px]" style="color:var(--muted);line-height:1.7">Yes, the monthly interest is taxable as income in the year you receive it, and POMIS deposits do not qualify for a Section 80C deduction. Tax rules change and personal situations differ, so treat this as general information and consult a tax professional for advice on your own return.</p></details>
+    </div>
+  </section>
+</main>
+
+<!-- ===== FOOTER ===== -->
+<section data-seo-related="1" aria-label="Related free tools" style="max-width:72rem;margin:2.5rem auto;padding:0 1.5rem"><h2 style="font-size:1.35rem;margin:0 0 1rem">Related free tools</h2><ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.65rem 1.5rem;list-style:none;padding:0;margin:0"><li style="margin:0"><a href="https://finance.fixoraa.tech/chitmath/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">ChitMath</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/epfinterest/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">EPFInterest</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/annuitycalc/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">AnnuityCalc</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/carloan/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Car Loan Calculator</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/tuitionloan/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Tuition Loan Repayment Calculator: Monthly Payment and Total Interest</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/scsscalc/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">SCSS Calculator</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/compomint/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">CompoMint</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/goalgrove/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">GoalGrove</a></li></ul></section>
+<footer style="background:var(--ink);color:#FFF6E8">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 py-10">
+    <div class="flex flex-wrap items-start gap-8">
+      <div class="max-w-sm">
+        <p class="flex items-center gap-2.5"><span class="flex items-center justify-center w-9 h-9 rounded-xl text-white font-display" style="background:var(--brick);font-weight:900">M✉</span><span class="font-display" style="font-weight:900;font-size:19px">MonthlyMint</span></p>
+        <p class="text-sm mt-3" style="color:#E8CFA8;line-height:1.65">A free, unofficial POMIS calculator that turns a Post Office Monthly Income Scheme deposit into a clear monthly payout, 5-year interest total and payout calendar — no signup, ever.</p>
+      </div>
+      <nav class="flex flex-col gap-2 text-sm font-bold" aria-label="Footer">
+        <a href="https://fixoraa.tech" class="hover:underline">Home</a>
+        <a href="https://fixoraa.tech" class="hover:underline">More Tools</a>
+        <a href="https://finance.fixoraa.tech/pomisc/" class="hover:underline">POMIS Calculator</a>
+      </nav>
+      <p class="text-[13px] max-w-xs" style="color:#E8CFA8;line-height:1.65">Unofficial calculator — not a post office or government website. Rates and rules are general published information; verify at your post office before depositing.</p>
+    </div>
+    <div class="mt-8 pt-5 flex flex-wrap gap-3 items-center justify-between" style="border-top:1px solid rgba(255,246,232,.22)">
+      <p class="text-sm">© 2026 MonthlyMint · POMIS Calculator</p>
+      <p class="text-sm font-bold">Made by <a href="https://fixoraa.tech" class="underline" style="color:#FFD9A8">Fixoraa</a></p>
+    </div>
+  </div>
+</footer>
+
+<script id="pomisc-core">
+/* MonthlyMint POMIS core logic — pure functions, no DOM.
+   Rounding rule: monthly payout is rounded to the nearest whole rupee;
+   yearly and 5-year totals are built from that rounded monthly figure. */
+function pomisMonthly(principal, ratePct) {
+  if (!(principal > 0) || !(ratePct >= 0)) return 0;
+  return Math.round(principal * ratePct / 1200);
+}
+function pomisCalc(principal, ratePct, accountType) {
+  var cap = accountType === 'joint' ? 1500000 : 900000;
+  var monthly = pomisMonthly(principal, ratePct);
+  var yearly = monthly * 12;
+  var totalInterest = monthly * 60;
+  var years = [];
+  for (var y = 1; y <= 5; y++) {
+    years.push({ year: y, monthly: monthly, payouts: 12, interestInYear: yearly, cumulative: yearly * y, principal: principal });
+  }
+  return {
+    principal: principal, rate: ratePct, accountType: accountType, cap: cap,
+    exceedsCap: principal > cap,
+    isMultipleOf1000: principal % 1000 === 0,
+    monthly: monthly, yearly: yearly, totalInterest: totalInterest,
+    maturity: principal, totalReceived: principal + totalInterest,
+    effectiveTotalReturnPct: principal > 0 ? Math.round((totalInterest / principal) * 1000) / 10 : 0,
+    years: years
+  };
+}
+function pomisEarlyClosure(principal, yearsCompleted) {
+  if (yearsCompleted < 1) {
+    return { allowed: false, penaltyPct: 0, penalty: 0, returned: principal };
+  }
+  var pct = yearsCompleted < 3 ? 2 : 1;
+  var penalty = Math.round(principal * pct / 100);
+  return { allowed: true, penaltyPct: pct, penalty: penalty, returned: principal - penalty };
+}
+function pomisEarlyClosureAtRate(principal, ratePct, yearsCompleted) {
+  var base = pomisEarlyClosure(principal, yearsCompleted);
+  var monthly = pomisMonthly(principal, ratePct);
+  base.monthly = monthly;
+  base.monthsPaid = yearsCompleted * 12;
+  base.interestAlreadyPaid = monthly * yearsCompleted * 12;
+  return base;
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { pomisMonthly: pomisMonthly, pomisCalc: pomisCalc, pomisEarlyClosure: pomisEarlyClosure, pomisEarlyClosureAtRate: pomisEarlyClosureAtRate };
+}
+</script>
+<script>
+(function () {
+  var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var state = { type: 'single' };
+  var $ = function (id) { return document.getElementById(id); };
+  function inr(n) { return '₹' + Math.round(n).toLocaleString('en-IN'); }
+  function addMonths(y, m, add) { var t = (y * 12 + m) + add; return { y: Math.floor(t / 12), m: t % 12 }; }
+  function fmtYM(o) { return MONTHS[o.m] + ' ' + o.y; }
+
+  function render() {
+    var P = parseFloat($('deposit').value) || 0;
+    var r = parseFloat($('rate').value);
+    if (isNaN(r) || r < 0) r = 0;
+    var res = pomisCalc(P, r, state.type);
+
+    $('rMonthly').textContent = inr(res.monthly);
+    $('rYearly').textContent = inr(res.yearly);
+    $('rTotalInt').textContent = inr(res.totalInterest);
+    $('rMaturity').textContent = inr(res.maturity);
+    $('rTotalRecv').textContent = inr(res.totalReceived);
+    $('rEffReturn').textContent = res.effectiveTotalReturnPct.toFixed(1) + '%';
+
+    /* cap guidance + warning */
+    if (state.type === 'single') {
+      $('capNote').textContent = 'Guidance: a single account can hold up to ₹9,00,000 (widely published cap). The amount field stays free so you can plan freely.';
+    } else {
+      $('capNote').textContent = 'Guidance: a joint account can hold up to ₹15,00,000 (widely published cap), shared across holders. The amount field stays free so you can plan freely.';
+    }
+    if (res.exceedsCap) {
+      $('capWarn').textContent = '⚠ ' + inr(P) + ' is above the ' + (state.type === 'joint' ? '₹15,00,000 joint' : '₹9,00,000 single') + ' cap. A post office would not accept this full amount in one ' + state.type + ' account — consider splitting it (for example, separate single accounts per family member, within each person\u2019s own limit).';
+      $('capWarn').classList.remove('hidden');
+    } else {
+      $('capWarn').classList.add('hidden');
+    }
+    if (P > 0 && !res.isMultipleOf1000) { $('multNote').classList.remove('hidden'); } else { $('multNote').classList.add('hidden'); }
+
+    /* year-wise ledger */
+    var html = '';
+    res.years.forEach(function (row) {
+      html += '<tr><td class="px-4 py-3 font-black">Year ' + row.year + '</td><td class="px-4 py-3 font-bold">' + inr(row.monthly) + '</td><td class="px-4 py-3">12</td><td class="px-4 py-3 font-bold">' + inr(row.interestInYear) + '</td><td class="px-4 py-3 font-bold" style="color:var(--postgreen)">' + inr(row.cumulative) + '</td><td class="px-4 py-3">' + inr(row.principal) + ' (intact)</td></tr>';
+    });
+    $('yearBody').innerHTML = html;
+
+    /* early closure */
+    var yrs = parseInt($('closeAfter').value, 10) || 3;
+    var ec = pomisEarlyClosureAtRate(P, r, yrs);
+    $('ecPct').textContent = ec.penaltyPct + '%';
+    $('ecPenalty').textContent = inr(ec.penalty);
+    $('ecReturned').textContent = inr(ec.returned);
+    $('ecInterestPaid').textContent = inr(ec.interestAlreadyPaid);
+    $('ecMonths').textContent = ec.monthsPaid;
+
+    /* payout calendar */
+    var mv = $('depMonth').value || '2026-11';
+    var parts = mv.split('-');
+    var dy = parseInt(parts[0], 10), dm = parseInt(parts[1], 10) - 1;
+    if (!isNaN(dy) && !isNaN(dm)) {
+      $('calDeposit').textContent = fmtYM({ y: dy, m: dm });
+      $('calFirst').textContent = fmtYM(addMonths(dy, dm, 1));
+      $('calLast').textContent = fmtYM(addMonths(dy, dm, 60));
+      $('calMaturity').textContent = fmtYM(addMonths(dy, dm, 60));
+    }
+  }
+
+  function setType(t) {
+    state.type = t;
+    $('btnSingle').setAttribute('aria-pressed', t === 'single' ? 'true' : 'false');
+    $('btnJoint').setAttribute('aria-pressed', t === 'joint' ? 'true' : 'false');
+    render();
+  }
+  $('btnSingle').addEventListener('click', function () { setType('single'); });
+  $('btnJoint').addEventListener('click', function () { setType('joint'); });
+  ['deposit', 'rate', 'depMonth', 'closeAfter'].forEach(function (id) {
+    $(id).addEventListener('input', render);
+    $(id).addEventListener('change', render);
+  });
+  document.querySelectorAll('.preset').forEach(function (b) {
+    b.addEventListener('click', function () { $('deposit').value = b.getAttribute('data-amt'); render(); });
+  });
+  $('calcBtn').addEventListener('click', function () {
+    render();
+    document.querySelector('.slip').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+  $('copyBtn').addEventListener('click', function () {
+    var P = parseFloat($('deposit').value) || 0;
+    var r = parseFloat($('rate').value) || 0;
+    var res = pomisCalc(P, r, state.type);
+    var text = 'POMIS estimate (MonthlyMint, unofficial): Deposit ' + inr(P) + ' (' + state.type + ' account) at ' + r + '% p.a. for 5 years → Monthly payout ' + inr(res.monthly) + ', interest per year ' + inr(res.yearly) + ', total interest ' + inr(res.totalInterest) + ', principal back at maturity ' + inr(res.maturity) + ', total received ' + inr(res.totalReceived) + '.';
+    function done() { $('copyMsg').classList.remove('hidden'); setTimeout(function () { $('copyMsg').classList.add('hidden'); }, 2200); }
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, done); } else { done(); }
+  });
+  render();
+})();
+</script>
+</body>
+</html>

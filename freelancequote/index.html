@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="preconnect" href="https://www.highrevenueformat.com">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freelance Quote Calculator: Price Projects With Taxes and Fees</title>
+<meta name="description" content="Build a freelance project quote from hours, rate, expenses and tax, with a clear breakdown you can send to clients.">
+<link rel="canonical" href="https://finance.fixoraa.tech/freelancequote/">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Freelance Quote Calculator: Price Projects With Taxes and Fees">
+<meta property="og:description" content="Build a freelance project quote from hours, rate, expenses and tax, with a clear breakdown you can send to clients.">
+<meta property="og:url" content="https://finance.fixoraa.tech/freelancequote/">
+<meta property="og:type" content="website">
+<script defer src="https://t.fixoraa.tech/track.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "FreelanceQuote",
+      "url": "https://finance.fixoraa.tech/freelancequote/",
+      "applicationCategory": "Career",
+      "operatingSystem": "Web",
+      "description": "Build a freelance project quote from hours, rate, expenses and tax, with a clear breakdown you can send to clients.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I calculate a freelance quote?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Multiply hours by your hourly rate, add direct expenses, then add tax or platform fees on the subtotal. The result is your total quote."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How should I set my hourly rate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Work backwards from the annual income you need, plus business costs and tax, divided by realistic billable hours per year. Do not copy another freelancer's rate blindly."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should quotes include tax?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "State clearly whether your quote excludes or includes tax. Ambiguity about tax is a common cause of disputes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What expenses should I charge clients?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Direct project costs such as travel, licensed assets, printing and subcontractors, itemised and agreed in advance where they are large."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much deposit should I ask for?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Thirty to fifty percent before work starts is common. A deposit filters out unserious clients and improves cash flow."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I handle extra revisions?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "State the included revision rounds in the quote and charge extras separately. That keeps scope changes fair and transparent."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I give a discount to win work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Trade concessions instead of giving free discounts: fewer revisions, longer timeline or smaller scope for a lower price. Never go below your cost floor without a strategic reason."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long should a quote stay valid?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Fourteen to thirty days is typical. A validity period protects you from cost changes and encourages a timely decision."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+
+:root{
+  --bg:#FFF8E6; --surface:#FFFFFF; --accent:#7C2D12; --accent-ink:#FFFFFF;
+  --ink:#2A1C10; --muted:#5B4636; --line:#EADBC4;
+  --display:'Manrope',serif; --body:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+.fx-container{max-width:72rem;margin:0 auto;padding-left:1rem;padding-right:1rem}
+@media(min-width:640px){.fx-container{padding-left:1.5rem;padding-right:1.5rem}}
+/* ad utilities (for the verbatim ad snippets) */
+.no-print{}
+.mx-auto{margin-left:auto;margin-right:auto}.max-w-6xl{max-width:72rem}
+.px-4{padding-left:1rem;padding-right:1rem}.pt-4{padding-top:1rem}.pb-4{padding-bottom:1rem}
+@media(min-width:640px){.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:scale-100{transform:scale(1)}}
+.text-center{text-align:center}.block{display:block}
+.text-\[10px\]{font-size:10px}.tracking-\[0\.18em\]{letter-spacing:.18em}.uppercase{text-transform:uppercase}
+.text-slate-400{color:#94a3b8}.mb-1\.5{margin-bottom:.375rem}
+.flex{display:flex}.justify-center{justify-content:center}.overflow-hidden{overflow:hidden}
+.origin-top{transform-origin:top}.scale-\[0\.44\]{transform:scale(.44)}.shrink-0{flex-shrink:0}
+/* header */
+.fx-header{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.fx-header-in{display:flex;align-items:center;gap:.9rem;padding:.8rem 0;flex-wrap:wrap}
+.fx-logo{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--ink)}
+.fx-logo-tile{width:44px;height:44px;border-radius:14px;background:var(--accent);color:var(--accent-ink);
+  display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;flex-shrink:0;
+  box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.fx-brand{font-family:var(--display);font-size:1.45rem;font-weight:700;letter-spacing:-.01em;line-height:1.1}
+.fx-nav{margin-left:auto;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.fx-btn{display:inline-block;padding:.55rem 1.1rem;border-radius:999px;text-decoration:none;font-weight:600;font-size:.92rem;
+  border:2px solid var(--accent);color:var(--accent);background:transparent;transition:all .18s ease;min-height:44px;line-height:1.5}
+.fx-btn:hover{background:var(--accent);color:var(--accent-ink)}
+.fx-btn.solid{background:var(--accent);color:var(--accent-ink)}
+.fx-btn.solid:hover{filter:brightness(.94)}
+.fx-badge{display:inline-flex;align-items:center;gap:.35rem;font-size:.78rem;font-weight:700;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--accent);border:1.5px dashed var(--accent);border-radius:999px;padding:.3rem .8rem;white-space:nowrap}
+/* tool section */
+.tool-sec{padding:2.2rem 0 1rem}
+/* article */
+.article-sec{padding:2.5rem 0;max-width:46rem;margin:0 auto}
+.article-sec h2{font-family:var(--display);font-size:1.55rem;margin:2rem 0 .8rem;line-height:1.25;letter-spacing:-.01em}
+.article-sec h3{font-size:1.15rem;margin:1.5rem 0 .6rem}
+.article-sec p,.article-sec li{margin-bottom:.85rem;color:var(--ink)}
+.article-sec ul,.article-sec ol{padding-left:1.4rem;margin-bottom:1rem}
+.article-sec table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.95rem}
+.article-sec th,.article-sec td{border:1px solid var(--line);padding:.55rem .7rem;text-align:left}
+.article-sec th{background:var(--surface);font-weight:700}
+/* faq */
+.faq-sec{padding:1rem 0 3rem;max-width:46rem;margin:0 auto}
+.faq-sec h2{font-family:var(--display);font-size:1.55rem;margin-bottom:1.2rem}
+.faq-sec details{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:.7rem;overflow:hidden}
+.faq-sec summary{padding:1rem 1.2rem;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:44px}
+.faq-sec summary::-webkit-details-marker{display:none}
+.faq-sec summary::after{content:'+';font-size:1.4rem;color:var(--accent);flex-shrink:0}
+.faq-sec details[open] summary::after{content:'\2013'}
+.faq-sec details p{padding:0 1.2rem 1.1rem;color:var(--muted)}
+/* footer */
+.fx-footer{background:var(--surface);border-top:1px solid var(--line);padding:2.2rem 0;margin-top:1rem}
+.fx-footer .fx-brand{font-size:1.2rem}
+.fx-footer p{color:var(--muted);font-size:.95rem;max-width:44rem;margin:.5rem 0}
+.fx-footer nav{display:flex;gap:1.2rem;margin:1rem 0;flex-wrap:wrap}
+.fx-footer nav a{color:var(--accent);font-weight:600;text-decoration:none}
+.fx-footer nav a:hover{text-decoration:underline}
+.fx-credit{font-size:.9rem;color:var(--muted)}
+.fx-credit a{color:var(--accent);font-weight:700;text-decoration:none}
+@media(max-width:640px){.fx-brand{font-size:1.2rem}.tool-sec{padding:1.4rem 0 .6rem}}
+@media print{.no-print{display:none!important}}
+
+
+.tool-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:1.5rem;box-shadow:0 10px 28px rgba(0,0,0,.06)}
+.tool-card h1{font-family:var(--display);font-size:1.75rem;line-height:1.2;margin-bottom:.4rem}
+.tool-card .sub{color:var(--muted);margin-bottom:1.1rem}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:.8rem}
+.fld label{display:block;font-weight:600;margin-bottom:.3rem}
+.fld input,.fld select{width:100%;padding:.65rem .8rem;border:1.5px solid var(--line);border-radius:10px;font-size:1rem;background:var(--surface);color:var(--ink);min-height:44px}
+.presets{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.presets button{padding:.5rem 1rem;border-radius:999px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);font-weight:600;cursor:pointer;min-height:40px}
+.btn{background:var(--accent);color:var(--accent-ink);border:none;border-radius:999px;padding:.8rem 1.6rem;font-size:1rem;font-weight:700;cursor:pointer;min-height:48px}
+.btn2{background:transparent;color:var(--accent);border:1.5px solid var(--accent);border-radius:999px;padding:.6rem 1.2rem;font-weight:600;cursor:pointer;min-height:44px}
+.result{margin-top:1.1rem;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:1rem;font-size:1.05rem}
+.result b{font-size:1.25rem}
+.hist{margin-top:.8rem;color:var(--muted);font-size:.9rem}
+@media (max-width:640px){.row{grid-template-columns:1fr}.tool-card{padding:1rem}.tool-card h1{font-size:1.4rem}}
+
+</style>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Freelance Quote Calculator: Price Projects With Taxes and Fees">
+<meta name="twitter:description" content="Build a freelance project quote from hours, rate, expenses and tax, with a clear breakdown you can send to clients.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fixoraa", "item": "https://fixoraa.tech/"}, {"@type": "ListItem", "position": 2, "name": "Finance tools", "item": "https://finance.fixoraa.tech/"}, {"@type": "ListItem", "position": 3, "name": "Freelance Quote Calculator: Price Projects With Taxes and Fees", "item": "https://finance.fixoraa.tech/freelancequote/"}]}</script>
+<meta property="og:image" content="https://finance.fixoraa.tech/og.png"><meta name="twitter:image" content="https://finance.fixoraa.tech/og.png">
+</head>
+<body>
+<header class="fx-header">
+  <div class="fx-container fx-header-in">
+    <a class="fx-logo" href="https://fixoraa.tech" aria-label="FreelanceQuote home">
+      <span class="fx-logo-tile" aria-hidden="true">🧾</span>
+      <span class="fx-brand">FreelanceQuote</span>
+    </a>
+    <nav class="fx-nav" aria-label="Site">
+      <a class="fx-btn" href="https://fixoraa.tech">Home</a>
+      <a class="fx-btn solid" href="https://fixoraa.tech">More Tools</a>
+      <span class="fx-badge" aria-label="Free forever">&#8734; Unlimited Free Usage</span>
+    </nav>
+  </div>
+</header>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 pt-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:728px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.44] sm:scale-100 shrink-0">
+        <script>
+          atOptions = { 'key' : '4e68ac77881c17fe128a46565d9a4e8c', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+        </script>
+        <script src="https://www.highrevenueformat.com/4e68ac77881c17fe128a46565d9a4e8c/invoke.js"></script>
+      </div>
+    </div>
+  </div>
+</div>
+<main class="fx-container">
+  <section class="tool-sec tpl-quote-doc" aria-label="FreelanceQuote tool">
+<div class="tool-card"><h1>Freelance Quote Calculator</h1><p class="sub">Enter hours, rate, expenses and tax to build your project quote.</p>
+<div class="presets"><button type="button" data-preset="hours:20,rate:50,expenses:100,tax:10">Design project</button><button type="button" data-preset="hours:40,rate:75,expenses:0,tax:20">Development week</button><button type="button" data-preset="hours:5,rate:40,expenses:25,tax:0">Small writing job</button></div>
+<div class="row"><div class="fld"><label for="hours">Estimated hours</label><input id="hours" type="number" value="20" min="0" max="1000"></div><div class="fld"><label for="rate">Hourly rate ($)</label><input id="rate" type="number" value="50" min="0" max="1000"></div></div><div class="row"><div class="fld"><label for="expenses">Direct expenses ($)</label><input id="expenses" type="number" value="100" min="0" max="100000"></div><div class="fld"><label for="tax">Tax / fees (%)</label><input id="tax" type="number" value="10" min="0" max="100"></div></div>
+<div><button class="btn" id="calcBtn" type="button">Calculate quote</button> </div>
+<div class="result" id="res" aria-live="polite">Fill in the fields and press the button to see your result.</div>
+<p><button class="btn2" id="copyBtn" type="button">Copy result</button></p><p class="hist" id="hist"></p></div>
+  </section>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 py-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:468px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.72] sm:scale-100 shrink-0">
+<script>
+  atOptions = {
+    'key' : 'a16c0fcd26ca339248720236d7830743',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/a16c0fcd26ca339248720236d7830743"></script>
+      </div>
+    </div>
+  </div>
+</div>
+  <article class="article-sec" aria-label="Guide">
+<h2>Why freelancers underprice their work</h2><p>Most freelancers underprice, not because their work is poor, but because they price only the hours they can see. A project that takes twenty hours of visible work also needs proposals, meetings, revisions, admin, invoicing and chasing payment, plus the costs of software, equipment, insurance and tax. Employees have those costs covered by their employer; freelancers must cover them from their fees, while also funding holidays, sick days and quiet periods when no work comes in. Pricing by visible hours alone guarantees that the business slowly loses money, even while the freelancer feels busy.</p>
+<p>The fix is to price the whole project, not just the deliverable. Start with the time the project really takes, including communication and revisions, multiply by a rate that reflects your experience and your overheads, add direct expenses such as stock images, travel or subcontractors, and then add tax or platform fees where they apply. That total is the minimum viable quote; anything below it means you are subsidising the client. Many freelancers also forget that a quote is a professional document: a clear, itemised quote builds trust, prevents scope arguments, and makes it far easier to charge for extra work later.</p>
+<p>Value also matters, but it should raise your price above the cost-based floor, not replace the calculation. A logo for a local cafe and a logo for a national brand may take the same hours, but the value, usage and risk differ enormously. Cost-based pricing tells you what you must charge to survive; value-based pricing tells you what the market will bear for a particular client. Start from costs, then adjust upward for value, urgency, exclusivity and the client's ability to pay, and never adjust below your floor without a clear strategic reason, such as a portfolio piece you genuinely want.</p><h2>How this calculator works</h2><p>Enter the hours you expect to spend, your hourly rate, any direct expenses, and the tax or fee percentage that applies. The calculator multiplies hours by rate to get labour cost, adds expenses to get the subtotal, calculates tax or fees on that subtotal, and adds them to give the total quote. For example, twenty hours at fifty dollars an hour plus one hundred dollars of expenses gives a subtotal of one thousand one hundred dollars; at ten percent tax, the total quote is one thousand two hundred and ten dollars. That breakdown is exactly what a client should see on a professional quote.</p>
+<p>Estimate hours honestly, including the invisible work. Add time for the initial call, the proposal, two rounds of revisions, delivery, and invoicing, because clients rarely count those hours but freelancers always spend them. If you are unsure, quote a range or state the number of revision rounds included, so extra rounds can be charged separately. A quote that says what is included, what is not, and how extras are charged protects both sides and turns awkward money conversations into simple references to the agreed document.</p><h2>Rates, expenses and taxes</h2><p>Your hourly rate should be derived from your target income, not copied from another freelancer. Work out the annual income you need, add business costs and tax, and divide by the billable hours you can realistically sell in a year, remembering that you will not bill every working hour. Many freelancers discover their true rate is far higher than the one they have been charging, which explains why they felt busy but broke. Revisit the rate at least once a year, and raise it for new clients first, so existing relationships are not disrupted overnight.</p>
+<p>Expenses should be passed through at cost, clearly itemised, and agreed in advance where they are large. Travel, accommodation, licensed assets, printing and subcontractor fees are all legitimate project costs, but surprise expenses damage trust, so list them in the quote or state that they will be charged at cost with prior approval. Tax treatment varies by country and by whether you are registered for sales tax or VAT: some freelancers quote excluding tax and add it on top, others quote inclusive. State clearly which you have done, because a quote that is ambiguous about tax is a dispute waiting to happen.</p><h2>Writing a quote clients accept</h2><p>Present the quote as a short document, not just a number in an email. Include your name and contact details, the client's name, the date, a description of the deliverables, the breakdown of costs, the timeline, payment terms, and the validity period of the quote. State the deposit required before work starts, often thirty to fifty percent, and the payment schedule for the balance. A quote that asks for a deposit also filters out unserious clients, because those who will not pay a deposit are the most likely to delay payment later.</p>
+<p>Finally, follow up. Quotes are often accepted after a polite reminder, not because the client was uninterested, but because they were busy. Send the quote, wait three working days, then follow up once with a short, friendly message offering to answer questions. If the client negotiates, trade concessions rather than giving discounts for free: a lower price can come with fewer revisions, a longer timeline, or a smaller scope. That discipline protects your rate, your time, and your business, and it teaches clients that your work has a real, defensible value.</p><h2>Deposits, payment terms and scope creep</h2><p>Payment terms are where many freelance projects go wrong, even when the quote itself was accurate. State the deposit, the milestones, the final payment trigger, the payment method, and the late-payment terms in the quote, before work begins, so there is no ambiguity later. A common structure is fifty percent upfront, twenty-five percent at an agreed milestone, and twenty-five percent on delivery, but the right split depends on project length and risk. For short projects, full payment on delivery with a deposit may be enough; for long projects, monthly billing keeps cash flow healthy and prevents a large sum from becoming overdue at the end.</p><p>Scope creep is the slow expansion of a project beyond what was quoted, through extra features, extra revisions, or extra meetings that were never agreed. Handle it kindly but firmly: acknowledge the new request, explain that it falls outside the original quote, and offer a short supplementary quote or an hourly rate for the addition. Clients usually accept this when it is raised promptly and politely, because they would expect the same clarity from any professional supplier. Document every scope change in writing, even a brief email confirmation, because verbal agreements about extra work are the most common source of payment disputes. A disciplined approach to deposits, terms and scope protects your income and, paradoxically, strengthens client relationships by keeping expectations honest.</p><p>Quick checklist for every quote: client and project description, deliverables listed, hours and rate shown, expenses itemised, tax treatment stated, timeline and revision rounds specified, deposit and payment schedule clear, validity period given, and scope-change terms included. Send the quote promptly, follow up once after three working days, and confirm acceptance in writing before starting work. A clear quote protects your time, your income, and the client relationship, because both sides know exactly what is being bought and what it costs.</p><p>One last habit makes all of this stick: write down what actually happened, compare it with what you planned, and adjust next time. If a journey took longer than expected, a bill was higher than estimated, a tank emptied early, a trip log was incomplete, a notice date was misunderstood, a letter needed rewriting, a quote missed a cost, a puzzle clue was misread, or a shopping list missed an item, note the reason while it is fresh. Small, honest corrections compound quickly, and within a few uses your plans become accurate, your costs become predictable, and the tool becomes a trusted part of your routine rather than a one-off calculation.</p>
+  </article>
+  <section class="faq-sec" aria-label="Frequently asked questions">
+    <h2>Frequently asked questions</h2>
+<details><summary>How do I calculate a freelance quote?</summary><p>Multiply hours by your hourly rate, add direct expenses, then add tax or platform fees on the subtotal. The result is your total quote.</p></details>
+<details><summary>How should I set my hourly rate?</summary><p>Work backwards from the annual income you need, plus business costs and tax, divided by realistic billable hours per year. Do not copy another freelancer's rate blindly.</p></details>
+<details><summary>Should quotes include tax?</summary><p>State clearly whether your quote excludes or includes tax. Ambiguity about tax is a common cause of disputes.</p></details>
+<details><summary>What expenses should I charge clients?</summary><p>Direct project costs such as travel, licensed assets, printing and subcontractors, itemised and agreed in advance where they are large.</p></details>
+<details><summary>How much deposit should I ask for?</summary><p>Thirty to fifty percent before work starts is common. A deposit filters out unserious clients and improves cash flow.</p></details>
+<details><summary>How do I handle extra revisions?</summary><p>State the included revision rounds in the quote and charge extras separately. That keeps scope changes fair and transparent.</p></details>
+<details><summary>Should I give a discount to win work?</summary><p>Trade concessions instead of giving free discounts: fewer revisions, longer timeline or smaller scope for a lower price. Never go below your cost floor without a strategic reason.</p></details>
+<details><summary>How long should a quote stay valid?</summary><p>Fourteen to thirty days is typical. A validity period protects you from cost changes and encourages a timely decision.</p></details>
+  </section>
+</main>
+<section data-seo-related="1" aria-label="Related free tools" style="max-width:72rem;margin:2.5rem auto;padding:0 1.5rem"><h2 style="font-size:1.35rem;margin:0 0 1rem">Related free tools</h2><ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.65rem 1.5rem;list-style:none;padding:0;margin:0"><li style="margin:0"><a href="https://finance.fixoraa.tech/marginmark/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">MarginMark</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/discountwish/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Discount Calculator</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/emi-vault/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Home Loan EMI Calculator with Prepayment 2026</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/feescale/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">FeeScale</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/sipscope/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">SipScope</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/slabwise/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">SlabWise</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/wealthbloom/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">SIP Calculator with Step</a></li><li style="margin:0"><a href="https://finance.fixoraa.tech/shelfcheck/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">ShelfCheck</a></li></ul></section>
+<footer class="fx-footer">
+  <div class="fx-container">
+    <div class="fx-brand">FreelanceQuote</div>
+    <p>FreelanceQuote builds a clear, itemised project quote from hours, rate, expenses and tax.</p>
+    <nav aria-label="Footer">
+      <a href="https://fixoraa.tech">Home</a>
+      <a href="https://fixoraa.tech">More Tools</a>
+    </nav>
+    <p class="fx-credit">Made by <a href="https://fixoraa.tech">Fixoraa</a> &middot; Free forever, no signup.</p>
+  </div>
+</footer>
+<script>
+function calcQuote(hours, rate, expenses, taxPct) { var labour = hours * rate; var subtotal = Math.round((labour + expenses) * 100) / 100; var tax = Math.round(subtotal * taxPct / 100 * 100) / 100; var total = Math.round((subtotal + tax) * 100) / 100; return { labour: labour, subtotal: subtotal, tax: tax, total: total }; }
+
+if (typeof document !== 'undefined') {
+  function showHist() { try { var h = JSON.parse(localStorage.getItem('fxhist_calcBtn') || '[]'); var el = document.getElementById('hist'); if (el && h.length) { el.textContent = 'Recent: ' + h.slice(-3).join('  |  '); } } catch (e) {} }
+  function saveHist(s) { try { var h = JSON.parse(localStorage.getItem('fxhist_calcBtn') || '[]'); h.push(s); if (h.length > 5) { h.shift(); } localStorage.setItem('fxhist_calcBtn', JSON.stringify(h)); } catch (e) {} }
+  var btn = document.getElementById('calcBtn');
+  if (btn) { btn.onclick = function () { var h = parseFloat(document.getElementById('hours').value) || 0; var r = parseFloat(document.getElementById('rate').value) || 0; var e = parseFloat(document.getElementById('expenses').value) || 0; var t = parseFloat(document.getElementById('tax').value) || 0; if (h < 0 || r < 0 || e < 0 || t < 0) { document.getElementById('res').textContent = 'Please enter zero or positive values.'; return; } var q = calcQuote(h, r, e, t); document.getElementById('res').innerHTML = '<b>Total quote: $' + q.total.toFixed(2) + '</b> &mdash; labour $' + q.labour.toFixed(2) + ' + expenses $' + e.toFixed(2) + ' = $' + q.subtotal.toFixed(2) + ', plus tax/fees $' + q.tax.toFixed(2) + '.'; saveHist('Quote $' + q.total.toFixed(2)); showHist(); }; }
+  var cp = document.getElementById('copyBtn'); if (cp) { cp.onclick = function () { var el = document.getElementById('res'); if (!el) return; try { if (navigator.clipboard) navigator.clipboard.writeText(el.textContent || ''); } catch (e) {} }; }
+  var ps = document.querySelectorAll('[data-preset]');
+  for (var i = 0; i < ps.length; i++) { (function (b) { b.onclick = function () { var v = b.getAttribute('data-preset'); var parts = v.split(','); for (var j = 0; j < parts.length; j++) { var kv = parts[j].split(':'); var inp = document.getElementById(kv[0]); if (inp) inp.value = kv[1]; } if (btn) btn.click(); }; })(ps[i]); }
+  showHist();
+}
+
+</script>
+</body>
+</html>
