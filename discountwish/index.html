@@ -802,7 +802,22 @@
         width: 122%;
       }
     }
-  </style>
+  
+    /* mobile overflow + error fixes */
+    img, iframe { max-width: 100%; }
+    .ad-wrapper { max-width: 100%; }
+    @media (max-width: 700px) {
+      #discountError { padding: 0 22px 15px !important; }
+    }
+    @media (max-width: 420px) {
+      .ad-wrapper {
+        transform: none;
+        margin-left: auto;
+        margin-right: auto;
+        width: 100%;
+      }
+    }
+</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fixoraa", "item": "https://fixoraa.tech/"}, {"@type": "ListItem", "position": 2, "name": "Finance tools", "item": "https://finance.fixoraa.tech/"}, {"@type": "ListItem", "position": 3, "name": "Discount Calculator", "item": "https://finance.fixoraa.tech/discountwish/"}]}</script>
 <meta property="og:image" content="https://finance.fixoraa.tech/og.png"><meta name="twitter:image" content="https://finance.fixoraa.tech/og.png">
 </head>
@@ -1012,6 +1027,8 @@
               </div>
 
             </div>
+
+            <p id="discountError" role="alert" style="display:none;color:#b42318;font-weight:650;padding:0 30px 18px"></p>
 
             <div class="button-row">
 
@@ -1883,27 +1900,50 @@
 
     function calculateDiscount() {
 
+      const priceRaw =
+        originalPrice.value.trim();
+
+      const percentageRaw =
+        discountPercent.value.trim();
+
       const price =
-        Number(originalPrice.value);
+        Number(priceRaw);
 
       const percentage =
-        Number(discountPercent.value);
+        Number(percentageRaw);
 
-      if (
-        !Number.isFinite(price) ||
+      const errorBox =
+        document.getElementById("discountError");
+
+      let errorMessage = "";
+
+      if (priceRaw === "" || percentageRaw === "") {
+        errorMessage =
+          "Please enter both the original price and the discount percentage.";
+      } else if (!Number.isFinite(price) || price < 0) {
+        errorMessage =
+          "Please enter a valid original price of 0 or more.";
+      } else if (
         !Number.isFinite(percentage) ||
-        price < 0 ||
         percentage < 0 ||
         percentage > 100
       ) {
+        errorMessage =
+          "Please enter a discount percentage between 0% and 100%.";
+      }
 
-        alert(
-          "Please enter a valid price and a discount percentage between 0% and 100%."
-        );
+      if (errorMessage) {
+
+        errorBox.textContent = errorMessage;
+        errorBox.style.display = "block";
+        result.classList.remove("visible");
 
         return;
 
       }
+
+      errorBox.textContent = "";
+      errorBox.style.display = "none";
 
       const amount =
         price * percentage / 100;
@@ -1948,6 +1988,11 @@
       function() {
 
         form.reset();
+
+        const errorBox =
+          document.getElementById("discountError");
+        errorBox.textContent = "";
+        errorBox.style.display = "none";
 
         result.classList.remove(
           "visible"
